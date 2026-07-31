@@ -20,6 +20,13 @@ from app.core.exceptions import (
 )
 from app.utils.logger import log
 
+# ================================
+# TEMPLATE CONFIGURATION
+# ================================
+# Import templates untuk register semua filter dan global functions
+# Harus di-import sebelum aplikasi digunakan
+
+
 
 # ================================
 # Siklus Hidup (Startup / Shutdown)

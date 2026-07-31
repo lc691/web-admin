@@ -1,0 +1,92 @@
+<!-- ===================================================== -->
+<!-- SONGS TABLE -->
+<!-- ===================================================== -->
+
+<div class="card mt-3">
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+            <i class="ti ti-list me-1"></i>
+            Daftar Lagu
+        </h3>
+
+        <div class="card-actions">
+
+            <span class="badge bg-secondary text-white">
+                {{ artist.songs|length }} songs
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-vcenter table-hover">
+
+            <thead>
+
+                <tr>
+                    <th width="60">#</th>
+                    <th>Title</th>
+                    <th width="150">Status</th>
+                    <th width="150">Release Date</th>
+                    <th class="text-end" width="90">Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for song in artist.songs %}
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+                    <td>
+
+                        <a href="/songs/{{ song.id }}"
+                           class="text-primary fw-medium">
+                            {{ song.title }}
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-{{ status_color(song.status) }}">
+                            {{ song.status|replace('_', ' ')|title }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {{ song.release_date|format_date if song.release_date else '-' }}
+
+                    </td>
+
+                    <td class="text-end">
+
+                        <a href="/songs/{{ song.id }}"
+                           class="btn btn-sm btn-outline-secondary">
+                            <i class="ti ti-eye"></i>
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

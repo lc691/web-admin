@@ -1,0 +1,99 @@
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================================================
+    // STATUS CHART
+    // =====================================================
+
+    {% if statistics.song_status and statistics.song_status|length > 0 %}
+
+    const canvas = document.getElementById("status-chart");
+
+    if (canvas) {
+
+        const ctx = canvas.getContext("2d");
+
+        const statusData = {{ statistics.song_status|tojson_custom|safe }};
+
+        const labels = statusData.map(item =>
+            item.status.replace(/_/g, " ").toUpperCase()
+        );
+
+        const values = statusData.map(item =>
+            parseFloat(item.total) || 0
+        );
+
+        const colorMap = {
+            released: "#2ecc71",
+            unreleased: "#f39c12",
+            scheduled: "#3498db",
+            review: "#9b59b6",
+            approved: "#27ae60",
+            live: "#e74c3c",
+            take_down: "#c0392b",
+            topic: "#1abc9c",
+            draft: "#95a5a6",
+            no_ads: "#2c3e50"
+        };
+
+        const colors = statusData.map(item =>
+            colorMap[item.status] || "#95a5a6"
+        );
+
+        const total = values.reduce((a, b) => a + b, 0);
+
+        new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: colors,
+                    borderWidth: 2,
+                    borderColor: "#fff"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        position: "right",
+                        labels: {
+                            padding: 10,
+                            usePointStyle: true,
+                            pointStyle: "circle",
+                            font: {
+                                size: 11
+                            }
+                        }
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label(context) {
+
+                                const value = context.parsed;
+
+                                const percentage = total > 0
+                                    ? ((value / total) * 100).toFixed(1)
+                                    : 0;
+
+                                return `${context.label}: ${formatNumber(value)} (${percentage}%)`;
+
+                            }
+                        }
+                    }
+
+                }
+            }
+        });
+
+    }
+
+    {% endif %}
+
+});
+</script>

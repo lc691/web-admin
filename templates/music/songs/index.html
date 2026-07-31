@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Songs{% endblock %}
+
+{# ========================================================== #}
+{# Extra CSS                                                   #}
+{# ========================================================== #}
+{% block extra_styles %}
+    {% include "music/songs/partials/head.html" %}
+{% endblock %}
+
+{# ========================================================== #}
+{# Content                                                     #}
+{# ========================================================== #}
+{% block content %}
+<div class="page-wrapper">
+    <!-- Page Header -->
+    <div class="page-header d-print-none">
+        <div class="container-xl">
+            <div class="row g-2 align-items-center">
+                <div class="col">
+                    <div class="page-pretitle">Music</div>
+                    <h2 class="page-title">Songs</h2>
+                    <div class="text-secondary mt-1">Manage all songs across artists and channels</div>
+                </div>
+                <div class="col-auto ms-auto d-print-none">
+                    <div class="btn-list">
+                        <a href="#" class="btn btn-primary d-none d-sm-inline-block" data-bs-toggle="modal" data-bs-target="#modal-create-song">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                            New Song
+                        </a>
+                        <a href="#" class="btn btn-primary d-sm-none" data-bs-toggle="modal" data-bs-target="#modal-create-song">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Body -->
+    <div class="page-body">
+        <div class="container-xl">
+            <!-- Statistics Cards -->
+            {% include "music/songs/components/stats.html" %}
+            
+            <!-- Toolbar -->
+            {% include "music/songs/components/toolbar.html" %}
+            
+            <!-- Filters -->
+            {% include "music/songs/components/filters.html" %}
+            
+            <!-- Table -->
+            {% include "music/songs/components/table.html" %}
+            
+            <!-- Pagination -->
+            {% include "music/songs/components/pagination.html" %}
+        </div>
+    </div>
+</div>
+
+{# ========================================================== #}
+{# Modals                                                      #}
+{# ========================================================== #}
+<!-- Create Song Modal -->
+{% include "music/songs/components/modal_create.html" %}
+
+<!-- Edit Song Modal -->
+{% include "music/songs/components/modal_edit.html" %}
+
+<!-- Delete Song Modal -->
+{% include "music/songs/components/modal_delete.html" %}
+
+<!-- Bulk Operations Modal -->
+{% include "music/songs/components/modal_bulk.html" %}
+
+<!-- Import Songs Modal -->
+{% include "music/songs/components/modal_import.html" %}
+
+<!-- Export Songs Modal -->
+{% include "music/songs/components/modal_export.html" %}
+
+<!-- Usage Statistics Modal -->
+{% include "music/songs/components/modal_usage.html" %}
+
+<!-- Release Date Modal -->
+{% include "music/songs/components/modal_release.html" %}
+
+<!-- Bulk Status Update Modal -->
+{% include "music/songs/components/modal_bulk_status.html" %}
+
+{% endblock %}
+
+{# ========================================================== #}
+{# Page Scripts                                                #}
+{# ========================================================== #}
+{% block scripts %}
+    {{ super() }}
+    {% include "music/songs/partials/scripts.html" %}
+{% endblock %}

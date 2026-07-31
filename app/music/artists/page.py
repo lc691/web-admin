@@ -11,9 +11,9 @@ Routes untuk halaman Artist (Jinja2 templates):
 - Bulk Operations
 """
 
-from fastapi import APIRouter, Depends, Request, HTTPException, status
+from fastapi import APIRouter, Depends, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse
-from fastapi.templating import Jinja2Templates
+
 
 from app.core.database import get_dict_cursor_dep
 from app.templates import templates
@@ -21,8 +21,9 @@ from app.music.artists.presenter import ArtistPresenter
 from app.music.services.artists.exceptions import (
     ArtistNotFoundError,
     ChannelNotFoundError,
-    ArtistDatabaseError,
 )
+
+from app.utils.logger import log
 
 router = APIRouter(
     tags=["Artists Pages"],
@@ -245,14 +246,20 @@ def detail(
     Detail artist.
     """
     try:
+        log.info(f"🔍 Loading artist detail for ID: {artist_id}")
+        
         context = ArtistPresenter.detail(artist_id)
         context["request"] = request
 
+        log.info(f"✅ Artist {artist_id} loaded successfully")
+        log.info(f"📊 Context keys: {list(context.keys())}")
+        
         return templates.TemplateResponse(
             "music/artists/detail.html",
             context,
         )
     except ArtistNotFoundError as e:
+        log.error(f"❌ Artist not found: {artist_id} - {e}")
         return templates.TemplateResponse(
             "errors/404.html",
             {
@@ -264,6 +271,9 @@ def detail(
             status_code=404,
         )
     except Exception as e:
+        import traceback
+        log.error(f"❌ Error detail artist {artist_id}: {e}")
+        log.error(f"❌ Traceback: {traceback.format_exc()}")
         return templates.TemplateResponse(
             "errors/500.html",
             {
@@ -283,41 +293,46 @@ def detail(
     "/artists/{artist_id}/edit",
     response_class=HTMLResponse,
     summary="Edit artist page",
-    description="Halaman form edit artist"
+    description="Halaman form edit artist",
 )
 def edit(
     artist_id: int,
     request: Request,
 ):
     """
-    Form edit artist.
+    Halaman edit artist.
     """
     try:
-        context = ArtistPresenter.edit(artist_id)
+        context = ArtistPresenter.edit(
+            artist_id=artist_id,
+        )
+
         context["request"] = request
 
         return templates.TemplateResponse(
             "music/artists/form.html",
             context,
         )
-    except ArtistNotFoundError as e:
+
+    except ArtistNotFoundError as exc:
         return templates.TemplateResponse(
             "errors/404.html",
             {
                 "request": request,
-                "message": str(e),
+                "message": str(exc),
                 "resource": "Artist",
                 "resource_id": artist_id,
             },
             status_code=404,
         )
-    except Exception as e:
+
+    except Exception as exc:
         return templates.TemplateResponse(
             "errors/500.html",
             {
                 "request": request,
-                "message": f"Gagal memuat halaman edit artist ID: {artist_id}",
-                "error": str(e),
+                "message": "Gagal memuat halaman edit artist.",
+                "error": str(exc),
             },
             status_code=500,
         )
@@ -337,7 +352,7 @@ def redirect_to_detail(
     Redirect to detail page.
     """
     return RedirectResponse(
-        url=f"/admin/artists/{artist_id}",
+        url=f"/artists/{artist_id}",
         status_code=status.HTTP_302_FOUND,
     )
 
@@ -353,7 +368,7 @@ def redirect_to_delete(
     Redirect to delete action (handled by JS).
     """
     return RedirectResponse(
-        url=f"/admin/artists/{artist_id}",
+        url=f"/artists/{artist_id}",
         status_code=status.HTTP_302_FOUND,
     )
 

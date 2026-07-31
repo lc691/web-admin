@@ -11,9 +11,9 @@ API routes untuk bulk operations Artist:
 - GET /bulk/summary - Bulk summary
 """
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Query, status
 from fastapi.responses import JSONResponse
-from typing import List, Optional
+from typing import List
 from datetime import datetime
 
 from app.music.artists.schemas import (

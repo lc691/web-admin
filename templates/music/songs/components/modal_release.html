@@ -1,0 +1,157 @@
+<!-- ========================================================== -->
+<!-- Update Release Date Modal                                   -->
+<!-- ========================================================== -->
+<div
+    class="modal modal-blur fade"
+    id="modal-release"
+    tabindex="-1"
+    aria-hidden="true"
+    data-bs-backdrop="static"
+    data-bs-keyboard="false"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- ================================================== -->
+            <!-- Header -->
+            <!-- ================================================== -->
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-calendar-alt me-2 text-primary"></i>
+                    Update Release Date
+                </h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+            </div>
+
+            <!-- ================================================== -->
+            <!-- Body -->
+            <!-- ================================================== -->
+            <div class="modal-body">
+                <!-- Mode indicator -->
+                <div id="release-mode" class="alert alert-secondary d-flex align-items-center gap-2 mb-3">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="release-mode-text">Single Song</span>
+                </div>
+
+                <!-- Song ID (hidden) -->
+                <input id="release-song-id" type="hidden">
+                <input id="release-batch-mode" type="hidden" value="single">
+
+                <!-- Release Date Input -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="release-date-input">
+                        <i class="fas fa-calendar-day me-1 text-primary"></i>
+                        Release Date
+                    </label>
+                    <input
+                        id="release-date-input"
+                        class="form-control form-control-lg"
+                        type="date"
+                        aria-describedby="release-hint"
+                    >
+                    <div id="release-hint" class="form-hint">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Leave empty to remove the release date
+                    </div>
+                </div>
+
+                <!-- Preview -->
+                <div id="release-preview" class="alert alert-info mb-0 d-none">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="fas fa-info-circle mt-1"></i>
+                        <div>
+                            <strong>Release date will be applied to:</strong>
+                            <ul id="release-preview-list" class="mb-0 mt-1">
+                                <li>Selected song(s)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmation for bulk -->
+                <div id="release-bulk-confirm" class="alert alert-warning d-none mt-3">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="fas fa-exclamation-triangle mt-1"></i>
+                        <div>
+                            <strong>Bulk Update</strong>
+                            <p class="mb-0 small" id="release-bulk-count">
+                                This will update release date for <strong>0</strong> songs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current release date info -->
+                <div id="release-current-info" class="alert alert-secondary d-none mt-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>
+                            Current release date: 
+                            <strong id="release-current-date">-</strong>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================================================== -->
+            <!-- Footer -->
+            <!-- ================================================== -->
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    <i class="fas fa-times me-1"></i>
+                    Cancel
+                </button>
+                <button
+                    id="btn-release-save"
+                    type="button"
+                    class="btn btn-primary"
+                    disabled
+                >
+                    <i class="fas fa-save me-1"></i>
+                    <span id="btn-release-text">Save Release Date</span>
+                    <span id="btn-release-spinner" class="spinner-border spinner-border-sm d-none" role="status">
+                        <span class="visually-hidden">Saving...</span>
+                    </span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================== -->
+<!-- Success Confirmation (Optional)                             -->
+<!-- ========================================================== -->
+<div
+    class="modal fade"
+    id="modal-release-success"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-4">
+                <div class="text-success mb-3">
+                    <i class="fas fa-check-circle fa-4x"></i>
+                </div>
+                <h5 class="mb-1">Release Date Updated!</h5>
+                <p class="text-muted small" id="release-success-message">
+                    Release date has been updated successfully.
+                </p>
+                <button type="button" class="btn btn-primary mt-3" data-bs-dismiss="modal">
+                    <i class="fas fa-check me-1"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

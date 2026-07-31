@@ -1,0 +1,43 @@
+<!-- ===================================================== -->
+<!-- PROFILE CARD -->
+<!-- ===================================================== -->
+
+<div class="card">
+
+    <div class="card-body text-center">
+
+        <span class="avatar avatar-xl mb-3"
+              style="background-color: {{ artist.name|color_hash }}">
+            {{ artist.name[0]|upper }}
+        </span>
+
+        <h3 class="mb-1">
+            {{ artist.name }}
+        </h3>
+
+        {% if artist.channel_name %}
+        <div class="text-secondary">
+            <i class="ti ti-building me-1"></i>
+            {{ artist.channel_name }}
+        </div>
+        {% endif %}
+
+        <div class="mt-3">
+
+            <span class="badge bg-{{ 'success text-white' if artist.song_count > 0 else 'secondary text-white' }}">
+                <i class="ti ti-{{ 'music' if artist.song_count > 0 else 'music-off' }} me-1"></i>
+                {{ 'Active' if artist.song_count > 0 else 'Inactive' }}
+            </span>
+
+            {% if artist.channel_vermuk %}
+            <span class="badge bg-danger">
+                <i class="ti ti-flag me-1"></i>
+                Vermuk
+            </span>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>

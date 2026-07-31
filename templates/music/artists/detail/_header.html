@@ -1,0 +1,107 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<div class="page-header d-print-none mb-3">
+    <div class="container-xl">
+
+        <div class="row align-items-center">
+
+            <div class="col">
+
+                <div class="page-pretitle">
+                    Artist
+                </div>
+
+                <h2 class="page-title">
+                    <span class="avatar avatar-sm me-2"
+                          style="background-color: {{ artist.name|color_hash }}">
+                        {{ artist.name[0]|upper }}
+                    </span>
+
+                    {{ artist.name }}
+                </h2>
+
+                <div class="text-secondary">
+
+                    {{ subtitle }}
+
+                    {% if artist.channel_name %}
+                        <span class="mx-1">•</span>
+
+                        <i class="ti ti-building me-1"></i>
+
+                        <a href="/channels/{{ artist.channel_id }}/artists"
+                           class="text-secondary">
+                            {{ artist.channel_name }}
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="col-auto">
+
+                <div class="btn-list">
+
+                    <a href="/artists"
+                       class="btn btn-outline-secondary">
+                        <i class="ti ti-arrow-left me-1"></i>
+                        Kembali
+                    </a>
+
+                    <a href="/songs/create?artist_id={{ artist.id }}"
+                    class="btn btn-success">
+                        <i class="ti ti-plus me-1"></i>
+                        Tambah Lagu
+                    </a>
+
+                    {% if can_edit %}
+                    <a href="/artists/{{ artist.id }}/edit"
+                       class="btn btn-primary">
+                        <i class="ti ti-edit me-1"></i>
+                        Edit
+                    </a>
+                    {% endif %}
+
+                    <button
+                        class="btn btn-outline-danger"
+                        onclick="confirmDelete({{ artist.id }}, '{{ artist.name }}')">
+                        <i class="ti ti-trash me-1"></i>
+                        Hapus
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- ===================================================== -->
+<!-- BREADCRUMB -->
+<!-- ===================================================== -->
+
+<nav aria-label="breadcrumb" class="container-xl mb-3">
+
+    <ol class="breadcrumb">
+
+        <li class="breadcrumb-item">
+            <a href="/">Dashboard</a>
+        </li>
+
+        <li class="breadcrumb-item">
+            <a href="/artists">Artists</a>
+        </li>
+
+        <li class="breadcrumb-item active"
+            aria-current="page">
+            {{ artist.name }}
+        </li>
+
+    </ol>
+
+</nav>

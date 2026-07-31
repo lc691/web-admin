@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header d-print-none">
+    <div class="container-xl">
+
+        {% include "music/breadcrumb.html" %}
+
+        <div class="row g-2 align-items-center">
+
+            <div class="col">
+
+                <h2 class="page-title">
+                    {{ title }}
+                </h2>
+
+                <div class="text-secondary">
+                    {{ subtitle }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="page-body">
+
+    <div class="container-xl">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <form
+                    id="artist-form"
+                    method="post"
+                    action="{{ form_action }}"
+                    autocomplete="off"
+                >
+
+                    {% if form_method == "PUT" %}
+                    <input
+                        type="hidden"
+                        name="_method"
+                        value="PUT">
+                    {% endif %}
+
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                {{ title }}
+                            </h3>
+                        </div>
+
+                        <div class="card-body">
+
+                            {% include "music/artists/form/_form_fields.html" %}
+
+                        </div>
+
+                        <div class="card-footer d-flex justify-content-between">
+
+                            <a
+                                href="{{ cancel_url }}"
+                                class="btn btn-outline-secondary">
+                                Batal
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+                                {{ button_text }}
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+    {% include "music/artists/js/form.html" %}
+{% endblock %}

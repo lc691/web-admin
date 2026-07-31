@@ -1,0 +1,302 @@
+<!-- ========================================================== -->
+<!-- Usage Statistics Modal                                       -->
+<!-- ========================================================== -->
+<div class="modal fade" id="modal-usage" tabindex="-1" aria-labelledby="modal-usage-title" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- ================================================= -->
+            <!-- HEADER -->
+            <!-- ================================================= -->
+            <div class="modal-header modal-usage-header text-white border-0">
+                <div>
+                    <h3 class="modal-title text-white fw-bold" id="modal-usage-title">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Songs Usage
+                    </h3>
+                    <div class="text-white-50 small mt-1">
+                        <i class="fas fa-info-circle me-1"></i>
+                        View song usage details per export batch
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- BODY -->
+            <!-- ================================================= -->
+            <div class="modal-body modal-usage-body">
+
+                <!-- ============================================= -->
+                <!-- FILTER ROW -->
+                <!-- ============================================= -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                            <!-- Day -->
+                            <div class="flex-fill" style="min-width: 140px;">
+                                <label class="form-label fw-semibold small text-uppercase text-muted" for="usage-day">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    Day
+                                </label>
+                                <select id="usage-day" class="form-select modal-usage-rounded">
+                                    <option value="">Select Day...</option>
+                                </select>
+                            </div>
+
+                            <!-- Mode -->
+                            <div class="flex-fill" style="min-width: 140px;">
+                                <label class="form-label fw-semibold small text-uppercase text-muted" for="usage-mode">
+                                    <i class="fas fa-flag me-1"></i>
+                                    Mode
+                                </label>
+                                <select id="usage-mode" class="form-select modal-usage-rounded">
+                                    <option value="normal">📁 Normal</option>
+                                    <option value="clean">🧹 Clean</option>
+                                    <option value="blacklist">🚫 Blacklist</option>
+                                </select>
+                            </div>
+
+                            <!-- Search -->
+                            <div class="flex-fill" style="min-width: 180px;">
+                                <label class="form-label fw-semibold small text-uppercase text-muted" for="usage-search">
+                                    <i class="fas fa-search me-1"></i>
+                                    Search
+                                </label>
+                                <div class="input-group">
+                                    <input id="usage-search" class="form-control modal-usage-rounded" type="text" placeholder="Search songs, artists, channels...">
+                                    <button class="btn btn-outline-secondary modal-usage-rounded" type="button" id="usage-search-btn">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="flex-fill" style="min-width: 200px;">
+                                <label class="form-label fw-semibold small text-uppercase text-muted">
+                                    <i class="fas fa-tools me-1"></i>
+                                    Actions
+                                </label>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-outline-danger rounded-pill px-3 flex-fill btn-sm" id="usage-delete" disabled>
+                                        <i class="fas fa-trash me-1"></i>
+                                        Delete
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3 flex-fill btn-sm" id="usage-reset">
+                                        <i class="fas fa-sync-alt me-1"></i>
+                                        Reset
+                                    </button>
+                                    <button type="button" class="btn btn-outline-success rounded-pill px-3 flex-fill btn-sm" id="usage-export">
+                                        <i class="fas fa-file-csv me-1"></i>
+                                        CSV
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================= -->
+                <!-- SUMMARY STATS -->
+                <!-- ============================================= -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <!-- Day -->
+                            <div class="bg-white p-2 rounded-3 shadow-sm flex-fill modal-usage-stat-card">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-primary-lt modal-usage-icon-circle">
+                                        <i class="fas fa-calendar-alt text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold">Day</div>
+                                        <div class="h5 fw-bold mb-0" id="usage-summary-day">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mode -->
+                            <div class="bg-white p-2 rounded-3 shadow-sm flex-fill modal-usage-stat-card">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-info-lt modal-usage-icon-circle">
+                                        <i class="fas fa-flag text-info"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold">Mode</div>
+                                        <div class="h5 fw-bold mb-0" id="usage-summary-mode">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Target -->
+                            <div class="bg-white p-2 rounded-3 shadow-sm flex-fill modal-usage-stat-card">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-warning-lt modal-usage-icon-circle">
+                                        <i class="fas fa-bullseye text-warning"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold">Target</div>
+                                        <div class="h5 fw-bold mb-0" id="usage-summary-target">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Duplicate -->
+                            <div class="bg-white p-2 rounded-3 shadow-sm flex-fill modal-usage-stat-card">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-purple-lt modal-usage-icon-circle">
+                                        <i class="fas fa-copy text-purple"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold">Duplicate</div>
+                                        <div class="h5 fw-bold mb-0" id="usage-summary-duplicate">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Unique -->
+                            <div class="bg-white p-2 rounded-3 shadow-sm flex-fill modal-usage-stat-card">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-success-lt modal-usage-icon-circle">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold">Unique</div>
+                                        <div class="h5 fw-bold mb-0" id="usage-summary-unique">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Channels -->
+                            <div class="bg-white p-2 rounded-3 shadow-sm flex-fill modal-usage-stat-card">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-cyan-lt modal-usage-icon-circle">
+                                        <i class="fas fa-broadcast-tower text-cyan"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold">Channels</div>
+                                        <div class="h5 fw-bold mb-0" id="usage-summary-channels">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Artists -->
+                            <div class="bg-white p-2 rounded-3 shadow-sm flex-fill modal-usage-stat-card">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-pink-lt modal-usage-icon-circle">
+                                        <i class="fas fa-user text-pink"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold">Artists</div>
+                                        <div class="h5 fw-bold mb-0" id="usage-summary-artists">-</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Songs -->
+                            <div class="bg-white p-2 rounded-3 shadow-sm flex-fill modal-usage-stat-card">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-green-lt modal-usage-icon-circle">
+                                        <i class="fas fa-music text-green"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold">Songs</div>
+                                        <div class="h5 fw-bold mb-0" id="usage-summary-songs">-</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================= -->
+                <!-- TABLE -->
+                <!-- ============================================= -->
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0 modal-usage-glass">
+                            <div class="card-header bg-transparent border-0 py-2 d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-list me-2 text-primary"></i>
+                                    Songs List
+                                </h5>
+                                <span class="badge bg-primary text-white px-2 py-1" id="usage-total">0 Songs</span>
+                            </div>
+                            <div class="card-body pt-0 pb-2">
+                                <!-- Loading -->
+                                <div id="usage-loading" class="text-center py-5 d-none">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2 text-muted">Loading usage data...</p>
+                                </div>
+
+                                <!-- Table -->
+                                <div class="table-responsive" id="usage-table-container">
+                                    <table class="table table-hover table-vcenter" id="usage-table">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th style="width: 50px;">#</th>
+                                                <th>Channel</th>
+                                                <th>Artist</th>
+                                                <th>Title</th>
+                                                <th class="text-center" style="width: 80px;">Order</th>
+                                                <th class="text-center" style="width: 100px;">Status</th>
+                                                <th class="text-center" style="width: 80px;">
+                                                    <input type="checkbox" id="usage-check-all" class="form-check-input">
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="usage-table-body">
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted py-5">
+                                                    <i class="fas fa-info-circle me-2"></i>
+                                                    Select a batch to view usage details
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Pagination -->
+                                <div id="usage-pagination" class="d-none">
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <span class="text-muted small" id="usage-page-info">Showing 0-0 of 0</span>
+                                        <nav>
+                                            <ul class="pagination pagination-sm mb-0" id="usage-page-controls">
+                                                <li class="page-item disabled" id="usage-page-prev">
+                                                    <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+                                                </li>
+                                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                                <li class="page-item disabled" id="usage-page-next">
+                                                    <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- FOOTER -->
+            <!-- ================================================= -->
+            <div class="modal-footer modal-usage-footer border-0">
+                <div class="me-auto text-muted small">
+                    <i class="fas fa-info-circle me-1 text-info"></i>
+                    <span id="usage-footer">Select a batch to view details</span>
+                </div>
+
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

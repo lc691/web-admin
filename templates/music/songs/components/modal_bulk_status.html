@@ -1,0 +1,181 @@
+<!-- ========================================================== -->
+<!-- Bulk Status Update Modal                                    -->
+<!-- ========================================================== -->
+<div
+    class="modal modal-blur fade"
+    id="modal-bulk-status"
+    tabindex="-1"
+    aria-hidden="true"
+    data-bs-backdrop="static"
+    data-bs-keyboard="false"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- ================================================== -->
+            <!-- Header -->
+            <!-- ================================================== -->
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-edit me-2 text-warning"></i>
+                    Bulk Update Status
+                </h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+            </div>
+
+            <!-- ================================================== -->
+            <!-- Body -->
+            <!-- ================================================== -->
+            <div class="modal-body">
+                <!-- Info Alert -->
+                <div class="alert alert-info d-flex align-items-start gap-2 mb-3">
+                    <i class="fas fa-info-circle mt-1"></i>
+                    <div>
+                        <strong>Bulk Status Update</strong>
+                        <p class="mb-0 small" id="bulk-status-count">
+                            You are about to update status for <strong>0</strong> selected song(s).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Selected Songs Preview -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        <i class="fas fa-list me-1"></i>
+                        Selected Songs
+                    </label>
+                    <div class="bg-light p-2 rounded-3" style="max-height: 150px; overflow-y: auto;">
+                        <ul id="bulk-status-songs" class="list-unstyled mb-0">
+                            <li class="text-muted small">Loading selected songs...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Current Status Summary -->
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <div class="bg-light p-2 rounded-3 text-center">
+                            <div class="text-muted small text-uppercase">Current</div>
+                            <div id="bulk-status-current" class="fw-bold">-</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-light p-2 rounded-3 text-center">
+                            <div class="text-muted small text-uppercase">New</div>
+                            <div id="bulk-status-new" class="fw-bold text-primary">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Selection -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="bulk-status-select">
+                        <i class="fas fa-tag me-1 text-warning"></i>
+                        New Status
+                    </label>
+                    <select id="bulk-status-select" class="form-select form-select-lg">
+                        <option value="">Select Status...</option>
+                        <option value="draft">📄 Draft</option>
+                        <option value="review">🔍 Review</option>
+                        <option value="approved">✅ Approved</option>
+                        <option value="scheduled">📅 Scheduled</option>
+                        <option value="released">🚀 Released</option>
+                        <option value="live">🔴 Live</option>
+                        <option value="unreleased">⏸️ Unreleased</option>
+                        <option value="take_down">⬇️ Take Down</option>
+                        <option value="topic">#️⃣ Topic</option>
+                        <option value="no_ads">🚫 No Ads</option>
+                    </select>
+                    <div class="form-hint" id="bulk-status-hint">
+                        Select the new status for all selected songs
+                    </div>
+                </div>
+
+                <!-- Warning for certain statuses -->
+                <div id="bulk-status-warning" class="alert alert-warning d-none">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="fas fa-exclamation-triangle mt-1"></i>
+                        <div>
+                            <strong>Warning</strong>
+                            <p class="mb-0 small" id="bulk-status-warning-text">
+                                Changing to this status may affect song availability.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmation Checkbox -->
+                <div class="form-check mt-3">
+                    <input
+                        id="bulk-status-confirm"
+                        class="form-check-input"
+                        type="checkbox"
+                    >
+                    <label class="form-check-label" for="bulk-status-confirm">
+                        I understand this will update <strong id="bulk-status-confirm-count">0</strong> song(s)
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- ================================================== -->
+            <!-- Footer -->
+            <!-- ================================================== -->
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    <i class="fas fa-times me-1"></i>
+                    Cancel
+                </button>
+                <button
+                    id="btn-bulk-status-save"
+                    type="button"
+                    class="btn btn-warning"
+                    disabled
+                >
+                    <i class="fas fa-save me-1"></i>
+                    <span id="btn-bulk-status-text">Update Status</span>
+                    <span id="btn-bulk-status-spinner" class="spinner-border spinner-border-sm d-none" role="status">
+                        <span class="visually-hidden">Updating...</span>
+                    </span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================== -->
+<!-- Success Modal                                               -->
+<!-- ========================================================== -->
+<div
+    class="modal fade"
+    id="modal-bulk-status-success"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-4">
+                <div class="text-success mb-3">
+                    <i class="fas fa-check-circle fa-4x"></i>
+                </div>
+                <h5 class="mb-1">Status Updated!</h5>
+                <p class="text-muted small" id="bulk-status-success-message">
+                    Status updated for <strong>0</strong> song(s).
+                </p>
+                <button type="button" class="btn btn-success mt-3" data-bs-dismiss="modal">
+                    <i class="fas fa-check me-1"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

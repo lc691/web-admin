@@ -1,0 +1,32 @@
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form = document.getElementById("artist-form");
+
+    if (!form) {
+        return;
+    }
+
+    form.addEventListener("submit", () => {
+
+        const button = form.querySelector(
+            "button[type='submit']"
+        );
+
+        if (button) {
+
+            button.disabled = true;
+
+            button.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Menyimpan...
+            `;
+
+        }
+
+    });
+
+});
+
+</script>

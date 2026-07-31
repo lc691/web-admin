@@ -1,0 +1,135 @@
+<!-- ===================================================== -->
+<!-- STATISTICS CARDS -->
+<!-- ===================================================== -->
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-center">
+
+                    <span class="bg-primary text-white avatar me-3">
+                        <i class="ti ti-music"></i>
+                    </span>
+
+                    <div>
+
+                        <div class="text-secondary">
+                            Total Songs
+                        </div>
+
+                        <div class="h2 mb-0">
+                            {{ artist.song_count|default(0)|format_number }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-center">
+
+                    <span class="bg-success text-white avatar me-3">
+                        <i class="ti ti-check"></i>
+                    </span>
+
+                    <div>
+
+                        <div class="text-secondary">
+                            Uploaded Songs
+                        </div>
+
+                        <div class="h2 mb-0">
+                            {{ artist.uploaded_songs|default(0)|format_number }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-center">
+
+                    <span class="bg-warning text-white avatar me-3">
+                        <i class="ti ti-clock"></i>
+                    </span>
+
+                    <div>
+
+                        <div class="text-secondary">
+                            Pending Songs
+                        </div>
+
+                        <div class="h2 mb-0">
+                            {{ artist.pending_songs|default(0)|format_number }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card">
+
+            <div class="card-body">
+
+                <div class="d-flex align-items-center">
+
+                    <span class="bg-danger text-white avatar me-3">
+                        <i class="ti ti-ban"></i>
+                    </span>
+
+                    <div>
+
+                        <div class="text-secondary">
+                            Takedown Songs
+                        </div>
+
+                        <div class="h2 mb-0">
+                            {{ artist.takedown_songs|default(0)|format_number }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

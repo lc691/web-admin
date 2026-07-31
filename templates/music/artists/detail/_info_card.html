@@ -1,0 +1,122 @@
+<!-- ===================================================== -->
+<!-- INFO CARD -->
+<!-- ===================================================== -->
+
+<div class="card mt-3">
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+            <i class="ti ti-info-circle me-1"></i>
+            Informasi
+        </h3>
+
+    </div>
+
+    <table class="table card-table table-vcenter">
+
+        <tr>
+            <th width="35%">ID</th>
+            <td>
+                <code>#{{ artist.id }}</code>
+            </td>
+        </tr>
+
+        <tr>
+            <th>Nama</th>
+            <td>{{ artist.name }}</td>
+        </tr>
+
+        <tr>
+            <th>Channel</th>
+            <td>
+
+                {% if artist.channel_name %}
+
+                <a href="/channels/{{ artist.channel_id }}/artists"
+                   class="text-primary">
+                    {{ artist.channel_name }}
+                </a>
+
+                {% else %}
+
+                <span class="text-secondary">-</span>
+
+                {% endif %}
+
+            </td>
+        </tr>
+
+        <tr>
+            <th>Total Songs</th>
+            <td>
+
+                <span class="fw-bold">
+                    {{ artist.song_count|default(0)|format_number }}
+                </span>
+
+                {% if artist.song_count > 0 %}
+                <span class="text-secondary small">
+                    ({{ artist.uploaded_songs|default(0)|format_number }} uploaded)
+                </span>
+                {% endif %}
+
+            </td>
+        </tr>
+
+        <tr>
+            <th>Upload Rate</th>
+
+            <td>
+
+                <div class="d-flex align-items-center">
+
+                    <span class="fw-bold me-2">
+                        {{ artist.upload_rate|default(0)|round(1) }}%
+                    </span>
+
+                    <div class="progress flex-grow-1"
+                         style="height: 6px;">
+
+                        <div
+                            class="progress-bar bg-{{ 'success' if artist.upload_rate|default(0) >= 70 else 'warning' if artist.upload_rate|default(0) >= 40 else 'danger' }}"
+                            style="width: {{ artist.upload_rate|default(0) }}%"
+                            role="progressbar">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        <tr>
+            <th>Dibuat</th>
+            <td>
+                {{ artist.created_at|format_datetime if artist.created_at else '-' }}
+            </td>
+        </tr>
+
+        <tr>
+            <th>Diupdate</th>
+            <td>
+                {{ artist.updated_at|format_datetime if artist.updated_at else '-' }}
+            </td>
+        </tr>
+
+        {% if artist.days_active %}
+
+        <tr>
+            <th>Days Active</th>
+            <td>
+                {{ artist.days_active|format_number }} days
+            </td>
+        </tr>
+
+        {% endif %}
+
+    </table>
+
+</div>

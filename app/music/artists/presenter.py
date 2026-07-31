@@ -12,8 +12,6 @@ Presenter layer untuk Artist dengan:
 
 from typing import Any, Dict, List, Optional
 from datetime import datetime
-import logging
-
 from app.music.services.artists.service import ArtistService
 from app.music.services.artists.mapper import ArtistMapper
 from app.music.services.artists.exceptions import (
@@ -21,7 +19,7 @@ from app.music.services.artists.exceptions import (
     ChannelNotFoundError,
 )
 
-logger = logging.getLogger(__name__)
+from app.utils.logger import log
 
 
 class ArtistPresenter:
@@ -107,14 +105,14 @@ class ArtistPresenter:
 
             # Add breadcrumb
             context = ArtistPresenter.with_breadcrumb(context, [
-                {"label": "Dashboard", "url": "/admin/dashboard"},
-                {"label": "Artists", "url": "/admin/artists", "active": True},
+                {"label": "Dashboard", "url": "/dashboard"},
+                {"label": "Artists", "url": "/artists", "active": True},
             ])
 
             return context
 
         except Exception as e:
-            logger.error(f"Error in list presenter: {e}")
+            log.error(f"Error in list presenter: {e}")
             return {
                 **ArtistPresenter.base(),
                 "page": "index",
@@ -175,15 +173,15 @@ class ArtistPresenter:
 
             # Add breadcrumb
             context = ArtistPresenter.with_breadcrumb(context, [
-                {"label": "Dashboard", "url": "/admin/dashboard"},
-                {"label": "Artists", "url": "/admin/artists"},
+                {"label": "Dashboard", "url": "/dashboard"},
+                {"label": "Artists", "url": "/artists"},
                 {"label": artist.get('name', 'Detail'), "url": "#", "active": True},
             ])
 
             return context
 
         except ArtistNotFoundError:
-            logger.error(f"Artist not found: {artist_id}")
+            log.error(f"Artist not found: {artist_id}")
             return {
                 **ArtistPresenter.base(),
                 "page": "error",
@@ -192,7 +190,7 @@ class ArtistPresenter:
                 "error": f"Artist dengan ID {artist_id} tidak ditemukan",
             }
         except Exception as e:
-            logger.error(f"Error in detail presenter: {e}")
+            log.error(f"Error in detail presenter: {e}")
             return {
                 **ArtistPresenter.base(),
                 "page": "error",
@@ -210,44 +208,41 @@ class ArtistPresenter:
         """
         Data form create artist.
         """
-        try:
-            channels = ArtistService.get_channels()
+        channels = ArtistService.get_channels()
 
-            context = {
-                **ArtistPresenter.base(),
-                "page": "form",
-                "mode": "create",
-                "title": "Tambah Artist",
-                "subtitle": "Tambahkan artist baru ke channel",
-                "channels": channels,
-                "artist": None,
-                "is_edit": False,
-                "form_action": "/admin/artists",
-                "form_method": "POST",
-                "button_text": "Simpan Artist",
-            }
+        context = {
+            **ArtistPresenter.base(),
+            "page": "form",
+            "mode": "create",
+            "title": "Tambah Artist",
+            "heading": "Artist",
+            "subtitle": "Tambahkan artist baru ke channel",
+            "artist": {},
+            "channels": channels,
+            "form_action": "/artists",
+            "form_method": "POST",
+            "button_text": "Simpan Artist",
+            "cancel_url": f"/artists",
+        }
 
-            # Add breadcrumb
-            context = ArtistPresenter.with_breadcrumb(context, [
-                {"label": "Dashboard", "url": "/admin/dashboard"},
-                {"label": "Artists", "url": "/admin/artists"},
-                {"label": "Tambah Artist", "url": "#", "active": True},
-            ])
-
-            return context
-
-        except Exception as e:
-            logger.error(f"Error in create presenter: {e}")
-            return {
-                **ArtistPresenter.base(),
-                "page": "form",
-                "mode": "create",
-                "title": "Tambah Artist",
-                "subtitle": "Tambahkan artist baru ke channel",
-                "channels": [],
-                "artist": None,
-                "error": str(e),
-            }
+        return ArtistPresenter.with_breadcrumb(
+            context,
+            [
+                {
+                    "label": "Dashboard",
+                    "url": "/dashboard",
+                },
+                {
+                    "label": "Artists",
+                    "url": "/artists",
+                },
+                {
+                    "label": "Tambah",
+                    "url": "#",
+                    "active": True,
+                },
+            ],
+        )
 
     # =====================================================
     # FORM EDIT
@@ -260,55 +255,49 @@ class ArtistPresenter:
         """
         Data form edit artist.
         """
-        try:
-            artist = ArtistService.get_detail(artist_id)
-            
-            if not artist:
-                raise ArtistNotFoundError(artist_id=artist_id)
+        artist = ArtistService.get_detail(
+            artist_id=artist_id,
+            include_songs=False,
+        )
 
-            channels = ArtistService.get_channels()
+        channels = ArtistService.get_channels()
 
-            context = {
-                **ArtistPresenter.base(),
-                "page": "form",
-                "mode": "edit",
-                "title": "Edit Artist",
-                "subtitle": f"Perbarui informasi artist: {artist.get('name', '')}",
-                "artist": artist,
-                "channels": channels,
-                "is_edit": True,
-                "form_action": f"/admin/artists/{artist_id}",
-                "form_method": "PUT",
-                "button_text": "Update Artist",
-            }
+        context = {
+            **ArtistPresenter.base(),
+            "page": "form",
+            "mode": "edit",
+            "title": "Edit Artist",
+            "subtitle": f"Perbarui informasi artist: {artist['name']}",
+            "artist": artist,
+            "channels": channels,
+            "form_action": f"/artists/{artist_id}",
+            "form_method": "PUT",
+            "button_text": "Update Artist",
+            "cancel_url": f"/artists",
+        }
 
-            # Add breadcrumb
-            context = ArtistPresenter.with_breadcrumb(context, [
-                {"label": "Dashboard", "url": "/admin/dashboard"},
-                {"label": "Artists", "url": "/admin/artists"},
-                {"label": f"Edit: {artist.get('name', '')}", "url": "#", "active": True},
-            ])
-
-            return context
-
-        except ArtistNotFoundError:
-            logger.error(f"Artist not found for edit: {artist_id}")
-            return {
-                **ArtistPresenter.base(),
-                "page": "error",
-                "title": "Artist Tidak Ditemukan",
-                "subtitle": "Artist yang ingin diedit tidak ditemukan",
-                "error": f"Artist dengan ID {artist_id} tidak ditemukan",
-            }
-        except Exception as e:
-            logger.error(f"Error in edit presenter: {e}")
-            return {
-                **ArtistPresenter.base(),
-                "page": "error",
-                "title": "Error",
-                "subtitle": "Terjadi kesalahan",
-                "error": str(e),
-            }
+        return ArtistPresenter.with_breadcrumb(
+            context,
+            [
+                {
+                    "label": "Dashboard",
+                    "url": "/dashboard",
+                },
+                {
+                    "label": "Artists",
+                    "url": "/artists",
+                },
+                {
+                    "label": artist["name"],
+                    "url": f"/artists/{artist_id}",
+                },
+                {
+                    "label": "Edit",
+                    "url": "#",
+                    "active": True,
+                },
+            ],
+        )
 
     # =====================================================
     # CHANNEL VIEW
@@ -353,15 +342,15 @@ class ArtistPresenter:
 
             # Add breadcrumb
             context = ArtistPresenter.with_breadcrumb(context, [
-                {"label": "Dashboard", "url": "/admin/dashboard"},
-                {"label": "Artists", "url": "/admin/artists"},
+                {"label": "Dashboard", "url": "/dashboard"},
+                {"label": "Artists", "url": "/artists"},
                 {"label": channel.get('name', 'Channel'), "url": "#", "active": True},
             ])
 
             return context
 
         except ChannelNotFoundError:
-            logger.error(f"Channel not found: {channel_id}")
+            log.error(f"Channel not found: {channel_id}")
             return {
                 **ArtistPresenter.base(),
                 "page": "error",
@@ -370,7 +359,7 @@ class ArtistPresenter:
                 "error": f"Channel dengan ID {channel_id} tidak ditemukan",
             }
         except Exception as e:
-            logger.error(f"Error in channel presenter: {e}")
+            log.error(f"Error in channel presenter: {e}")
             return {
                 **ArtistPresenter.base(),
                 "page": "error",
@@ -419,15 +408,15 @@ class ArtistPresenter:
 
             # Add breadcrumb
             context = ArtistPresenter.with_breadcrumb(context, [
-                {"label": "Dashboard", "url": "/admin/dashboard"},
-                {"label": "Artists", "url": "/admin/artists"},
+                {"label": "Dashboard", "url": "/dashboard"},
+                {"label": "Artists", "url": "/artists"},
                 {"label": "Statistics", "url": "#", "active": True},
             ])
 
             return context
 
         except Exception as e:
-            logger.error(f"Error in statistics presenter: {e}")
+            log.error(f"Error in statistics presenter: {e}")
             return {
                 **ArtistPresenter.base(),
                 "page": "statistics",
@@ -460,15 +449,15 @@ class ArtistPresenter:
 
             # Add breadcrumb
             context = ArtistPresenter.with_breadcrumb(context, [
-                {"label": "Dashboard", "url": "/admin/dashboard"},
-                {"label": "Artists", "url": "/admin/artists"},
+                {"label": "Dashboard", "url": "/dashboard"},
+                {"label": "Artists", "url": "/artists"},
                 {"label": "Bulk Operations", "url": "#", "active": True},
             ])
 
             return context
 
         except Exception as e:
-            logger.error(f"Error in bulk operations presenter: {e}")
+            log.error(f"Error in bulk operations presenter: {e}")
             return {
                 **ArtistPresenter.base(),
                 "page": "bulk",

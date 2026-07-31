@@ -43,6 +43,7 @@ templates.env.globals["set"] = set
 templates.env.globals["json"] = json
 
 
+
 # =====================================================
 # CUSTOM FILTERS
 # =====================================================
@@ -635,6 +636,28 @@ def nl2br(text: str) -> str:
     
     return str(text).replace('\n', '<br>')
 
+# =====================================================
+# JSON HELPERS
+# =====================================================
+
+def tojson_custom(value: Any, indent: int = 2) -> str:
+    """
+    Custom JSON filter untuk template.
+    
+    Args:
+        value: Data yang akan di-json
+        indent: Indentasi (default: 2)
+        
+    Returns:
+        JSON string
+    """
+    import json
+    if value is None:
+        return "{}"
+    try:
+        return json.dumps(value, indent=indent, default=str)
+    except Exception:
+        return json.dumps({})
 
 # =====================================================
 # REGISTER FILTERS
@@ -677,6 +700,16 @@ templates.env.filters["unique"] = unique
 # HTML
 templates.env.filters["escape_html"] = escape_html
 templates.env.filters["nl2br"] = nl2br
+
+templates.env.filters["tojson_custom"] = tojson_custom
+templates.env.globals["status_color"] = status_color
+templates.env.globals["color_hash"] = color_hash
+templates.env.globals["format_datetime"] = format_datetime
+templates.env.globals["format_date"] = format_date
+templates.env.globals["format_number"] = format_number
+templates.env.globals["truncate"] = truncate_text
+templates.env.globals["status_badge"] = status_badge
+
 
 # =====================================================
 # EXPORT

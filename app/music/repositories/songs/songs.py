@@ -71,7 +71,38 @@ def get_song(
 
         return dict(row)
 
+# ==========================================================
+# GET SONGS BY ARTIST
+# ==========================================================
 
+def get_by_artist(
+    artist_id: int,
+) -> list[SongRow]:
+    """
+    Return all songs for an artist.
+    """
+
+    with get_dict_cursor() as (cursor, _):
+        cursor.execute(
+            """
+            SELECT
+                id,
+                title,
+                status,
+                release_date,
+                created_at,
+                updated_at
+            FROM songs
+            WHERE artist_id = %s
+            ORDER BY
+                created_at DESC,
+                id DESC
+            """,
+            (artist_id,),
+        )
+
+        return [dict(row) for row in cursor.fetchall()]
+    
 # ==========================================================
 # GET SONG BY ID
 # ==========================================================

@@ -23,6 +23,7 @@ from app.music.services.channels.service import ChannelService
 
 from app.music.services.artists.mapper import ArtistMapper
 from app.music.services.artists.validator import ArtistValidator
+from app.music.repositories.songs.songs import get_by_artist
 
 from app.music.constants.status import VALID_STATUS
 
@@ -32,7 +33,6 @@ from app.music.services.artists.exceptions import (
     ArtistDeleteError,
     ArtistHasSongsError,
     ArtistNotFoundError,
-    ArtistsNotFoundError,
     BulkDeleteError,
     BulkUpdateError,
     BulkInsertError,
@@ -40,8 +40,6 @@ from app.music.services.artists.exceptions import (
     InvalidArtistNameError,
     InvalidChannelError,
     ChannelNotFoundError,
-    ArtistConnectionError,
-    ArtistTransactionError,
     InvalidArtistStatusError,
 )
 
@@ -135,15 +133,20 @@ class ArtistService:
                     raise ArtistNotFoundError(artist_id=artist_id)
 
                 # Get song status breakdown
-                status_breakdown = []
+                status_breakdown = ArtistStatisticsRepository.song_status(
+                    cursor,
+                    artist_id,
+                )
+
+                # Get songs
+                songs = []
                 if include_songs:
-                    status_breakdown = ArtistStatisticsRepository.song_status(
-                        cursor, artist_id
-                    )
+                    songs = get_by_artist(artist_id)
 
                 # Format detail
                 detail = ArtistMapper.to_detail(artist)
-                detail['status_breakdown'] = status_breakdown
+                detail["status_breakdown"] = status_breakdown
+                detail["songs"] = songs
 
                 return detail
 
@@ -560,13 +563,17 @@ class ArtistService:
                     name=data["name"],
                 )
 
-                # Get created artist
-                artist_id = result if isinstance(result, int) else result.get('id')
-                artist = ArtistRepository.get_detail(cursor, artist_id)
+                # Get created artist ID
+                artist_id = result if isinstance(result, int) else result["id"]
 
-                logger.info(f"Artist created: ID={artist_id}, Name='{name}'")
+                logger.info(
+                    f"Artist created: ID={artist_id}, Name='{name}'"
+                )
 
-                return ArtistMapper.to_detail(artist)
+                return ArtistService.get_detail(
+                    artist_id=artist_id,
+                    include_songs=False,
+                )
 
         except (
             ArtistNotFoundError,
@@ -634,9 +641,14 @@ class ArtistService:
                 # Get updated artist
                 artist = ArtistRepository.get_detail(cursor, artist_id)
 
-                logger.info(f"Artist updated: ID={artist_id}, Name='{name}'")
+                logger.info(
+                    f"Artist updated: ID={artist_id}, Name='{name}'"
+                )
 
-                return ArtistMapper.to_detail(artist)
+                return ArtistService.get_detail(
+                    artist_id=artist_id,
+                    include_songs=False,
+                )
 
         except (
             ArtistNotFoundError,

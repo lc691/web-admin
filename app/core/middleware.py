@@ -60,7 +60,8 @@ async def auth_middleware(request: Request, call_next):
     token = request.cookies.get(settings.AUTH_COOKIE_NAME)
     
     if not token:
-        log.warning(f"[AUTH] No token found for path={path}")
+        if not is_public:  # Hanya log warning kalau path private
+            log.warning(f"[AUTH] No token found for path={path}")
         return await handle_unauthorized(request, path)
     
     try:

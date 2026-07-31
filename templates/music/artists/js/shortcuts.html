@@ -1,0 +1,59 @@
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================================================
+    // KEYBOARD SHORTCUTS
+    // =====================================================
+
+    document.addEventListener("keydown", (e) => {
+
+        const input = document.activeElement;
+
+        const isInput =
+            input &&
+            (
+                input.tagName === "INPUT" ||
+                input.tagName === "TEXTAREA" ||
+                input.tagName === "SELECT"
+            );
+
+        if (isInput) {
+            return;
+        }
+
+        // -------------------------------------------------
+        // E = Edit Artist
+        // -------------------------------------------------
+
+        if (
+            e.key === "e" &&
+            !e.ctrlKey &&
+            !e.metaKey &&
+            !e.altKey
+        ) {
+            window.location.href = "/artists/{{ artist.id }}/edit";
+            return;
+        }
+
+        // -------------------------------------------------
+        // Delete = Delete Artist
+        // -------------------------------------------------
+
+        if (
+            e.key === "Delete" &&
+            !e.ctrlKey &&
+            !e.metaKey &&
+            !e.altKey
+        ) {
+            confirmDelete(
+                {{ artist.id }},
+                "{{ artist.name }}"
+            );
+        }
+
+    });
+
+    console.log("Artist detail page loaded");
+
+});
+</script>

@@ -154,10 +154,38 @@ class Settings(BaseSettings):
     # ================================
     # Public Routes - Gunakan Union agar bisa menerima string atau tuple
     # ================================
-    PUBLIC_PATHS: Union[str, Tuple[str, ...]] = '["/login","/logout","/register","/forgot-password","/health"]'
-    PUBLIC_PATH_PREFIXES: Union[str, Tuple[str, ...]] = '["/static","/favicon","/assets","/css","/js","/images","/docs","/redoc","/openapi.json"]'
-    PUBLIC_STARTSWITH: Union[str, Tuple[str, ...]] = '["/static","/favicon"]'
-    PUBLIC_EXACT: Union[str, Tuple[str, ...]] = "[]"
+
+
+    PUBLIC_PATHS: Tuple[str, ...] = (
+        "/login",
+        "/logout",
+        "/register",
+        "/forgot-password",
+        "/health",
+
+    )
+
+    PUBLIC_PATH_PREFIXES: Tuple[str, ...] = (
+        "/static",
+        "/favicon",
+        "/assets",
+        "/css",
+        "/js",
+        "/images",
+        "/docs",
+        "/redoc",
+        "/openapi.json",
+           
+    )
+
+    PUBLIC_STARTSWITH: Tuple[str, ...] = (
+        "/static",
+        "/favicon",
+    )
+
+    PUBLIC_EXACT: Tuple[str, ...] = (
+        "/songs/youtube-generator",
+    )
 
     @field_validator('PUBLIC_PATHS', 'PUBLIC_PATH_PREFIXES', 'PUBLIC_STARTSWITH', 'PUBLIC_EXACT', mode='before')
     @classmethod

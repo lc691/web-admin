@@ -263,8 +263,8 @@ class ArtistMapper:
         """
         created_at = row.get("created_at")
         updated_at = row.get("updated_at")
-        first_song = row.get("first_song_date")
-        last_song = row.get("last_song_date")
+        first_song = row.get("first_song")
+        last_song = row.get("last_song")
 
         return {
             "id": row.get("id"),
@@ -272,7 +272,7 @@ class ArtistMapper:
             "channel_name": row.get("channel_name"),
             "channel_vermuk": row.get("channel_vermuk", False),
             "name": row.get("name"),
-            "song_count": row.get("song_count", 0),
+            "song_count": row.get("total_songs", 0),
             "uploaded_songs": row.get("uploaded_songs", 0),
             "pending_songs": row.get("pending_songs", 0),
             "takedown_songs": row.get("takedown_songs", 0),
