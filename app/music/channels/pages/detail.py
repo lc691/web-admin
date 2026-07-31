@@ -1,5 +1,7 @@
 """
 Channel Detail Page
+
+Menampilkan detail informasi sebuah channel.
 """
 
 from fastapi import APIRouter, Depends, Request
@@ -10,17 +12,10 @@ from app.music.channels.presenter import ChannelPresenter
 from app.music.services.channels.exceptions import ChannelNotFoundError
 from app.templates import templates
 
-router = APIRouter()
+router = APIRouter(tags=["Channels Pages"])
 
 
-# =====================================================
-# DETAIL
-# =====================================================
-
-@router.get(
-    "/channels/{channel_id}",
-    response_class=HTMLResponse,
-)
+@router.get("/channels/{channel_id}", response_class=HTMLResponse)
 async def detail(
     request: Request,
     channel_id: int,
@@ -29,25 +24,16 @@ async def detail(
     """
     Halaman detail channel.
     """
-
     try:
-
         cursor, _ = db
-
-        context = ChannelPresenter.detail(
-            cursor,
-            channel_id,
-        )
-
+        context = ChannelPresenter.detail(cursor, channel_id)
         context["request"] = request
-
+        
         return templates.TemplateResponse(
             "music/channels/detail.html",
             context,
         )
-
     except ChannelNotFoundError as e:
-
         return templates.TemplateResponse(
             "errors/404.html",
             {
@@ -58,18 +44,13 @@ async def detail(
             },
             status_code=404,
         )
-
     except Exception as e:
-
         return templates.TemplateResponse(
             "errors/500.html",
             {
                 "request": request,
                 "error": str(e),
-                "message": f"Gagal memuat detail channel ID: {channel_id}",
+                "message": f"Gagal memuat detail channel ID: {channel_id}"
             },
             status_code=500,
         )
-
-
-__all__ = ["router"]

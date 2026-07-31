@@ -1,0 +1,1178 @@
+{% extends "base.html" %}
+
+{% block title %}
+Bulk Operations - Channels
+{% endblock %}
+
+{% block meta_description %}
+Operasi massal pada channel SoundOn
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* ============================================================
+   BULK OPERATIONS PAGE CUSTOM STYLES
+   ============================================================ */
+   
+   .bulk-page .page-title {
+       font-size: 1.5rem;
+       font-weight: 700;
+       color: #1a2332;
+   }
+   
+   .bulk-page .page-pretitle {
+       font-size: 0.75rem;
+       font-weight: 500;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+   }
+   
+   .bulk-page .card {
+       border: none;
+       border-radius: 12px;
+       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+       overflow: hidden;
+       transition: all 0.3s ease;
+   }
+   
+   .bulk-page .card:hover {
+       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+   }
+   
+   .bulk-page .card .card-header {
+       border-bottom: 1px solid #f0f2f5;
+       padding: 0.85rem 1.25rem;
+       background: #fafbfc;
+   }
+   
+   .bulk-page .card .card-header .card-title {
+       font-size: 0.9rem;
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .bulk-page .card .card-header .card-title i {
+       font-size: 1.1rem;
+   }
+   
+   .bulk-page .card .card-body {
+       padding: 1.25rem;
+   }
+   
+   /* Upload Area */
+   .bulk-page .upload-area {
+       border: 2px dashed #d0d5dd;
+       border-radius: 12px;
+       padding: 2.5rem 2rem;
+       text-align: center;
+       transition: all 0.3s ease;
+       cursor: pointer;
+       background: #fafbfc;
+   }
+   
+   .bulk-page .upload-area:hover {
+       border-color: #206bc4;
+       background: #f8faff;
+   }
+   
+   .bulk-page .upload-area.dragover {
+       border-color: #206bc4;
+       background: #f0f7ff;
+       transform: scale(1.01);
+   }
+   
+   .bulk-page .upload-area .upload-icon {
+       font-size: 3rem;
+       color: #6c7a91;
+       margin-bottom: 1rem;
+       display: block;
+   }
+   
+   .bulk-page .upload-area .upload-title {
+       font-size: 1.1rem;
+       font-weight: 600;
+       color: #1a2332;
+       margin-bottom: 0.25rem;
+   }
+   
+   .bulk-page .upload-area .upload-sub {
+       font-size: 0.85rem;
+       color: #6c7a91;
+   }
+   
+   .bulk-page .upload-area .upload-formats {
+       font-size: 0.75rem;
+       color: #aab0b9;
+       margin-top: 0.5rem;
+   }
+   
+   /* Action Buttons */
+   .bulk-page .action-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+       gap: 0.75rem;
+   }
+   
+   .bulk-page .action-grid .action-btn {
+       border: 1.5px solid #e9ecef;
+       border-radius: 10px;
+       padding: 1rem;
+       text-align: center;
+       transition: all 0.3s ease;
+       cursor: pointer;
+       background: #ffffff;
+       text-decoration: none;
+       color: #1a2332;
+   }
+   
+   .bulk-page .action-grid .action-btn:hover {
+       border-color: #206bc4;
+       background: #f8faff;
+       transform: translateY(-2px);
+       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+   }
+   
+   .bulk-page .action-grid .action-btn:active {
+       transform: scale(0.96);
+   }
+   
+   .bulk-page .action-grid .action-btn .action-icon {
+       font-size: 1.5rem;
+       display: block;
+       margin-bottom: 0.5rem;
+   }
+   
+   .bulk-page .action-grid .action-btn .action-label {
+       font-size: 0.85rem;
+       font-weight: 500;
+   }
+   
+   .bulk-page .action-grid .action-btn .action-desc {
+       font-size: 0.7rem;
+       color: #6c7a91;
+   }
+   
+   .bulk-page .action-grid .action-btn.danger:hover {
+       border-color: #d63939;
+       background: #fff5f5;
+   }
+   
+   .bulk-page .action-grid .action-btn.danger .action-icon {
+       color: #d63939;
+   }
+   
+   .bulk-page .action-grid .action-btn.success:hover {
+       border-color: #2fb344;
+       background: #f5fff5;
+   }
+   
+   .bulk-page .action-grid .action-btn.success .action-icon {
+       color: #2fb344;
+   }
+   
+   .bulk-page .action-grid .action-btn.warning:hover {
+       border-color: #f59f00;
+       background: #fffbf0;
+   }
+   
+   .bulk-page .action-grid .action-btn.warning .action-icon {
+       color: #f59f00;
+   }
+   
+   .bulk-page .action-grid .action-btn.info:hover {
+       border-color: #17a2b8;
+       background: #f0fbfc;
+   }
+   
+   .bulk-page .action-grid .action-btn.info .action-icon {
+       color: #17a2b8;
+   }
+   
+   /* Progress */
+   .bulk-page .progress-container {
+       margin-top: 1rem;
+       padding: 1rem;
+       background: #f8f9fa;
+       border-radius: 8px;
+       display: none;
+   }
+   
+   .bulk-page .progress-container.active {
+       display: block;
+   }
+   
+   .bulk-page .progress-container .progress-text {
+       display: flex;
+       justify-content: space-between;
+       font-size: 0.85rem;
+       color: #1a2332;
+       margin-bottom: 0.5rem;
+   }
+   
+   .bulk-page .progress-container .progress {
+       height: 8px;
+       border-radius: 4px;
+       background: #e9ecef;
+       overflow: hidden;
+   }
+   
+   .bulk-page .progress-container .progress .progress-bar {
+       height: 100%;
+       border-radius: 4px;
+       transition: width 0.6s ease;
+   }
+   
+   /* Result */
+   .bulk-page .result-container {
+       margin-top: 1rem;
+       padding: 1rem;
+       border-radius: 8px;
+       display: none;
+   }
+   
+   .bulk-page .result-container.success {
+       display: block;
+       background: #f0fdf4;
+       border: 1px solid #bbf7d0;
+   }
+   
+   .bulk-page .result-container.error {
+       display: block;
+       background: #fef2f2;
+       border: 1px solid #fecaca;
+   }
+   
+   .bulk-page .result-container .result-title {
+       font-weight: 600;
+       font-size: 0.95rem;
+       margin-bottom: 0.25rem;
+   }
+   
+   .bulk-page .result-container .result-detail {
+       font-size: 0.85rem;
+       color: #6c7a91;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .bulk-page .action-grid {
+           grid-template-columns: 1fr 1fr;
+       }
+       
+       .bulk-page .upload-area {
+           padding: 1.5rem 1rem;
+       }
+       
+       .bulk-page .upload-area .upload-icon {
+           font-size: 2rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     BULK OPERATIONS PAGE
+     ============================================================ -->
+
+<div class="bulk-page">
+
+    <!-- ============================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================= -->
+
+    <div class="page-header d-print-none mb-4">
+
+        <div class="container-xl">
+
+            <div class="row g-2 align-items-center">
+
+                <div class="col">
+
+                    <div class="page-pretitle">
+
+                        <i class="ti ti-brand-youtube me-1"></i>
+
+                        Music Management / Channels
+
+                    </div>
+
+                    <h2 class="page-title">
+
+                        <i class="ti ti-layers me-2" style="font-size:1.3rem;color:#f59f00;"></i>
+
+                        Bulk Operations
+
+                        <span class="badge bg-secondary text-white ms-2">
+
+                            <i class="ti ti-upload me-1" style="font-size:0.6rem;"></i>
+
+                            Massal
+
+                        </span>
+
+                    </h2>
+
+                </div>
+
+                <div class="col-auto ms-auto d-print-none">
+
+                    <div class="btn-list">
+
+                        <a
+                            href="/channels"
+                            class="btn btn-outline-secondary">
+
+                            <i class="ti ti-arrow-left me-1"></i>
+
+                            Kembali
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- BULK OPERATIONS -->
+    <!-- ============================================= -->
+
+    <div class="row g-3">
+
+        <!-- ============================================= -->
+        <!-- UPLOAD / IMPORT -->
+        <!-- ============================================= -->
+
+        <div class="col-md-6">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3 class="card-title">
+
+                        <i class="ti ti-upload me-1"></i>
+
+                        Import Channels
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="upload-area" id="upload-area">
+
+                        <i class="ti ti-file-upload upload-icon"></i>
+
+                        <div class="upload-title">
+
+                            Upload File CSV / JSON
+
+                        </div>
+
+                        <div class="upload-sub">
+
+                            Drag & drop file di sini atau klik untuk memilih
+
+                        </div>
+
+                        <div class="upload-formats">
+
+                            Support: CSV, JSON, Excel (.xlsx)
+
+                        </div>
+
+                        <input
+                            type="file"
+                            id="file-input"
+                            class="d-none"
+                            accept=".csv,.json,.xlsx">
+
+                    </div>
+
+                    <div class="progress-container" id="progress-container">
+
+                        <div class="progress-text">
+
+                            <span id="progress-label">Mengimpor data...</span>
+
+                            <span id="progress-percent">0%</span>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                class="progress-bar bg-primary"
+                                id="progress-bar"
+                                style="width: 0%;">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="result-container" id="result-container">
+
+                        <div class="result-title" id="result-title"></div>
+
+                        <div class="result-detail" id="result-detail"></div>
+
+                    </div>
+
+                    <div class="mt-3">
+
+                        <button
+                            class="btn btn-primary w-100"
+                            id="btn-import"
+                            disabled>
+
+                            <i class="ti ti-upload me-1"></i>
+
+                            Import Channels
+
+                        </button>
+
+                    </div>
+
+                    <div class="mt-2">
+
+                        <a
+                            href="#"
+                            class="text-muted small"
+                            onclick="downloadTemplate()">
+
+                            <i class="ti ti-file-spreadsheet me-1"></i>
+
+                            Download Template CSV
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- QUICK ACTIONS -->
+        <!-- ============================================= -->
+
+        <div class="col-md-6">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3 class="card-title">
+
+                        <i class="ti ti-bolt me-1"></i>
+
+                        Quick Actions
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="action-grid">
+
+                        <!-- Bulk Delete -->
+                        <a
+                            href="#"
+                            class="action-btn danger"
+                            onclick="confirmBulkAction('delete')">
+
+                            <i class="ti ti-trash action-icon"></i>
+
+                            <div class="action-label">
+
+                                Hapus Massal
+
+                            </div>
+
+                            <div class="action-desc">
+
+                                Hapus banyak channel sekaligus
+
+                            </div>
+
+                        </a>
+
+                        <!-- Bulk Vermuk -->
+                        <a
+                            href="#"
+                            class="action-btn warning"
+                            onclick="confirmBulkAction('vermuk')">
+
+                            <i class="ti ti-flag action-icon"></i>
+
+                            <div class="action-label">
+
+                                Set Vermuk
+
+                            </div>
+
+                            <div class="action-desc">
+
+                                Tandai sebagai Vermuk
+
+                            </div>
+
+                        </a>
+
+                        <!-- Bulk Normal -->
+                        <a
+                            href="#"
+                            class="action-btn info"
+                            onclick="confirmBulkAction('normal')">
+
+                            <i class="ti ti-flag-off action-icon"></i>
+
+                            <div class="action-label">
+
+                                Set Normal
+
+                            </div>
+
+                            <div class="action-desc">
+
+                                Hapus tanda Vermuk
+
+                            </div>
+
+                        </a>
+
+                        <!-- Bulk Export -->
+                        <a
+                            href="#"
+                            class="action-btn success"
+                            onclick="confirmBulkAction('export')">
+
+                            <i class="ti ti-file-export action-icon"></i>
+
+                            <div class="action-label">
+
+                                Export Massal
+
+                            </div>
+
+                            <div class="action-desc">
+
+                                Export data channel terpilih
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- INSTRUCTIONS -->
+        <!-- ============================================= -->
+
+        <div class="col-12">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3 class="card-title">
+
+                        <i class="ti ti-info-circle me-1"></i>
+
+                        Panduan Bulk Operations
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-3">
+
+                            <div class="text-center">
+
+                                <div class="h2 mb-0 text-primary">
+
+                                    <i class="ti ti-file-spreadsheet"></i>
+
+                                </div>
+
+                                <div class="fw-bold mt-1">
+
+                                    Step 1
+
+                                </div>
+
+                                <div class="text-muted small">
+
+                                    Download template CSV atau siapkan file dengan format yang benar
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <div class="text-center">
+
+                                <div class="h2 mb-0 text-warning">
+
+                                    <i class="ti ti-upload"></i>
+
+                                </div>
+
+                                <div class="fw-bold mt-1">
+
+                                    Step 2
+
+                                </div>
+
+                                <div class="text-muted small">
+
+                                    Upload file CSV atau JSON yang sudah disiapkan
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <div class="text-center">
+
+                                <div class="h2 mb-0 text-success">
+
+                                    <i class="ti ti-check"></i>
+
+                                </div>
+
+                                <div class="fw-bold mt-1">
+
+                                    Step 3
+
+                                </div>
+
+                                <div class="text-muted small">
+
+                                    Verifikasi data dan konfirmasi import
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <div class="text-center">
+
+                                <div class="h2 mb-0 text-info">
+
+                                    <i class="ti ti-rocket"></i>
+
+                                </div>
+
+                                <div class="fw-bold mt-1">
+
+                                    Step 4
+
+                                </div>
+
+                                <div class="text-muted small">
+
+                                    Proses import selesai, cek hasilnya di daftar channel
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <div class="fw-bold mb-1">
+
+                                <i class="ti ti-file-spreadsheet me-1 text-success"></i>
+
+                                Format CSV yang Didukung:
+
+                            </div>
+
+                            <div class="text-muted small">
+
+                                <code>name, email, password, vermuk, notes</code>
+
+                            </div>
+
+                            <div class="text-muted small mt-1">
+
+                                <span class="badge bg-danger text-white">Required</span>
+
+                                <code>name</code> wajib diisi
+
+                            </div>
+
+                            <div class="text-muted small">
+
+                                <span class="badge bg-secondary text-white">Optional</span>
+
+                                <code>email</code>, <code>password</code>, <code>vermuk</code>, <code>notes</code>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="fw-bold mb-1">
+
+                                <i class="ti ti-alert-triangle me-1 text-warning"></i>
+
+                                Catatan Penting:
+
+                            </div>
+
+                            <ul class="text-muted small mb-0">
+
+                                <li>Nama channel harus unik</li>
+
+                                <li>Email jika diisi harus unik</li>
+
+                                <li>Password minimal 6 karakter</li>
+
+                                <li>Vermuk: <code>true</code> atau <code>false</code></li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+{{ super() }}
+
+<script>
+/* ============================================================
+   BULK OPERATIONS - JAVASCRIPT
+   ============================================================ */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ==========================================================
+    // FILE UPLOAD
+    // ==========================================================
+
+    const uploadArea = document.getElementById('upload-area');
+    const fileInput = document.getElementById('file-input');
+    const btnImport = document.getElementById('btn-import');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const progressLabel = document.getElementById('progress-label');
+    const progressPercent = document.getElementById('progress-percent');
+    const resultContainer = document.getElementById('result-container');
+    const resultTitle = document.getElementById('result-title');
+    const resultDetail = document.getElementById('result-detail');
+
+    let selectedFile = null;
+
+    // Click to upload
+    uploadArea.addEventListener('click', function() {
+        fileInput.click();
+    });
+
+    // File selected
+    fileInput.addEventListener('change', function(e) {
+        if (this.files && this.files.length > 0) {
+            selectedFile = this.files[0];
+            validateFile(selectedFile);
+        }
+    });
+
+    // Drag and drop
+    uploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            selectedFile = e.dataTransfer.files[0];
+            validateFile(selectedFile);
+        }
+    });
+
+    // Validate file
+    function validateFile(file) {
+        const validTypes = ['text/csv', 'application/json', 
+                           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+        const validExtensions = ['.csv', '.json', '.xlsx'];
+
+        const ext = '.' + file.name.split('.').pop().toLowerCase();
+
+        if (!validExtensions.includes(ext)) {
+            showResult('error', 'Format file tidak didukung', 
+                       'Silakan upload file dengan format CSV, JSON, atau Excel (.xlsx)');
+            btnImport.disabled = true;
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            showResult('error', 'File terlalu besar', 
+                       'Maksimal ukuran file adalah 5MB');
+            btnImport.disabled = true;
+            return;
+        }
+
+        // Show success
+        uploadArea.querySelector('.upload-title').textContent = file.name;
+        uploadArea.querySelector('.upload-sub').textContent = 
+            (file.size / 1024).toFixed(1) + ' KB - Siap diimport';
+
+        btnImport.disabled = false;
+        hideResult();
+
+        // Show file info
+        showToast('File siap diimport: ' + file.name, 'success');
+    }
+
+    // Import button
+    btnImport.addEventListener('click', function() {
+        if (!selectedFile) return;
+        importFile(selectedFile);
+    });
+
+    // Import file
+    async function importFile(file) {
+        const reader = new FileReader();
+
+        reader.onload = async function(e) {
+            try {
+                let data;
+                const content = e.target.result;
+                const ext = '.' + file.name.split('.').pop().toLowerCase();
+
+                if (ext === '.csv') {
+                    data = parseCSV(content);
+                } else if (ext === '.json') {
+                    data = JSON.parse(content);
+                } else {
+                    // Excel - using SheetJS (if available)
+                    showResult('error', 'Format Excel', 
+                               'Untuk file Excel, silakan konversi ke CSV atau JSON terlebih dahulu');
+                    return;
+                }
+
+                // Validate data
+                if (!data || data.length === 0) {
+                    showResult('error', 'Data kosong', 
+                               'File tidak mengandung data yang valid');
+                    return;
+                }
+
+                // Show progress
+                progressContainer.classList.add('active');
+                progressBar.style.width = '0%';
+                progressPercent.textContent = '0%';
+                progressLabel.textContent = 'Mengirim data ke server...';
+
+                // Send to server
+                const response = await fetch('/api/channels/bulk/import', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        channels: data,
+                        skip_duplicates: true
+                    })
+                });
+
+                const result = await response.json();
+
+                // Update progress
+                progressBar.style.width = '100%';
+                progressPercent.textContent = '100%';
+                progressLabel.textContent = 'Selesai!';
+
+                if (result.success) {
+                    const inserted = result.data?.inserted_count || 0;
+                    const skipped = result.data?.skipped?.length || 0;
+                    const failed = result.data?.failed?.length || 0;
+
+                    showResult('success', 
+                               'Import Berhasil!',
+                               `${inserted} channel berhasil diimport, ${skipped} di-skip, ${failed} gagal`);
+                } else {
+                    showResult('error', 
+                               'Import Gagal',
+                               result.detail || 'Terjadi kesalahan saat import data');
+                }
+
+            } catch (error) {
+                showResult('error', 
+                           'Error',
+                           error.message || 'Terjadi kesalahan saat memproses file');
+            } finally {
+                setTimeout(() => {
+                    progressContainer.classList.remove('active');
+                }, 3000);
+            }
+        };
+
+        reader.readAsText(file);
+    }
+
+    // Parse CSV
+    function parseCSV(content) {
+        const lines = content.split('\n').filter(line => line.trim());
+        if (lines.length < 2) {
+            throw new Error('CSV minimal harus memiliki header dan 1 baris data');
+        }
+
+        const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+        const result = [];
+
+        for (let i = 1; i < lines.length; i++) {
+            const values = lines[i].split(',').map(v => v.trim());
+            const row = {};
+
+            headers.forEach((header, index) => {
+                if (header === 'vermuk') {
+                    row[header] = values[index]?.toLowerCase() === 'true' || 
+                                 values[index] === '1' || 
+                                 values[index]?.toLowerCase() === 'yes';
+                } else if (header === 'password') {
+                    row[header] = values[index] || '';
+                } else {
+                    row[header] = values[index] || '';
+                }
+            });
+
+            if (row.name) {
+                result.push(row);
+            }
+        }
+
+        return result;
+    }
+
+    // Show result
+    function showResult(type, title, detail) {
+        resultContainer.className = 'result-container ' + type;
+        resultTitle.textContent = title;
+        resultDetail.textContent = detail;
+        resultContainer.style.display = 'block';
+    }
+
+    function hideResult() {
+        resultContainer.style.display = 'none';
+    }
+
+    // ==========================================================
+    // QUICK ACTIONS
+    // ==========================================================
+
+    window.confirmBulkAction = function(action) {
+        const labels = {
+            'delete': 'Hapus Massal',
+            'vermuk': 'Set Vermuk',
+            'normal': 'Set Normal',
+            'export': 'Export Massal'
+        };
+
+        const messages = {
+            'delete': 'Anda yakin ingin menghapus channel yang dipilih? Tindakan ini tidak dapat dibatalkan.',
+            'vermuk': 'Anda yakin ingin menandai channel yang dipilih sebagai Vermuk?',
+            'normal': 'Anda yakin ingin menghapus tanda Vermuk dari channel yang dipilih?',
+            'export': 'Anda yakin ingin mengexport channel yang dipilih?'
+        };
+
+        if (confirm(messages[action] || 'Lanjutkan aksi ini?')) {
+            showToast(`Memproses ${labels[action]}...`, 'info');
+
+            // Redirect ke halaman index dengan parameter
+            window.location.href = '/channels?bulk=' + action;
+        }
+    };
+
+    // ==========================================================
+    // DOWNLOAD TEMPLATE
+    // ==========================================================
+
+    window.downloadTemplate = function() {
+        const template = 'name,email,password,vermuk,notes\n' +
+                        'Channel A,channela@example.com,password123,false,Catatan channel A\n' +
+                        'Channel B,channelb@example.com,password456,true,Catatan channel B\n' +
+                        'Channel C,channelc@example.com,password789,false,\n';
+
+        const blob = new Blob([template], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'channel_import_template.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('Template CSV berhasil didownload', 'success');
+    };
+
+    // ==========================================================
+    // TOAST NOTIFICATION
+    // ==========================================================
+
+    function showToast(message, type) {
+        const existing = document.querySelector('.toast-draft');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = `toast-draft toast-${type}`;
+
+        const icons = {
+            'info': 'ti ti-info-circle',
+            'success': 'ti ti-check-circle',
+            'error': 'ti ti-alert-circle',
+            'warning': 'ti ti-alert-triangle'
+        };
+
+        toast.innerHTML = `
+            <i class="${icons[type] || icons.info}"></i>
+            <span>${message}</span>
+            <button class="toast-close" onclick="this.closest('.toast-draft').remove()">
+                <i class="ti ti-x"></i>
+            </button>
+        `;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 10);
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+
+    window.showToast = showToast;
+
+});
+
+// ============================================================
+// TOAST STYLES (injected)
+// ============================================================
+
+(function injectToastStyles() {
+    const style = document.createElement('style');
+    style.textContent = `
+        .toast-draft {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #1a2332;
+            color: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            pointer-events: none;
+        }
+        .toast-draft.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast-draft i { font-size: 1.1rem; }
+        .toast-draft .toast-close {
+            margin-left: 0.75rem;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0 0.25rem;
+            transition: color 0.2s ease;
+            pointer-events: auto;
+        }
+        .toast-draft .toast-close:hover { color: #ffffff; }
+        .toast-draft.toast-info { background: #206bc4; }
+        .toast-draft.toast-success { background: #2fb344; }
+        .toast-draft.toast-error { background: #d63939; }
+        .toast-draft.toast-warning { background: #f59f00; }
+        @media (max-width: 576px) {
+            .toast-draft {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                font-size: 0.8rem;
+                padding: 0.6rem 1rem;
+                border-radius: 8px;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+})();
+</script>
+
+{% endblock %}

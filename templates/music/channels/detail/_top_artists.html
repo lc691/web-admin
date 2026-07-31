@@ -1,6 +1,186 @@
 <!-- ===================================================== -->
-<!-- TOP ARTISTS -->
+<!-- TOP ARTISTS - CHANNEL DETAIL -->
 <!-- ===================================================== -->
+
+<style>
+/* ============================================================
+   TOP ARTISTS CUSTOM STYLES
+   ============================================================ */
+   
+   .top-artists-list {
+       max-height: 400px;
+       overflow-y: auto;
+   }
+   
+   .top-artists-list::-webkit-scrollbar {
+       width: 4px;
+   }
+   
+   .top-artists-list::-webkit-scrollbar-track {
+       background: #f0f2f5;
+       border-radius: 4px;
+   }
+   
+   .top-artists-list::-webkit-scrollbar-thumb {
+       background: #d0d5dd;
+       border-radius: 4px;
+   }
+   
+   .top-artists-list::-webkit-scrollbar-thumb:hover {
+       background: #b0b5bd;
+   }
+   
+   .top-artist-item {
+       display: flex;
+       align-items: center;
+       padding: 0.75rem 1.25rem;
+       border-bottom: 1px solid #f0f2f5;
+       transition: background-color 0.15s ease;
+       cursor: default;
+   }
+   
+   .top-artist-item:last-child {
+       border-bottom: none;
+   }
+   
+   .top-artist-item:hover {
+       background-color: #f8f9fa;
+   }
+   
+   .top-artist-item .rank {
+       width: 28px;
+       height: 28px;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 0.75rem;
+       font-weight: 700;
+       color: #6c7a91;
+       background: #f0f2f5;
+       flex-shrink: 0;
+       margin-right: 0.75rem;
+   }
+   
+   .top-artist-item .rank.rank-1 {
+       background: #f59f00;
+       color: #ffffff;
+   }
+   
+   .top-artist-item .rank.rank-2 {
+       background: #6c7a91;
+       color: #ffffff;
+   }
+   
+   .top-artist-item .rank.rank-3 {
+       background: #d63939;
+       color: #ffffff;
+   }
+   
+   .top-artist-item .artist-avatar {
+       width: 40px;
+       height: 40px;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 0.9rem;
+       font-weight: 700;
+       color: #ffffff;
+       flex-shrink: 0;
+       margin-right: 0.75rem;
+   }
+   
+   .top-artist-item .artist-info {
+       flex: 1;
+       min-width: 0;
+   }
+   
+   .top-artist-item .artist-info .artist-name {
+       font-weight: 600;
+       color: #1a2332;
+       font-size: 0.95rem;
+       white-space: nowrap;
+       overflow: hidden;
+       text-overflow: ellipsis;
+   }
+   
+   .top-artist-item .artist-info .artist-detail {
+       font-size: 0.75rem;
+       color: #6c7a91;
+   }
+   
+   .top-artist-item .artist-info .artist-detail i {
+       margin-right: 0.25rem;
+   }
+   
+   .top-artist-item .artist-stats {
+       text-align: right;
+       flex-shrink: 0;
+       margin-left: 1rem;
+   }
+   
+   .top-artist-item .artist-stats .song-count {
+       font-weight: 700;
+       font-size: 1rem;
+       color: #1a2332;
+   }
+   
+   .top-artist-item .artist-stats .song-label {
+       font-size: 0.65rem;
+       font-weight: 500;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+   }
+   
+   .top-artists-empty {
+       text-align: center;
+       padding: 2.5rem 1rem;
+       color: #6c7a91;
+   }
+   
+   .top-artists-empty i {
+       font-size: 2.5rem;
+       color: #d0d5dd;
+       margin-bottom: 0.75rem;
+       display: block;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .top-artist-item {
+           padding: 0.6rem 0.85rem;
+           flex-wrap: wrap;
+       }
+       
+       .top-artist-item .artist-stats {
+           margin-left: auto;
+           margin-top: 0.15rem;
+           width: 100%;
+           text-align: left;
+           padding-left: 3.75rem;
+       }
+       
+       .top-artist-item .rank {
+           width: 24px;
+           height: 24px;
+           font-size: 0.65rem;
+           margin-right: 0.5rem;
+       }
+       
+       .top-artist-item .artist-avatar {
+           width: 32px;
+           height: 32px;
+           font-size: 0.75rem;
+           margin-right: 0.5rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     TOP ARTISTS
+     ============================================================ -->
 
 <div class="card">
 
@@ -11,6 +191,12 @@
             <i class="ti ti-users me-1"></i>
 
             Top Artists
+
+            <span class="badge bg-secondary ms-2 text-white">
+
+                {{ top_artists|length|default(0) }}
+
+            </span>
 
         </h3>
 
@@ -33,34 +219,107 @@
     <div class="card-body p-0">
 
         <!-- ============================================= -->
-        <!-- CONTENT -->
+        <!-- TOP ARTISTS LIST -->
         <!-- ============================================= -->
 
-        <div id="top-artists-container">
+        {% if top_artists and top_artists|length > 0 %}
 
-            <div class="text-center py-5">
+        <div class="top-artists-list">
 
-                <div
-                    class="spinner-border spinner-border-sm text-primary mb-3"
-                    role="status">
+            {% for artist in top_artists %}
 
-                    <span class="visually-hidden">
+            <div class="top-artist-item">
 
-                        Loading...
+                <!-- Rank -->
+                <div class="rank {% if loop.index == 1 %}rank-1{% elif loop.index == 2 %}rank-2{% elif loop.index == 3 %}rank-3{% endif %}">
 
-                    </span>
+                    {{ loop.index }}
 
                 </div>
 
-                <div class="text-muted">
+                <!-- Avatar -->
+                <div
+                    class="artist-avatar"
+                    style="background-color: {{ artist.name|color_hash }};">
 
-                    Memuat data artist...
+                    {{ artist.name[:1]|upper }}
+
+                </div>
+
+                <!-- Info -->
+                <div class="artist-info">
+
+                    <div class="artist-name">
+
+                        {{ artist.name }}
+
+                    </div>
+
+                    <div class="artist-detail">
+
+                        <i class="ti ti-music"></i>
+
+                        {{ artist.song_count|default(0)|number_format }} songs
+
+                        {% if artist.uploaded_count is defined %}
+
+                            <span class="mx-1">•</span>
+
+                            <i class="ti ti-upload"></i>
+
+                            {{ artist.uploaded_count|default(0)|number_format }} uploaded
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <!-- Stats -->
+                <div class="artist-stats">
+
+                    <div class="song-count">
+
+                        {{ artist.song_count|default(0)|number_format }}
+
+                    </div>
+
+                    <div class="song-label">
+
+                        Songs
+
+                    </div>
 
                 </div>
 
             </div>
 
+            {% endfor %}
+
         </div>
+
+        {% else %}
+
+        <!-- Empty State -->
+        <div class="top-artists-empty">
+
+            <i class="ti ti-users-off"></i>
+
+            <div class="text-muted">
+
+                Belum ada artist di channel ini.
+
+            </div>
+
+            <div class="text-muted small mt-1">
+
+                Tambahkan artist melalui halaman edit channel.
+
+            </div>
+
+        </div>
+
+        {% endif %}
 
     </div>
 

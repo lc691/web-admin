@@ -1,0 +1,1004 @@
+{% extends "base.html" %}
+
+{% block title %}
+Compare Channels - Channel Analysis
+{% endblock %}
+
+{% block meta_description %}
+Bandingkan channel SoundOn secara side-by-side
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* ============================================================
+   COMPARE CHANNELS PAGE CUSTOM STYLES
+   ============================================================ */
+   
+   .compare-page .page-title {
+       font-size: 1.5rem;
+       font-weight: 700;
+       color: #1a2332;
+   }
+   
+   .compare-page .page-pretitle {
+       font-size: 0.75rem;
+       font-weight: 500;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+   }
+   
+   .compare-page .card {
+       border: none;
+       border-radius: 12px;
+       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+       overflow: hidden;
+       transition: all 0.3s ease;
+   }
+   
+   .compare-page .card:hover {
+       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+   }
+   
+   .compare-page .card .card-header {
+       border-bottom: 1px solid #f0f2f5;
+       padding: 0.85rem 1.25rem;
+       background: #fafbfc;
+   }
+   
+   .compare-page .card .card-header .card-title {
+       font-size: 0.9rem;
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .compare-page .card .card-header .card-title i {
+       font-size: 1.1rem;
+   }
+   
+   .compare-page .card .card-body {
+       padding: 1.25rem;
+   }
+   
+   /* Channel Selector */
+   .compare-page .channel-selector {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 0.75rem;
+       align-items: center;
+   }
+   
+   .compare-page .channel-selector .select-wrapper {
+       flex: 1;
+       min-width: 180px;
+   }
+   
+   .compare-page .channel-selector .select-wrapper .form-select {
+       border-radius: 8px;
+       border: 1.5px solid #e9ecef;
+       padding: 0.5rem 0.75rem;
+       font-size: 0.85rem;
+       transition: all 0.2s ease;
+   }
+   
+   .compare-page .channel-selector .select-wrapper .form-select:focus {
+       border-color: #206bc4;
+       box-shadow: 0 0 0 4px rgba(32, 107, 196, 0.10);
+   }
+   
+   .compare-page .channel-selector .btn-compare {
+       padding: 0.5rem 1.5rem;
+       border-radius: 8px;
+       font-weight: 600;
+       background: #206bc4;
+       border: none;
+       color: #ffffff;
+       transition: all 0.2s ease;
+       white-space: nowrap;
+   }
+   
+   .compare-page .channel-selector .btn-compare:hover {
+       background: #0d4a8a;
+       transform: translateY(-1px);
+       box-shadow: 0 4px 12px rgba(32, 107, 196, 0.3);
+   }
+   
+   .compare-page .channel-selector .btn-compare:disabled {
+       opacity: 0.5;
+       cursor: not-allowed;
+       transform: none;
+   }
+   
+   .compare-page .channel-selector .btn-compare i {
+       margin-right: 0.35rem;
+   }
+   
+   .compare-page .channel-selector .btn-reset {
+       padding: 0.5rem 1rem;
+       border-radius: 8px;
+       font-weight: 500;
+       border: 1.5px solid #e9ecef;
+       background: #ffffff;
+       color: #6c7a91;
+       transition: all 0.2s ease;
+       white-space: nowrap;
+   }
+   
+   .compare-page .channel-selector .btn-reset:hover {
+       border-color: #d0d5dd;
+       background: #f8f9fa;
+   }
+   
+   /* Comparison Table */
+   .compare-page .comparison-table {
+       width: 100%;
+       border-collapse: collapse;
+       font-size: 0.9rem;
+   }
+   
+   .compare-page .comparison-table thead th {
+       font-weight: 600;
+       font-size: 0.75rem;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+       padding: 0.75rem 1rem;
+       border-bottom: 2px solid #f0f2f5;
+       background: #fafbfc;
+       text-align: center;
+   }
+   
+   .compare-page .comparison-table thead th:first-child {
+       text-align: left;
+       background: transparent;
+   }
+   
+   .compare-page .comparison-table thead th .channel-avatar {
+       width: 40px;
+       height: 40px;
+       border-radius: 10px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 1rem;
+       font-weight: 700;
+       color: #ffffff;
+       margin: 0 auto 0.35rem auto;
+   }
+   
+   .compare-page .comparison-table thead th .channel-name {
+       font-weight: 600;
+       color: #1a2332;
+       font-size: 0.85rem;
+   }
+   
+   .compare-page .comparison-table thead th .channel-badge {
+       display: block;
+       font-size: 0.6rem;
+       margin-top: 0.15rem;
+   }
+   
+   .compare-page .comparison-table tbody tr {
+       transition: background 0.15s ease;
+   }
+   
+   .compare-page .comparison-table tbody tr:hover {
+       background: #f8f9fa;
+   }
+   
+   .compare-page .comparison-table tbody td {
+       padding: 0.6rem 1rem;
+       border-bottom: 1px solid #f0f2f5;
+       text-align: center;
+       vertical-align: middle;
+   }
+   
+   .compare-page .comparison-table tbody td:first-child {
+       text-align: left;
+       font-weight: 500;
+       color: #6c7a91;
+       background: #fafbfc;
+   }
+   
+   .compare-page .comparison-table tbody td .metric-value {
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .compare-page .comparison-table tbody td .metric-value.best {
+       color: #2fb344;
+   }
+   
+   .compare-page .comparison-table tbody td .metric-value.worst {
+       color: #d63939;
+   }
+   
+   .compare-page .comparison-table tbody td .status-badge {
+       display: inline-block;
+       padding: 0.2rem 0.6rem;
+       border-radius: 4px;
+       font-size: 0.7rem;
+       font-weight: 500;
+   }
+   
+   .compare-page .comparison-table tbody td .status-badge.vermuk {
+       background: #d63939;
+       color: #ffffff;
+   }
+   
+   .compare-page .comparison-table tbody td .status-badge.normal {
+       background: #e9ecef;
+       color: #1a2332;
+   }
+   
+   /* Winner Badge */
+   .compare-page .winner-badge {
+       display: inline-flex;
+       align-items: center;
+       gap: 0.25rem;
+       padding: 0.15rem 0.5rem;
+       border-radius: 4px;
+       font-size: 0.65rem;
+       font-weight: 600;
+       background: #f0fdf4;
+       color: #2fb344;
+   }
+   
+   .compare-page .winner-badge i {
+       font-size: 0.7rem;
+   }
+   
+   /* Empty State */
+   .compare-page .empty-state {
+       text-align: center;
+       padding: 3rem 1rem;
+       color: #6c7a91;
+   }
+   
+   .compare-page .empty-state i {
+       font-size: 3rem;
+       color: #d0d5dd;
+       margin-bottom: 1rem;
+       display: block;
+   }
+   
+   .compare-page .empty-state .empty-title {
+       font-size: 1.1rem;
+       font-weight: 600;
+       color: #1a2332;
+       margin-bottom: 0.25rem;
+   }
+   
+   /* Loading */
+   .compare-page .loading-state {
+       text-align: center;
+       padding: 2rem 1rem;
+   }
+   
+   .compare-page .loading-state .spinner {
+       width: 36px;
+       height: 36px;
+       border: 3px solid #f0f2f5;
+       border-top-color: #206bc4;
+       border-radius: 50%;
+       animation: spin 0.8s linear infinite;
+       margin: 0 auto 0.75rem auto;
+   }
+   
+   @keyframes spin {
+       to { transform: rotate(360deg); }
+   }
+   
+   /* Responsive */
+   @media (max-width: 768px) {
+       .compare-page .channel-selector {
+           flex-direction: column;
+           align-items: stretch;
+       }
+       
+       .compare-page .channel-selector .select-wrapper {
+           min-width: unset;
+       }
+       
+       .compare-page .comparison-table {
+           font-size: 0.8rem;
+       }
+       
+       .compare-page .comparison-table thead th,
+       .compare-page .comparison-table tbody td {
+           padding: 0.4rem 0.5rem;
+       }
+       
+       .compare-page .comparison-table thead th .channel-avatar {
+           width: 32px;
+           height: 32px;
+           font-size: 0.8rem;
+       }
+   }
+   
+   @media (max-width: 576px) {
+       .compare-page .comparison-table {
+           font-size: 0.7rem;
+       }
+       
+       .compare-page .comparison-table thead th,
+       .compare-page .comparison-table tbody td {
+           padding: 0.3rem 0.35rem;
+       }
+       
+       .compare-page .comparison-table thead th .channel-name {
+           font-size: 0.7rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     COMPARE CHANNELS PAGE
+     ============================================================ -->
+
+<div class="compare-page">
+
+    <!-- ============================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================= -->
+
+    <div class="page-header d-print-none mb-4">
+
+        <div class="container-xl">
+
+            <div class="row g-2 align-items-center">
+
+                <div class="col">
+
+                    <div class="page-pretitle">
+
+                        <i class="ti ti-brand-youtube me-1"></i>
+
+                        Music Management / Channels
+
+                    </div>
+
+                    <h2 class="page-title">
+
+                        <i class="ti ti-arrows-sort me-2" style="font-size:1.3rem;color:#206bc4;"></i>
+
+                        Compare Channels
+
+                        <span class="badge bg-secondary text-white ms-2">
+
+                            <i class="ti ti-chart-bar me-1" style="font-size:0.6rem;"></i>
+
+                            Analysis
+
+                        </span>
+
+                    </h2>
+
+                </div>
+
+                <div class="col-auto ms-auto d-print-none">
+
+                    <div class="btn-list">
+
+                        <a
+                            href="/channels"
+                            class="btn btn-outline-secondary">
+
+                            <i class="ti ti-arrow-left me-1"></i>
+
+                            Kembali
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- CHANNEL SELECTOR -->
+    <!-- ============================================= -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <div class="channel-selector">
+
+                        <div class="select-wrapper">
+
+                            <select
+                                id="channel-1-select"
+                                class="form-select"
+                                onchange="updateCompare()">
+
+                                <option value="">Pilih Channel 1...</option>
+
+                                {% if channels %}
+
+                                    {% for channel in channels %}
+
+                                        <option value="{{ channel.id }}">
+
+                                            {{ channel.name }}
+
+                                            {% if channel.vermuk %} (Vermuk){% endif %}
+
+                                        </option>
+
+                                    {% endfor %}
+
+                                {% endif %}
+
+                            </select>
+
+                        </div>
+
+                        <div class="select-wrapper">
+
+                            <select
+                                id="channel-2-select"
+                                class="form-select"
+                                onchange="updateCompare()">
+
+                                <option value="">Pilih Channel 2...</option>
+
+                                {% if channels %}
+
+                                    {% for channel in channels %}
+
+                                        <option value="{{ channel.id }}">
+
+                                            {{ channel.name }}
+
+                                            {% if channel.vermuk %} (Vermuk){% endif %}
+
+                                        </option>
+
+                                    {% endfor %}
+
+                                {% endif %}
+
+                            </select>
+
+                        </div>
+
+                        <button
+                            class="btn-compare"
+                            id="btn-compare"
+                            onclick="compareChannels()"
+                            disabled>
+
+                            <i class="ti ti-arrows-sort"></i>
+
+                            Bandingkan
+
+                        </button>
+
+                        <button
+                            class="btn-reset"
+                            onclick="resetCompare()">
+
+                            <i class="ti ti-rotate"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- COMPARISON RESULT -->
+    <!-- ============================================= -->
+
+    <div class="row g-3">
+
+        <div class="col-12">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3 class="card-title">
+
+                        <i class="ti ti-table me-1"></i>
+
+                        Perbandingan Channel
+
+                        <span class="badge bg-secondary text-white ms-2" id="compare-count">0 channel</span>
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="empty-state">
+
+                        <i class="ti ti-arrows-sort"></i>
+
+                        <div class="empty-title">
+
+                            Belum Ada Channel Dipilih
+
+                        </div>
+
+                        <div class="text-muted">
+
+                            Pilih 2 channel di atas untuk membandingkan
+
+                        </div>
+
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state d-none" id="loading-state">
+
+                        <div class="spinner"></div>
+
+                        <div class="text-muted">
+
+                            Memuat data perbandingan...
+
+                        </div>
+
+                    </div>
+
+                    <!-- Comparison Result -->
+                    <div class="comparison-result d-none" id="comparison-result">
+
+                        <div class="table-responsive">
+
+                            <table class="comparison-table" id="comparison-table">
+
+                                <thead id="comparison-header">
+
+                                    <!-- Will be populated by JavaScript -->
+
+                                </thead>
+
+                                <tbody id="comparison-body">
+
+                                    <!-- Will be populated by JavaScript -->
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+{{ super() }}
+
+<script>
+/* ============================================================
+   COMPARE CHANNELS - JAVASCRIPT
+   ============================================================ */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ==========================================================
+    // STATE
+    // ==========================================================
+
+    let selectedChannel1 = null;
+    let selectedChannel2 = null;
+    let compareData = null;
+
+    const select1 = document.getElementById('channel-1-select');
+    const select2 = document.getElementById('channel-2-select');
+    const btnCompare = document.getElementById('btn-compare');
+    const emptyState = document.getElementById('empty-state');
+    const loadingState = document.getElementById('loading-state');
+    const resultContainer = document.getElementById('comparison-result');
+    const headerContainer = document.getElementById('comparison-header');
+    const bodyContainer = document.getElementById('comparison-body');
+    const compareCount = document.getElementById('compare-count');
+
+    // ==========================================================
+    // CHECK SELECTION
+    // ==========================================================
+
+    select1.addEventListener('change', function() {
+        selectedChannel1 = this.value ? parseInt(this.value) : null;
+        updateCompare();
+    });
+
+    select2.addEventListener('change', function() {
+        selectedChannel2 = this.value ? parseInt(this.value) : null;
+        updateCompare();
+    });
+
+    window.updateCompare = function() {
+        const hasBoth = selectedChannel1 && selectedChannel2;
+        const isValid = hasBoth && selectedChannel1 !== selectedChannel2;
+
+        btnCompare.disabled = !isValid;
+
+        if (isValid) {
+            btnCompare.innerHTML = '<i class="ti ti-arrows-sort"></i> Bandingkan';
+            btnCompare.className = 'btn-compare';
+        } else if (selectedChannel1 && selectedChannel2 && selectedChannel1 === selectedChannel2) {
+            btnCompare.innerHTML = '<i class="ti ti-alert-triangle"></i> Pilih channel berbeda';
+            btnCompare.className = 'btn-compare';
+            btnCompare.disabled = true;
+        }
+    };
+
+    // ==========================================================
+    // COMPARE CHANNELS
+    // ==========================================================
+
+    window.compareChannels = async function() {
+        if (!selectedChannel1 || !selectedChannel2) return;
+        if (selectedChannel1 === selectedChannel2) {
+            showToast('Pilih 2 channel yang berbeda', 'warning');
+            return;
+        }
+
+        // Show loading
+        emptyState.classList.add('d-none');
+        loadingState.classList.remove('d-none');
+        resultContainer.classList.add('d-none');
+
+        try {
+            const response = await fetch('/api/channels/statistics/compare', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify([
+                    selectedChannel1,
+                    selectedChannel2
+                ])
+            });
+
+            const result = await response.json();
+
+            if (!result.success) {
+                throw new Error(result.detail || 'Gagal membandingkan channel');
+            }
+
+            compareData = result.data;
+            renderComparison(compareData);
+
+        } catch (error) {
+            showToast(error.message || 'Gagal membandingkan channel', 'error');
+            emptyState.classList.remove('d-none');
+            loadingState.classList.add('d-none');
+        }
+    };
+
+    // ==========================================================
+    // RENDER COMPARISON
+    // ==========================================================
+
+    function renderComparison(data) {
+        loadingState.classList.add('d-none');
+        resultContainer.classList.remove('d-none');
+
+        const channels = data.channels || [];
+        const metrics = data.metrics || {};
+
+        if (channels.length < 2) {
+            showToast('Data channel tidak lengkap', 'error');
+            return;
+        }
+
+        // Update count
+        compareCount.textContent = channels.length + ' channel';
+
+        // Render header
+        renderHeader(channels);
+
+        // Render body
+        renderBody(channels, metrics);
+
+        // Show result
+        resultContainer.classList.remove('d-none');
+    }
+
+    function renderHeader(channels) {
+        let html = '<tr><th>Metric</th>';
+
+        channels.forEach((channel, index) => {
+            const colors = ['#206bc4', '#f59f00', '#2fb344', '#d63939', '#17a2b8'];
+            const color = colors[index % colors.length];
+            const initial = (channel.name || '?').charAt(0).toUpperCase();
+
+            html += `
+                <th>
+                    <div class="channel-avatar" style="background-color: ${color};">
+                        ${initial}
+                    </div>
+                    <div class="channel-name">${channel.name || 'Unknown'}</div>
+                    <span class="channel-badge">
+                        <span class="status-badge ${channel.vermuk ? 'vermuk' : 'normal'}">
+                            ${channel.vermuk ? 'Vermuk' : 'Normal'}
+                        </span>
+                        ${channel.is_winner ? '<span class="winner-badge"><i class="ti ti-trophy"></i> Winner</span>' : ''}
+                    </span>
+                </th>
+            `;
+        });
+
+        html += '</tr>';
+        headerContainer.innerHTML = html;
+    }
+
+    function renderBody(channels, metrics) {
+        const rows = [
+            { key: 'id', label: 'ID Channel', formatter: (v) => '#' + v },
+            { key: 'email', label: 'Email', formatter: (v) => v || '-' },
+            { key: 'created_at', label: 'Bergabung', formatter: (v) => v ? formatDate(v) : '-' },
+            { key: 'total_artists', label: 'Total Artists', formatter: (v) => formatNumber(v) },
+            { key: 'total_songs', label: 'Total Songs', formatter: (v) => formatNumber(v) },
+            { key: 'uploaded_songs', label: 'Uploaded Songs', formatter: (v) => formatNumber(v) },
+            { key: 'pending_songs', label: 'Pending Songs', formatter: (v) => formatNumber(v) },
+            { key: 'takedown_songs', label: 'Takedown Songs', formatter: (v) => formatNumber(v) },
+            { key: 'utilization_rate', label: 'Utilization Rate', formatter: (v) => (v || 0) + '%' },
+            { key: 'activity_level', label: 'Activity Level', formatter: (v) => v || '-' },
+            { key: 'overall_score', label: 'Overall Score', formatter: (v) => (v || 0) + '%' },
+        ];
+
+        // Add custom metrics if available
+        if (metrics.custom) {
+            Object.keys(metrics.custom).forEach(key => {
+                rows.push({
+                    key: key,
+                    label: metrics.custom[key].label || key,
+                    formatter: metrics.custom[key].formatter || ((v) => v || '-')
+                });
+            });
+        }
+
+        let html = '';
+
+        rows.forEach(row => {
+            html += `<tr><td>${row.label}</td>`;
+
+            channels.forEach((channel, index) => {
+                const value = channel[row.key] !== undefined ? channel[row.key] : '-';
+                const formatted = row.formatter ? row.formatter(value) : value;
+
+                // Check if this is the best value
+                let isBest = false;
+                let isWorst = false;
+
+                if (typeof value === 'number' && row.key !== 'id' && row.key !== 'created_at') {
+                    const values = channels.map(c => c[row.key] !== undefined ? c[row.key] : 0);
+                    const max = Math.max(...values);
+                    const min = Math.min(...values);
+
+                    if (value === max && max !== min) {
+                        isBest = true;
+                    }
+                    if (value === min && max !== min) {
+                        isWorst = true;
+                    }
+                }
+
+                let classNames = 'metric-value';
+                if (isBest) classNames += ' best';
+                if (isWorst) classNames += ' worst';
+
+                html += `
+                    <td>
+                        <span class="${classNames}">
+                            ${formatted}
+                            ${isBest ? ' <i class="ti ti-trophy" style="color:#f59f00;"></i>' : ''}
+                        </span>
+                    </td>
+                `;
+            });
+
+            html += '</tr>';
+        });
+
+        bodyContainer.innerHTML = html;
+    }
+
+    // ==========================================================
+    // RESET
+    // ==========================================================
+
+    window.resetCompare = function() {
+        select1.value = '';
+        select2.value = '';
+        selectedChannel1 = null;
+        selectedChannel2 = null;
+        compareData = null;
+
+        btnCompare.disabled = true;
+        btnCompare.innerHTML = '<i class="ti ti-arrows-sort"></i> Bandingkan';
+        btnCompare.className = 'btn-compare';
+
+        emptyState.classList.remove('d-none');
+        loadingState.classList.add('d-none');
+        resultContainer.classList.add('d-none');
+        compareCount.textContent = '0 channel';
+
+        showToast('Perbandingan direset', 'info');
+    };
+
+    // ==========================================================
+    // HELPERS
+    // ==========================================================
+
+    function formatNumber(value) {
+        if (value === undefined || value === null) return '0';
+        return new Intl.NumberFormat('id-ID').format(value);
+    }
+
+    function formatDate(value) {
+        if (!value) return '-';
+        try {
+            const date = new Date(value);
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        } catch {
+            return value;
+        }
+    }
+
+    function formatDateTime(value) {
+        if (!value) return '-';
+        try {
+            const date = new Date(value);
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        } catch {
+            return value;
+        }
+    }
+
+    // ==========================================================
+    // TOAST NOTIFICATION
+    // ==========================================================
+
+    function showToast(message, type) {
+        const existing = document.querySelector('.toast-draft');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = `toast-draft toast-${type}`;
+
+        const icons = {
+            'info': 'ti ti-info-circle',
+            'success': 'ti ti-check-circle',
+            'error': 'ti ti-alert-circle',
+            'warning': 'ti ti-alert-triangle'
+        };
+
+        toast.innerHTML = `
+            <i class="${icons[type] || icons.info}"></i>
+            <span>${message}</span>
+            <button class="toast-close" onclick="this.closest('.toast-draft').remove()">
+                <i class="ti ti-x"></i>
+            </button>
+        `;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 10);
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+
+    window.showToast = showToast;
+
+    // Initial check
+    updateCompare();
+
+});
+
+// ============================================================
+// TOAST STYLES (injected)
+// ============================================================
+
+(function injectToastStyles() {
+    const style = document.createElement('style');
+    style.textContent = `
+        .toast-draft {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #1a2332;
+            color: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            pointer-events: none;
+        }
+        .toast-draft.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast-draft i { font-size: 1.1rem; }
+        .toast-draft .toast-close {
+            margin-left: 0.75rem;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0 0.25rem;
+            transition: color 0.2s ease;
+            pointer-events: auto;
+        }
+        .toast-draft .toast-close:hover { color: #ffffff; }
+        .toast-draft.toast-info { background: #206bc4; }
+        .toast-draft.toast-success { background: #2fb344; }
+        .toast-draft.toast-error { background: #d63939; }
+        .toast-draft.toast-warning { background: #f59f00; }
+        @media (max-width: 576px) {
+            .toast-draft {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                font-size: 0.8rem;
+                padding: 0.6rem 1rem;
+                border-radius: 8px;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+})();
+</script>
+
+{% endblock %}

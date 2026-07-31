@@ -1,46 +1,287 @@
 <!-- ===================================================== -->
-<!-- TIMELINE -->
+<!-- ACTIVITY TIMELINE - CHANNELS -->
 <!-- ===================================================== -->
 
-<div class="row row-deck row-cards">
+<style>
+/* ============================================================
+   TIMELINE CUSTOM STYLES
+   ============================================================ */
+   
+   .timeline-section .card {
+       border: none;
+       border-radius: 12px;
+       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+       overflow: hidden;
+   }
+   
+   .timeline-section .card .card-header {
+       border-bottom: 1px solid #f0f2f5;
+       padding: 0.85rem 1.25rem;
+       background: #fafbfc;
+   }
+   
+   .timeline-section .card .card-header .card-title {
+       font-size: 0.9rem;
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .timeline-section .card .card-header .card-title i {
+       font-size: 1.1rem;
+   }
+   
+   .timeline-section .card .card-body {
+       padding: 1.25rem;
+       max-height: 400px;
+       overflow-y: auto;
+   }
+   
+   .timeline-section .card .card-body::-webkit-scrollbar {
+       width: 4px;
+   }
+   
+   .timeline-section .card .card-body::-webkit-scrollbar-track {
+       background: #f0f2f5;
+       border-radius: 4px;
+   }
+   
+   .timeline-section .card .card-body::-webkit-scrollbar-thumb {
+       background: #d0d5dd;
+       border-radius: 4px;
+   }
+   
+   .timeline-section .card .card-body::-webkit-scrollbar-thumb:hover {
+       background: #b0b5bd;
+   }
+   
+   /* Timeline Item */
+   .timeline-section .timeline {
+       position: relative;
+       padding-left: 2rem;
+   }
+   
+   .timeline-section .timeline::before {
+       content: '';
+       position: absolute;
+       left: 6px;
+       top: 0;
+       bottom: 0;
+       width: 2px;
+       background: #e9ecef;
+       border-radius: 2px;
+   }
+   
+   .timeline-section .timeline-item {
+       position: relative;
+       padding-bottom: 1.25rem;
+       padding-left: 1rem;
+   }
+   
+   .timeline-section .timeline-item:last-child {
+       padding-bottom: 0;
+   }
+   
+   .timeline-section .timeline-item .timeline-point {
+       position: absolute;
+       left: -1.75rem;
+       top: 0.2rem;
+       width: 14px;
+       height: 14px;
+       border-radius: 50%;
+       border: 2px solid #ffffff;
+       box-shadow: 0 0 0 2px #206bc4;
+       z-index: 2;
+   }
+   
+   .timeline-section .timeline-item .timeline-point.point-success {
+       box-shadow: 0 0 0 2px #2fb344;
+       background: #2fb344;
+   }
+   
+   .timeline-section .timeline-item .timeline-point.point-warning {
+       box-shadow: 0 0 0 2px #f59f00;
+       background: #f59f00;
+   }
+   
+   .timeline-section .timeline-item .timeline-point.point-danger {
+       box-shadow: 0 0 0 2px #d63939;
+       background: #d63939;
+   }
+   
+   .timeline-section .timeline-item .timeline-point.point-info {
+       box-shadow: 0 0 0 2px #17a2b8;
+       background: #17a2b8;
+   }
+   
+   .timeline-section .timeline-item .timeline-event {
+       padding: 0.5rem 0.75rem;
+       background: #f8f9fa;
+       border-radius: 8px;
+       border-left: 3px solid #206bc4;
+       transition: background 0.2s ease;
+   }
+   
+   .timeline-section .timeline-item .timeline-event:hover {
+       background: #f0f2f5;
+   }
+   
+   .timeline-section .timeline-item .timeline-event .event-title {
+       font-weight: 600;
+       color: #1a2332;
+       font-size: 0.9rem;
+   }
+   
+   .timeline-section .timeline-item .timeline-event .event-description {
+       font-size: 0.8rem;
+       color: #6c7a91;
+       margin-top: 0.1rem;
+   }
+   
+   .timeline-section .timeline-item .timeline-event .event-time {
+       font-size: 0.7rem;
+       color: #aab0b9;
+       margin-top: 0.25rem;
+       display: flex;
+       align-items: center;
+       gap: 0.25rem;
+   }
+   
+   .timeline-section .timeline-item .timeline-event .event-time i {
+       font-size: 0.7rem;
+   }
+   
+   /* Empty State */
+   .timeline-section .empty-state {
+       text-align: center;
+       padding: 2rem 1rem;
+       color: #6c7a91;
+   }
+   
+   .timeline-section .empty-state i {
+       font-size: 2.5rem;
+       color: #d0d5dd;
+       margin-bottom: 0.5rem;
+       display: block;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .timeline-section .card .card-body {
+           padding: 1rem;
+           max-height: 300px;
+       }
+       
+       .timeline-section .timeline {
+           padding-left: 1.5rem;
+       }
+       
+       .timeline-section .timeline-item .timeline-point {
+           width: 12px;
+           height: 12px;
+           left: -1.5rem;
+       }
+       
+       .timeline-section .timeline-item .timeline-event .event-title {
+           font-size: 0.8rem;
+       }
+       
+       .timeline-section .timeline-item .timeline-event .event-description {
+           font-size: 0.75rem;
+       }
+   }
+</style>
 
-    <div class="col-12">
+<!-- ============================================================
+     ACTIVITY TIMELINE
+     ============================================================ -->
 
-        <div class="card">
+<div class="timeline-section">
 
-            <div class="card-header">
+    <div class="row row-deck row-cards">
 
-                <h3 class="card-title">
+        <div class="col-12">
 
-                    <i class="ti ti-timeline-event me-2"></i>
+            <div class="card">
 
-                    Activity Timeline
+                <div class="card-header">
 
-                </h3>
+                    <h3 class="card-title">
 
-            </div>
+                        <i class="ti ti-timeline-event me-1"></i>
 
-            <div class="card-body">
+                        Activity Timeline
 
-                <div
-                    id="activity-timeline"
-                    class="timeline">
+                        <span class="badge bg-secondary text-white ms-2" id="timeline-count">
 
-                    <div class="timeline-item">
+                            {{ timeline|length|default(0) }}
 
-                        <div class="timeline-point bg-primary"></div>
+                        </span>
 
-                        <div class="timeline-event">
+                    </h3>
 
-                            <div class="text-muted">
+                </div>
 
-                                <div class="spinner-border spinner-border-sm me-2"></div>
+                <div class="card-body">
 
-                                Loading activity...
+                    <div class="timeline" id="activity-timeline">
+
+                        {% if timeline and timeline|length > 0 %}
+
+                            {% for event in timeline %}
+
+                                <div class="timeline-item">
+
+                                    <div class="timeline-point 
+                                        {% if event.type == 'success' %}point-success
+                                        {% elif event.type == 'warning' %}point-warning
+                                        {% elif event.type == 'danger' %}point-danger
+                                        {% elif event.type == 'info' %}point-info
+                                        {% else %}point-primary{% endif %}">
+                                    </div>
+
+                                    <div class="timeline-event">
+
+                                        <div class="event-title">
+
+                                            {{ event.title }}
+
+                                        </div>
+
+                                        <div class="event-description">
+
+                                            {{ event.description }}
+
+                                        </div>
+
+                                        <div class="event-time">
+
+                                            <i class="ti ti-clock"></i>
+
+                                            {{ event.date }}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="empty-state">
+
+                                <i class="ti ti-timeline-event-off"></i>
+
+                                <div class="text-muted">
+
+                                    Belum ada aktivitas
+
+                                </div>
 
                             </div>
 
-                        </div>
+                        {% endif %}
 
                     </div>
 

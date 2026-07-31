@@ -1,5 +1,7 @@
 """
 Channel Error Pages
+
+Halaman error untuk module channel.
 """
 
 from fastapi import APIRouter, Request
@@ -7,43 +9,56 @@ from fastapi.responses import HTMLResponse
 
 from app.templates import templates
 
-router = APIRouter()
+router = APIRouter(tags=["Channels Pages"])
 
 
-# =====================================================
-# BAD REQUEST
-# =====================================================
-
-@router.get(
-    "/channels/error/400",
-    response_class=HTMLResponse,
-)
-async def bad_request(
+@router.get("/channels/error", response_class=HTMLResponse)
+async def error_page(
     request: Request,
-    message: str = "Bad Request",
+    message: str = "Terjadi kesalahan",
+    status_code: int = 400,
 ):
+    """
+    Halaman error generic.
+    """
     return templates.TemplateResponse(
-        "errors/400.html",
+        "errors/generic.html",
         {
             "request": request,
             "message": message,
+            "status_code": status_code,
         },
-        status_code=400,
+        status_code=status_code,
     )
 
 
-# =====================================================
-# FORBIDDEN
-# =====================================================
-
-@router.get(
-    "/channels/error/403",
-    response_class=HTMLResponse,
-)
-async def forbidden(
+@router.get("/channels/not-found", response_class=HTMLResponse)
+async def not_found_page(
     request: Request,
-    message: str = "Access Denied",
+    message: str = "Channel tidak ditemukan",
 ):
+    """
+    Halaman not found.
+    """
+    return templates.TemplateResponse(
+        "errors/404.html",
+        {
+            "request": request,
+            "message": message,
+            "resource": "Channel",
+        },
+        status_code=404,
+    )
+
+
+@router.get("/channels/forbidden", response_class=HTMLResponse)
+async def forbidden_page(
+    request: Request,
+    message: str = "Anda tidak memiliki akses ke halaman ini",
+):
+    """
+    Halaman forbidden.
+    """
     return templates.TemplateResponse(
         "errors/403.html",
         {
@@ -52,50 +67,3 @@ async def forbidden(
         },
         status_code=403,
     )
-
-
-# =====================================================
-# NOT FOUND
-# =====================================================
-
-@router.get(
-    "/channels/error/404",
-    response_class=HTMLResponse,
-)
-async def not_found(
-    request: Request,
-    message: str = "Channel not found",
-):
-    return templates.TemplateResponse(
-        "errors/404.html",
-        {
-            "request": request,
-            "message": message,
-        },
-        status_code=404,
-    )
-
-
-# =====================================================
-# SERVER ERROR
-# =====================================================
-
-@router.get(
-    "/channels/error/500",
-    response_class=HTMLResponse,
-)
-async def server_error(
-    request: Request,
-    message: str = "Internal Server Error",
-):
-    return templates.TemplateResponse(
-        "errors/500.html",
-        {
-            "request": request,
-            "message": message,
-        },
-        status_code=500,
-    )
-
-
-__all__ = ["router"]

@@ -659,9 +659,89 @@ def tojson_custom(value: Any, indent: int = 2) -> str:
     except Exception:
         return json.dumps({})
 
+
+# =====================================================
+# TYPE CONVERSION HELPERS
+# =====================================================
+
+def to_int(value: Any) -> int:
+    """
+    Convert value to integer.
+    
+    Args:
+        value: Value to convert
+        
+    Returns:
+        Integer value (0 if conversion fails)
+    """
+    if value is None:
+        return 0
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return 0
+
+
+def to_float(value: Any) -> float:
+    """
+    Convert value to float.
+    
+    Args:
+        value: Value to convert
+        
+    Returns:
+        Float value (0.0 if conversion fails)
+    """
+    if value is None:
+        return 0.0
+    try:
+        return float(value)
+    except (ValueError, TypeError):
+        return 0.0
+
+
+def to_bool(value: Any) -> bool:
+    """
+    Convert value to boolean.
+    
+    Args:
+        value: Value to convert
+        
+    Returns:
+        Boolean value
+    """
+    if value is None:
+        return False
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return bool(value)
+    if isinstance(value, str):
+        return value.lower() in ('true', '1', 'yes', 'on')
+    return bool(value)
+
+
+def to_string(value: Any) -> str:
+    """
+    Convert value to string.
+    
+    Args:
+        value: Value to convert
+        
+    Returns:
+        String value (empty string if None)
+    """
+    if value is None:
+        return ""
+    return str(value)
+
+
 # =====================================================
 # REGISTER FILTERS
 # =====================================================
+# Alias untuk format_number
+templates.env.filters["number_format"] = format_number
+templates.env.globals["number_format"] = format_number
 
 # Color & Styling
 templates.env.filters["color_hash"] = color_hash
@@ -710,6 +790,16 @@ templates.env.globals["format_number"] = format_number
 templates.env.globals["truncate"] = truncate_text
 templates.env.globals["status_badge"] = status_badge
 
+# Type conversion
+templates.env.filters["int"] = to_int
+templates.env.filters["float"] = to_float
+templates.env.filters["bool"] = to_bool
+templates.env.filters["str"] = to_string
+templates.env.globals["int"] = to_int
+templates.env.globals["float"] = to_float
+templates.env.globals["bool"] = to_bool
+templates.env.globals["str"] = to_string
+
 
 # =====================================================
 # EXPORT
@@ -741,4 +831,8 @@ __all__ = [
     'unique',
     'escape_html',
     'nl2br',
+    'to_int',
+    'to_float',
+    'to_bool',
+    'to_string',
 ]

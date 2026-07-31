@@ -1,190 +1,600 @@
 <!-- ===================================================== -->
-<!-- CHANNEL ACTIVITY -->
+<!-- CHANNEL ACTIVITY - DETAIL -->
 <!-- ===================================================== -->
 
-<div class="card mt-3">
+<style>
+/* ============================================================
+   CHANNEL ACTIVITY CUSTOM STYLES
+   ============================================================ */
+   
+   .activity-card .card {
+       border: none;
+       border-radius: 12px;
+       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+       overflow: hidden;
+   }
+   
+   .activity-card .card .card-header {
+       border-bottom: 1px solid #f0f2f5;
+       padding: 0.85rem 1.25rem;
+       background: #fafbfc;
+   }
+   
+   .activity-card .card .card-header .card-title {
+       font-size: 0.9rem;
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .activity-card .card .card-header .card-title i {
+       font-size: 1.1rem;
+   }
+   
+   .activity-card .card .card-body {
+       padding: 1.25rem;
+   }
+   
+   /* Activity Score Circle */
+   .activity-card .score-circle {
+       width: 120px;
+       height: 120px;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       flex-direction: column;
+       margin: 0 auto;
+       position: relative;
+   }
+   
+   .activity-card .score-circle .score-value {
+       font-size: 2.25rem;
+       font-weight: 700;
+       color: #1a2332;
+       line-height: 1;
+   }
+   
+   .activity-card .score-circle .score-label {
+       font-size: 0.65rem;
+       font-weight: 500;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+       margin-top: 0.1rem;
+   }
+   
+   .activity-card .score-circle .score-ring {
+       position: absolute;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       border-radius: 50%;
+   }
+   
+   .activity-card .score-circle .score-ring svg {
+       transform: rotate(-90deg);
+       width: 100%;
+       height: 100%;
+   }
+   
+   .activity-card .score-circle .score-ring .ring-bg {
+       fill: none;
+       stroke: #f0f2f5;
+       stroke-width: 6;
+   }
+   
+   .activity-card .score-circle .score-ring .ring-progress {
+       fill: none;
+       stroke-width: 6;
+       stroke-linecap: round;
+       transition: stroke-dashoffset 1s ease;
+   }
+   
+   .activity-card .score-circle .score-ring .ring-progress.primary {
+       stroke: #206bc4;
+   }
+   
+   .activity-card .score-circle .score-ring .ring-progress.success {
+       stroke: #2fb344;
+   }
+   
+   .activity-card .score-circle .score-ring .ring-progress.warning {
+       stroke: #f59f00;
+   }
+   
+   .activity-card .score-circle .score-ring .ring-progress.danger {
+       stroke: #d63939;
+   }
+   
+   .activity-card .score-circle .score-ring .ring-progress.info {
+       stroke: #17a2b8;
+   }
+   
+   .activity-card .score-circle .score-ring .ring-progress.secondary {
+       stroke: #6c7a91;
+   }
+   
+   /* Level Badge */
+   .activity-card .level-badge {
+       display: inline-flex;
+       align-items: center;
+       gap: 0.35rem;
+       padding: 0.3rem 0.85rem;
+       border-radius: 20px;
+       font-weight: 600;
+       font-size: 0.8rem;
+   }
+   
+   .activity-card .level-badge .level-dot {
+       width: 8px;
+       height: 8px;
+       border-radius: 50%;
+       display: inline-block;
+   }
+   
+   .activity-card .level-badge.level-success {
+       background: #f0fdf4;
+       color: #2fb344;
+   }
+   
+   .activity-card .level-badge.level-success .level-dot {
+       background: #2fb344;
+   }
+   
+   .activity-card .level-badge.level-primary {
+       background: #f0f7ff;
+       color: #206bc4;
+   }
+   
+   .activity-card .level-badge.level-primary .level-dot {
+       background: #206bc4;
+   }
+   
+   .activity-card .level-badge.level-info {
+       background: #f0fbfc;
+       color: #17a2b8;
+   }
+   
+   .activity-card .level-badge.level-info .level-dot {
+       background: #17a2b8;
+   }
+   
+   .activity-card .level-badge.level-warning {
+       background: #fffbf0;
+       color: #f59f00;
+   }
+   
+   .activity-card .level-badge.level-warning .level-dot {
+       background: #f59f00;
+   }
+   
+   .activity-card .level-badge.level-secondary {
+       background: #f0f2f5;
+       color: #6c7a91;
+   }
+   
+   .activity-card .level-badge.level-secondary .level-dot {
+       background: #6c7a91;
+   }
+   
+   /* Metrics Grid */
+   .activity-card .metrics-grid {
+       display: grid;
+       grid-template-columns: 1fr 1fr;
+       gap: 0.5rem;
+   }
+   
+   .activity-card .metrics-grid .metric-card {
+       background: #f8f9fa;
+       border-radius: 10px;
+       padding: 0.75rem 0.5rem;
+       text-align: center;
+       transition: background 0.2s ease;
+   }
+   
+   .activity-card .metrics-grid .metric-card:hover {
+       background: #f0f2f5;
+   }
+   
+   .activity-card .metrics-grid .metric-card .metric-value {
+       font-size: 1.25rem;
+       font-weight: 700;
+       color: #1a2332;
+       line-height: 1.2;
+   }
+   
+   .activity-card .metrics-grid .metric-card .metric-label {
+       font-size: 0.65rem;
+       font-weight: 500;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+       margin-top: 0.1rem;
+   }
+   
+   .activity-card .metrics-grid .metric-card .metric-icon {
+       font-size: 0.9rem;
+       display: block;
+       margin-bottom: 0.15rem;
+   }
+   
+   /* Activity Info */
+   .activity-card .activity-info {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding-top: 0.75rem;
+       margin-top: 0.75rem;
+       border-top: 1px solid #f0f2f5;
+       font-size: 0.85rem;
+       color: #6c7a91;
+       flex-wrap: wrap;
+       gap: 0.5rem;
+   }
+   
+   .activity-card .activity-info .info-item {
+       display: flex;
+       align-items: center;
+       gap: 0.35rem;
+   }
+   
+   .activity-card .activity-info .info-item i {
+       font-size: 0.9rem;
+   }
+   
+   .activity-card .activity-info .info-item .info-value {
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   /* Empty State */
+   .activity-card .empty-state {
+       text-align: center;
+       padding: 2.5rem 1rem;
+       color: #6c7a91;
+   }
+   
+   .activity-card .empty-state i {
+       font-size: 2.5rem;
+       color: #d0d5dd;
+       margin-bottom: 0.75rem;
+       display: block;
+   }
+   
+   .activity-card .empty-state .empty-title {
+       font-size: 1rem;
+       font-weight: 600;
+       color: #1a2332;
+       margin-bottom: 0.15rem;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .activity-card .score-circle {
+           width: 100px;
+           height: 100px;
+       }
+       
+       .activity-card .score-circle .score-value {
+           font-size: 1.75rem;
+       }
+       
+       .activity-card .metrics-grid {
+           grid-template-columns: 1fr 1fr;
+           gap: 0.35rem;
+       }
+       
+       .activity-card .metrics-grid .metric-card .metric-value {
+           font-size: 1rem;
+       }
+       
+       .activity-card .activity-info {
+           font-size: 0.75rem;
+           flex-direction: column;
+           align-items: stretch;
+           text-align: center;
+       }
+       
+       .activity-card .activity-info .info-item {
+           justify-content: center;
+       }
+   }
+</style>
 
-    <div class="card-header">
+<!-- ============================================================
+     CHANNEL ACTIVITY
+     ============================================================ -->
 
-        <h3 class="card-title">
+<div class="activity-card">
 
-            <i class="ti ti-activity me-1"></i>
+    <div class="card mt-3">
 
-            Channel Activity
+        <div class="card-header">
 
-        </h3>
+            <h3 class="card-title">
 
-    </div>
+                <i class="ti ti-activity me-1"></i>
 
-    <div class="card-body">
+                Channel Activity
 
-        {% if activity %}
+                {% if activity %}
+                    <span class="badge bg-secondary text-white ms-2">
+                        {{ activity.level|default('Unknown') }}
+                    </span>
+                {% endif %}
 
-        <!-- ============================================= -->
-        <!-- SCORE -->
-        <!-- ============================================= -->
+            </h3>
 
-        <div class="text-center mb-4">
+        </div>
 
-            <div class="display-5 fw-bold">
+        <div class="card-body">
 
-                {{ activity.overall_score|round(1) }}%
+            {% if activity %}
+
+            <!-- ============================================= -->
+            <!-- ACTIVITY SCORE WITH RING -->
+            <!-- ============================================= -->
+
+            <div class="text-center mb-4">
+
+                <div class="score-circle">
+
+                    <!-- SVG Ring -->
+                    <div class="score-ring">
+
+                        <svg viewBox="0 0 120 120">
+
+                            <!-- Background Ring -->
+                            <circle
+                                class="ring-bg"
+                                cx="60"
+                                cy="60"
+                                r="52">
+                            </circle>
+
+                            <!-- Progress Ring -->
+                            {% set score = activity.overall_score|default(0) %}
+                            {% set circumference = 2 * 3.14159 * 52 %}
+                            {% set offset = circumference - (score / 100 * circumference) %}
+
+                            {% if score >= 80 %}
+                                {% set ring_color = 'success' %}
+                            {% elif score >= 60 %}
+                                {% set ring_color = 'primary' %}
+                            {% elif score >= 40 %}
+                                {% set ring_color = 'warning' %}
+                            {% elif score >= 20 %}
+                                {% set ring_color = 'info' %}
+                            {% else %}
+                                {% set ring_color = 'secondary' %}
+                            {% endif %}
+
+                            <circle
+                                class="ring-progress {{ ring_color }}"
+                                cx="60"
+                                cy="60"
+                                r="52"
+                                stroke-dasharray="{{ circumference }}"
+                                stroke-dashoffset="{{ offset }}">
+                            </circle>
+
+                        </svg>
+
+                    </div>
+
+                    <!-- Score Value -->
+                    <div class="score-value">
+
+                        {{ activity.overall_score|round(1)|number_format }}
+
+                    </div>
+
+                    <div class="score-label">
+
+                        Overall Score
+
+                    </div>
+
+                </div>
+
+                <!-- Level Badge -->
+                <div class="mt-3">
+
+                    {% set level_colors = {
+                        "Highly Active": "success",
+                        "Active": "primary",
+                        "Moderately Active": "info",
+                        "Low Activity": "warning",
+                        "Inactive": "secondary"
+                    } %}
+
+                    {% set level = activity.level|default('Inactive') %}
+                    {% set color = level_colors.get(level, 'secondary') %}
+
+                    <span class="level-badge level-{{ color }}">
+
+                        <span class="level-dot"></span>
+
+                        {{ level }}
+
+                    </span>
+
+                </div>
 
             </div>
 
-            <div class="mt-2">
+            <!-- ============================================= -->
+            <!-- METRICS GRID -->
+            <!-- ============================================= -->
 
-                {% set colors = {
-                    "Highly Active": "success",
-                    "Active": "primary",
-                    "Moderately Active": "info",
-                    "Low Activity": "warning",
-                    "Inactive": "secondary"
-                } %}
+            <div class="metrics-grid">
 
-                <span class="badge bg-{{ colors.get(activity.level, 'secondary') }}">
+                <div class="metric-card">
 
-                    {{ activity.level }}
+                    <i class="ti ti-clock metric-icon" style="color:#206bc4;"></i>
+
+                    <div class="metric-value">
+
+                        {{ activity.recency_score|round(1)|number_format }}%
+
+                    </div>
+
+                    <div class="metric-label">
+
+                        Recency
+
+                    </div>
+
+                </div>
+
+                <div class="metric-card">
+
+                    <i class="ti ti-chart-line metric-icon" style="color:#2fb344;"></i>
+
+                    <div class="metric-value">
+
+                        {{ activity.consistency_score|round(1)|number_format }}%
+
+                    </div>
+
+                    <div class="metric-label">
+
+                        Consistency
+
+                    </div>
+
+                </div>
+
+                <div class="metric-card">
+
+                    <i class="ti ti-heart metric-icon" style="color:#d63939;"></i>
+
+                    <div class="metric-value">
+
+                        {{ activity.engagement_score|round(1)|number_format }}%
+
+                    </div>
+
+                    <div class="metric-label">
+
+                        Engagement
+
+                    </div>
+
+                </div>
+
+                <div class="metric-card">
+
+                    <i class="ti ti-trending-up metric-icon" style="color:#f59f00;"></i>
+
+                    <div class="metric-value">
+
+                        {{ activity.growth_score|round(1)|number_format }}%
+
+                    </div>
+
+                    <div class="metric-label">
+
+                        Growth
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ============================================= -->
+            <!-- ADDITIONAL INFO -->
+            <!-- ============================================= -->
+
+            <div class="activity-info">
+
+                <span class="info-item">
+
+                    <i class="ti ti-calendar"></i>
+
+                    Last Activity:
+
+                    <span class="info-value">
+
+                        {{ activity.last_activity|format_datetime if activity.last_activity else '-' }}
+
+                    </span>
+
+                </span>
+
+                <span class="info-item">
+
+                    <i class="ti ti-music"></i>
+
+                    Recent Songs:
+
+                    <span class="info-value">
+
+                        {{ activity.recent_songs|default(0)|number_format }}
+
+                    </span>
+
+                </span>
+
+                <span class="info-item">
+
+                    <i class="ti ti-upload"></i>
+
+                    Upload Rate:
+
+                    <span class="info-value">
+
+                        {{ activity.upload_rate|default(0)|number_format(1) }}/month
+
+                    </span>
+
+                </span>
+
+                <span class="info-item">
+
+                    <i class="ti ti-clock"></i>
+
+                    Avg Songs/Month:
+
+                    <span class="info-value">
+
+                        {{ activity.avg_songs_per_month|default(0)|number_format(1) }}
+
+                    </span>
 
                 </span>
 
             </div>
 
-        </div>
+            {% else %}
 
-        <!-- ============================================= -->
-        <!-- METRICS -->
-        <!-- ============================================= -->
+            <!-- ============================================= -->
+            <!-- EMPTY STATE -->
+            <!-- ============================================= -->
 
-        <div class="row g-3">
+            <div class="empty-state">
 
-            <div class="col-6">
+                <i class="ti ti-chart-bar-off"></i>
 
-                <div class="card card-sm">
+                <div class="empty-title">
 
-                    <div class="card-body text-center">
+                    Belum Ada Data Aktivitas
 
-                        <div class="text-muted small">
+                </div>
 
-                            Recency
+                <div class="text-muted">
 
-                        </div>
-
-                        <div class="h3 mb-0">
-
-                            {{ activity.recency_score|round(1) }}%
-
-                        </div>
-
-                    </div>
+                    Channel ini belum memiliki aktivitas yang tercatat.
 
                 </div>
 
             </div>
 
-            <div class="col-6">
-
-                <div class="card card-sm">
-
-                    <div class="card-body text-center">
-
-                        <div class="text-muted small">
-
-                            Consistency
-
-                        </div>
-
-                        <div class="h3 mb-0">
-
-                            {{ activity.consistency_score|round(1) }}%
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="col-6">
-
-                <div class="card card-sm">
-
-                    <div class="card-body text-center">
-
-                        <div class="text-muted small">
-
-                            Engagement
-
-                        </div>
-
-                        <div class="h3 mb-0">
-
-                            {{ activity.engagement_score|round(1) }}%
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="col-6">
-
-                <div class="card card-sm">
-
-                    <div class="card-body text-center">
-
-                        <div class="text-muted small">
-
-                            Growth
-
-                        </div>
-
-                        <div class="h3 mb-0">
-
-                            {{ activity.growth_score|round(1) }}%
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+            {% endif %}
 
         </div>
-
-        <hr>
-
-        <div class="d-flex justify-content-between">
-
-            <span class="text-muted">
-
-                Last Activity
-
-            </span>
-
-            <strong>
-
-                {{ activity.last_activity|format_datetime if activity.last_activity else "-" }}
-
-            </strong>
-
-        </div>
-
-        {% else %}
-
-        <div class="text-center py-5 text-muted">
-
-            <i class="ti ti-chart-bar-off fs-1 d-block mb-3"></i>
-
-            Belum ada data aktivitas channel.
-
-        </div>
-
-        {% endif %}
 
     </div>
 

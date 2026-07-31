@@ -1,8 +1,143 @@
 <!-- ===================================================== -->
-<!-- CHANNEL INFORMATION -->
+<!-- CHANNEL INFORMATION - DETAIL -->
 <!-- ===================================================== -->
 
-<div class="card">
+<style>
+/* ============================================================
+   CHANNEL INFO CUSTOM STYLES
+   ============================================================ */
+   
+   .info-card .info-item {
+       display: flex;
+       align-items: flex-start;
+       padding: 0.65rem 0;
+       border-bottom: 1px solid #f0f2f5;
+   }
+   
+   .info-card .info-item:last-child {
+       border-bottom: none;
+       padding-bottom: 0;
+   }
+   
+   .info-card .info-item .info-icon {
+       width: 32px;
+       height: 32px;
+       border-radius: 8px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       flex-shrink: 0;
+       margin-right: 0.75rem;
+       margin-top: 0.05rem;
+       font-size: 1rem;
+       color: #6c7a91;
+       background: #f0f2f5;
+       transition: all 0.2s ease;
+   }
+   
+   .info-card .info-item:hover .info-icon {
+       background: #206bc4;
+       color: #ffffff;
+   }
+   
+   .info-card .info-item .info-content {
+       flex: 1;
+       min-width: 0;
+   }
+   
+   .info-card .info-item .info-label {
+       font-size: 0.65rem;
+       font-weight: 600;
+       text-transform: uppercase;
+       letter-spacing: 0.05em;
+       color: #6c7a91;
+       margin-bottom: 0.05rem;
+   }
+   
+   .info-card .info-item .info-value {
+       font-size: 0.95rem;
+       font-weight: 500;
+       color: #1a2332;
+       word-break: break-word;
+   }
+   
+   .info-card .info-item .info-value .badge {
+       font-size: 0.7rem;
+       padding: 0.3rem 0.65rem;
+       font-weight: 500;
+   }
+   
+   .info-card .info-item .info-value a {
+       color: #206bc4;
+       text-decoration: none;
+       transition: color 0.2s ease;
+   }
+   
+   .info-card .info-item .info-value a:hover {
+       color: #0d4a8a;
+       text-decoration: underline;
+   }
+   
+   .info-card .info-item .info-value .text-muted {
+       color: #6c7a91 !important;
+   }
+   
+   .info-card .info-notes {
+       margin-top: 0.5rem;
+       padding-top: 0.75rem;
+       border-top: 1px solid #f0f2f5;
+   }
+   
+   .info-card .info-notes .notes-label {
+       font-size: 0.65rem;
+       font-weight: 600;
+       text-transform: uppercase;
+       letter-spacing: 0.05em;
+       color: #6c7a91;
+       margin-bottom: 0.35rem;
+   }
+   
+   .info-card .info-notes .notes-content {
+       font-size: 0.9rem;
+       color: #1a2332;
+       background: #f8f9fa;
+       border-radius: 8px;
+       padding: 0.75rem 1rem;
+       border-left: 3px solid #206bc4;
+       word-break: break-word;
+       line-height: 1.6;
+   }
+   
+   .info-card .info-vermuk-icon {
+       display: inline-flex;
+       align-items: center;
+       gap: 0.35rem;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .info-card .info-item {
+           padding: 0.5rem 0;
+       }
+       
+       .info-card .info-item .info-icon {
+           width: 28px;
+           height: 28px;
+           font-size: 0.85rem;
+           margin-right: 0.5rem;
+       }
+       
+       .info-card .info-item .info-value {
+           font-size: 0.85rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     CHANNEL INFORMATION
+     ============================================================ -->
+
+<div class="card info-card">
 
     <div class="card-header">
 
@@ -18,141 +153,267 @@
 
     <div class="card-body">
 
-        <div class="mb-3">
+        <!-- ============================================= -->
+        <!-- ID CHANNEL -->
+        <!-- ============================================= -->
 
-            <div class="text-muted small">
+        <div class="info-item">
 
-                ID Channel
+            <div class="info-icon">
+
+                <i class="ti ti-hash"></i>
 
             </div>
 
-            <div class="fw-medium">
+            <div class="info-content">
 
-                #{{ channel.id }}
+                <div class="info-label">
+
+                    ID Channel
+
+                </div>
+
+                <div class="info-value">
+
+                    #{{ channel.id }}
+
+                </div>
 
             </div>
 
         </div>
 
-        <div class="mb-3">
+        <!-- ============================================= -->
+        <!-- NAMA CHANNEL -->
+        <!-- ============================================= -->
 
-            <div class="text-muted small">
+        <div class="info-item">
 
-                Nama Channel
+            <div class="info-icon">
+
+                <i class="ti ti-brand-youtube"></i>
 
             </div>
 
-            <div class="fw-medium">
+            <div class="info-content">
 
-                {{ channel.name }}
+                <div class="info-label">
+
+                    Nama Channel
+
+                </div>
+
+                <div class="info-value">
+
+                    {{ channel.name }}
+
+                </div>
 
             </div>
 
         </div>
 
-        <div class="mb-3">
+        <!-- ============================================= -->
+        <!-- EMAIL -->
+        <!-- ============================================= -->
 
-            <div class="text-muted small">
+        <div class="info-item">
 
-                Email
+            <div class="info-icon">
+
+                <i class="ti ti-mail"></i>
 
             </div>
 
-            <div>
+            <div class="info-content">
 
-                {% if channel.email %}
+                <div class="info-label">
 
-                    <a href="mailto:{{ channel.email }}">
+                    Email
 
-                        {{ channel.email }}
+                </div>
 
-                    </a>
+                <div class="info-value">
 
-                {% else %}
+                    {% if channel.email %}
 
-                    <span class="text-muted">
+                        <a href="mailto:{{ channel.email }}">
 
-                        -
+                            <i class="ti ti-mail me-1" style="font-size:0.75rem;"></i>
+
+                            {{ channel.email }}
+
+                        </a>
+
+                    {% else %}
+
+                        <span class="text-muted">
+
+                            <i class="ti ti-minus me-1" style="font-size:0.75rem;"></i>
+
+                            Tidak tersedia
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- STATUS VERMUK -->
+        <!-- ============================================= -->
+
+        <div class="info-item">
+
+            <div class="info-icon">
+
+                <i class="ti ti-flag"></i>
+
+            </div>
+
+            <div class="info-content">
+
+                <div class="info-label">
+
+                    Status Vermuk
+
+                </div>
+
+                <div class="info-value">
+
+                    <span class="badge bg-{{ 'danger text-white' if channel.vermuk else 'secondary text-white' }}">
+
+                        <i class="ti ti-flag me-1" style="font-size:0.65rem;"></i>
+
+                        {{ 'Vermuk' if channel.vermuk else 'Normal' }}
 
                     </span>
 
-                {% endif %}
+                </div>
 
             </div>
 
         </div>
 
-        <div class="mb-3">
+        <!-- ============================================= -->
+        <!-- DIBUAT -->
+        <!-- ============================================= -->
 
-            <div class="text-muted small">
+        <div class="info-item">
 
-                Status Vermuk
+            <div class="info-icon">
+
+                <i class="ti ti-calendar-plus"></i>
 
             </div>
 
-            <div>
+            <div class="info-content">
 
-                <span class="badge bg-{{ 'danger text-white' if channel.vermuk else 'secondary text-white' }}">
+                <div class="info-label">
 
-                    {{ 'Vermuk' if channel.vermuk else 'Normal' }}
+                    Dibuat
 
-                </span>
+                </div>
+
+                <div class="info-value">
+
+                    {% if channel.created_at %}
+
+                        <i class="ti ti-calendar me-1" style="font-size:0.7rem;color:#6c7a91;"></i>
+
+                        {{ channel.created_at|format_datetime }}
+
+                    {% else %}
+
+                        <span class="text-muted">
+
+                            <i class="ti ti-minus me-1" style="font-size:0.75rem;"></i>
+
+                            -
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- TERAKHIR DIPERBARUI -->
+        <!-- ============================================= -->
+
+        <div class="info-item">
+
+            <div class="info-icon">
+
+                <i class="ti ti-calendar-time"></i>
+
+            </div>
+
+            <div class="info-content">
+
+                <div class="info-label">
+
+                    Terakhir Diperbarui
+
+                </div>
+
+                <div class="info-value">
+
+                    {% if channel.updated_at %}
+
+                        <i class="ti ti-clock me-1" style="font-size:0.7rem;color:#6c7a91;"></i>
+
+                        {{ channel.updated_at|format_datetime }}
+
+                    {% else %}
+
+                        <span class="text-muted">
+
+                            <i class="ti ti-minus me-1" style="font-size:0.75rem;"></i>
+
+                            -
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
 
             </div>
 
         </div>
 
-        <div class="mb-3">
-
-            <div class="text-muted small">
-
-                Dibuat
-
-            </div>
-
-            <div>
-
-                {{ channel.created_at|format_datetime if channel.created_at else '-' }}
-
-            </div>
-
-        </div>
-
-        <div class="mb-3">
-
-            <div class="text-muted small">
-
-                Terakhir Diperbarui
-
-            </div>
-
-            <div>
-
-                {{ channel.updated_at|format_datetime if channel.updated_at else '-' }}
-
-            </div>
-
-        </div>
+        <!-- ============================================= -->
+        <!-- CATATAN -->
+        <!-- ============================================= -->
 
         {% if channel.notes %}
 
-            <hr>
+        <div class="info-notes">
 
-            <div>
+            <div class="notes-label">
 
-                <div class="text-muted small mb-1">
+                <i class="ti ti-notes me-1"></i>
 
-                    Catatan
-
-                </div>
-
-                <div class="text-break">
-
-                    {{ channel.notes }}
-
-                </div>
+                Catatan
 
             </div>
+
+            <div class="notes-content">
+
+                {{ channel.notes }}
+
+            </div>
+
+        </div>
 
         {% endif %}
 

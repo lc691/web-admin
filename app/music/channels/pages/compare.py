@@ -1,5 +1,7 @@
 """
 Channel Compare Page
+
+Halaman perbandingan antar channel berdasarkan metrik tertentu.
 """
 
 from fastapi import APIRouter, Depends, Request
@@ -9,17 +11,10 @@ from app.core.database import get_dict_cursor_dep
 from app.music.channels.presenter import ChannelPresenter
 from app.templates import templates
 
-router = APIRouter()
+router = APIRouter(tags=["Channels Pages"])
 
 
-# =====================================================
-# COMPARE
-# =====================================================
-
-@router.get(
-    "/channels/compare",
-    response_class=HTMLResponse,
-)
+@router.get("/channels/compare", response_class=HTMLResponse)
 async def compare(
     request: Request,
     ids: str = "",
@@ -28,51 +23,24 @@ async def compare(
     """
     Halaman perbandingan channel.
     """
-
     try:
-
-        channel_ids = [
-            int(channel_id.strip())
-            for channel_id in ids.split(",")
-            if channel_id.strip()
-        ]
-
+        channel_ids = [int(id.strip()) for id in ids.split(",") if id.strip()]
+        
         cursor, _ = db
-
-        context = ChannelPresenter.compare(
-            cursor,
-            channel_ids,
-        )
-
+        context = ChannelPresenter.compare(cursor, channel_ids)
         context["request"] = request
-
+        
         return templates.TemplateResponse(
             "music/channels/compare.html",
             context,
         )
-
-    except ValueError:
-
-        return templates.TemplateResponse(
-            "errors/400.html",
-            {
-                "request": request,
-                "message": "Parameter ids harus berupa daftar ID numerik yang dipisahkan koma.",
-            },
-            status_code=400,
-        )
-
     except Exception as e:
-
         return templates.TemplateResponse(
             "errors/500.html",
             {
                 "request": request,
                 "error": str(e),
-                "message": "Gagal memuat halaman perbandingan channel",
+                "message": "Gagal memuat halaman perbandingan channel"
             },
             status_code=500,
         )
-
-
-__all__ = ["router"]

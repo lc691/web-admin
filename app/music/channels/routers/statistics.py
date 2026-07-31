@@ -17,10 +17,12 @@ API routes untuk statistics Channel:
 - GET /statistics/export - Export statistics
 """
 
+from typing import Optional, List, Dict, Any
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
-from typing import Optional, List
-from datetime import datetime
+
+from datetime import datetime, timedelta
 import csv
 import io
 
@@ -31,15 +33,9 @@ from app.music.services.channels.exceptions import (
     ChannelError,
 )
 from app.music.channels.schemas import (
-    ChannelDashboardStats,
-    ChannelStats,
-    ChannelActivity,
-    ChannelGrowthData,
-    ChannelDailyStats,
-    ChannelComparison,
     APIResponse,
-    APIErrorResponse,
 )
+from app.music.repositories.channels.statistics import ChannelStatisticsRepository
 
 router = APIRouter()
 
@@ -57,7 +53,7 @@ router = APIRouter()
 async def get_statistics(
     detailed: bool = Query(False, description="Get detailed statistics with breakdowns"),
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get dashboard statistics for channels.
     
@@ -69,7 +65,7 @@ async def get_statistics(
         Dashboard statistics
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         result = ChannelService.get_statistics(cursor, detailed=detailed)
         
@@ -100,7 +96,7 @@ async def get_statistics(
 )
 async def get_summary_statistics(
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get simple summary statistics (faster, less detailed).
     
@@ -111,10 +107,7 @@ async def get_summary_statistics(
         Simple summary statistics
     """
     try:
-        cursor, conn = db
-        
-        # Use simple summary from statistics repository
-        from app.music.repositories.channels.statistics import ChannelStatisticsRepository
+        cursor, _ = db
         
         stats = ChannelStatisticsRepository.summary_simple(cursor)
         
@@ -145,7 +138,7 @@ async def get_summary_statistics(
 async def get_channel_statistics(
     channel_id: int,
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get detailed statistics for a specific channel.
     
@@ -157,7 +150,7 @@ async def get_channel_statistics(
         Channel statistics
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         result = ChannelService.get_channel_stats(cursor, channel_id)
         
@@ -194,7 +187,7 @@ async def get_channel_statistics(
 async def get_channel_activity(
     channel_id: int,
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get activity score for a channel.
     
@@ -206,7 +199,7 @@ async def get_channel_activity(
         Activity score data
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         result = ChannelService.get_activity_score(cursor, channel_id)
         
@@ -243,7 +236,7 @@ async def get_channel_activity(
 async def get_status_breakdown(
     channel_id: Optional[int] = Query(None, description="Filter by channel ID"),
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get status breakdown for all channels or a specific channel.
     
@@ -255,7 +248,7 @@ async def get_status_breakdown(
         Status breakdown data
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         result = ChannelService.get_status_breakdown(cursor, channel_id)
         
@@ -293,7 +286,7 @@ async def get_top_channels(
     limit: int = Query(10, ge=1, le=100, description="Number of channels to return"),
     min_songs: int = Query(1, ge=0, description="Minimum songs filter"),
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get top channels by song count.
     
@@ -306,7 +299,7 @@ async def get_top_channels(
         Top channels
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         result = ChannelService.get_top_channels(cursor, limit=limit, min_songs=min_songs)
         
@@ -339,7 +332,7 @@ async def get_top_artists(
     channel_id: Optional[int] = Query(None, description="Filter by channel ID"),
     limit: int = Query(10, ge=1, le=100, description="Number of artists to return"),
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get top artists by song count.
     
@@ -352,7 +345,7 @@ async def get_top_artists(
         Top artists
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         result = ChannelService.get_top_artists(cursor, channel_id=channel_id, limit=limit)
         
@@ -390,7 +383,7 @@ async def get_daily_statistics(
     days: int = Query(30, ge=1, le=365, description="Number of days to look back"),
     channel_id: Optional[int] = Query(None, description="Filter by channel ID"),
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get daily statistics for channels.
     
@@ -403,7 +396,7 @@ async def get_daily_statistics(
         Daily statistics
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         result = ChannelService.get_daily_stats(cursor, days=days, channel_id=channel_id)
         
@@ -441,7 +434,7 @@ async def get_growth_data(
     channel_id: int,
     months: int = Query(12, ge=1, le=36, description="Number of months to look back"),
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Get channel growth data.
     
@@ -454,7 +447,7 @@ async def get_growth_data(
         Growth data
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         result = ChannelService.get_growth_data(cursor, channel_id=channel_id, months=months)
         
@@ -491,7 +484,7 @@ async def get_growth_data(
 async def compare_channels(
     channel_ids: List[int],
     db=Depends(get_dict_cursor_dep),
-):
+) -> APIResponse:
     """
     Compare multiple channels.
     
@@ -503,7 +496,7 @@ async def compare_channels(
         Comparison data
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         if not channel_ids:
             raise HTTPException(
@@ -550,7 +543,7 @@ async def compare_channels(
 )
 async def get_channel_metrics(
     db=Depends(get_dict_cursor_dep),
-):
+) -> dict:
     """
     Get real-time channel metrics for dashboard.
     
@@ -561,11 +554,9 @@ async def get_channel_metrics(
         Channel metrics
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         # Get basic counts
-        from app.music.repositories.channels.statistics import ChannelStatisticsRepository
-        
         total_channels = ChannelStatisticsRepository.total_channels(cursor)
         total_artists = ChannelStatisticsRepository.total_artists(cursor)
         total_songs = ChannelStatisticsRepository.total_songs(cursor)
@@ -573,14 +564,13 @@ async def get_channel_metrics(
         total_normal = ChannelStatisticsRepository.total_normal(cursor)
         
         # Get recent activity (last 7 days)
-        from datetime import datetime, timedelta
-        
         cursor.execute("""
             SELECT COUNT(*) as count
             FROM channels
             WHERE created_at >= %s
         """, (datetime.now() - timedelta(days=7),))
-        new_channels_7d = cursor.fetchone()['count'] if cursor.description else 0
+        result = cursor.fetchone()
+        new_channels_7d = result['count'] if result else 0
         
         # Get active channels (with songs in last 30 days)
         cursor.execute("""
@@ -590,7 +580,8 @@ async def get_channel_metrics(
             JOIN songs s ON s.artist_id = a.id
             WHERE s.created_at >= %s
         """, (datetime.now() - timedelta(days=30),))
-        active_channels = cursor.fetchone()['count'] if cursor.description else 0
+        result = cursor.fetchone()
+        active_channels = result['count'] if result else 0
         
         return {
             "success": True,
@@ -631,7 +622,7 @@ async def get_channel_metrics(
 async def get_bulk_status_breakdown(
     channel_ids: List[int],
     db=Depends(get_dict_cursor_dep),
-):
+) -> dict:
     """
     Get status breakdown for multiple channels.
     
@@ -643,7 +634,7 @@ async def get_bulk_status_breakdown(
         Status breakdown for each channel
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         if not channel_ids:
             raise HTTPException(
@@ -700,7 +691,7 @@ async def export_statistics(
         Exported statistics
     """
     try:
-        cursor, conn = db
+        cursor, _ = db
         
         # Get statistics
         result = ChannelService.get_statistics(cursor, detailed=True)
@@ -719,7 +710,6 @@ async def export_statistics(
         }
         
         if format.lower() == "csv":
-            # Create CSV
             output = io.StringIO()
             writer = csv.writer(output)
             
@@ -731,7 +721,8 @@ async def export_statistics(
             
             writer.writerow([])
             writer.writerow(["Daily Statistics"])
-            writer.writerow(["Date", "Songs Created", "Songs Uploaded", "Songs Pending", "Artists Created", "Channels Created"])
+            writer.writerow(["Date", "Songs Created", "Songs Uploaded", "Songs Pending", 
+                           "Artists Created", "Channels Created"])
             
             for day in daily_stats:
                 writer.writerow([

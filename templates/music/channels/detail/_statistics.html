@@ -1,6 +1,150 @@
 <!-- ===================================================== -->
-<!-- CHANNEL STATISTICS -->
+<!-- CHANNEL STATISTICS - DETAIL -->
 <!-- ===================================================== -->
+
+<style>
+/* ============================================================
+   DETAIL STATISTICS CUSTOM STYLES
+   ============================================================ */
+   
+   .stat-summary-item {
+       padding: 0.75rem 0.5rem;
+       border-radius: 10px;
+       transition: background-color 0.2s ease;
+   }
+   
+   .stat-summary-item:hover {
+       background-color: #f8f9fa;
+   }
+   
+   .stat-summary-item .stat-number {
+       font-size: 1.75rem;
+       font-weight: 700;
+       color: #1a2332;
+       line-height: 1.2;
+   }
+   
+   .stat-summary-item .stat-label {
+       font-size: 0.75rem;
+       font-weight: 600;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+       margin-top: 0.15rem;
+   }
+   
+   .stat-summary-item .stat-divider {
+       color: #d0d5dd;
+       font-weight: 300;
+       padding: 0 0.25rem;
+   }
+   
+   .status-badge-group {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 0.35rem;
+       margin-top: 0.5rem;
+   }
+   
+   .status-badge-group .badge {
+       font-size: 0.7rem;
+       padding: 0.35rem 0.65rem;
+       border-radius: 6px;
+       font-weight: 500;
+   }
+   
+   .activity-score {
+       display: flex;
+       align-items: center;
+       gap: 1.5rem;
+   }
+   
+   .activity-score .score-number {
+       font-size: 2.25rem;
+       font-weight: 700;
+       line-height: 1;
+       color: #1a2332;
+   }
+   
+   .activity-score .score-label {
+       font-size: 0.7rem;
+       font-weight: 600;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+   }
+   
+   .activity-metrics {
+       display: grid;
+       grid-template-columns: 1fr 1fr;
+       gap: 0.5rem 1rem;
+   }
+   
+   .activity-metrics .metric-item {
+       padding: 0.4rem 0;
+   }
+   
+   .activity-metrics .metric-item .metric-label {
+       font-size: 0.7rem;
+       font-weight: 500;
+       color: #6c7a91;
+       text-transform: uppercase;
+       letter-spacing: 0.03em;
+   }
+   
+   .activity-metrics .metric-item .metric-value {
+       font-size: 1rem;
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .activity-empty {
+       text-align: center;
+       color: #6c7a91;
+       padding: 2rem 1rem;
+   }
+   
+   .activity-empty i {
+       font-size: 2.5rem;
+       color: #d0d5dd;
+       margin-bottom: 0.5rem;
+       display: block;
+   }
+   
+   .activity-last {
+       font-size: 0.8rem;
+       color: #6c7a91;
+       margin-top: 0.75rem;
+       padding-top: 0.75rem;
+       border-top: 1px solid #f0f2f5;
+   }
+   
+   .activity-last i {
+       margin-right: 0.35rem;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .stat-summary-item .stat-number {
+           font-size: 1.35rem;
+       }
+       
+       .activity-score {
+           flex-direction: column;
+           align-items: flex-start;
+           gap: 0.5rem;
+       }
+       
+       .activity-metrics {
+           grid-template-columns: 1fr 1fr;
+           gap: 0.25rem 0.75rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     CHANNEL STATISTICS
+     ============================================================ -->
 
 <div class="card mb-3">
 
@@ -26,31 +170,21 @@
 
             <div class="col-md-4">
 
-                <div class="h2 mb-0">
+                <div class="stat-summary-item">
 
-                    {{ channel.total_artists|default(0) }}
+                    <div class="stat-number">
 
-                </div>
+                        {{ channel.total_artists|default(0)|number_format }}
 
-                <div class="text-muted">
+                    </div>
 
-                    Artists
+                    <div class="stat-label">
 
-                </div>
+                        <i class="ti ti-microphone me-1"></i>
 
-            </div>
+                        Artists
 
-            <div class="col-md-4">
-
-                <div class="h2 mb-0">
-
-                    {{ channel.total_songs|default(0) }}
-
-                </div>
-
-                <div class="text-muted">
-
-                    Songs
+                    </div>
 
                 </div>
 
@@ -58,23 +192,51 @@
 
             <div class="col-md-4">
 
-                <div class="h2 mb-0">
+                <div class="stat-summary-item">
 
-                    {{ channel.uploaded_songs|default(0) }}
+                    <div class="stat-number">
 
-                    <span class="text-muted">/</span>
+                        {{ channel.total_songs|default(0)|number_format }}
 
-                    <small class="text-muted">
+                    </div>
 
-                        {{ channel.total_songs|default(0) }}
+                    <div class="stat-label">
 
-                    </small>
+                        <i class="ti ti-music me-1"></i>
+
+                        Total Songs
+
+                    </div>
 
                 </div>
 
-                <div class="text-muted">
+            </div>
 
-                    Uploaded
+            <div class="col-md-4">
+
+                <div class="stat-summary-item">
+
+                    <div class="stat-number">
+
+                        {{ channel.uploaded_songs|default(0)|number_format }}
+
+                        <span class="stat-divider">/</span>
+
+                        <span style="font-size:1rem;font-weight:400;color:#6c7a91;">
+
+                            {{ channel.total_songs|default(0)|number_format }}
+
+                        </span>
+
+                    </div>
+
+                    <div class="stat-label">
+
+                        <i class="ti ti-upload me-1"></i>
+
+                        Uploaded
+
+                    </div>
 
                 </div>
 
@@ -82,19 +244,21 @@
 
         </div>
 
-        <hr>
-
         <!-- ============================================= -->
         <!-- SONG STATUS -->
         <!-- ============================================= -->
 
+        <hr>
+
         <h4 class="mb-3">
+
+            <i class="ti ti-status me-1"></i>
 
             Song Status
 
         </h4>
 
-        <div class="progress progress-separated mb-3">
+        <div class="progress progress-separated mb-3" style="height:8px;border-radius:8px;">
 
             {% for status, count in channel.status_breakdown.items() %}
 
@@ -108,15 +272,15 @@
                         'approved':'success',
                         'live':'success',
                         'take_down':'danger',
-                        'topic':'cyan',
+                        'topic':'info',
                         'draft':'secondary',
                         'no_ads':'dark'
                     } %}
 
                     <div
                         class="progress-bar bg-{{ colors.get(status,'secondary') }}"
-                        style="width: {{ (count / channel.total_songs * 100)|round(1) if channel.total_songs else 0 }}%"
-                        title="{{ status }} : {{ count }}">
+                        style="width: {{ (count / channel.total_songs * 100)|format_number(1) if channel.total_songs else 0 }}%;border-radius:4px;"
+                        title="{{ status|replace('_',' ')|title }} : {{ count }}">
 
                     </div>
 
@@ -126,7 +290,7 @@
 
         </div>
 
-        <div class="mb-4">
+        <div class="status-badge-group">
 
             {% for status, count in channel.status_breakdown.items() %}
 
@@ -140,12 +304,12 @@
                         'approved':'warning text-white',
                         'live':'success text-white',
                         'take_down':'danger text-white',
-                        'topic':'cyan text-white',
+                        'topic':'info text-white',
                         'draft':'secondary text-white',
                         'no_ads':'dark text-white'
                     } %}
 
-                    <span class="badge bg-{{ colors.get(status,'secondary text-white') }} me-1 mb-1">
+                    <span class="badge bg-{{ colors.get(status,'secondary text-white') }}">
 
                         {{ status|replace('_',' ')|title }}
 
@@ -171,95 +335,111 @@
 
             <div class="col-md-5">
 
-                <div class="text-muted mb-1">
+                <div class="activity-score">
 
-                    Activity Score
+                    <div>
+
+                        <div class="score-number">
+
+                            {{ activity.overall_score|format_number(1) }}%
+
+                        </div>
+
+                        <div class="score-label">
+
+                            Activity Score
+
+                        </div>
+
+                    </div>
+
+                    <span class="badge bg-{{ {
+                        'Highly Active':'success text-white',
+                        'Active':'primary text-white',
+                        'Moderately Active':'info text-white',
+                        'Low Activity':'warning text-white',
+                        'Inactive':'secondary text-white'
+                    }.get(activity.level,'secondary text-white') }} px-3 py-2 fs-6">
+
+                        {{ activity.level }}
+
+                    </span>
 
                 </div>
-
-                <div class="display-6">
-
-                    {{ activity.overall_score|round(1) }}%
-
-                </div>
-
-                <span class="badge bg-{{ {
-                    'Highly Active':'success',
-                    'Active':'primary',
-                    'Moderately Active':'info',
-                    'Low Activity':'warning',
-                    'Inactive':'secondary'
-                }.get(activity.level,'secondary') }}">
-
-                    {{ activity.level }}
-
-                </span>
 
             </div>
 
             <div class="col-md-7">
 
-                <div class="row">
+                <div class="activity-metrics">
 
-                    <div class="col-6 mb-3">
+                    <div class="metric-item">
 
-                        <small class="text-muted">
+                        <div class="metric-label">
+
+                            <i class="ti ti-clock me-1"></i>
 
                             Recency
 
-                        </small>
+                        </div>
 
-                        <div>
+                        <div class="metric-value">
 
-                            {{ activity.recency_score|round(1) }}%
+                            {{ activity.recency_score|format_number(1) }}%
 
                         </div>
 
                     </div>
 
-                    <div class="col-6 mb-3">
+                    <div class="metric-item">
 
-                        <small class="text-muted">
+                        <div class="metric-label">
+
+                            <i class="ti ti-chart-line me-1"></i>
 
                             Consistency
 
-                        </small>
+                        </div>
 
-                        <div>
+                        <div class="metric-value">
 
-                            {{ activity.consistency_score|round(1) }}%
+                            {{ activity.consistency_score|format_number(1) }}%
 
                         </div>
 
                     </div>
 
-                    <div class="col-6">
+                    <div class="metric-item">
 
-                        <small class="text-muted">
+                        <div class="metric-label">
+
+                            <i class="ti ti-heart me-1"></i>
 
                             Engagement
 
-                        </small>
+                        </div>
 
-                        <div>
+                        <div class="metric-value">
 
-                            {{ activity.engagement_score|round(1) }}%
+                            {{ activity.engagement_score|format_number(1) }}%
 
                         </div>
 
                     </div>
 
-                    <div class="col-6">
+                    <div class="metric-item">
 
-                        <small class="text-muted">
+                        <div class="metric-label">
+
+                            <i class="ti ti-trending-up me-1"></i>
 
                             Growth
 
-                        </small>
+                        </div>
 
-                        <div>
+                        <div class="metric-value">
 
-                            {{ activity.growth_score|round(1) }}%
+                            {{ activity.growth_score|format_number(1) }}%
 
                         </div>
 
@@ -267,9 +447,11 @@
 
                 </div>
 
-                <div class="text-muted mt-3">
+                <div class="activity-last">
 
-                    <i class="ti ti-clock me-1"></i>
+                    <i class="ti ti-calendar"></i>
+
+                    Last Activity:
 
                     {{ activity.last_activity|format_datetime if activity.last_activity else '-' }}
 
@@ -283,11 +465,15 @@
 
         <hr>
 
-        <div class="text-center text-muted py-4">
+        <div class="activity-empty">
 
-            <i class="ti ti-chart-bar-off fs-1 d-block mb-2"></i>
+            <i class="ti ti-chart-bar-off"></i>
 
-            Belum ada data aktivitas.
+            <div class="text-muted">
+
+                Belum ada data aktivitas.
+
+            </div>
 
         </div>
 

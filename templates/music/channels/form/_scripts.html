@@ -1,6 +1,138 @@
 <!-- ===================================================== -->
-<!-- FORM SCRIPTS -->
+<!-- FORM SCRIPTS - CHANNEL -->
 <!-- ===================================================== -->
+
+<style>
+/* ============================================================
+   FORM SCRIPTS CUSTOM STYLES
+   ============================================================ */
+   
+   .form-password-wrapper {
+       position: relative;
+   }
+   
+   .form-password-wrapper .form-control {
+       padding-right: 3.5rem;
+   }
+   
+   .form-password-wrapper .btn-password-toggle {
+       position: absolute;
+       right: 0.5rem;
+       top: 50%;
+       transform: translateY(-50%);
+       z-index: 10;
+       border: none;
+       background: transparent;
+       color: #6c7a91;
+       padding: 0.25rem 0.5rem;
+       border-radius: 6px;
+       transition: all 0.2s ease;
+       cursor: pointer;
+       font-size: 1rem;
+   }
+   
+   .form-password-wrapper .btn-password-toggle:hover {
+       color: #206bc4;
+       background: #f0f2f5;
+   }
+   
+   .form-password-wrapper .btn-password-toggle:active {
+       transform: translateY(-50%) scale(0.92);
+   }
+   
+   .form-submit-loading {
+       pointer-events: none;
+       opacity: 0.8;
+   }
+   
+   .form-submit-loading .btn-spinner {
+       display: inline-block;
+       animation: spin 0.8s linear infinite;
+   }
+   
+   @keyframes spin {
+       0% { transform: rotate(0deg); }
+       100% { transform: rotate(360deg); }
+   }
+   
+   /* Toast notification untuk auto-save */
+   .toast-draft {
+       position: fixed;
+       bottom: 1.5rem;
+       right: 1.5rem;
+       background: #1a2332;
+       color: #ffffff;
+       padding: 0.75rem 1.25rem;
+       border-radius: 10px;
+       font-size: 0.85rem;
+       font-weight: 500;
+       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+       z-index: 9999;
+       opacity: 0;
+       transform: translateY(16px);
+       transition: all 0.3s ease;
+       display: flex;
+       align-items: center;
+       gap: 0.5rem;
+       pointer-events: none;
+   }
+   
+   .toast-draft.show {
+       opacity: 1;
+       transform: translateY(0);
+   }
+   
+   .toast-draft i {
+       font-size: 1.1rem;
+   }
+   
+   .toast-draft .toast-close {
+       margin-left: 0.75rem;
+       background: none;
+       border: none;
+       color: rgba(255,255,255,0.6);
+       cursor: pointer;
+       font-size: 1rem;
+       padding: 0 0.25rem;
+       transition: color 0.2s ease;
+   }
+   
+   .toast-draft .toast-close:hover {
+       color: #ffffff;
+   }
+   
+   .toast-draft.toast-info {
+       background: #206bc4;
+   }
+   
+   .toast-draft.toast-success {
+       background: #2fb344;
+   }
+   
+   .toast-draft.toast-error {
+       background: #d63939;
+   }
+   
+   .toast-draft.toast-warning {
+       background: #f59f00;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .toast-draft {
+           bottom: 1rem;
+           right: 1rem;
+           left: 1rem;
+           font-size: 0.8rem;
+           padding: 0.6rem 1rem;
+           border-radius: 8px;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     FORM SCRIPTS
+     ============================================================ -->
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -8,236 +140,244 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("channel-form");
     if (!form) return;
 
+    // ==========================================================
+    // TOAST NOTIFICATION
+    // ==========================================================
+
+    function showToast(message, type = "info") {
+        const existing = document.querySelector(".toast-draft");
+        if (existing) existing.remove();
+
+        const toast = document.createElement("div");
+        toast.className = `toast-draft toast-${type}`;
+
+        const icons = {
+            info: 'ti ti-info-circle',
+            success: 'ti ti-check-circle',
+            error: 'ti ti-alert-circle',
+            warning: 'ti ti-alert-triangle'
+        };
+
+        toast.innerHTML = `
+            <i class="${icons[type] || icons.info}"></i>
+            <span>${message}</span>
+            <button class="toast-close" onclick="this.closest('.toast-draft').remove()">
+                <i class="ti ti-x"></i>
+            </button>
+        `;
+
+        document.body.appendChild(toast);
+
+        // Trigger animation
+        requestAnimationFrame(() => {
+            toast.classList.add("show");
+        });
+
+        // Auto hide after 4 seconds
+        setTimeout(() => {
+            toast.classList.remove("show");
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+
+    // Expose to global for button use
+    window.showToast = showToast;
+
+    // ==========================================================
+    // AUTO SAVE DRAFT (Edit Mode Only)
+    // ==========================================================
+
     {% if mode == "edit" %}
 
     const draftKey = "channel_draft_{{ channel.id }}";
     let autoSaveTimeout = null;
     let lastToast = 0;
 
-    // ==========================================
-    // Auto Save Draft
-    // ==========================================
-
+    // Collect all form inputs
     form.querySelectorAll("input, textarea, select").forEach(input => {
         input.addEventListener("input", () => {
             clearTimeout(autoSaveTimeout);
-            autoSaveTimeout = setTimeout(autoSaveDraft, 5000);
+            autoSaveTimeout = setTimeout(autoSaveDraft, 3000);
         });
     });
 
     function autoSaveDraft() {
-
         const formData = new FormData(form);
         const data = {};
 
         for (const [key, value] of formData.entries()) {
-
             if (key === "_method") continue;
-
             data[key] = value;
         }
 
         localStorage.setItem(draftKey, JSON.stringify({
-            data,
+            data: data,
             timestamp: new Date().toISOString()
         }));
 
-        // Hindari toast terus-menerus
+        // Show toast every 30 seconds max
         const now = Date.now();
-
         if (now - lastToast > 30000) {
             showToast("Draft tersimpan otomatis", "info");
             lastToast = now;
         }
     }
 
-    // ==========================================
-    // Restore Draft
-    // ==========================================
+    // ==========================================================
+    // RESTORE DRAFT
+    // ==========================================================
 
     const savedDraft = localStorage.getItem(draftKey);
 
     if (savedDraft) {
-
         try {
-
             const draft = JSON.parse(savedDraft);
+            const ageMinutes = (Date.now() - new Date(draft.timestamp).getTime()) / 60000;
 
-            const age =
-                (Date.now() - new Date(draft.timestamp).getTime()) /
-                60000;
-
-            if (age < 30) {
-
+            if (ageMinutes < 30) {
                 Object.entries(draft.data).forEach(([key, value]) => {
-
                     const input = form.querySelector(`[name="${key}"]`);
-
                     if (!input) return;
 
                     if (input.type === "radio") {
-
-                        const radio = form.querySelector(
-                            `[name="${key}"][value="${value}"]`
-                        );
-
+                        const radio = form.querySelector(`[name="${key}"][value="${value}"]`);
                         if (radio) radio.checked = true;
-
                     } else {
-
                         input.value = value;
-
                     }
-
                 });
 
-                showToast("Draft berhasil dipulihkan", "info");
-
+                showToast("Draft berhasil dipulihkan", "success");
             } else {
-
                 localStorage.removeItem(draftKey);
-
             }
-
         } catch {
-
             localStorage.removeItem(draftKey);
-
         }
-
     }
 
+    // Clear draft on successful submit
     form.addEventListener("submit", () => {
         localStorage.removeItem(draftKey);
     });
 
     {% endif %}
 
-    // ==========================================
-    // Validation
-    // ==========================================
+    // ==========================================================
+    // FORM VALIDATION
+    // ==========================================================
 
     form.addEventListener("submit", function (e) {
+        let isValid = true;
+        let errorMessage = "";
 
+        // Validate Name (Required)
         const name = form.querySelector('[name="name"]');
-
         if (name && !name.value.trim()) {
-
-            e.preventDefault();
-
-            showToast("Nama channel wajib diisi", "error");
-
+            isValid = false;
+            errorMessage = "Nama channel wajib diisi";
             name.focus();
-
-            return;
-
+            name.classList.add("is-invalid");
+            setTimeout(() => name.classList.remove("is-invalid"), 3000);
         }
 
-        const email = form.querySelector('[name="email"]');
-
-        if (email && email.value.trim()) {
-
-            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!regex.test(email.value.trim())) {
-
-                e.preventDefault();
-
-                showToast("Format email tidak valid", "error");
-
-                email.focus();
-
-                return;
-
+        // Validate Email (Optional but must be valid)
+        if (isValid) {
+            const email = form.querySelector('[name="email"]');
+            if (email && email.value.trim()) {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!regex.test(email.value.trim())) {
+                    isValid = false;
+                    errorMessage = "Format email tidak valid";
+                    email.focus();
+                    email.classList.add("is-invalid");
+                    setTimeout(() => email.classList.remove("is-invalid"), 3000);
+                }
             }
-
         }
 
-        const password = form.querySelector('[name="password"]');
+        // Validate Password (Min 6 chars if filled)
+        if (isValid) {
+            const password = form.querySelector('[name="password"]');
+            if (password && password.value.trim() && password.value.trim().length < 6) {
+                isValid = false;
+                errorMessage = "Password minimal 6 karakter";
+                password.focus();
+                password.classList.add("is-invalid");
+                setTimeout(() => password.classList.remove("is-invalid"), 3000);
+            }
+        }
 
-        if (
-            password &&
-            password.value.trim() &&
-            password.value.trim().length < 6
-        ) {
-
+        if (!isValid) {
             e.preventDefault();
-
-            showToast("Password minimal 6 karakter", "error");
-
-            password.focus();
-
+            showToast(errorMessage, "error");
             return;
-
         }
 
+        // Show loading state on submit
         const submit = form.querySelector('button[type="submit"]');
-
         if (submit) {
-
             submit.disabled = true;
-
-            submit.innerHTML =
-                '<i class="ti ti-loader-2 ti-spin me-1"></i>Menyimpan...';
-
+            submit.classList.add("form-submit-loading");
+            submit.innerHTML = `
+                <i class="ti ti-loader-2 ti-spin me-1"></i>
+                Menyimpan...
+            `;
         }
-
     });
 
-    // ==========================================
-    // Password Toggle
-    // ==========================================
+    // ==========================================================
+    // PASSWORD TOGGLE VISIBILITY
+    // ==========================================================
 
     const passwordInput = form.querySelector('[name="password"]');
-
     if (passwordInput) {
-
         const wrapper = passwordInput.closest(".mb-3");
-
         if (wrapper) {
-
-            wrapper.style.position = "relative";
+            wrapper.classList.add("form-password-wrapper");
 
             const button = document.createElement("button");
-
             button.type = "button";
-
-            button.className =
-                "btn btn-outline-secondary btn-sm position-absolute end-0 top-50 translate-middle-y me-2";
-
-            button.style.zIndex = "10";
-
+            button.className = "btn-password-toggle";
+            button.setAttribute("aria-label", "Toggle password visibility");
             button.innerHTML = '<i class="ti ti-eye"></i>';
 
             button.addEventListener("click", () => {
-
-                const hidden = passwordInput.type === "password";
-
-                passwordInput.type = hidden ? "text" : "password";
-
-                button.innerHTML = hidden
+                const isHidden = passwordInput.type === "password";
+                passwordInput.type = isHidden ? "text" : "password";
+                button.innerHTML = isHidden
                     ? '<i class="ti ti-eye-off"></i>'
                     : '<i class="ti ti-eye"></i>';
-
+                button.setAttribute("aria-label",
+                    isHidden ? "Sembunyikan password" : "Tampilkan password"
+                );
             });
 
             wrapper.appendChild(button);
-
         }
-
     }
 
-    // ==========================================
-    // Focus
-    // ==========================================
+    // ==========================================================
+    // AUTO FOCUS FIRST FIELD
+    // ==========================================================
 
     const firstInput = form.querySelector(
         'input:not([type="hidden"]):not([type="radio"]), textarea'
     );
-
     if (firstInput) {
-        firstInput.focus();
+        // Small delay to ensure page is fully rendered
+        setTimeout(() => firstInput.focus(), 100);
     }
+
+    // ==========================================================
+    // REMOVE VALIDATION STYLES ON INPUT
+    // ==========================================================
+
+    form.querySelectorAll(".form-control").forEach(input => {
+        input.addEventListener("input", function () {
+            this.classList.remove("is-invalid");
+        });
+    });
 
 });
 </script>

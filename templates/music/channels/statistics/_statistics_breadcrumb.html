@@ -1,18 +1,75 @@
 <!-- ===================================================== -->
-<!-- BREADCRUMB -->
+<!-- BREADCRUMB - CHANNELS -->
 <!-- ===================================================== -->
 
-<div class="page-footer mt-4">
+<style>
+/* ============================================================
+   BREADCRUMB CUSTOM STYLES
+   ============================================================ */
+   
+   .stats-breadcrumb {
+       margin-top: 1.5rem;
+       padding-top: 1rem;
+       border-top: 1px solid #f0f2f5;
+   }
+   
+   .stats-breadcrumb .breadcrumb {
+       margin-bottom: 0;
+       padding: 0;
+       background: transparent;
+   }
+   
+   .stats-breadcrumb .breadcrumb-item {
+       font-size: 0.8rem;
+   }
+   
+   .stats-breadcrumb .breadcrumb-item a {
+       color: #6c7a91;
+       text-decoration: none;
+       transition: color 0.2s ease;
+   }
+   
+   .stats-breadcrumb .breadcrumb-item a:hover {
+       color: #206bc4;
+   }
+   
+   .stats-breadcrumb .breadcrumb-item.active {
+       color: #1a2332;
+       font-weight: 500;
+   }
+   
+   .stats-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+       color: #d0d5dd;
+       content: "›";
+       font-size: 1.2rem;
+       font-weight: 300;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .stats-breadcrumb .breadcrumb-item {
+           font-size: 0.7rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     BREADCRUMB
+     ============================================================ -->
+
+<div class="stats-breadcrumb">
 
     <div class="container-xl">
 
-        <nav aria-label="breadcrumb">
+        <nav aria-label="Breadcrumb navigation">
 
             <ol class="breadcrumb breadcrumb-arrows mb-0">
 
                 <li class="breadcrumb-item">
 
                     <a href="/dashboard">
+
+                        <i class="ti ti-home me-1" style="font-size:0.75rem;"></i>
 
                         Dashboard
 
@@ -24,6 +81,8 @@
 
                     <a href="/channels">
 
+                        <i class="ti ti-brand-youtube me-1" style="font-size:0.75rem;"></i>
+
                         Channels
 
                     </a>
@@ -33,6 +92,8 @@
                 <li
                     class="breadcrumb-item active"
                     aria-current="page">
+
+                    <i class="ti ti-chart-bar me-1" style="font-size:0.75rem;"></i>
 
                     Statistics
 

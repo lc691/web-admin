@@ -1,177 +1,387 @@
 <!-- ===================================================== -->
-<!-- FORM FIELDS -->
+<!-- FORM FIELDS - CHANNEL -->
 <!-- ===================================================== -->
 
-<div class="row">
+<style>
+/* ============================================================
+   FORM FIELDS CUSTOM STYLES
+   ============================================================ */
+   
+   .form-fields .form-label {
+       font-weight: 600;
+       font-size: 0.85rem;
+       color: #1a2332;
+       margin-bottom: 0.35rem;
+   }
+   
+   .form-fields .form-label.required::after {
+       content: "*";
+       color: #d63939;
+       margin-left: 0.25rem;
+   }
+   
+   .form-fields .form-control {
+       border-radius: 10px;
+       border: 1.5px solid #e9ecef;
+       padding: 0.6rem 1rem;
+       font-size: 0.9rem;
+       transition: all 0.2s ease;
+       background: #ffffff;
+       color: #1a2332;
+   }
+   
+   .form-fields .form-control:focus {
+       border-color: #206bc4;
+       box-shadow: 0 0 0 4px rgba(32, 107, 196, 0.10);
+       outline: none;
+   }
+   
+   .form-fields .form-control::placeholder {
+       color: #aab0b9;
+       font-size: 0.85rem;
+   }
+   
+   .form-fields .form-control:disabled,
+   .form-fields .form-control[readonly] {
+       background: #f8f9fa;
+       cursor: not-allowed;
+   }
+   
+   .form-fields .form-hint {
+       font-size: 0.75rem;
+       color: #6c7a91;
+       margin-top: 0.3rem;
+   }
+   
+   .form-fields .form-hint .text-muted {
+       color: #aab0b9 !important;
+   }
+   
+   /* ============================================================
+      SELECT GROUP (Vermuk Toggle)
+      ============================================================ */
+   
+   .form-fields .form-selectgroup {
+       display: flex;
+       gap: 0.5rem;
+       flex-wrap: wrap;
+   }
+   
+   .form-fields .form-selectgroup-item {
+       flex: 1;
+       min-width: 80px;
+   }
+   
+   .form-fields .form-selectgroup-input {
+       display: none;
+   }
+   
+   .form-fields .form-selectgroup-label {
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       gap: 0.5rem;
+       padding: 0.6rem 1rem;
+       border: 2px solid #e9ecef;
+       border-radius: 10px;
+       font-weight: 500;
+       font-size: 0.85rem;
+       color: #6c7a91;
+       cursor: pointer;
+       transition: all 0.2s ease;
+       background: #ffffff;
+       text-align: center;
+   }
+   
+   .form-fields .form-selectgroup-label:hover {
+       border-color: #206bc4;
+       background: #f8faff;
+   }
+   
+   .form-fields .form-selectgroup-input:checked + .form-selectgroup-label {
+       border-color: #206bc4;
+       background: #f0f7ff;
+       color: #206bc4;
+       box-shadow: 0 2px 8px rgba(32, 107, 196, 0.10);
+   }
+   
+   .form-fields .form-selectgroup-input:checked + .form-selectgroup-label .text-danger {
+       color: #d63939 !important;
+   }
+   
+   .form-fields .form-selectgroup-input:checked + .form-selectgroup-label i {
+       opacity: 1;
+   }
+   
+   .form-fields .form-selectgroup-label i {
+       font-size: 1rem;
+       opacity: 0.6;
+       transition: opacity 0.2s ease;
+   }
+   
+   /* ============================================================
+      TEXTAREA
+      ============================================================ */
+   
+   .form-fields textarea.form-control {
+       resize: vertical;
+       min-height: 100px;
+       border-radius: 10px;
+   }
+   
+   .form-fields textarea.form-control:focus {
+       border-color: #206bc4;
+       box-shadow: 0 0 0 4px rgba(32, 107, 196, 0.10);
+   }
+   
+   /* ============================================================
+      RESPONSIVE
+      ============================================================ */
+   
+   @media (max-width: 576px) {
+       .form-fields .form-selectgroup-item {
+           flex: 1 1 100%;
+           min-width: unset;
+       }
+       
+       .form-fields .form-control {
+           font-size: 0.85rem;
+           padding: 0.5rem 0.75rem;
+       }
+   }
+</style>
 
-    <!-- =============================================== -->
-    <!-- Nama Channel -->
-    <!-- =============================================== -->
+<!-- ============================================================
+     FORM FIELDS
+     ============================================================ -->
 
-    <div class="col-md-6">
+<div class="form-fields">
 
-        <div class="mb-3">
+    <div class="row g-3">
 
-            <label class="form-label required">
-                Nama Channel
-            </label>
+        <!-- ============================================= -->
+        <!-- NAMA CHANNEL -->
+        <!-- ============================================= -->
 
-            <input
-                type="text"
-                name="name"
-                class="form-control"
-                placeholder="Masukkan nama channel"
-                value="{{ channel.name if channel else '' }}"
-                required
-                autofocus
-                minlength="3"
-                maxlength="255"
-                autocomplete="off">
+        <div class="col-md-6">
 
-            <div class="form-hint">
-                Nama channel harus unik dan minimal 3 karakter.
-            </div>
+            <div class="mb-3">
 
-        </div>
+                <label class="form-label required">
 
-    </div>
+                    <i class="ti ti-brand-youtube me-1" style="font-size:0.8rem;"></i>
 
-    <!-- =============================================== -->
-    <!-- Email -->
-    <!-- =============================================== -->
-
-    <div class="col-md-6">
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Email
-            </label>
-
-            <input
-                type="email"
-                name="email"
-                class="form-control"
-                placeholder="channel@example.com"
-                value="{{ channel.email if channel else '' }}"
-                maxlength="255"
-                autocomplete="email">
-
-            <div class="form-hint">
-                Email bersifat opsional dan harus unik jika diisi.
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- =============================================== -->
-    <!-- Password -->
-    <!-- =============================================== -->
-
-    <div class="col-md-6">
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Password
-            </label>
-
-            <input
-                type="password"
-                name="password"
-                class="form-control"
-                placeholder="{{ 'Kosongkan jika tidak diubah' if mode == 'edit' else 'Masukkan password' }}"
-                minlength="6"
-                maxlength="255"
-                autocomplete="{{ 'off' if mode == 'edit' else 'new-password' }}">
-
-            <div class="form-hint">
-                Password minimal 6 karakter.
-                <span class="text-muted">(Opsional)</span>
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- =============================================== -->
-    <!-- Vermuk -->
-    <!-- =============================================== -->
-
-    <div class="col-md-6">
-
-        <div class="mb-3">
-
-            <label class="form-label">
-                Status Vermuk
-            </label>
-
-            <div class="form-selectgroup">
-
-                <label class="form-selectgroup-item">
-
-                    <input
-                        type="radio"
-                        name="vermuk"
-                        value="false"
-                        class="form-selectgroup-input"
-                        {{ 'checked' if channel is none or not channel.vermuk else '' }}>
-
-                    <span class="form-selectgroup-label">
-                        <i class="ti ti-circle-check me-1"></i>
-                        Normal
-                    </span>
+                    Nama Channel
 
                 </label>
 
-                <label class="form-selectgroup-item">
+                <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="Masukkan nama channel..."
+                    value="{{ channel.name if channel else '' }}"
+                    required
+                    autofocus
+                    minlength="3"
+                    maxlength="255"
+                    autocomplete="off">
 
-                    <input
-                        type="radio"
-                        name="vermuk"
-                        value="true"
-                        class="form-selectgroup-input"
-                        {{ 'checked' if channel and channel.vermuk else '' }}>
+                <div class="form-hint">
 
-                    <span class="form-selectgroup-label">
-                        <i class="ti ti-alert-circle me-1 text-danger"></i>
-                        Vermuk
-                    </span>
+                    <i class="ti ti-info-circle me-1" style="font-size:0.7rem;"></i>
 
-                </label>
+                    Nama channel harus unik dan minimal 3 karakter.
 
-            </div>
+                </div>
 
-            <div class="form-hint">
-                Tandai jika channel memerlukan status Vermuk.
             </div>
 
         </div>
 
-    </div>
+        <!-- ============================================= -->
+        <!-- EMAIL -->
+        <!-- ============================================= -->
 
-    <!-- =============================================== -->
-    <!-- Notes -->
-    <!-- =============================================== -->
+        <div class="col-md-6">
 
-    <div class="col-12">
+            <div class="mb-3">
 
-        <div class="mb-3">
+                <label class="form-label">
 
-            <label class="form-label">
-                Catatan
-            </label>
+                    <i class="ti ti-mail me-1" style="font-size:0.8rem;"></i>
 
-            <textarea
-                name="notes"
-                class="form-control"
-                rows="5"
-                maxlength="10000"
-                placeholder="Tambahkan catatan untuk channel ini...">{{ channel.notes if channel else '' }}</textarea>
+                    Email
 
-            <div class="form-hint">
-                Maksimal 10.000 karakter.
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="channel@example.com"
+                    value="{{ channel.email if channel else '' }}"
+                    maxlength="255"
+                    autocomplete="email">
+
+                <div class="form-hint">
+
+                    <i class="ti ti-info-circle me-1" style="font-size:0.7rem;"></i>
+
+                    Email bersifat opsional dan harus unik jika diisi.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- PASSWORD -->
+        <!-- ============================================= -->
+
+        <div class="col-md-6">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    <i class="ti ti-lock me-1" style="font-size:0.8rem;"></i>
+
+                    Password
+
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="{{ 'Kosongkan jika tidak diubah' if mode == 'edit' else 'Masukkan password...' }}"
+                    minlength="6"
+                    maxlength="255"
+                    autocomplete="{{ 'off' if mode == 'edit' else 'new-password' }}">
+
+                <div class="form-hint">
+
+                    <i class="ti ti-info-circle me-1" style="font-size:0.7rem;"></i>
+
+                    Password minimal 6 karakter.
+
+                    <span class="text-muted">(Opsional)</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- STATUS VERMUK -->
+        <!-- ============================================= -->
+
+        <div class="col-md-6">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    <i class="ti ti-flag me-1" style="font-size:0.8rem;"></i>
+
+                    Status Vermuk
+
+                </label>
+
+                <div class="form-selectgroup">
+
+                    <label class="form-selectgroup-item">
+
+                        <input
+                            type="radio"
+                            name="vermuk"
+                            value="false"
+                            class="form-selectgroup-input"
+                            {{ 'checked' if channel is none or not channel.vermuk else '' }}>
+
+                        <span class="form-selectgroup-label">
+
+                            <i class="ti ti-circle-check"></i>
+
+                            Normal
+
+                        </span>
+
+                    </label>
+
+                    <label class="form-selectgroup-item">
+
+                        <input
+                            type="radio"
+                            name="vermuk"
+                            value="true"
+                            class="form-selectgroup-input"
+                            {{ 'checked' if channel and channel.vermuk else '' }}>
+
+                        <span class="form-selectgroup-label">
+
+                            <i class="ti ti-alert-circle text-danger"></i>
+
+                            Vermuk
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <div class="form-hint">
+
+                    <i class="ti ti-info-circle me-1" style="font-size:0.7rem;"></i>
+
+                    Tandai jika channel memerlukan status Vermuk.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ============================================= -->
+        <!-- CATATAN -->
+        <!-- ============================================= -->
+
+        <div class="col-12">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    <i class="ti ti-notes me-1" style="font-size:0.8rem;"></i>
+
+                    Catatan
+
+                </label>
+
+                <textarea
+                    name="notes"
+                    class="form-control"
+                    rows="5"
+                    maxlength="10000"
+                    placeholder="Tambahkan catatan untuk channel ini...">{{ channel.notes if channel else '' }}</textarea>
+
+                <div class="form-hint">
+
+                    <i class="ti ti-info-circle me-1" style="font-size:0.7rem;"></i>
+
+                    Maksimal 10.000 karakter.
+
+                    <span class="text-muted" id="notes-char-count">
+
+                        0 / 10.000
+
+                    </span>
+
+                </div>
+
             </div>
 
         </div>
@@ -179,3 +389,36 @@
     </div>
 
 </div>
+
+<script>
+/* ============================================================
+   NOTES CHARACTER COUNTER
+   ============================================================ */
+   
+   document.addEventListener('DOMContentLoaded', function() {
+       const notesTextarea = document.querySelector('textarea[name="notes"]');
+       const charCount = document.getElementById('notes-char-count');
+       
+       if (notesTextarea && charCount) {
+           const maxLength = 10000;
+           
+           function updateCharCount() {
+               const current = notesTextarea.value.length;
+               charCount.textContent = current + ' / ' + maxLength;
+               
+               if (current > maxLength * 0.9) {
+                   charCount.style.color = '#f59f00';
+               } else {
+                   charCount.style.color = '#6c7a91';
+               }
+               
+               if (current >= maxLength) {
+                   charCount.style.color = '#d63939';
+               }
+           }
+           
+           notesTextarea.addEventListener('input', updateCharCount);
+           updateCharCount();
+       }
+   });
+</script>

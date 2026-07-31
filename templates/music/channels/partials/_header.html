@@ -1,0 +1,96 @@
+<div class="page-header d-print-none mb-3">
+
+    <div class="container-xl">
+
+        <div class="row g-2 align-items-center">
+
+            <div class="col">
+
+                <div class="page-pretitle">
+
+                    Music Management
+
+                </div>
+
+                <h2 class="page-title">
+
+                    {{ title }}
+
+                </h2>
+
+            </div>
+
+            <div class="col-auto ms-auto d-print-none">
+
+                <div class="btn-list">
+
+                    <button
+                        id="btn-refresh"
+                        class="btn btn-outline-secondary"
+                        onclick="refreshTable()">
+
+                        <i class="ti ti-refresh me-1"></i>
+
+                        Refresh
+
+                    </button>
+
+                    <div class="dropdown">
+
+                        <button
+                            class="btn btn-outline-secondary dropdown-toggle"
+                            data-bs-toggle="dropdown">
+
+                            <i class="ti ti-file-export me-1"></i>
+
+                            Export
+
+                        </button>
+
+                        <div class="dropdown-menu">
+
+                            <a
+                                class="dropdown-item"
+                                href="#"
+                                onclick="exportData('csv')">
+
+                                <i class="ti ti-file-spreadsheet me-1"></i>
+
+                                Export CSV
+
+                            </a>
+
+                            <a
+                                class="dropdown-item"
+                                href="#"
+                                onclick="exportData('json')">
+
+                                <i class="ti ti-file-code me-1"></i>
+
+                                Export JSON
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="/channels/create"
+                        class="btn btn-primary">
+
+                        <i class="ti ti-plus me-1"></i>
+
+                        Tambah Channel
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -7,6 +7,7 @@
 
 let statusChart = null;
 let growthChart = null;
+let isLoading = false;
 
 /* ==========================================================
  * Initialization
@@ -21,32 +22,39 @@ document.addEventListener('DOMContentLoaded', () => {
  * ========================================================== */
 
 async function loadStatistics() {
+    if (isLoading) return;
+    isLoading = true;
+
+    const refreshBtn = document.getElementById('btn-refresh-stats');
+    const refreshIcon = document.getElementById('refresh-icon');
+    const refreshText = document.getElementById('refresh-text');
+
+    // Show loading state
+    if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshIcon.className = 'ti ti-loader-2 ti-spin me-1';
+        refreshText.textContent = 'Loading...';
+    }
 
     try {
-
-        const period =
-            document.getElementById('period-select')?.value || 'monthly';
-
-        const detail =
-            document.getElementById('detail-select')?.value || 'simple';
+        const period = document.querySelector('.period-btn.active')?.dataset.period || 'monthly';
+        const detailed = document.getElementById('detail-toggle')?.checked || false;
 
         const response = await fetchJSON(
-            `/api/channels/statistics?period=${period}&detail=${detail}`
+            `/api/channels/statistics?period=${period}&detail=${detailed ? 'detailed' : 'simple'}`
         );
 
         const stats = response.data;
 
-        console.log("Statistics:", stats);
-
         if (!stats) {
-            throw new Error("Statistics data is empty.");
+            throw new Error('Statistics data is empty.');
         }
 
         updateSummary(stats);
         renderStatusChart(stats);
         renderGrowthChart(stats);
 
-        if (detail === 'detailed') {
+        if (detailed) {
             renderStatusBreakdown(stats);
             renderTopChannels(stats);
             renderTimeline(stats);
@@ -54,18 +62,19 @@ async function loadStatistics() {
 
         updateLastUpdated();
 
+        showToast('Statistics updated successfully', 'success');
+
     } catch (error) {
-
         console.error(error);
-
-        showToast(
-            'Failed to load statistics.',
-            'danger',
-            'Statistics'
-        );
-
+        showToast('Failed to load statistics: ' + error.message, 'error');
+    } finally {
+        isLoading = false;
+        if (refreshBtn) {
+            refreshBtn.disabled = false;
+            refreshIcon.className = 'ti ti-refresh me-1';
+            refreshText.textContent = 'Refresh';
+        }
     }
-
 }
 
 /* ==========================================================
@@ -126,81 +135,152 @@ function updateSummary(stats) {
  * ========================================================== */
 
 function renderStatusChart(stats) {
-
     statusChart = destroyChart(statusChart);
-
     const canvas = document.getElementById('status-chart');
+    if (!canvas) return;
 
-    if (!canvas) {
-        return;
-    }
+    const data = {
+        labels: ['Normal', 'Vermuk'],
+        datasets: [{
+            data: [stats.total_normal ?? 0, stats.total_vermuk ?? 0],
+            backgroundColor: ['#2fb344', '#d63939'],
+            borderWidth: 2,
+            borderColor: '#ffffff',
+            hoverOffset: 8
+        }]
+    };
 
     statusChart = createChart('status-chart', {
-
         type: 'doughnut',
-
-        data: {
-
-            labels: [
-                'Normal',
-                'Vermuk'
-            ],
-
-            datasets: [{
-                data: [
-                    stats.total_normal ?? 0,
-                    stats.total_vermuk ?? 0
-                ]
-            }]
-
-        },
-
+        data: data,
         options: {
-
             responsive: true,
-            maintainAspectRatio: false
-
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 16,
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        font: { size: 12, weight: '500' }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(26, 35, 50, 0.9)',
+                    titleFont: { weight: '600', size: 12 },
+                    bodyFont: { size: 12 },
+                    padding: 10,
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: function(context) {
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
+                            return context.label + ': ' + context.parsed + ' (' + percentage + '%)';
+                        }
+                    }
+                }
+            },
+            cutout: '65%'
         }
-
     });
-
 }
 
 function renderGrowthChart(stats) {
-
     growthChart = destroyChart(growthChart);
-
     const canvas = document.getElementById('growth-chart');
+    if (!canvas) return;
 
-    if (!canvas) {
+    const labels = stats.growth_labels || [];
+    const channelsData = stats.growth_channels || [];
+    const artistsData = stats.growth_artists || [];
+    const songsData = stats.growth_songs || [];
+
+    if (labels.length === 0) {
         return;
     }
 
     growthChart = createChart('growth-chart', {
-
         type: 'line',
-
         data: {
-
-            labels: stats.growth_labels || [],
-
-            datasets: [{
-                label: 'Channels',
-                data: stats.growth_values || [],
-                tension: 0.3
-            }]
-
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Channels',
+                    data: channelsData,
+                    borderColor: '#206bc4',
+                    backgroundColor: 'rgba(32, 107, 196, 0.05)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#206bc4'
+                },
+                {
+                    label: 'Artists',
+                    data: artistsData,
+                    borderColor: '#2fb344',
+                    backgroundColor: 'rgba(47, 179, 68, 0.05)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#2fb344'
+                },
+                {
+                    label: 'Songs',
+                    data: songsData,
+                    borderColor: '#f59f00',
+                    backgroundColor: 'rgba(245, 159, 0, 0.05)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#f59f00'
+                }
+            ]
         },
-
         options: {
-
             responsive: true,
-            maintainAspectRatio: false
-
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 16,
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        font: { size: 11, weight: '500' }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(26, 35, 50, 0.9)',
+                    titleFont: { weight: '600', size: 12 },
+                    bodyFont: { size: 12 },
+                    padding: 10,
+                    cornerRadius: 8
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(0, 0, 0, 0.04)', drawBorder: false },
+                    ticks: { font: { size: 10 }, color: '#6c7a91' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { 
+                        font: { size: 10 }, 
+                        color: '#6c7a91',
+                        maxRotation: 45,
+                        autoSkip: true,
+                        maxTicksLimit: 15
+                    }
+                }
+            }
         }
-
     });
-
 }
 
 /* ==========================================================
@@ -208,87 +288,143 @@ function renderGrowthChart(stats) {
  * ========================================================== */
 
 function renderStatusBreakdown(stats) {
+    const body = document.getElementById('status-breakdown-body');
+    if (!body) return;
 
-    const body = document.getElementById(
-        'status-breakdown'
-    );
+    const breakdown = stats.status_breakdown || {};
+    const total = Object.values(breakdown).reduce((a, b) => a + b, 0);
 
-    if (!body) {
+    if (Object.keys(breakdown).length === 0) {
+        body.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-center text-muted py-4">
+                    <i class="ti ti-chart-pie-off d-block mb-1" style="font-size:1.5rem;"></i>
+                    Belum ada data status
+                </td>
+            </tr>
+        `;
         return;
     }
 
+    const colors = {
+        'released': 'success',
+        'unreleased': 'warning',
+        'scheduled': 'info',
+        'review': 'primary',
+        'approved': 'success',
+        'live': 'success',
+        'take_down': 'danger',
+        'topic': 'info',
+        'draft': 'secondary',
+        'no_ads': 'dark'
+    };
+
     body.innerHTML = '';
+    Object.entries(breakdown).forEach(([status, count]) => {
+        if (count === 0) return;
+        const color = colors[status] || 'secondary';
+        const percentage = total > 0 ? ((count / total) * 100) : 0;
 
-    (stats.status_breakdown || []).forEach(item => {
-
-        body.insertAdjacentHTML('beforeend', `
+        body.innerHTML += `
             <tr>
-                <td>${item.label}</td>
-                <td class="text-end">${formatNumber(item.count)}</td>
-                <td class="text-end">${formatPercentage(item.percent)}</td>
+                <td>
+                    <span class="status-badge ${status}">
+                        ${status.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
+                    </span>
+                </td>
+                <td class="text-end fw-bold">${formatNumber(count)}</td>
+                <td class="text-end">${formatPercentage(percentage)}</td>
+                <td class="progress-bar-cell">
+                    <div class="progress">
+                        <div class="progress-bar bg-${color}" style="width: ${percentage}%;"></div>
+                    </div>
+                </td>
             </tr>
-        `);
-
+        `;
     });
-
 }
 
 function renderTopChannels(stats) {
+    const container = document.getElementById('top-channels-list');
+    if (!container) return;
 
-    const container =
-        document.getElementById('top-channels');
+    const channels = stats.top_channels || [];
 
-    if (!container) {
+    if (channels.length === 0) {
+        container.innerHTML = `
+            <div class="list-group-item">
+                <div class="empty-state w-100">
+                    <i class="ti ti-trophy-off"></i>
+                    <div class="text-muted">Belum ada data channel</div>
+                </div>
+            </div>
+        `;
         return;
     }
 
     container.innerHTML = '';
-
-    (stats.top_channels || []).forEach(channel => {
-
-        container.insertAdjacentHTML('beforeend', `
+    channels.forEach((channel, index) => {
+        const rankClass = index === 0 ? 'rank-1' : index === 1 ? 'rank-2' : index === 2 ? 'rank-3' : '';
+        container.innerHTML += `
             <div class="list-group-item">
-                <div class="d-flex">
-                    <div class="flex-fill">
-                        <strong>${channel.name}</strong>
+                <div class="rank ${rankClass}">${index + 1}</div>
+                <div class="channel-info">
+                    <div class="channel-name">
+                        ${channel.name}
+                        ${channel.vermuk ? '<span class="badge bg-danger text-white ms-1" style="font-size:0.6rem;">Vermuk</span>' : ''}
                     </div>
-                    <div class="text-muted">
-                        ${formatNumber(channel.total_songs)}
+                    <div class="channel-email">
+                        <i class="ti ti-mail me-1" style="font-size:0.6rem;"></i>
+                        ${channel.email || 'Tidak ada email'}
                     </div>
                 </div>
+                <div class="channel-stats">
+                    <div class="stat-number">${formatNumber(channel.total_songs || 0)}</div>
+                    <div class="stat-label">Songs</div>
+                </div>
             </div>
-        `);
-
+        `;
     });
-
 }
 
 function renderTimeline(stats) {
+    const container = document.getElementById('activity-timeline');
+    if (!container) return;
 
-    const container =
-        document.getElementById('activity-timeline');
+    const timeline = stats.timeline || [];
 
-    if (!container) {
+    if (timeline.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="ti ti-timeline-event-off"></i>
+                <div class="text-muted">Belum ada aktivitas</div>
+            </div>
+        `;
         return;
     }
 
     container.innerHTML = '';
-
-    (stats.timeline || []).forEach(item => {
-
-        container.insertAdjacentHTML('beforeend', `
+    timeline.forEach(event => {
+        const pointClass = event.type === 'success' ? 'point-success' 
+            : event.type === 'warning' ? 'point-warning'
+            : event.type === 'danger' ? 'point-danger'
+            : event.type === 'info' ? 'point-info'
+            : 'point-primary';
+        
+        container.innerHTML += `
             <div class="timeline-item">
-                <div class="timeline-point bg-primary"></div>
+                <div class="timeline-point ${pointClass}"></div>
                 <div class="timeline-event">
-                    <div class="fw-bold">${item.title}</div>
-                    <div class="text-muted">${item.description}</div>
-                    <small class="text-secondary">${item.date}</small>
+                    <div class="event-title">${event.title}</div>
+                    <div class="event-description">${event.description}</div>
+                    <div class="event-time">
+                        <i class="ti ti-clock"></i>
+                        ${event.date}
+                    </div>
                 </div>
             </div>
-        `);
-
+        `;
     });
-
 }
 
 /* ==========================================================
@@ -299,22 +435,21 @@ function refreshStatistics() {
     loadStatistics();
 }
 
-function changePeriod() {
+function changePeriod(period) {
+    document.querySelectorAll('.period-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.period === period);
+    });
     loadStatistics();
 }
 
-function changeDetail() {
+function toggleDetail(checked) {
+    document.getElementById('detail-label').textContent = checked ? 'Detail' : 'Ringkasan';
     loadStatistics();
 }
 
 function exportStatistics(type) {
-
-    const period =
-        document.getElementById('period-select')?.value || 'monthly';
-
-    window.location =
-        `/api/channels/statistics/export?format=${type}&period=${period}`;
-
+    const period = document.querySelector('.period-btn.active')?.dataset.period || 'monthly';
+    window.location = `/api/channels/statistics/export?format=${type}&period=${period}`;
 }
 
 /* ==========================================================
@@ -322,11 +457,9 @@ function exportStatistics(type) {
  * ========================================================== */
 
 function updateLastUpdated() {
-
-    setText(
-        'last-updated',
-        `Last updated: ${formatDateTime(new Date())}`
-    );
-
+    const el = document.getElementById('last-updated');
+    if (el) {
+        el.textContent = formatDateTime(new Date());
+    }
 }
 </script>

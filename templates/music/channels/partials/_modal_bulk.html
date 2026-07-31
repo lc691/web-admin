@@ -1,6 +1,201 @@
 <!-- ===================================================== -->
-<!-- MODAL BULK OPERATIONS -->
+<!-- MODAL BULK OPERATIONS - CHANNELS -->
 <!-- ===================================================== -->
+
+<style>
+/* ============================================================
+   MODAL BULK CUSTOM STYLES
+   ============================================================ */
+   
+   .modal-content {
+       border: none;
+       border-radius: 16px;
+       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+       overflow: hidden;
+   }
+   
+   .modal-header {
+       border-bottom: none;
+       padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+   }
+   
+   .modal-header .modal-title {
+       font-weight: 700;
+       font-size: 1.1rem;
+       color: #1a2332;
+   }
+   
+   .modal-header .modal-title i {
+       font-size: 1.2rem;
+   }
+   
+   .modal-header .btn-close {
+       background-color: #f0f2f5;
+       border-radius: 50%;
+       width: 32px;
+       height: 32px;
+       padding: 0;
+       opacity: 1;
+       transition: background-color 0.2s ease;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+   }
+   
+   .modal-header .btn-close:hover {
+       background-color: #e0e3e8;
+   }
+   
+   .modal-header .btn-close::before {
+       content: "✕";
+       font-size: 0.8rem;
+       color: #6c7a91;
+   }
+   
+   .modal-body {
+       padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+   }
+   
+   .modal-body .alert-info {
+       background: #f0f7ff;
+       border: none;
+       border-radius: 10px;
+       color: #1a2332;
+       padding: 0.85rem 1rem;
+       font-size: 0.9rem;
+       display: flex;
+       align-items: center;
+       gap: 0.5rem;
+       border-left: 3px solid #206bc4;
+   }
+   
+   .modal-body .alert-info i {
+       color: #206bc4;
+       font-size: 1rem;
+       flex-shrink: 0;
+   }
+   
+   .modal-body .alert-info strong {
+       color: #206bc4;
+       font-weight: 700;
+   }
+   
+   .modal-body .list-group {
+       border-radius: 10px;
+       overflow: hidden;
+       margin-top: 0.5rem;
+   }
+   
+   .modal-body .list-group-item {
+       border: none;
+       border-bottom: 1px solid #f0f2f5;
+       padding: 0.85rem 1rem;
+       transition: all 0.2s ease;
+       cursor: pointer;
+       background: #ffffff;
+   }
+   
+   .modal-body .list-group-item:last-child {
+       border-bottom: none;
+   }
+   
+   .modal-body .list-group-item:hover {
+       background: #f8f9fa;
+       transform: translateX(4px);
+   }
+   
+   .modal-body .list-group-item:active {
+       transform: scale(0.98);
+   }
+   
+   .modal-body .list-group-item i {
+       font-size: 1.2rem;
+       width: 24px;
+       text-align: center;
+       flex-shrink: 0;
+   }
+   
+   .modal-body .list-group-item .fw-bold {
+       font-size: 0.9rem;
+       color: #1a2332;
+   }
+   
+   .modal-body .list-group-item .text-muted {
+       font-size: 0.75rem;
+       color: #6c7a91;
+   }
+   
+   .modal-footer {
+       border-top: 1px solid #f0f2f5;
+       padding: 1rem 1.5rem 1.5rem 1.5rem;
+   }
+   
+   .modal-footer .btn {
+       border-radius: 8px;
+       font-weight: 600;
+       padding: 0.6rem 1.75rem;
+       transition: all 0.2s ease;
+       font-size: 0.9rem;
+   }
+   
+   .modal-footer .btn-secondary {
+       background: #f0f2f5;
+       border: none;
+       color: #1a2332;
+   }
+   
+   .modal-footer .btn-secondary:hover {
+       background: #e0e3e8;
+       color: #1a2332;
+   }
+   
+   /* Warna icon per item */
+   .modal-body .list-group-item .text-danger {
+       color: #d63939 !important;
+   }
+   
+   .modal-body .list-group-item .text-warning {
+       color: #f59f00 !important;
+   }
+   
+   .modal-body .list-group-item .text-secondary {
+       color: #6c7a91 !important;
+   }
+   
+   .modal-body .list-group-item .text-success {
+       color: #2fb344 !important;
+   }
+   
+   /* Animasi masuk */
+   .modal.fade .modal-dialog {
+       transform: scale(0.92) translateY(-10px);
+       transition: transform 0.25s ease, opacity 0.25s ease;
+   }
+   
+   .modal.show .modal-dialog {
+       transform: scale(1) translateY(0);
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .modal-body .list-group-item {
+           padding: 0.7rem 0.85rem;
+       }
+       
+       .modal-body .list-group-item .fw-bold {
+           font-size: 0.85rem;
+       }
+       
+       .modal-footer .btn {
+           padding: 0.5rem 1.25rem;
+           font-size: 0.85rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     MODAL BULK OPERATIONS
+     ============================================================ -->
 
 <div
     class="modal fade"
@@ -25,7 +220,8 @@
                 <button
                     type="button"
                     class="btn-close"
-                    data-bs-dismiss="modal">
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
 
                 </button>
 
@@ -33,6 +229,7 @@
 
             <div class="modal-body">
 
+                <!-- Alert Info -->
                 <div class="alert alert-info">
 
                     <i class="ti ti-info-circle me-1"></i>
@@ -45,8 +242,10 @@
 
                 </div>
 
+                <!-- Action List -->
                 <div class="list-group">
 
+                    <!-- Delete -->
                     <button
                         class="list-group-item list-group-item-action d-flex align-items-center"
                         onclick="bulkDeleteSelected()">
@@ -67,6 +266,7 @@
 
                     </button>
 
+                    <!-- Set Vermuk -->
                     <button
                         class="list-group-item list-group-item-action d-flex align-items-center"
                         onclick="bulkVermukSelected(true)">
@@ -87,6 +287,7 @@
 
                     </button>
 
+                    <!-- Set Normal -->
                     <button
                         class="list-group-item list-group-item-action d-flex align-items-center"
                         onclick="bulkVermukSelected(false)">
@@ -107,6 +308,7 @@
 
                     </button>
 
+                    <!-- Export -->
                     <button
                         class="list-group-item list-group-item-action d-flex align-items-center"
                         onclick="exportSelected()">

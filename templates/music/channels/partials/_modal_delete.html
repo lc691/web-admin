@@ -1,6 +1,185 @@
 <!-- ===================================================== -->
-<!-- MODAL DELETE -->
+<!-- MODAL DELETE - CHANNELS -->
 <!-- ===================================================== -->
+
+<style>
+/* ============================================================
+   MODAL DELETE CUSTOM STYLES
+   ============================================================ */
+   
+   .modal-content {
+       border: none;
+       border-radius: 16px;
+       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+       overflow: hidden;
+   }
+   
+   .modal-header {
+       border-bottom: none;
+       padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+   }
+   
+   .modal-header .modal-title {
+       font-weight: 700;
+       font-size: 1.1rem;
+       color: #1a2332;
+   }
+   
+   .modal-header .modal-title i {
+       font-size: 1.2rem;
+   }
+   
+   .modal-header .btn-close {
+       background-color: #f0f2f5;
+       border-radius: 50%;
+       width: 32px;
+       height: 32px;
+       padding: 0;
+       opacity: 1;
+       transition: background-color 0.2s ease;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+   }
+   
+   .modal-header .btn-close:hover {
+       background-color: #e0e3e8;
+   }
+   
+   .modal-header .btn-close::before {
+       content: "✕";
+       font-size: 0.8rem;
+       color: #6c7a91;
+   }
+   
+   .modal-body {
+       padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+   }
+   
+   .modal-body .delete-icon-wrapper {
+       width: 72px;
+       height: 72px;
+       border-radius: 50%;
+       background: rgba(214, 57, 57, 0.10);
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       margin: 0 auto 1.25rem auto;
+       font-size: 2.25rem;
+       color: #d63939;
+       flex-shrink: 0;
+   }
+   
+   .modal-body .delete-message {
+       text-align: center;
+       font-size: 1rem;
+       color: #1a2332;
+       margin-bottom: 0.25rem;
+       line-height: 1.6;
+   }
+   
+   .modal-body .delete-message strong {
+       color: #d63939;
+       font-weight: 700;
+   }
+   
+   .modal-body .delete-warning {
+       font-size: 0.8rem;
+       color: #6c7a91;
+       background: #f8f9fa;
+       border-radius: 10px;
+       padding: 0.85rem 1rem;
+       margin-top: 1rem;
+       display: flex;
+       align-items: flex-start;
+       gap: 0.5rem;
+       line-height: 1.5;
+       border-left: 3px solid #f59f00;
+   }
+   
+   .modal-body .delete-warning i {
+       color: #f59f00;
+       font-size: 1rem;
+       margin-top: 0.05rem;
+       flex-shrink: 0;
+   }
+   
+   .modal-body .delete-warning .warning-text {
+       flex: 1;
+   }
+   
+   .modal-footer {
+       border-top: 1px solid #f0f2f5;
+       padding: 1rem 1.5rem 1.5rem 1.5rem;
+   }
+   
+   .modal-footer .btn {
+       border-radius: 8px;
+       font-weight: 600;
+       padding: 0.6rem 1.75rem;
+       transition: all 0.2s ease;
+       font-size: 0.9rem;
+   }
+   
+   .modal-footer .btn-secondary {
+       background: #f0f2f5;
+       border: none;
+       color: #1a2332;
+   }
+   
+   .modal-footer .btn-secondary:hover {
+       background: #e0e3e8;
+       color: #1a2332;
+   }
+   
+   .modal-footer .btn-danger {
+       background: #d63939;
+       border: none;
+       color: #ffffff;
+   }
+   
+   .modal-footer .btn-danger:hover {
+       background: #b82a2a;
+       transform: translateY(-2px);
+       box-shadow: 0 4px 16px rgba(214, 57, 57, 0.35);
+   }
+   
+   .modal-footer .btn-danger i {
+       font-size: 1rem;
+   }
+   
+   /* Animasi masuk */
+   .modal.fade .modal-dialog {
+       transform: scale(0.92) translateY(-10px);
+       transition: transform 0.25s ease, opacity 0.25s ease;
+   }
+   
+   .modal.show .modal-dialog {
+       transform: scale(1) translateY(0);
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .modal-body .delete-icon-wrapper {
+           width: 56px;
+           height: 56px;
+           font-size: 1.75rem;
+       }
+       
+       .modal-body .delete-message {
+           font-size: 0.9rem;
+       }
+       
+       .modal-footer .btn {
+           padding: 0.5rem 1.25rem;
+           font-size: 0.85rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     MODAL DELETE
+     ============================================================ -->
 
 <div
     class="modal fade"
@@ -25,7 +204,8 @@
                 <button
                     type="button"
                     class="btn-close"
-                    data-bs-dismiss="modal">
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
 
                 </button>
 
@@ -33,7 +213,15 @@
 
             <div class="modal-body">
 
-                <p>
+                <!-- Icon Trash -->
+                <div class="delete-icon-wrapper">
+
+                    <i class="ti ti-trash"></i>
+
+                </div>
+
+                <!-- Pesan -->
+                <p class="delete-message">
 
                     Apakah Anda yakin ingin menghapus channel
 
@@ -41,14 +229,20 @@
 
                 </p>
 
-                <p class="text-muted small">
+                <!-- Warning -->
+                <div class="delete-warning">
 
-                    <i class="ti ti-info-circle me-1"></i>
+                    <i class="ti ti-info-circle"></i>
 
-                    Tindakan ini akan menghapus semua artist dan lagu yang terkait dengan channel ini.
+                    <span class="warning-text">
 
-                </p>
+                        Tindakan ini akan menghapus semua artist dan lagu yang terkait dengan channel ini.
 
+                    </span>
+
+                </div>
+
+                <!-- Hidden Input -->
                 <input
                     type="hidden"
                     id="delete-channel-id">

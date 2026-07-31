@@ -7,26 +7,29 @@ API routes untuk data Channel:
 - GET /options - Filter options
 - GET /simple - Simple list for dropdowns
 - GET /export - Export data
+- POST /export/bulk - Bulk export by IDs
+- GET /enums - Enum values for dropdowns
 """
+
+from typing import Optional, List, Dict, Any
 
 from fastapi import APIRouter, Depends, Request, Query, HTTPException, status
 from fastapi.responses import JSONResponse, StreamingResponse
-from typing import Optional, List
+
 import csv
 import io
 from datetime import datetime
 
 from app.core.database import get_dict_cursor_dep
 from app.core.datatable import DataTable
-from app.music.channels.schemas import ChannelFilterRequest
 from app.music.services.channels.service import ChannelService
 from app.music.services.channels.exceptions import (
     InvalidFilterError,
     InvalidSortError,
     InvalidPaginationError,
-    ChannelError,
 )
-from app.music.channels.presenter import ChannelPresenter
+from app.music.repositories.channels.repository import ChannelRepository
+from app.music.repositories.channels.filter import ChannelFilterRepository
 
 router = APIRouter()
 
@@ -39,7 +42,7 @@ router = APIRouter()
 async def data(
     request: Request,
     db=Depends(get_dict_cursor_dep),
-):
+) -> dict:
     """
     DataTable endpoint untuk server-side pagination.
     
@@ -122,7 +125,7 @@ async def list_channels(
     length: int = Query(20, ge=1, le=1000, description="Limit"),
     format: str = Query("json", description="Response format: json or csv"),
     db=Depends(get_dict_cursor_dep),
-):
+) -> dict:
     """
     List channels with filters and pagination.
     
@@ -174,7 +177,8 @@ async def list_channels(
         
         # Return as CSV if requested
         if format.lower() == "csv":
-            return export_channels_csv(result)
+            data = result.get('data', {}).get('data', [])
+            return _export_channels_csv_data(data)
         
         return result
         
@@ -199,7 +203,7 @@ async def simple_list(
     request: Request,
     search: Optional[str] = Query(None, description="Search by name"),
     db=Depends(get_dict_cursor_dep),
-):
+) -> dict:
     """
     Get simple list of channels (id, name) for dropdowns/select.
     
@@ -213,8 +217,6 @@ async def simple_list(
     """
     try:
         cursor, _ = db
-        
-        from app.music.repositories.channels.repository import ChannelRepository
         
         channels = ChannelRepository.get_simple_list(cursor)
         
@@ -247,7 +249,7 @@ async def simple_list(
 async def get_filter_options(
     request: Request,
     db=Depends(get_dict_cursor_dep),
-):
+) -> dict:
     """
     Get available filter options for UI.
     
@@ -260,8 +262,6 @@ async def get_filter_options(
     """
     try:
         cursor, _ = db
-        
-        from app.music.repositories.channels.filter import ChannelFilterRepository
         
         options = ChannelFilterRepository.get_filter_options(cursor)
         
@@ -325,99 +325,15 @@ async def export_channels(
         data = result.get('data', {}).get('data', [])
         
         if format.lower() == "json":
-            return export_channels_json(data)
+            return _export_channels_json(data)
         else:
-            return export_channels_csv_data(data)
+            return _export_channels_csv_data(data)
         
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to export channels: {str(e)}"
         )
-
-
-# =====================================================
-# EXPORT HELPER FUNCTIONS
-# =====================================================
-
-def export_channels_csv(result: dict) -> StreamingResponse:
-    """
-    Export channels as CSV from result.
-    """
-    data = result.get('data', {}).get('data', [])
-    return export_channels_csv_data(data)
-
-
-def export_channels_csv_data(data: list) -> StreamingResponse:
-    """
-    Export channels as CSV from data list.
-    """
-    if not data:
-        return StreamingResponse(
-            io.StringIO("No data available"),
-            media_type="text/csv",
-            headers={
-                "Content-Disposition": f"attachment; filename=channels_empty_{datetime.now().strftime('%Y%m%d')}.csv"
-            }
-        )
-    
-    # Create CSV
-    output = io.StringIO()
-    writer = csv.writer(output)
-    
-    # Headers
-    headers = [
-        "ID", "Name", "Email", "Vermuk", "Notes",
-        "Total Artists", "Total Songs", "Uploaded Songs", "Pending Songs", "Takedown Songs",
-        "Created At", "Updated At"
-    ]
-    writer.writerow(headers)
-    
-    # Data rows
-    for item in data:
-        row = [
-            item.get('id', ''),
-            item.get('name', ''),
-            item.get('email', ''),
-            "Yes" if item.get('vermuk') else "No",
-            item.get('notes', ''),
-            item.get('total_artists', 0),
-            item.get('total_songs', 0),
-            item.get('uploaded_songs', 0),
-            item.get('pending_songs', 0),
-            item.get('takedown_songs', 0),
-            item.get('created_at', ''),
-            item.get('updated_at', ''),
-        ]
-        writer.writerow(row)
-    
-    # Create response
-    output.seek(0)
-    
-    return StreamingResponse(
-        output,
-        media_type="text/csv",
-        headers={
-            "Content-Disposition": f"attachment; filename=channels_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
-        }
-    )
-
-
-def export_channels_json(data: list) -> JSONResponse:
-    """
-    Export channels as JSON.
-    """
-    return JSONResponse(
-        content={
-            "success": True,
-            "data": data,
-            "exported_at": datetime.now().isoformat(),
-            "count": len(data),
-        },
-        headers={
-            "Content-Disposition": f"attachment; filename=channels_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-        }
-    )
 
 
 # =====================================================
@@ -460,9 +376,9 @@ async def bulk_export(
                 channels.append(result.get('data'))
         
         if format.lower() == "json":
-            return export_channels_json(channels)
+            return _export_channels_json(channels)
         else:
-            return export_channels_csv_data(channels)
+            return _export_channels_csv_data(channels)
         
     except Exception as e:
         raise HTTPException(
@@ -478,7 +394,7 @@ async def bulk_export(
 @router.get("/enums")
 async def get_enums(
     request: Request,
-):
+) -> dict:
     """
     Get enum values for channel fields.
     
@@ -514,6 +430,92 @@ async def get_enums(
             ],
         }
     }
+
+
+# =====================================================
+# EXPORT HELPER FUNCTIONS (Internal)
+# =====================================================
+
+def _export_channels_csv_data(data: List[Dict[str, Any]]) -> StreamingResponse:
+    """
+    Export channels as CSV from data list.
+    
+    Args:
+        data: List of channel data
+        
+    Returns:
+        CSV StreamingResponse
+    """
+    if not data:
+        return StreamingResponse(
+            io.StringIO("No data available"),
+            media_type="text/csv",
+            headers={
+                "Content-Disposition": f"attachment; filename=channels_empty_{datetime.now().strftime('%Y%m%d')}.csv"
+            }
+        )
+    
+    output = io.StringIO()
+    writer = csv.writer(output)
+    
+    # Headers
+    headers = [
+        "ID", "Name", "Email", "Vermuk", "Notes",
+        "Total Artists", "Total Songs", "Uploaded Songs", "Pending Songs", "Takedown Songs",
+        "Created At", "Updated At"
+    ]
+    writer.writerow(headers)
+    
+    # Data rows
+    for item in data:
+        row = [
+            item.get('id', ''),
+            item.get('name', ''),
+            item.get('email', ''),
+            "Yes" if item.get('vermuk') else "No",
+            item.get('notes', ''),
+            item.get('total_artists', 0),
+            item.get('total_songs', 0),
+            item.get('uploaded_songs', 0),
+            item.get('pending_songs', 0),
+            item.get('takedown_songs', 0),
+            item.get('created_at', ''),
+            item.get('updated_at', ''),
+        ]
+        writer.writerow(row)
+    
+    output.seek(0)
+    
+    return StreamingResponse(
+        output,
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": f"attachment; filename=channels_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+        }
+    )
+
+
+def _export_channels_json(data: List[Dict[str, Any]]) -> JSONResponse:
+    """
+    Export channels as JSON.
+    
+    Args:
+        data: List of channel data
+        
+    Returns:
+        JSONResponse
+    """
+    return JSONResponse(
+        content={
+            "success": True,
+            "data": data,
+            "exported_at": datetime.now().isoformat(),
+            "count": len(data),
+        },
+        headers={
+            "Content-Disposition": f"attachment; filename=channels_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        }
+    )
 
 
 # =====================================================

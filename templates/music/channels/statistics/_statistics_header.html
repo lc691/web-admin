@@ -1,8 +1,93 @@
 <!-- ===================================================== -->
-<!-- STATISTIC HEADER -->
+<!-- STATISTIC HEADER - CHANNELS -->
 <!-- ===================================================== -->
 
-<div class="page-header d-print-none mb-3">
+<style>
+/* ============================================================
+   STATISTICS HEADER CUSTOM STYLES
+   ============================================================ */
+   
+   .stats-header .page-title {
+       font-size: 1.5rem;
+       font-weight: 700;
+       color: #1a2332;
+       display: flex;
+       align-items: center;
+       gap: 0.5rem;
+   }
+   
+   .stats-header .page-title i {
+       color: #206bc4;
+       font-size: 1.4rem;
+   }
+   
+   .stats-header .page-pretitle {
+       font-size: 0.75rem;
+       font-weight: 500;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+   }
+   
+   .stats-header .btn-list .btn {
+       border-radius: 8px;
+       font-weight: 500;
+       padding: 0.45rem 1.25rem;
+       transition: all 0.2s ease;
+   }
+   
+   .stats-header .btn-list .btn i {
+       font-size: 1rem;
+   }
+   
+   .stats-header .btn-list .btn-outline-secondary {
+       border-color: #d0d5dd;
+       color: #1a2332;
+   }
+   
+   .stats-header .btn-list .btn-outline-secondary:hover {
+       background: #f0f2f5;
+       border-color: #b0b5bd;
+   }
+   
+   .stats-header .btn-list .btn-primary {
+       background: #206bc4;
+       border: none;
+       color: #ffffff;
+   }
+   
+   .stats-header .btn-list .btn-primary:hover {
+       background: #0d4a8a;
+       transform: translateY(-1px);
+       box-shadow: 0 4px 12px rgba(32, 107, 196, 0.3);
+   }
+   
+   .stats-header .btn-list .btn-primary:active {
+       transform: scale(0.96);
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .stats-header .page-title {
+           font-size: 1.2rem;
+       }
+       
+       .stats-header .btn-list .btn {
+           padding: 0.35rem 0.85rem;
+           font-size: 0.8rem;
+       }
+       
+       .stats-header .btn-list .btn i {
+           font-size: 0.85rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     STATISTICS HEADER
+     ============================================================ -->
+
+<div class="page-header d-print-none mb-3 stats-header">
 
     <div class="container-xl">
 
@@ -12,15 +97,25 @@
 
                 <div class="page-pretitle">
 
+                    <i class="ti ti-brand-youtube me-1"></i>
+
                     Music Management / Statistics
 
                 </div>
 
                 <h2 class="page-title">
 
-                    <i class="ti ti-chart-bar me-2"></i>
+                    <i class="ti ti-chart-bar"></i>
 
                     {{ title }}
+
+                    <span class="badge bg-secondary text-white ms-2" id="stats-badge">
+
+                        <i class="ti ti-clock me-1" style="font-size:0.6rem;"></i>
+
+                        {{ period|default('monthly')|title }}
+
+                    </span>
 
                 </h2>
 
@@ -30,11 +125,13 @@
 
                 <div class="btn-list">
 
+                    <!-- Export Dropdown -->
                     <div class="dropdown">
 
                         <button
                             class="btn btn-outline-secondary dropdown-toggle"
-                            data-bs-toggle="dropdown">
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
 
                             <i class="ti ti-file-export me-1"></i>
 
@@ -42,7 +139,7 @@
 
                         </button>
 
-                        <div class="dropdown-menu">
+                        <div class="dropdown-menu dropdown-menu-end">
 
                             <a
                                 class="dropdown-item"
@@ -66,20 +163,36 @@
 
                             </a>
 
+                            <div class="dropdown-divider"></div>
+
+                            <a
+                                class="dropdown-item"
+                                href="#"
+                                onclick="exportStatistics('pdf')">
+
+                                <i class="ti ti-file-pdf me-1"></i>
+
+                                Export PDF
+
+                            </a>
+
                         </div>
 
                     </div>
 
+                    <!-- Refresh -->
                     <button
                         class="btn btn-primary"
-                        onclick="refreshStatistics()">
+                        onclick="refreshStatistics()"
+                        id="btn-refresh-stats">
 
-                        <i class="ti ti-refresh me-1"></i>
+                        <i class="ti ti-refresh me-1" id="refresh-icon"></i>
 
-                        Refresh
+                        <span id="refresh-text">Refresh</span>
 
                     </button>
 
+                    <!-- Back -->
                     <a
                         href="/channels"
                         class="btn btn-outline-secondary">

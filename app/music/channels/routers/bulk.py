@@ -2,17 +2,22 @@
 Bulk Channel Router - Complete Implementation
 
 API routes untuk bulk operations Channel:
-- POST /bulk/delete - Bulk delete channels
-- POST /bulk/vermuk - Bulk update vermuk
-- POST /bulk/notes - Bulk update notes
-- POST /bulk/upsert - Bulk upsert channels
-- POST /bulk/import - Bulk import channels
-- POST /bulk/export - Bulk export channels
+- POST /delete - Bulk delete channels
+- POST /vermuk - Bulk update vermuk
+- POST /notes - Bulk update notes
+- POST /upsert - Bulk upsert channels
+- POST /import - Bulk import channels
+- POST /export - Bulk export channels
+- POST /validate - Bulk validate channel IDs
+- POST /stats - Bulk get channel statistics
+- POST /status - Bulk update channel status
 """
+
+from typing import List, Optional, Dict, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
-from typing import List, Optional, Dict, Any
+
 import csv
 import io
 from datetime import datetime
@@ -22,20 +27,17 @@ from app.music.channels.schemas import (
     ChannelBulkDelete,
     ChannelBulkVermuk,
     ChannelBulkNotes,
-    ChannelBulkResponse,
     APIResponse,
-    APIErrorResponse,
 )
 from app.music.services.channels.exceptions import (
     ChannelError,
-    ChannelNotFoundError,
     BulkChannelError,
     BulkValidationError,
     ChannelsNotFoundError,
     InvalidChannelNotesError,
 )
 from app.music.services.channels.service import ChannelService
-from app.music.services.channels.mapper import ChannelMapper
+from app.music.repositories.channels.bulk import ChannelBulkRepository
 
 router = APIRouter()
 
@@ -52,20 +54,20 @@ router = APIRouter()
 )
 async def bulk_delete(
     data: ChannelBulkDelete,
-    cursor=Depends(get_dict_cursor_dep_commit),
-):
+    db=Depends(get_dict_cursor_dep_commit),
+) -> APIResponse:
     """
     Bulk delete channels.
     
     Args:
         data: Bulk delete data with IDs
-        cursor: Database cursor with commit
+        db: Database cursor with commit
         
     Returns:
         Bulk delete result
     """
     try:
-        conn = cursor.connection
+        cursor, conn = db
         
         result = ChannelService.bulk_delete(
             cursor,
@@ -80,7 +82,6 @@ async def bulk_delete(
             )
         
         conn.commit()
-        
         return result
         
     except ChannelsNotFoundError as exc:
@@ -88,17 +89,7 @@ async def bulk_delete(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=str(exc),
         )
-    except BulkValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        )
-    except BulkChannelError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        )
-    except ChannelError as exc:
+    except (BulkValidationError, BulkChannelError, ChannelError) as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(exc),
@@ -124,20 +115,20 @@ async def bulk_delete(
 )
 async def bulk_update_vermuk(
     data: ChannelBulkVermuk,
-    cursor=Depends(get_dict_cursor_dep_commit),
-):
+    db=Depends(get_dict_cursor_dep_commit),
+) -> APIResponse:
     """
     Bulk update vermuk status.
     
     Args:
         data: Bulk vermuk data with IDs and status
-        cursor: Database cursor with commit
+        db: Database cursor with commit
         
     Returns:
         Bulk update result
     """
     try:
-        conn = cursor.connection
+        cursor, conn = db
         
         result = ChannelService.bulk_update_vermuk(
             cursor,
@@ -153,7 +144,6 @@ async def bulk_update_vermuk(
             )
         
         conn.commit()
-        
         return result
         
     except ChannelsNotFoundError as exc:
@@ -161,17 +151,7 @@ async def bulk_update_vermuk(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=str(exc),
         )
-    except BulkValidationError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        )
-    except BulkChannelError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        )
-    except ChannelError as exc:
+    except (BulkValidationError, BulkChannelError, ChannelError) as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(exc),
@@ -197,20 +177,20 @@ async def bulk_update_vermuk(
 )
 async def bulk_update_notes(
     data: ChannelBulkNotes,
-    cursor=Depends(get_dict_cursor_dep_commit),
-):
+    db=Depends(get_dict_cursor_dep_commit),
+) -> APIResponse:
     """
     Bulk update notes.
     
     Args:
         data: Bulk notes data with updates dict
-        cursor: Database cursor with commit
+        db: Database cursor with commit
         
     Returns:
         Bulk update result
     """
     try:
-        conn = cursor.connection
+        cursor, conn = db
         
         result = ChannelService.bulk_update_notes(
             cursor,
@@ -224,7 +204,6 @@ async def bulk_update_notes(
             )
         
         conn.commit()
-        
         return result
         
     except InvalidChannelNotesError as exc:
@@ -232,12 +211,7 @@ async def bulk_update_notes(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(exc),
         )
-    except BulkChannelError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
-        )
-    except ChannelError as exc:
+    except (BulkChannelError, ChannelError) as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(exc),
@@ -264,23 +238,21 @@ async def bulk_update_notes(
 async def bulk_upsert(
     channels: List[Dict[str, Any]],
     conflict_column: str = Query("name", description="Column to check for conflicts (name or email)"),
-    cursor=Depends(get_dict_cursor_dep_commit),
-):
+    db=Depends(get_dict_cursor_dep_commit),
+) -> APIResponse:
     """
     Bulk upsert channels (insert or update on conflict).
     
     Args:
         channels: List of channel data
         conflict_column: Column to check for conflicts
-        cursor: Database cursor with commit
+        db: Database cursor with commit
         
     Returns:
         Bulk upsert result
     """
     try:
-        conn = cursor.connection
-        
-        from app.music.repositories.channels.bulk import ChannelBulkRepository
+        cursor, conn = db
         
         result = ChannelBulkRepository.bulk_upsert(
             cursor,
@@ -293,7 +265,8 @@ async def bulk_upsert(
         return {
             "success": True,
             "data": result,
-            "message": f"Upsert complete: {result['inserted_count']} inserted, {result['updated_count']} updated",
+            "message": f"Upsert complete: {result.get('inserted_count', 0)} inserted, "
+                      f"{result.get('updated_count', 0)} updated",
             "status_code": status.HTTP_200_OK,
         }
         
@@ -324,23 +297,21 @@ async def bulk_upsert(
 async def bulk_import(
     channels: List[Dict[str, Any]],
     skip_duplicates: bool = Query(True, description="Skip duplicate names instead of failing"),
-    cursor=Depends(get_dict_cursor_dep_commit),
-):
+    db=Depends(get_dict_cursor_dep_commit),
+) -> APIResponse:
     """
     Bulk import channels.
     
     Args:
         channels: List of channel data
         skip_duplicates: Skip duplicates
-        cursor: Database cursor with commit
+        db: Database cursor with commit
         
     Returns:
         Bulk import result
     """
     try:
-        conn = cursor.connection
-        
-        from app.music.repositories.channels.bulk import ChannelBulkRepository
+        cursor, conn = db
         
         result = ChannelBulkRepository.bulk_insert(
             cursor,
@@ -354,8 +325,9 @@ async def bulk_import(
         return {
             "success": True,
             "data": result,
-            "message": f"Import complete: {result['inserted_count']} inserted, "
-                      f"{len(result['skipped'])} skipped, {len(result['failed'])} failed",
+            "message": f"Import complete: {result.get('inserted_count', 0)} inserted, "
+                      f"{len(result.get('skipped', []))} skipped, "
+                      f"{len(result.get('failed', []))} failed",
             "status_code": status.HTTP_200_OK,
         }
         
@@ -381,7 +353,7 @@ async def bulk_export(
     ids: List[int],
     format: str = Query("csv", description="Export format: csv or json"),
     include_stats: bool = Query(False, description="Include statistics"),
-    cursor=Depends(get_dict_cursor_dep),
+    db=Depends(get_dict_cursor_dep),
 ):
     """
     Bulk export channels by IDs.
@@ -390,12 +362,14 @@ async def bulk_export(
         ids: List of channel IDs
         format: Export format (csv or json)
         include_stats: Include statistics
-        cursor: Database cursor
+        db: Database cursor
         
     Returns:
         Exported file
     """
     try:
+        cursor, _ = db
+        
         if not ids:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -503,21 +477,20 @@ async def bulk_export(
 )
 async def bulk_validate(
     ids: List[int],
-    cursor=Depends(get_dict_cursor_dep),
-):
+    db=Depends(get_dict_cursor_dep),
+) -> dict:
     """
     Validate multiple channel IDs.
     
     Args:
         ids: List of channel IDs to validate
-        cursor: Database cursor
+        db: Database cursor
         
     Returns:
         Validation results
     """
     try:
-        from app.music.repositories.channels.bulk import ChannelBulkRepository
-        
+        cursor, _ = db
         existing_ids = ChannelBulkRepository.bulk_exists(cursor, ids)
         not_found = [id for id in ids if id not in existing_ids]
         
@@ -552,19 +525,21 @@ async def bulk_validate(
 )
 async def bulk_stats(
     ids: List[int],
-    cursor=Depends(get_dict_cursor_dep),
-):
+    db=Depends(get_dict_cursor_dep),
+) -> dict:
     """
     Get statistics for multiple channels.
     
     Args:
         ids: List of channel IDs
-        cursor: Database cursor
+        db: Database cursor
         
     Returns:
         Statistics for each channel
     """
     try:
+        cursor, _ = db
+        
         if not ids:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -607,22 +582,20 @@ async def bulk_stats(
 )
 async def bulk_status_update(
     updates: List[Dict[str, Any]],
-    cursor=Depends(get_dict_cursor_dep_commit),
-):
+    db=Depends(get_dict_cursor_dep_commit),
+) -> APIResponse:
     """
     Bulk update multiple fields for channels.
     
     Args:
         updates: List of updates with channel_id and fields
-        cursor: Database cursor with commit
+        db: Database cursor with commit
         
     Returns:
         Bulk update result
     """
     try:
-        conn = cursor.connection
-        
-        from app.music.repositories.channels.bulk import ChannelBulkRepository
+        cursor, conn = db
         
         result = ChannelBulkRepository.bulk_update_multiple_fields(
             cursor,
@@ -634,7 +607,8 @@ async def bulk_status_update(
         return {
             "success": True,
             "data": result,
-            "message": f"Updated {result['updated_count']} channels, {len(result['failed'])} failed",
+            "message": f"Updated {result.get('updated_count', 0)} channels, "
+                      f"{len(result.get('failed', []))} failed",
             "status_code": status.HTTP_200_OK,
         }
         

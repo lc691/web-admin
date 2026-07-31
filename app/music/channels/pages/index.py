@@ -1,5 +1,7 @@
 """
 Channel Index Page
+
+Menampilkan daftar semua channel dengan opsi filter dan pencarian.
 """
 
 from fastapi import APIRouter, Depends, Request
@@ -9,17 +11,10 @@ from app.core.database import get_dict_cursor_dep
 from app.music.channels.presenter import ChannelPresenter
 from app.templates import templates
 
-router = APIRouter()
+router = APIRouter(tags=["Channels Pages"])
 
 
-# =====================================================
-# INDEX
-# =====================================================
-
-@router.get(
-    "/channels",
-    response_class=HTMLResponse,
-)
+@router.get("/channels", response_class=HTMLResponse)
 async def index(
     request: Request,
     db=Depends(get_dict_cursor_dep),
@@ -27,30 +22,22 @@ async def index(
     """
     Halaman daftar channel.
     """
-
     try:
-
         cursor, _ = db
-
         context = ChannelPresenter.index(cursor)
         context["request"] = request
-
+        
         return templates.TemplateResponse(
             "music/channels/index.html",
             context,
         )
-
     except Exception as e:
-
         return templates.TemplateResponse(
             "errors/500.html",
             {
                 "request": request,
                 "error": str(e),
-                "message": "Gagal memuat daftar channel",
+                "message": "Gagal memuat daftar channel"
             },
             status_code=500,
         )
-
-
-__all__ = ["router"]

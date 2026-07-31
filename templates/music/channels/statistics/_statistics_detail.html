@@ -1,94 +1,493 @@
 <!-- ===================================================== -->
-<!-- DETAILED STATISTICS -->
+<!-- DETAILED STATISTICS - CHANNELS -->
 <!-- ===================================================== -->
 
-<div class="row row-deck row-cards mb-4">
+<style>
+/* ============================================================
+   DETAILED STATISTICS CUSTOM STYLES
+   ============================================================ */
+   
+   .detail-stats .card {
+       border: none;
+       border-radius: 12px;
+       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+       overflow: hidden;
+   }
+   
+   .detail-stats .card .card-header {
+       border-bottom: 1px solid #f0f2f5;
+       padding: 0.85rem 1.25rem;
+       background: #fafbfc;
+   }
+   
+   .detail-stats .card .card-header .card-title {
+       font-size: 0.9rem;
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .detail-stats .card .card-header .card-title i {
+       font-size: 1.1rem;
+   }
+   
+   .detail-stats .table {
+       font-size: 0.85rem;
+       margin-bottom: 0;
+   }
+   
+   .detail-stats .table thead th {
+       font-weight: 600;
+       font-size: 0.7rem;
+       text-transform: uppercase;
+       letter-spacing: 0.05em;
+       color: #6c7a91;
+       border-bottom: 2px solid #f0f2f5;
+       padding: 0.65rem 1rem;
+       background: #fafbfc;
+   }
+   
+   .detail-stats .table tbody td {
+       padding: 0.55rem 1rem;
+       border-bottom: 1px solid #f0f2f5;
+       color: #1a2332;
+       vertical-align: middle;
+   }
+   
+   .detail-stats .table tbody tr:hover {
+       background: #f8f9fa;
+   }
+   
+   .detail-stats .table tbody tr:last-child td {
+       border-bottom: none;
+   }
+   
+   .detail-stats .status-badge {
+       display: inline-block;
+       padding: 0.2rem 0.6rem;
+       border-radius: 4px;
+       font-size: 0.7rem;
+       font-weight: 500;
+   }
+   
+   .detail-stats .status-badge.released { background: #2fb344; color: #fff; }
+   .detail-stats .status-badge.unreleased { background: #f59f00; color: #fff; }
+   .detail-stats .status-badge.scheduled { background: #17a2b8; color: #fff; }
+   .detail-stats .status-badge.review { background: #206bc4; color: #fff; }
+   .detail-stats .status-badge.take_down { background: #d63939; color: #fff; }
+   .detail-stats .status-badge.draft { background: #6c7a91; color: #fff; }
+   .detail-stats .status-badge.no_ads { background: #343a40; color: #fff; }
+   .detail-stats .status-badge.default { background: #e9ecef; color: #1a2332; }
+   
+   .detail-stats .progress-bar-cell {
+       width: 120px;
+   }
+   
+   .detail-stats .progress-bar-cell .progress {
+       height: 6px;
+       border-radius: 4px;
+       background: #e9ecef;
+       overflow: hidden;
+   }
+   
+   .detail-stats .progress-bar-cell .progress .progress-bar {
+       height: 100%;
+       border-radius: 4px;
+       transition: width 0.6s ease;
+   }
+   
+   /* List Group untuk Top Channels */
+   .detail-stats .list-group {
+       border-radius: 0;
+   }
+   
+   .detail-stats .list-group-item {
+       display: flex;
+       align-items: center;
+       padding: 0.6rem 1rem;
+       border: none;
+       border-bottom: 1px solid #f0f2f5;
+       transition: background 0.15s ease;
+   }
+   
+   .detail-stats .list-group-item:last-child {
+       border-bottom: none;
+   }
+   
+   .detail-stats .list-group-item:hover {
+       background: #f8f9fa;
+   }
+   
+   .detail-stats .list-group-item .rank {
+       width: 24px;
+       height: 24px;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 0.7rem;
+       font-weight: 700;
+       color: #6c7a91;
+       background: #f0f2f5;
+       flex-shrink: 0;
+       margin-right: 0.75rem;
+   }
+   
+   .detail-stats .list-group-item .rank.rank-1 {
+       background: #f59f00;
+       color: #ffffff;
+   }
+   
+   .detail-stats .list-group-item .rank.rank-2 {
+       background: #6c7a91;
+       color: #ffffff;
+   }
+   
+   .detail-stats .list-group-item .rank.rank-3 {
+       background: #d63939;
+       color: #ffffff;
+   }
+   
+   .detail-stats .list-group-item .channel-info {
+       flex: 1;
+       min-width: 0;
+   }
+   
+   .detail-stats .list-group-item .channel-info .channel-name {
+       font-weight: 500;
+       color: #1a2332;
+       white-space: nowrap;
+       overflow: hidden;
+       text-overflow: ellipsis;
+   }
+   
+   .detail-stats .list-group-item .channel-info .channel-email {
+       font-size: 0.75rem;
+       color: #6c7a91;
+   }
+   
+   .detail-stats .list-group-item .channel-stats {
+       text-align: right;
+       flex-shrink: 0;
+       margin-left: 0.75rem;
+   }
+   
+   .detail-stats .list-group-item .channel-stats .stat-number {
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .detail-stats .list-group-item .channel-stats .stat-label {
+       font-size: 0.65rem;
+       font-weight: 500;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+   }
+   
+   /* Empty State */
+   .detail-stats .empty-state {
+       text-align: center;
+       padding: 2rem 1rem;
+       color: #6c7a91;
+   }
+   
+   .detail-stats .empty-state i {
+       font-size: 2.5rem;
+       color: #d0d5dd;
+       margin-bottom: 0.5rem;
+       display: block;
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .detail-stats .table {
+           font-size: 0.75rem;
+       }
+       
+       .detail-stats .table thead th,
+       .detail-stats .table tbody td {
+           padding: 0.4rem 0.5rem;
+       }
+       
+       .detail-stats .progress-bar-cell {
+           width: 60px;
+       }
+       
+       .detail-stats .list-group-item {
+           padding: 0.5rem 0.75rem;
+           flex-wrap: wrap;
+       }
+       
+       .detail-stats .list-group-item .channel-stats {
+           margin-left: 0;
+           margin-top: 0.25rem;
+           width: 100%;
+           text-align: left;
+           padding-left: 2.25rem;
+       }
+   }
+</style>
 
-    <!-- Status Breakdown -->
+<!-- ============================================================
+     DETAILED STATISTICS
+     ============================================================ -->
 
-    <div class="col-lg-6">
+<div class="detail-stats">
 
-        <div class="card h-100">
+    <div class="row row-deck row-cards g-3 mb-4">
 
-            <div class="card-header">
+        <!-- ============================================= -->
+        <!-- STATUS BREAKDOWN -->
+        <!-- ============================================= -->
 
-                <h3 class="card-title">
+        <div class="col-lg-6">
 
-                    <i class="ti ti-list-details me-2"></i>
+            <div class="card h-100">
 
-                    Status Breakdown
+                <div class="card-header">
 
-                </h3>
+                    <h3 class="card-title">
 
-            </div>
+                        <i class="ti ti-list-details me-1"></i>
 
-            <div class="table-responsive">
+                        Status Breakdown
 
-                <table class="table table-vcenter">
+                        <span class="badge bg-secondary text-white ms-2">
 
-                    <thead>
+                            {{ status_breakdown.values()|sum|default(0) }}
 
-                        <tr>
+                        </span>
 
-                            <th>Status</th>
-                            <th class="text-end">Channels</th>
-                            <th class="text-end">%</th>
+                    </h3>
 
-                        </tr>
+                </div>
 
-                    </thead>
+                <div class="table-responsive">
 
-                    <tbody id="status-breakdown">
+                    <table class="table table-vcenter" id="status-breakdown-table">
 
-                        <tr>
+                        <thead>
 
-                            <td colspan="3" class="text-center text-muted py-5">
+                            <tr>
 
-                                <div class="spinner-border spinner-border-sm me-2"></div>
+                                <th>Status</th>
 
-                                Loading...
+                                <th class="text-end">Channels</th>
 
-                            </td>
+                                <th class="text-end">%</th>
 
-                        </tr>
+                                <th class="progress-bar-cell"></th>
 
-                    </tbody>
+                            </tr>
 
-                </table>
+                        </thead>
+
+                        <tbody id="status-breakdown-body">
+
+                            {% if status_breakdown and status_breakdown.items() %}
+
+                                {% set total = status_breakdown.values()|sum %}
+
+                                {% for status, count in status_breakdown.items() %}
+
+                                    {% if count > 0 %}
+
+                                        {% set colors = {
+                                            'released': 'success',
+                                            'unreleased': 'warning',
+                                            'scheduled': 'info',
+                                            'review': 'primary',
+                                            'approved': 'success',
+                                            'live': 'success',
+                                            'take_down': 'danger',
+                                            'topic': 'info',
+                                            'draft': 'secondary',
+                                            'no_ads': 'dark'
+                                        } %}
+
+                                        {% set color = colors.get(status, 'secondary') %}
+
+                                        <tr>
+
+                                            <td>
+
+                                                <span class="status-badge {{ status }}">
+
+                                                    {{ status|replace('_', ' ')|title }}
+
+                                                </span>
+
+                                            </td>
+
+                                            <td class="text-end fw-bold">
+
+                                                {{ count|number_format }}
+
+                                            </td>
+
+                                            <td class="text-end">
+
+                                                {% if total > 0 %}
+                                                    {{ ((count / total) * 100)|number_format(1) }}%
+                                                {% else %}
+                                                    0%
+                                                {% endif %}
+
+                                            </td>
+
+                                            <td class="progress-bar-cell">
+
+                                                <div class="progress">
+
+                                                    <div
+                                                        class="progress-bar bg-{{ color }}"
+                                                        style="width: {{ ((count / total) * 100)|number_format(1) if total > 0 else 0 }}%;">
+
+                                                    </div>
+
+                                                </div>
+
+                                            </td>
+
+                                        </tr>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <tr>
+
+                                    <td colspan="4" class="text-center text-muted py-4">
+
+                                        <i class="ti ti-chart-pie-off d-block mb-1" style="font-size:1.5rem;"></i>
+
+                                        Belum ada data status
+
+                                    </td>
+
+                                </tr>
+
+                            {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
+        <!-- ============================================= -->
+        <!-- TOP CHANNELS -->
+        <!-- ============================================= -->
 
-    <!-- Top Channels -->
+        <div class="col-lg-6">
 
-    <div class="col-lg-6">
+            <div class="card h-100">
 
-        <div class="card h-100">
+                <div class="card-header">
 
-            <div class="card-header">
+                    <h3 class="card-title">
 
-                <h3 class="card-title">
+                        <i class="ti ti-trophy me-1"></i>
 
-                    <i class="ti ti-trophy me-2"></i>
+                        Top Channels
 
-                    Top Channels
+                        <span class="badge bg-secondary text-white ms-2">
 
-                </h3>
+                            {{ top_channels|length|default(0) }}
 
-            </div>
+                        </span>
 
-            <div
-                id="top-channels"
-                class="list-group list-group-flush">
+                    </h3>
 
-                <div class="list-group-item text-center text-muted py-5">
+                </div>
 
-                    <div class="spinner-border spinner-border-sm me-2"></div>
+                <div class="list-group list-group-flush" id="top-channels-list">
 
-                    Loading...
+                    {% if top_channels and top_channels|length > 0 %}
+
+                        {% for channel in top_channels %}
+
+                            <div class="list-group-item">
+
+                                <div class="rank {% if loop.index == 1 %}rank-1{% elif loop.index == 2 %}rank-2{% elif loop.index == 3 %}rank-3{% endif %}">
+
+                                    {{ loop.index }}
+
+                                </div>
+
+                                <div class="channel-info">
+
+                                    <div class="channel-name">
+
+                                        {{ channel.name }}
+
+                                        {% if channel.vermuk %}
+
+                                            <span class="badge bg-danger text-white ms-1" style="font-size:0.6rem;">
+
+                                                Vermuk
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div class="channel-email">
+
+                                        <i class="ti ti-mail me-1" style="font-size:0.6rem;"></i>
+
+                                        {{ channel.email or 'Tidak ada email' }}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="channel-stats">
+
+                                    <div class="stat-number">
+
+                                        {{ channel.total_songs|default(0)|number_format }}
+
+                                    </div>
+
+                                    <div class="stat-label">
+
+                                        Songs
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="list-group-item">
+
+                            <div class="empty-state w-100">
+
+                                <i class="ti ti-trophy-off"></i>
+
+                                <div class="text-muted">
+
+                                    Belum ada data channel
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
 
                 </div>
 

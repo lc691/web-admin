@@ -1,77 +1,316 @@
 <!-- ===================================================== -->
-<!-- STATISTICS CARDS -->
+<!-- STATISTICS CARDS - CHANNELS -->
 <!-- ===================================================== -->
 
-<div class="row mb-3">
+<style>
+/* ============================================================
+   STATISTICS CARDS CUSTOM STYLES
+   ============================================================ */
+   
+   .stat-card {
+       transition: transform 0.2s ease, box-shadow 0.2s ease;
+       border: none;
+       border-radius: 12px;
+       overflow: hidden;
+   }
+   
+   .stat-card:hover {
+       transform: translateY(-4px);
+       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+   }
+   
+   .stat-card .card-body {
+       padding: 1.25rem 1.5rem;
+   }
+   
+   .stat-card .stat-icon {
+       width: 48px;
+       height: 48px;
+       border-radius: 12px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 1.5rem;
+       flex-shrink: 0;
+   }
+   
+   .stat-card .stat-icon.primary {
+       background: rgba(32, 107, 196, 0.12);
+       color: #206bc4;
+   }
+   
+   .stat-card .stat-icon.success {
+       background: rgba(47, 179, 68, 0.12);
+       color: #2fb344;
+   }
+   
+   .stat-card .stat-icon.warning {
+       background: rgba(251, 191, 36, 0.15);
+       color: #f59f00;
+   }
+   
+   .stat-card .stat-icon.info {
+       background: rgba(23, 162, 184, 0.12);
+       color: #17a2b8;
+   }
+   
+   .stat-card .stat-icon.danger {
+       background: rgba(214, 57, 57, 0.12);
+       color: #d63939;
+   }
+   
+   .stat-card .stat-icon.purple {
+       background: rgba(114, 46, 209, 0.12);
+       color: #722ed1;
+   }
+   
+   .stat-card .stat-number {
+       font-size: 2rem;
+       font-weight: 700;
+       line-height: 1.2;
+       margin-bottom: 0.25rem;
+       letter-spacing: -0.02em;
+   }
+   
+   .stat-card .stat-label {
+       font-size: 0.75rem;
+       font-weight: 600;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+       margin-bottom: 0.5rem;
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+   }
+   
+   .stat-card .stat-label .dropdown-toggle {
+       text-decoration: none;
+       color: #6c7a91;
+       padding: 0 0.25rem;
+   }
+   
+   .stat-card .stat-label .dropdown-toggle:hover {
+       color: #206bc4;
+   }
+   
+   .stat-card .stat-sub {
+       font-size: 0.8rem;
+       color: #6c7a91;
+   }
+   
+   .stat-card .stat-sub .badge {
+       font-size: 0.7rem;
+       padding: 0.25rem 0.5rem;
+   }
+   
+   .stat-card .stat-progress {
+       height: 4px;
+       border-radius: 4px;
+       margin-top: 0.75rem;
+       background: #e9ecef;
+       overflow: hidden;
+   }
+   
+   .stat-card .stat-progress .progress-bar {
+       height: 100%;
+       border-radius: 4px;
+       transition: width 0.6s ease;
+   }
+   
+   .stat-card .stat-detail {
+       display: flex;
+       justify-content: space-between;
+       font-size: 0.8rem;
+       color: #6c7a91;
+       margin-top: 0.5rem;
+       padding-top: 0.5rem;
+       border-top: 1px solid #f0f2f5;
+   }
 
-    <div class="col-md-3 col-sm-6">
+   /* ============================================================
+      BADGE TEXT COLOR
+      ============================================================ */
+   
+   .badge.bg-secondary,
+   .badge.bg-danger,
+   .badge.bg-dark,
+   .badge.bg-primary,
+   .badge.bg-success,
+   .badge.bg-info,
+   .badge.bg-purple {
+       color: #ffffff !important;
+   }
+   
+   .badge.bg-warning {
+       color: #212529 !important;
+   }
 
-        <div class="card">
+   /* ============================================================
+      CARD STATUS START - Konsisten dengan icon
+      ============================================================ */
+   
+   .card-status-start {
+       height: 4px;
+       border-radius: 0;
+       position: relative;
+       top: 0;
+       left: 0;
+       width: 100%;
+   }
+   
+   .card-status-start.bg-primary {
+       background: #206bc4 !important;
+   }
+   
+   .card-status-start.bg-danger {
+       background: #d63939 !important;
+   }
+   
+   .card-status-start.bg-success {
+       background: #2fb344 !important;
+   }
+   
+   .card-status-start.bg-warning {
+       background: #f59f00 !important;
+   }
+   
+   .card-status-start.bg-info {
+       background: #17a2b8 !important;
+   }
+   
+   .card-status-start.bg-secondary {
+       background: #6c7a91 !important;
+   }
+   
+   .card-status-start.bg-purple {
+       background: #722ed1 !important;
+   }
+   
+   /* Animasi masuk */
+   .stat-card {
+       opacity: 0;
+       animation: fadeInUp 0.5s ease forwards;
+   }
+   
+   .stat-card:nth-child(1) { animation-delay: 0.05s; }
+   .stat-card:nth-child(2) { animation-delay: 0.10s; }
+   .stat-card:nth-child(3) { animation-delay: 0.15s; }
+   .stat-card:nth-child(4) { animation-delay: 0.20s; }
+   
+   @keyframes fadeInUp {
+       from {
+           opacity: 0;
+           transform: translateY(12px);
+       }
+       to {
+           opacity: 1;
+           transform: translateY(0);
+       }
+   }
+   
+   /* Responsive */
+   @media (max-width: 576px) {
+       .stat-card .stat-number {
+           font-size: 1.5rem;
+       }
+       .stat-card .stat-icon {
+           width: 40px;
+           height: 40px;
+           font-size: 1.2rem;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     STATISTICS CARDS
+     ============================================================ -->
+
+<div class="row g-3 mb-4">
+
+    <!-- CARD 1: TOTAL CHANNELS -->
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
+
+        <div class="card stat-card">
+            <div class="card-status-start bg-primary"></div>
 
             <div class="card-body">
+                
+                <div class="d-flex align-items-start justify-content-between">
 
-                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
 
-                    <div class="subheader">Total Channels</div>
+                        <div class="stat-label">
 
-                    <div class="ms-auto lh-1">
+                            <span>
 
-                        <div class="dropdown">
+                                <i class="ti ti-brand-youtube me-1"></i>
 
-                            <a
-                                class="dropdown-toggle text-secondary"
-                                href="#"
-                                data-bs-toggle="dropdown">
+                                Total Channels
 
-                                <i class="ti ti-dots-vertical"></i>
+                            </span>
 
-                            </a>
+                            <div class="dropdown">
 
-                            <div class="dropdown-menu dropdown-menu-end">
+                                <a
+                                    class="dropdown-toggle text-secondary"
+                                    href="#"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
 
-                                <a class="dropdown-item" href="/channels/statistics">
-
-                                    <i class="ti ti-chart-bar me-1"></i>
-
-                                    Lihat Statistik
+                                    <i class="ti ti-dots-vertical"></i>
 
                                 </a>
+
+                                <div class="dropdown-menu dropdown-menu-end">
+
+                                    <a class="dropdown-item" href="/channels/statistics">
+
+                                        <i class="ti ti-chart-bar me-1"></i>
+
+                                        Lihat Statistik
+
+                                    </a>
+
+                                </div>
 
                             </div>
 
                         </div>
 
+                        <div class="stat-number" id="stat-total-channels">
+
+                            {{ stats.total_channels|default(0)|number_format }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-icon primary ms-3">
+
+                        <i class="ti ti-brand-youtube"></i>
+
                     </div>
 
                 </div>
 
-                <div class="h1 mb-3" id="stat-total-channels">
+                <div class="stat-detail">
 
-                    {{ stats.total_channels|default(0) }}
+                    <span>
 
-                </div>
+                        <span class="badge bg-danger">Vermuk</span>
 
-                <div class="d-flex mb-2">
+                        <span id="stat-total-vermuk">{{ stats.total_vermuk|default(0)|number_format }}</span>
 
-                    <div class="text-muted">
+                    </span>
 
-                        <i class="ti ti-flag me-1 text-danger"></i>
+                    <span>
 
-                        Vermuk:
+                        <span class="badge bg-secondary">Normal</span>
 
-                        <span id="stat-total-vermuk">{{ stats.total_vermuk|default(0) }}</span>
+                        <span id="stat-total-normal">{{ stats.total_normal|default(0)|number_format }}</span>
 
-                    </div>
-
-                    <div class="ms-auto text-muted">
-
-                        <i class="ti ti-flag me-1 text-secondary"></i>
-
-                        Normal:
-
-                        <span id="stat-total-normal">{{ stats.total_normal|default(0) }}</span>
-
-                    </div>
+                    </span>
 
                 </div>
 
@@ -81,31 +320,53 @@
 
     </div>
 
-    <div class="col-md-3 col-sm-6">
+    <!-- CARD 2: TOTAL ARTISTS -->
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
 
-        <div class="card">
+        <div class="card stat-card">
+            <div class="card-status-start bg-purple"></div>
 
             <div class="card-body">
 
-                <div class="subheader">Total Artists</div>
+                <div class="d-flex align-items-start justify-content-between">
 
-                <div class="h1 mb-3" id="stat-total-artists">
+                    <div>
 
-                    {{ stats.total_artists|default(0) }}
+                        <div class="stat-label">
+
+                            <i class="ti ti-microphone me-1"></i>
+
+                            Total Artists
+
+                        </div>
+
+                        <div class="stat-number" id="stat-total-artists">
+
+                            {{ stats.total_artists|default(0)|number_format }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-icon purple">
+
+                        <i class="ti ti-microphone"></i>
+
+                    </div>
 
                 </div>
 
-                <div class="d-flex mb-2">
+                <div class="stat-detail">
 
-                    <div class="text-muted">
+                    <span>
 
-                        <span class="text-success">↑</span>
+                        <i class="ti ti-music text-success me-1"></i>
 
-                        <span id="stat-artists-with-songs">{{ stats.artists_with_songs|default(0) }}</span>
+                        With Songs:
 
-                        <span class="text-muted">with songs</span>
+                        <span id="stat-artists-with-songs">{{ stats.artists_with_songs|default(0)|number_format }}</span>
 
-                    </div>
+                    </span>
 
                 </div>
 
@@ -115,41 +376,64 @@
 
     </div>
 
-    <div class="col-md-3 col-sm-6">
+    <!-- CARD 3: TOTAL SONGS -->
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
+        
+        <div class="card stat-card">
 
-        <div class="card">
+            <div class="card-status-start bg-success"></div>
 
             <div class="card-body">
 
-                <div class="subheader">Total Songs</div>
+                <div class="d-flex align-items-start justify-content-between">
 
-                <div class="h1 mb-3" id="stat-total-songs">
+                    <div>
 
-                    {{ stats.total_songs|default(0) }}
+                        <div class="stat-label">
+
+                            <i class="ti ti-music me-1"></i>
+
+                            Total Songs
+
+                        </div>
+
+                        <div class="stat-number" id="stat-total-songs">
+
+                            {{ stats.total_songs|default(0)|number_format }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-icon success">
+
+                        <i class="ti ti-music"></i>
+
+                    </div>
 
                 </div>
 
-                <div class="d-flex mb-2">
+                <div class="stat-detail">
 
-                    <div class="text-muted">
+                    <span>
 
-                        <span class="text-success">●</span>
+                        <i class="ti ti-check text-success me-1"></i>
 
                         Uploaded:
 
-                        <span id="stat-uploaded-songs">{{ stats.uploaded_songs|default(0) }}</span>
+                        <span id="stat-uploaded-songs">{{ stats.uploaded_songs|default(0)|number_format }}</span>
 
-                    </div>
+                    </span>
 
-                    <div class="ms-auto text-muted">
+                    <span>
 
-                        <span class="text-warning">●</span>
+                        <i class="ti ti-clock text-warning me-1"></i>
 
                         Pending:
 
-                        <span id="stat-pending-songs">{{ stats.pending_songs|default(0) }}</span>
+                        <span id="stat-pending-songs">{{ stats.pending_songs|default(0)|number_format }}</span>
 
-                    </div>
+                    </span>
 
                 </div>
 
@@ -159,27 +443,69 @@
 
     </div>
 
-    <div class="col-md-3 col-sm-6">
-
-        <div class="card">
+    <!-- CARD 4: UTILIZATION RATE -->
+    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
+        
+        <div class="card stat-card">
+            <div class="card-status-start bg-info"></div>
 
             <div class="card-body">
+                
+                <div class="d-flex align-items-start justify-content-between">
 
-                <div class="subheader">Utilization Rate</div>
+                    <div>
 
-                <div class="h1 mb-3">
+                        <div class="stat-label">
 
-                    <span id="stat-utilization-rate">
+                            <i class="ti ti-chart-bar me-1"></i>
 
-                        {{ stats.utilization_rate|default(0) }}
+                            Utilization Rate
 
-                    </span>%
+                        </div>
+
+                        <div class="stat-number">
+
+                            <span id="stat-utilization-rate">
+
+                                {{ stats.utilization_rate|default(0)|number_format }}
+
+                            </span>%
+
+                        </div>
+
+                    </div>
+
+                    <div class="stat-icon info">
+
+                        <i class="ti ti-chart-bar"></i>
+
+                    </div>
 
                 </div>
 
-                <div class="d-flex mb-2">
+                <div class="stat-progress">
 
-                    <div class="text-muted">
+                    <div
+
+                        class="progress-bar bg-primary"
+
+                        style="width: {{ stats.utilization_rate|default(0) }}%;"
+
+                        role="progressbar"
+
+                        aria-valuenow="{{ stats.utilization_rate|default(0) }}"
+
+                        aria-valuemin="0"
+
+                        aria-valuemax="100">
+
+                    </div>
+
+                </div>
+
+                <div class="stat-detail">
+
+                    <span>
 
                         <i class="ti ti-building me-1"></i>
 
@@ -187,30 +513,25 @@
 
                         <span id="stat-channels-with-songs">
 
-                            {{ stats.channels_with_songs|default(0) }}
+                            {{ stats.channels_with_songs|default(0)|number_format }}
 
                         </span>
 
-                        /
+                    </span>
+
+                    <span>
+
+                        <i class="ti ti-users me-1"></i>
+
+                        Total:
 
                         <span id="stat-total-channels-base">
 
-                            {{ stats.total_channels|default(0) }}
+                            {{ stats.total_channels|default(0)|number_format }}
 
                         </span>
 
-                    </div>
-
-                </div>
-
-                <div class="progress">
-
-                    <div
-                        class="progress-bar bg-primary"
-                        style="width: {{ stats.utilization_rate|default(0) }}%"
-                        role="progressbar">
-
-                    </div>
+                    </span>
 
                 </div>
 
