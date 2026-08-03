@@ -1,0 +1,837 @@
+{% extends "base.html" %}
+
+{% block title %}
+Channel Blacklists - {{ title|default('Blacklist Management') }}
+{% endblock %}
+
+{% block meta_description %}
+Kelola daftar channel yang diblacklist untuk auto export
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* ============================================================
+   CHANNEL BLACKLISTS CUSTOM STYLES
+   ============================================================ */
+   
+   .blacklist-page .page-title {
+       font-size: 1.5rem;
+       font-weight: 700;
+       color: #1a2332;
+   }
+   
+   .blacklist-page .page-pretitle {
+       font-size: 0.75rem;
+       font-weight: 500;
+       text-transform: uppercase;
+       letter-spacing: 0.04em;
+       color: #6c7a91;
+   }
+   
+   .blacklist-page .card {
+       border: none;
+       border-radius: 12px;
+       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+       overflow: hidden;
+       transition: all 0.3s ease;
+   }
+   
+   .blacklist-page .card:hover {
+       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+   }
+   
+   .blacklist-page .card .card-header {
+       border-bottom: 1px solid #f0f2f5;
+       padding: 0.85rem 1.25rem;
+       background: #fafbfc;
+   }
+   
+   .blacklist-page .card .card-header .card-title {
+       font-size: 0.9rem;
+       font-weight: 600;
+       color: #1a2332;
+   }
+   
+   .blacklist-page .card .card-header .card-title i {
+       font-size: 1.1rem;
+   }
+   
+   .blacklist-page .card .card-body {
+       padding: 1.25rem;
+   }
+   
+   /* Stats Badge */
+   .blacklist-page .stats-badge {
+       display: inline-flex;
+       align-items: center;
+       gap: 0.5rem;
+       padding: 0.4rem 1rem;
+       border-radius: 20px;
+       font-weight: 600;
+       font-size: 0.85rem;
+       background: #fef2f2;
+       color: #d63939;
+   }
+   
+   .blacklist-page .stats-badge i {
+       font-size: 1rem;
+   }
+   
+   /* Form */
+   .blacklist-page .form-label {
+       font-weight: 600;
+       font-size: 0.85rem;
+       color: #1a2332;
+   }
+   
+   .blacklist-page .form-label i {
+       margin-right: 0.35rem;
+   }
+   
+   .blacklist-page .form-select {
+       border-radius: 10px;
+       border: 1.5px solid #e9ecef;
+       padding: 0.6rem 1rem;
+       font-size: 0.9rem;
+       transition: all 0.2s ease;
+   }
+   
+   .blacklist-page .form-select:focus {
+       border-color: #206bc4;
+       box-shadow: 0 0 0 4px rgba(32, 107, 196, 0.10);
+   }
+   
+   .blacklist-page .form-hint {
+       font-size: 0.75rem;
+       color: #6c7a91;
+       margin-top: 0.3rem;
+   }
+   
+   .blacklist-page .form-hint i {
+       margin-right: 0.25rem;
+   }
+   
+   .blacklist-page .btn-danger {
+       background: #d63939;
+       border: none;
+       border-radius: 10px;
+       padding: 0.6rem 1.5rem;
+       font-weight: 600;
+       transition: all 0.2s ease;
+   }
+   
+   .blacklist-page .btn-danger:hover {
+       background: #b82a2a;
+       transform: translateY(-1px);
+       box-shadow: 0 4px 12px rgba(214, 57, 57, 0.3);
+   }
+   
+   .blacklist-page .btn-danger:active {
+       transform: scale(0.96);
+   }
+   
+   .blacklist-page .btn-danger i {
+       margin-right: 0.5rem;
+   }
+   
+   /* Table */
+   .blacklist-page .table {
+       font-size: 0.9rem;
+       margin-bottom: 0;
+   }
+   
+   .blacklist-page .table thead th {
+       font-weight: 600;
+       font-size: 0.7rem;
+       text-transform: uppercase;
+       letter-spacing: 0.05em;
+       color: #6c7a91;
+       border-bottom: 2px solid #f0f2f5;
+       padding: 0.65rem 1rem;
+       background: #fafbfc;
+   }
+   
+   .blacklist-page .table tbody td {
+       padding: 0.6rem 1rem;
+       border-bottom: 1px solid #f0f2f5;
+       color: #1a2332;
+       vertical-align: middle;
+   }
+   
+   .blacklist-page .table tbody tr:hover {
+       background: #f8f9fa;
+   }
+   
+   .blacklist-page .table tbody tr:last-child td {
+       border-bottom: none;
+   }
+   
+   .blacklist-page .table .channel-badge {
+       display: inline-flex;
+       align-items: center;
+       gap: 0.35rem;
+       padding: 0.2rem 0.6rem;
+       border-radius: 6px;
+       font-size: 0.7rem;
+       font-weight: 600;
+       background: #fef2f2;
+       color: #d63939;
+   }
+   
+   .blacklist-page .table .channel-badge i {
+       font-size: 0.7rem;
+   }
+   
+   .blacklist-page .table .btn-outline-danger {
+       border-color: #d63939;
+       color: #d63939;
+       border-radius: 8px;
+       font-size: 0.8rem;
+       padding: 0.3rem 0.75rem;
+       transition: all 0.2s ease;
+   }
+   
+   .blacklist-page .table .btn-outline-danger:hover {
+       background: #d63939;
+       color: #ffffff;
+       transform: translateY(-1px);
+       box-shadow: 0 4px 12px rgba(214, 57, 57, 0.25);
+   }
+   
+   /* Empty State */
+   .blacklist-page .empty-state {
+       text-align: center;
+       padding: 3rem 1rem;
+       color: #6c7a91;
+   }
+   
+   .blacklist-page .empty-state i {
+       font-size: 3rem;
+       color: #d0d5dd;
+       margin-bottom: 1rem;
+       display: block;
+   }
+   
+   .blacklist-page .empty-state .empty-title {
+       font-size: 1.1rem;
+       font-weight: 600;
+       color: #1a2332;
+       margin-bottom: 0.25rem;
+   }
+   
+   .blacklist-page .empty-state .empty-sub {
+       font-size: 0.85rem;
+   }
+   
+   /* Footer Stats */
+   .blacklist-page .table-footer {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 0.75rem 1rem;
+       border-top: 1px solid #f0f2f5;
+       font-size: 0.8rem;
+       color: #6c7a91;
+       flex-wrap: wrap;
+       gap: 0.5rem;
+   }
+   
+   .blacklist-page .table-footer .footer-item {
+       display: flex;
+       align-items: center;
+       gap: 0.35rem;
+   }
+   
+   .blacklist-page .table-footer .footer-item i {
+       font-size: 0.9rem;
+   }
+   
+   /* Alert Info */
+   .blacklist-page .alert-info {
+       background: #f0f7ff;
+       border: none;
+       border-radius: 10px;
+       border-left: 4px solid #206bc4;
+       color: #1a2332;
+       padding: 0.85rem 1.25rem;
+       display: flex;
+       gap: 0.75rem;
+       align-items: flex-start;
+   }
+   
+   .blacklist-page .alert-info .alert-icon {
+       font-size: 1.5rem;
+       color: #206bc4;
+       flex-shrink: 0;
+       margin-top: 0.1rem;
+   }
+   
+   .blacklist-page .alert-info .alert-content {
+       flex: 1;
+   }
+   
+   .blacklist-page .alert-info .alert-content strong {
+       display: block;
+       margin-bottom: 0.15rem;
+   }
+   
+   .blacklist-page .alert-info .alert-content p {
+       margin-bottom: 0;
+       font-size: 0.85rem;
+       color: #6c7a91;
+   }
+   
+   .blacklist-page .alert-info .alert-content .alert-list {
+       font-size: 0.8rem;
+       color: #6c7a91;
+       margin-top: 0.25rem;
+   }
+   
+   /* Responsive */
+   @media (max-width: 768px) {
+       .blacklist-page .table-footer {
+           flex-direction: column;
+           align-items: stretch;
+           text-align: center;
+       }
+       
+       .blacklist-page .alert-info {
+           flex-direction: column;
+           align-items: center;
+           text-align: center;
+       }
+   }
+   
+   @media (max-width: 576px) {
+       .blacklist-page .table {
+           font-size: 0.8rem;
+       }
+       
+       .blacklist-page .table thead th,
+       .blacklist-page .table tbody td {
+           padding: 0.4rem 0.5rem;
+       }
+       
+       .blacklist-page .btn-danger {
+           width: 100%;
+       }
+   }
+</style>
+
+<!-- ============================================================
+     CHANNEL BLACKLISTS PAGE
+     ============================================================ -->
+
+<div class="blacklist-page">
+
+    <!-- ============================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================= -->
+
+    <div class="page-header d-print-none mb-4">
+
+        <div class="container-xl">
+
+            <div class="row g-2 align-items-center">
+
+                <div class="col">
+
+                    <div class="page-pretitle">
+
+                        <i class="ti ti-brand-youtube me-1"></i>
+
+                        Music Management
+
+                    </div>
+
+                    <h2 class="page-title">
+
+                        <i class="ti ti-ban me-2" style="font-size:1.3rem;color:#d63939;"></i>
+
+                        Channel Blacklists
+
+                        <span class="badge bg-danger text-white ms-2">
+
+                            <i class="ti ti-ban me-1" style="font-size:0.6rem;"></i>
+
+                            {{ rows|length }} Blocked
+
+                        </span>
+
+                    </h2>
+
+                </div>
+
+                <div class="col-auto ms-auto d-print-none">
+
+                    <div class="btn-list">
+
+                        <a
+                            href="/channels"
+                            class="btn btn-outline-secondary">
+
+                            <i class="ti ti-arrow-left me-1"></i>
+
+                            Kembali
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- ADD NEW BLACKLIST -->
+    <!-- ============================================= -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-12">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3 class="card-title">
+
+                        <i class="ti ti-plus me-1"></i>
+
+                        Tambah Blacklist
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post" action="/blacklist/create">
+
+                        <div class="row g-3 align-items-end">
+
+                            <div class="col-md-8">
+
+                                <label class="form-label">
+
+                                    <i class="ti ti-brand-youtube"></i>
+
+                                    Pilih Channel
+
+                                </label>
+
+                                <select
+                                    name="channel_id"
+                                    class="form-select"
+                                    required>
+
+                                    <option value="">
+
+                                        -- Pilih channel untuk diblokir --
+
+                                    </option>
+
+                                    {% for channel in channels %}
+
+                                        <option value="{{ channel.id }}">
+
+                                            {{ channel.name }}
+
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <div class="form-hint">
+
+                                    <i class="ti ti-info-circle"></i>
+
+                                    Channel yang diblacklist tidak akan muncul di auto export
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-danger w-100">
+
+                                    <i class="ti ti-ban me-1"></i>
+
+                                    Block Channel
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- BLACKLIST TABLE -->
+    <!-- ============================================= -->
+
+    <div class="row g-3 mr-2">
+
+        <div class="col-12">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3 class="card-title">
+
+                        <i class="ti ti-list me-1"></i>
+
+                        Daftar Channel Diblokir
+
+                        <span class="badge bg-secondary text-white ms-2">
+
+                            {{ rows|length }}
+
+                        </span>
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    {% if rows %}
+
+                        <div class="table-responsive">
+
+                            <table class="table" id="blacklist-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th style="width:50px;">#</th>
+
+                                        <th>
+
+                                            <i class="ti ti-brand-youtube me-1"></i>
+
+                                            Channel
+
+                                        </th>
+
+                                        <th>
+
+                                            <i class="ti ti-calendar me-1"></i>
+
+                                            Diblokir
+
+                                        </th>
+
+                                        <th style="width:150px;" class="text-center">
+
+                                            <i class="ti ti-settings me-1"></i>
+
+                                            Aksi
+
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    {% for row in rows %}
+
+                                        <tr>
+
+                                            <td class="text-center text-muted fw-bold">
+
+                                                {{ loop.index }}
+
+                                            </td>
+
+                                            <td>
+
+                                                <span class="channel-badge">
+
+                                                    <i class="ti ti-ban"></i>
+
+                                                    {{ row.channel_name }}
+
+                                                </span>
+
+                                            </td>
+
+                                            <td>
+
+                                                <i class="ti ti-clock me-1 text-muted"></i>
+
+                                                {% if row.created_at %}
+
+                                                    {{ row.created_at|format_datetime }}
+
+                                                {% else %}
+
+                                                    <span class="text-muted">-</span>
+
+                                                {% endif %}
+
+                                            </td>
+
+                                            <td class="text-center">
+
+                                                <form
+
+                                                    method="post"
+
+                                                    action="/blacklists/{{ row.id }}/delete"
+
+                                                    onsubmit="return confirm('Yakin ingin membuka blokir {{ row.channel_name }}?')"
+
+                                                    style="display:inline;">
+
+                                                    <button
+
+                                                        type="submit"
+
+                                                        class="btn btn-outline-danger btn-sm">
+
+                                                        <i class="ti ti-lock-open me-1"></i>
+
+                                                        Unblock
+
+                                                    </button>
+
+                                                </form>
+
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <!-- Table Footer -->
+                        <div class="table-footer">
+
+                            <span class="footer-item">
+
+                                <i class="ti ti-database"></i>
+
+                                Total blocked: <strong>{{ rows|length }}</strong> channels
+
+                            </span>
+
+                            <span class="footer-item">
+
+                                <i class="ti ti-shield"></i>
+
+                                Auto export akan melewati channel ini
+
+                            </span>
+
+                        </div>
+
+                    {% else %}
+
+                        <!-- Empty State -->
+                        <div class="empty-state">
+
+                            <i class="ti ti-shield-off"></i>
+
+                            <div class="empty-title">
+
+                                Belum Ada Channel Diblokir
+
+                            </div>
+
+                            <div class="empty-sub">
+
+                                Semua channel diizinkan untuk auto export.
+
+                            </div>
+
+                            <div class="text-muted small mt-2">
+
+                                Gunakan form di atas untuk memblokir channel tertentu.
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- INFO ALERT -->
+    <!-- ============================================= -->
+
+    <div class="row g-3 mt-2">
+
+        <div class="col-12">
+
+            <div class="alert alert-info">
+
+                <div class="alert-icon">
+
+                    <i class="ti ti-info-circle"></i>
+
+                </div>
+
+                <div class="alert-content">
+
+                    <strong>Tentang Channel Blacklist</strong>
+
+                    <p>
+
+                        Channel yang ditambahkan ke blacklist akan dikecualikan dari pembuatan playlist auto-export.
+
+                        Ini berguna untuk memblokir channel yang tidak ingin Anda tampilkan dalam export harian.
+
+                    </p>
+
+                    <div class="alert-list">
+
+                        <i class="ti ti-check text-success me-1"></i>
+
+                        Channel yang diblokir dapat dipulihkan kapan saja dengan mengklik "Unblock".
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+{{ super() }}
+
+<script>
+/* ============================================================
+   CHANNEL BLACKLISTS - JAVASCRIPT
+   ============================================================ */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ==========================================================
+    // DATATABLE (if more than 10 rows)
+    // ==========================================================
+
+    const table = document.getElementById('blacklist-table');
+
+    {% if rows|length > 10 %}
+
+        if (table && typeof $.fn.DataTable !== 'undefined') {
+
+            // Cek apakah sudah ada instance
+            if (!$.fn.DataTable.isDataTable('#blacklist-table')) {
+
+                $(table).DataTable({
+                    pageLength: 10,
+                    lengthMenu: [10, 25, 50, 100],
+                    language: {
+                        processing: '<i class="ti ti-loader-2 ti-spin me-1"></i> Memproses...',
+                        search: 'Cari:',
+                        searchPlaceholder: 'Cari channel...',
+                        lengthMenu: 'Tampilkan _MENU_ data',
+                        info: 'Menampilkan _START_ - _END_ dari _TOTAL_ data',
+                        infoEmpty: 'Tidak ada data',
+                        infoFiltered: '(difilter dari _MAX_ total data)',
+                        zeroRecords: 'Tidak ada data ditemukan',
+                        paginate: {
+                            first: '«',
+                            last: '»',
+                            next: '›',
+                            previous: '‹'
+                        }
+                    },
+                    order: [[0, 'asc']],
+                    dom: '<"d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"l<"d-flex gap-2"f>>t<"d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3"ip>'
+                });
+
+                // Style search input
+                $('.dataTables_filter input').addClass('form-control form-control-sm').attr('placeholder', '🔍 Cari channel...');
+
+            }
+
+        }
+
+    {% endif %}
+
+    // ==========================================================
+    // LOADING OVERLAY ON FORM SUBMIT
+    // ==========================================================
+
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        form.addEventListener('submit', function() {
+            const btn = this.querySelector('button[type="submit"]');
+            if (btn && !btn.classList.contains('no-loader')) {
+                const originalText = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<i class="ti ti-loader-2 ti-spin me-1"></i> Processing...';
+                btn.dataset.originalText = originalText;
+
+                // Reset after 5 seconds (in case of error)
+                setTimeout(() => {
+                    if (btn.disabled) {
+                        btn.innerHTML = btn.dataset.originalText;
+                        btn.disabled = false;
+                    }
+                }, 5000);
+            }
+        });
+    });
+
+    // ==========================================================
+    // TOOLTIP INIT (if any)
+    // ==========================================================
+
+    if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+    }
+
+});
+
+console.log('✅ Channel Blacklists loaded');
+</script>
+
+{% endblock %}

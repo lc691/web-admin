@@ -114,7 +114,8 @@ def get_routers() -> list:
     from app.music.songs.page import router as songs_page_router
     from app.music.songs.router import router as songs_api_router
     
-    from app.routes.channel_blacklists import router as blacklist_router
+    from app.music.blacklists.page import router as blacklist_page_router
+    from app.music.blacklists.router import router as blacklist_api_router
     
     # ================================
     # 8. JOKI / CATATAN
@@ -176,7 +177,9 @@ def get_routers() -> list:
         (songs_page_router, None, ["soundon", "songs"]),
         (songs_api_router, "/api", ["soundon", "songs"]),
 
-        (blacklist_router, None, ["soundon", "blacklist"]),
+        (blacklist_page_router, None, ["soundon", "blacklist"]),
+        (blacklist_api_router, "/api", ["soundon", "blacklist"]),
+
         
         # ===== JOKI =====
         (joki_router, None, ["joki"]),
