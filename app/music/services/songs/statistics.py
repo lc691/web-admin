@@ -8,68 +8,96 @@ Business logic untuk statistik Songs.
 from __future__ import annotations
 
 from app.music.repositories.songs.statistics import (
-    get_statistics,
+    SongStatisticsRepository,
 )
 from app.music.repositories.songs.types import (
+    SongFilters,
     SongStatistics,
 )
 
-from .formatter import (
-    format_statistics,
-)
-
-# ==========================================================
-# GET STATISTICS
-# ==========================================================
+from .formatter import SongFormatter
 
 
-def get_song_statistics() -> SongStatistics:
+class SongStatisticsService:
     """
-    Return formatted song statistics.
+    Business logic untuk statistik Songs.
     """
 
-    statistics = get_statistics()
+    # ==========================================================
+    # GET
+    # ==========================================================
 
-    return format_statistics(
-        statistics,
-    )
+    @classmethod
+    def get(
+        cls,
+        filters: SongFilters | None = None,
+    ) -> SongStatistics:
+        """
+        Return formatted statistics.
+        """
 
+        if filters is None:
+            statistics = SongStatisticsRepository.all()
+        else:
+            statistics = SongStatisticsRepository.filtered(
+                filters,
+            )
 
-# ==========================================================
-# BUILD STATISTICS
-# ==========================================================
+        return SongFormatter.statistics(
+            statistics,
+        )
 
+    # ==========================================================
+    # FILTERED
+    # ==========================================================
 
-def build_statistics() -> dict:
-    """
-    Build statistics for dashboard.
-    """
+    @classmethod
+    def filtered(
+        cls,
+        filters: SongFilters,
+    ) -> SongStatistics:
+        """
+        Return filtered statistics.
+        """
 
-    statistics = get_song_statistics()
+        return cls.get(
+            filters,
+        )
 
-    return {
-        "total": statistics["total"],
-        "live": statistics["live"],
-        "review": statistics["review"],
-        "approved": statistics["approved"],
-    }
+    # ==========================================================
+    # DASHBOARD
+    # ==========================================================
 
+    @classmethod
+    def dashboard(
+        cls,
+    ) -> dict:
+        """
+        Dashboard statistics.
+        """
 
-# ==========================================================
-# SUMMARY
-# ==========================================================
+        return cls.get()
 
+    # ==========================================================
+    # SUMMARY
+    # ==========================================================
 
-def build_summary() -> dict:
-    """
-    Build summary information.
-    """
+    @classmethod
+    def summary(
+        cls,
+    ) -> dict:
+        """
+        Summary statistics.
+        """
 
-    statistics = get_song_statistics()
+        statistics = cls.get()
 
-    return {
-        "statistics": statistics,
-        "has_live": statistics["live"] > 0,
-        "has_review": statistics["review"] > 0,
-        "has_approved": statistics["approved"] > 0,
-    }
+        return {
+            "statistics": statistics,
+            "has_live": statistics["live"] > 0,
+            "has_review": statistics["review"] > 0,
+            "has_approved": statistics["approved"] > 0,
+            "has_take_down": statistics["take_down"] > 0,
+            "has_topic": statistics["topic"] > 0,
+            "has_no_ads": statistics["no_ads"] > 0,
+        }

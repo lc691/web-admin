@@ -20,6 +20,9 @@ from app.music.repositories.channels.bulk import ChannelBulkRepository
 from app.music.repositories.channels.filter import ChannelFilterRepository
 from app.music.repositories.channels.repository import ChannelRepository
 from app.music.repositories.channels.statistics import ChannelStatisticsRepository
+from .options import (
+    ChannelOptionService,
+)
 
 from .exceptions import (
     ChannelNotFoundError,
@@ -28,11 +31,10 @@ from .exceptions import (
     InvalidChannelDataError,
     DuplicateChannelNameError,
     DuplicateChannelEmailError,
-    BulkValidationError,
     ChannelsNotFoundError,
     InvalidChannelNotesError,
     InvalidFilterError,
-    InvalidSortError, 
+    InvalidSortError,
     InvalidPaginationError,
 )
 from .validator import ChannelValidator
@@ -53,18 +55,18 @@ logger = logging.getLogger(__name__)
 class ChannelService:
     """
     Business logic service untuk Channel.
-    
+
     Menangani semua operasi bisnis dengan:
     - Validasi data
     - Transformasi data
     - Error handling
     - Logging
     """
-    
+
     # =====================================================
     # CONSTANTS
     # =====================================================
-    
+
     SORT_COLUMNS = [
         None,
         "id",
@@ -77,15 +79,15 @@ class ChannelService:
         "created_at",
         None,
     ]
-    
+
     MAX_BULK_SIZE = 1000
     DEFAULT_LIMIT = 20
     MAX_LIMIT = 100
-    
+
     # =====================================================
     # CREATE
     # =====================================================
-    
+
     @staticmethod
     def create(
         cursor,
@@ -98,7 +100,7 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Create a new channel with full validation.
-        
+
         Args:
             cursor: Database cursor
             name: Channel name (required)
@@ -106,10 +108,10 @@ class ChannelService:
             password: Channel password (optional)
             vermuk: Vermuk status (default: False)
             notes: Additional notes (optional)
-            
+
         Returns:
             Dict with created channel data
-            
+
         Raises:
             InvalidChannelDataError: If validation fails
             DuplicateChannelNameError: If name already exists
@@ -118,7 +120,7 @@ class ChannelService:
         """
         try:
             logger.info(f"Creating new channel: {name}")
-            
+
             # Validate data
             validated = ChannelValidator.validate_create(
                 cursor,
@@ -128,7 +130,7 @@ class ChannelService:
                 vermuk=vermuk,
                 notes=notes,
             )
-            
+
             # Create channel
             channel_id = ChannelRepository.create(
                 cursor,
@@ -138,22 +140,22 @@ class ChannelService:
                 vermuk=validated['vermuk'],
                 notes=validated.get('notes'),
             )
-            
+
             # Get created channel
             channel = ChannelRepository.get_by_id(cursor, channel_id)
-            
+
             # Convert to DTO
             result = ChannelMapper.from_db_to_dto(channel)
-            
+
             logger.info(f"Channel created successfully: ID={channel_id}, Name={result.name}")
-            
+
             return ChannelMapper.to_response(
                 data=result,
                 status_code=201,
                 message="Channel created successfully"
             )
-            
-        except (InvalidChannelDataError, DuplicateChannelNameError, 
+
+        except (InvalidChannelDataError, DuplicateChannelNameError,
                 DuplicateChannelEmailError) as e:
             logger.warning(f"Validation error creating channel '{name}': {e}")
             return ChannelMapper.to_error_response(
@@ -164,7 +166,7 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error creating channel '{name}': {e}")
             raise ChannelError(f"Failed to create channel: {str(e)}")
-    
+
     @staticmethod
     def create_from_dto(
         cursor,
@@ -172,11 +174,11 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Create channel from DTO.
-        
+
         Args:
             cursor: Database cursor
             dto: ChannelCreateDTO object
-            
+
         Returns:
             Dict with created channel data
         """
@@ -188,11 +190,11 @@ class ChannelService:
             vermuk=dto.vermuk,
             notes=dto.notes,
         )
-    
+
     # =====================================================
     # UPDATE
     # =====================================================
-    
+
     @staticmethod
     def update(
         cursor,
@@ -206,7 +208,7 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Update an existing channel with full validation.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID to update
@@ -215,10 +217,10 @@ class ChannelService:
             password: Channel password (optional)
             vermuk: Vermuk status
             notes: Additional notes (optional)
-            
+
         Returns:
             Dict with updated channel data
-            
+
         Raises:
             ChannelNotFoundError: If channel not found
             InvalidChannelDataError: If validation fails
@@ -228,7 +230,7 @@ class ChannelService:
         """
         try:
             logger.info(f"Updating channel ID={channel_id}")
-            
+
             # Validate data
             validated = ChannelValidator.validate_update(
                 cursor,
@@ -239,7 +241,7 @@ class ChannelService:
                 vermuk=vermuk,
                 notes=notes,
             )
-            
+
             # Update channel
             updated = ChannelRepository.update(
                 cursor,
@@ -250,24 +252,24 @@ class ChannelService:
                 vermuk=validated['vermuk'],
                 notes=validated.get('notes'),
             )
-            
+
             if not updated:
                 raise ChannelNotFoundError(channel_id=channel_id)
-            
+
             # Get updated channel
             channel = ChannelRepository.get_by_id(cursor, channel_id)
-            
+
             # Convert to DTO
             result = ChannelMapper.from_db_to_dto(channel)
-            
+
             logger.info(f"Channel updated successfully: ID={channel_id}, Name={result.name}")
-            
+
             return ChannelMapper.to_response(
                 data=result,
                 status_code=200,
                 message="Channel updated successfully"
             )
-            
+
         except (ChannelNotFoundError, InvalidChannelDataError,
                 DuplicateChannelNameError, DuplicateChannelEmailError) as e:
             logger.warning(f"Validation error updating channel {channel_id}: {e}")
@@ -279,7 +281,7 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error updating channel {channel_id}: {e}")
             raise ChannelError(f"Failed to update channel: {str(e)}")
-    
+
     @staticmethod
     def update_from_dto(
         cursor,
@@ -287,11 +289,11 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Update channel from DTO.
-        
+
         Args:
             cursor: Database cursor
             dto: ChannelUpdateDTO object
-            
+
         Returns:
             Dict with updated channel data
         """
@@ -304,7 +306,7 @@ class ChannelService:
             vermuk=dto.vermuk,
             notes=dto.notes,
         )
-    
+
     @staticmethod
     def update_notes(
         cursor,
@@ -313,44 +315,44 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Update only notes for a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             notes: New notes
-            
+
         Returns:
             Dict with updated channel data
         """
         try:
             # Validate channel exists
             ChannelValidator.validate_channel_exists(cursor, channel_id)
-            
+
             # Validate notes
             validated_notes = ChannelValidator.validate_notes(notes)
-            
+
             # Update notes
             updated = ChannelRepository.update_notes(
                 cursor,
                 channel_id=channel_id,
                 notes=validated_notes or ''
             )
-            
+
             if not updated:
                 raise ChannelNotFoundError(channel_id=channel_id)
-            
+
             # Get updated channel
             channel = ChannelRepository.get_by_id(cursor, channel_id)
             result = ChannelMapper.from_db_to_dto(channel)
-            
+
             logger.info(f"Updated notes for channel ID={channel_id}")
-            
+
             return ChannelMapper.to_response(
                 data=result,
                 status_code=200,
                 message="Notes updated successfully"
             )
-            
+
         except (ChannelNotFoundError, InvalidChannelNotesError) as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -359,11 +361,11 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error updating notes for channel {channel_id}: {e}")
             raise ChannelError(f"Failed to update notes: {str(e)}")
-    
+
     # =====================================================
     # DELETE
     # =====================================================
-    
+
     @staticmethod
     def delete(
         cursor,
@@ -372,47 +374,47 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Delete a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID to delete
             soft_delete: If True, just mark as deleted (not implemented yet)
-            
+
         Returns:
             Dict with deletion result
-            
+
         Raises:
             ChannelNotFoundError: If channel not found
             ChannelError: For other errors
         """
         try:
             logger.warning(f"Deleting channel ID={channel_id}")
-            
+
             # Validate channel exists
             ChannelValidator.validate_channel_exists(cursor, channel_id)
-            
+
             # Get channel info before deletion
             channel = ChannelRepository.get_by_id(cursor, channel_id)
             channel_name = channel.get('name', 'Unknown') if channel else 'Unknown'
-            
+
             # Delete channel
             if soft_delete:
                 # TODO: Implement soft delete
                 raise NotImplementedError("Soft delete not implemented yet")
             else:
                 deleted = ChannelRepository.delete(cursor, channel_id)
-            
+
             if not deleted:
                 raise ChannelNotFoundError(channel_id=channel_id)
-            
+
             logger.warning(f"Channel deleted successfully: ID={channel_id}, Name={channel_name}")
-            
+
             return ChannelMapper.to_response(
                 data={'deleted_id': channel_id, 'deleted_name': channel_name},
                 status_code=200,
                 message=f"Channel '{channel_name}' deleted successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -421,11 +423,11 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error deleting channel {channel_id}: {e}")
             raise ChannelError(f"Failed to delete channel: {str(e)}")
-    
+
     # =====================================================
     # GET / DETAIL
     # =====================================================
-    
+
 
     @staticmethod
     def get_by_id(
@@ -516,7 +518,7 @@ class ChannelService:
             raise ChannelError(
                 f"Failed to get channel: {exc}"
             ) from exc
-    
+
     @staticmethod
     def get_by_name(
         cursor,
@@ -525,41 +527,41 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get channel by name.
-        
+
         Args:
             cursor: Database cursor
             name: Channel name
             include_stats: Include statistics
-            
+
         Returns:
             Dict with channel data
-            
+
         Raises:
             ChannelNotFoundError: If channel not found
         """
         try:
             logger.debug(f"Getting channel by name: {name}")
-            
+
             channel = ChannelRepository.get_by_name(cursor, name)
-            
+
             if channel is None:
                 raise ChannelNotFoundError(name=name)
-            
+
             if include_stats:
                 channel_id = channel.get('id')
                 if channel_id:
                     stats = ChannelRepository.get_by_id(cursor, channel_id)
                     if stats:
                         channel.update(stats)
-            
+
             result = ChannelMapper.from_db_to_dto(channel)
-            
+
             return ChannelMapper.to_response(
                 data=result,
                 status_code=200,
                 message="Channel retrieved successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -568,7 +570,7 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error getting channel by name '{name}': {e}")
             raise ChannelError(f"Failed to get channel: {str(e)}")
-    
+
     @staticmethod
     def get_by_email(
         cursor,
@@ -576,33 +578,33 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get channel by email.
-        
+
         Args:
             cursor: Database cursor
             email: Channel email
-            
+
         Returns:
             Dict with channel data
-            
+
         Raises:
             ChannelNotFoundError: If channel not found
         """
         try:
             logger.debug(f"Getting channel by email: {email}")
-            
+
             channel = ChannelRepository.get_by_email(cursor, email)
-            
+
             if channel is None:
                 raise ChannelNotFoundError(email=email)
-            
+
             result = ChannelMapper.from_db_to_dto(channel)
-            
+
             return ChannelMapper.to_response(
                 data=result,
                 status_code=200,
                 message="Channel retrieved successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -611,7 +613,7 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error getting channel by email '{email}': {e}")
             raise ChannelError(f"Failed to get channel: {str(e)}")
-    
+
     @staticmethod
     def get_detail(
         cursor,
@@ -620,11 +622,11 @@ class ChannelService:
         """
         Get detailed channel information with all stats.
         Alias for get_by_id with full enrichment.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Dict with detailed channel data
         """
@@ -634,11 +636,11 @@ class ChannelService:
             include_stats=True,
             include_activity=True
         )
-    
+
     # =====================================================
     # LIST / DATATABLE
     # =====================================================
-    
+
     @staticmethod
     def list_channels(
         cursor,
@@ -660,7 +662,7 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         List channels with filters and pagination.
-        
+
         Returns:
             Dict with channels list and pagination metadata
         """
@@ -679,19 +681,19 @@ class ChannelService:
                 'min_songs': min_songs,
                 'max_songs': max_songs,
             }
-            
+
             validated_filters = ChannelValidator.validate_filter_params(filters)
-            
+
             # Validate sort
             order_by, order_dir = ChannelValidator.validate_sort_params(
                 order_by, order_dir
             )
-            
+
             # Validate pagination
             start, length = ChannelValidator.validate_pagination_params(
                 start, length, max_length=ChannelService.MAX_LIMIT
             )
-            
+
             # Get channels
             result = ChannelFilterRepository.apply(
                 cursor,
@@ -701,13 +703,13 @@ class ChannelService:
                 start=start,
                 length=length,
             )
-            
+
             # Convert to DTOs
             channels = [
                 ChannelMapper.from_db_to_dto(item)
                 for item in result['data']
             ]
-            
+
             # Create list DTO
             list_dto = ChannelListDTO(
                 data=channels,
@@ -716,15 +718,15 @@ class ChannelService:
                 length=length,
                 filters=validated_filters
             )
-            
+
             logger.info(f"Listed {len(channels)} channels (total: {list_dto.total})")
-            
+
             return ChannelMapper.to_response(
                 data=list_dto,
                 status_code=200,
                 message="Channels retrieved successfully"
             )
-            
+
         except (InvalidChannelDataError, InvalidFilterError,
                 InvalidSortError, InvalidPaginationError) as e:
             return ChannelMapper.to_error_response(
@@ -735,7 +737,19 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error listing channels: {e}")
             raise ChannelError(f"Failed to list channels: {str(e)}")
-    
+
+    @staticmethod
+    def options(
+        cursor,
+    ) -> list[dict]:
+        """
+        Return channel options.
+        """
+
+        return ChannelOptionService.options(
+            cursor,
+        )
+
     @classmethod
     def datatable(
         cls,
@@ -744,20 +758,20 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         DataTable endpoint for server-side pagination.
-        
+
         Args:
             cursor: Database cursor
             dt: DataTable object from request
-            
+
         Returns:
             Dict with DataTable response format
         """
         try:
             logger.debug(f"DataTable request: {dt}")
-            
+
             # Get sort column
             order_by = dt.sort_column(cls.SORT_COLUMNS) or "created_at"
-            
+
             # Get channels
             result = ChannelFilterRepository.apply(
                 cursor,
@@ -768,16 +782,16 @@ class ChannelService:
                 start=dt.offset,
                 length=dt.limit,
             )
-            
+
             # Convert to DTOs
             channels = [
                 ChannelMapper.from_db_to_dto(item)
                 for item in result['data']
             ]
-            
+
             # Format for DataTable
             return [item.to_json() for item in channels]
-            
+
         except Exception as e:
             logger.error(f"Error in DataTable: {e}")
             return {
@@ -787,7 +801,7 @@ class ChannelService:
                 "data": [],
                 "error": str(e),
             }
-    
+
     @staticmethod
     def count_filtered(
         cursor,
@@ -795,11 +809,11 @@ class ChannelService:
     ) -> int:
         """
         Count filtered channels for DataTable.
-        
+
         Args:
             cursor: Database cursor
             dt: DataTable object
-            
+
         Returns:
             Count of filtered channels
         """
@@ -812,11 +826,11 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error counting filtered channels: {e}")
             return 0
-    
+
     # =====================================================
     # BULK OPERATIONS
     # =====================================================
-    
+
     @staticmethod
     def bulk_delete(
         cursor,
@@ -825,12 +839,12 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Delete multiple channels.
-        
+
         Args:
             cursor: Database cursor
             ids: List of channel IDs
             validate_existence: Validate all IDs exist
-            
+
         Returns:
             Dict with bulk delete results
         """
@@ -841,14 +855,14 @@ class ChannelService:
                     status_code=200,
                     message='No channels to delete'
                 )
-            
+
             if len(ids) > ChannelService.MAX_BULK_SIZE:
                 return ChannelMapper.to_error_response(
                     error=f"Too many IDs. Maximum: {ChannelService.MAX_BULK_SIZE}",
                     status_code=400,
                     details={'provided': len(ids), 'max': ChannelService.MAX_BULK_SIZE}
                 )
-            
+
             # Validate if needed
             if validate_existence:
                 try:
@@ -859,7 +873,7 @@ class ChannelService:
                         status_code=400,
                         details=e.details if hasattr(e, 'details') else None
                     )
-            
+
             # Delete channels
             result = ChannelBulkRepository.bulk_delete(
                 cursor,
@@ -867,19 +881,19 @@ class ChannelService:
                 validate_exists=validate_existence,
                 return_deleted=True,
             )
-            
+
             logger.warning(f"Bulk deleted {result['deleted_count']} channels")
-            
+
             return ChannelMapper.to_response(
                 data=ChannelMapper.format_bulk_result(result, 'deleted'),
                 status_code=200,
                 message=f"Deleted {result['deleted_count']} channels"
             )
-            
+
         except Exception as e:
             logger.error(f"Error in bulk delete: {e}")
             raise BulkChannelError(f"Bulk delete failed: {str(e)}")
-    
+
     @staticmethod
     def bulk_update_vermuk(
         cursor,
@@ -889,13 +903,13 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Bulk update vermuk status.
-        
+
         Args:
             cursor: Database cursor
             ids: List of channel IDs
             vermuk: Vermuk status to set
             validate_existence: Validate all IDs exist
-            
+
         Returns:
             Dict with bulk update results
         """
@@ -906,44 +920,44 @@ class ChannelService:
                     status_code=200,
                     message='No channels to update'
                 )
-            
+
             if len(ids) > ChannelService.MAX_BULK_SIZE:
                 return ChannelMapper.to_error_response(
                     error=f"Too many IDs. Maximum: {ChannelService.MAX_BULK_SIZE}",
                     status_code=400,
                     details={'provided': len(ids), 'max': ChannelService.MAX_BULK_SIZE}
                 )
-            
+
             # Update channels
             result = ChannelBulkRepository.bulk_update_vermuk(
                 cursor,
                 ids,
                 vermuk,
             )
-            
+
             # Validate existence if requested
             if validate_existence:
                 missing = []
                 for channel_id in ids:
                     if not ChannelRepository.exists(cursor, channel_id):
                         missing.append(channel_id)
-                
+
                 if missing:
                     result['not_found'] = missing
                     result['not_found_count'] = len(missing)
-            
+
             logger.info(f"Bulk updated vermuk to {vermuk} for {result['updated_count']} channels")
-            
+
             return ChannelMapper.to_response(
                 data=ChannelMapper.format_bulk_result(result, 'updated'),
                 status_code=200,
                 message=f"Updated {result['updated_count']} channels"
             )
-            
+
         except Exception as e:
             logger.error(f"Error in bulk update vermuk: {e}")
             raise BulkChannelError(f"Bulk update failed: {str(e)}")
-    
+
     @staticmethod
     def bulk_update_notes(
         cursor,
@@ -951,11 +965,11 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Bulk update notes for multiple channels.
-        
+
         Args:
             cursor: Database cursor
             updates: Dict mapping channel_id -> new_notes
-            
+
         Returns:
             Dict with bulk update results
         """
@@ -966,14 +980,14 @@ class ChannelService:
                     status_code=200,
                     message='No channels to update'
                 )
-            
+
             if len(updates) > ChannelService.MAX_BULK_SIZE:
                 return ChannelMapper.to_error_response(
                     error=f"Too many updates. Maximum: {ChannelService.MAX_BULK_SIZE}",
                     status_code=400,
                     details={'provided': len(updates), 'max': ChannelService.MAX_BULK_SIZE}
                 )
-            
+
             # Validate notes
             for channel_id, notes in updates.items():
                 try:
@@ -983,29 +997,29 @@ class ChannelService:
                         error=f"Invalid notes for channel {channel_id}: {str(e)}",
                         status_code=400
                     )
-            
+
             # Update notes
             result = ChannelBulkRepository.bulk_update_notes(
                 cursor,
                 updates
             )
-            
+
             logger.info(f"Bulk updated notes for {result['updated_count']} channels")
-            
+
             return ChannelMapper.to_response(
                 data=ChannelMapper.format_bulk_result(result, 'updated'),
                 status_code=200,
                 message=f"Updated notes for {result['updated_count']} channels"
             )
-            
+
         except Exception as e:
             logger.error(f"Error in bulk update notes: {e}")
             raise BulkChannelError(f"Bulk update notes failed: {str(e)}")
-    
+
     # =====================================================
     # STATISTICS
     # =====================================================
-    
+
     @staticmethod
     def get_statistics(
         cursor,
@@ -1013,40 +1027,40 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get channel statistics.
-        
+
         Args:
             cursor: Database cursor
             detailed: Get detailed statistics
-            
+
         Returns:
             Dict with statistics
         """
         try:
             logger.debug("Getting channel statistics")
-            
+
             if detailed:
                 stats_data = ChannelStatisticsRepository.summary(cursor)
             else:
                 stats_data = ChannelStatisticsRepository.summary_simple(cursor)
-            
+
             stats_dto = ChannelMapper.from_stats_to_dto(stats_data)
 
             # print("stats_data =", stats_data)
             # print("dto =", stats_dto.to_dict())
-            
+
             response = ChannelMapper.to_response(
                 data=stats_dto.to_dict(),
                 status_code=200,
                 message="Statistics retrieved successfully"
             )
-        
+
             # print(response)
             return response
 
         except Exception as e:
             logger.error(f"Error getting statistics: {e}")
             raise ChannelError(f"Failed to get statistics: {str(e)}")
-    
+
     @staticmethod
     def get_channel_stats(
         cursor,
@@ -1054,34 +1068,34 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get statistics for a specific channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Dict with channel statistics
         """
         try:
             logger.debug(f"Getting statistics for channel {channel_id}")
-            
+
             # Validate channel exists
             ChannelValidator.validate_channel_exists(cursor, channel_id)
-            
+
             # Get stats
             stats_data = ChannelStatisticsRepository.get_channel_stats(
                 cursor, channel_id
             )
-            
+
             if stats_data is None:
                 raise ChannelNotFoundError(channel_id=channel_id)
-            
+
             return ChannelMapper.to_response(
                 data=stats_data,
                 status_code=200,
                 message="Channel statistics retrieved successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -1090,7 +1104,7 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error getting channel stats for {channel_id}: {e}")
             raise ChannelError(f"Failed to get channel statistics: {str(e)}")
-    
+
     @staticmethod
     def get_activity_score(
         cursor,
@@ -1098,43 +1112,43 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get activity score for a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Dict with activity score
         """
         try:
             logger.debug(f"Getting activity score for channel {channel_id}")
-            
+
             # Validate channel exists
             ChannelValidator.validate_channel_exists(cursor, channel_id)
-            
+
             # Get activity data
             activity_data = ChannelStatisticsRepository.get_channel_activity_score(
                 cursor, channel_id
             )
-            
+
             if activity_data is None:
                 raise ChannelNotFoundError(channel_id=channel_id)
-            
+
             # Get channel name
             channel = ChannelRepository.get_by_id(cursor, channel_id)
             channel_name = channel.get('name', 'Unknown') if channel else 'Unknown'
-            
+
             # Convert to DTO
             activity_dto = ChannelMapper.from_activity_to_dto(
                 activity_data, channel_name
             )
-            
+
             return ChannelMapper.to_response(
                 data=activity_dto.to_dict(),
                 status_code=200,
                 message="Activity score retrieved successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -1143,7 +1157,7 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error getting activity score for {channel_id}: {e}")
             raise ChannelError(f"Failed to get activity score: {str(e)}")
-    
+
     @staticmethod
     def get_status_breakdown(
         cursor,
@@ -1151,17 +1165,17 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get status breakdown for all channels or a specific channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Optional channel ID filter
-            
+
         Returns:
             Dict with status breakdown
         """
         try:
             logger.debug(f"Getting status breakdown for channel {channel_id}")
-            
+
             if channel_id:
                 # Validate channel exists
                 ChannelValidator.validate_channel_exists(cursor, channel_id)
@@ -1170,13 +1184,13 @@ class ChannelService:
                 )
             else:
                 breakdown = ChannelStatisticsRepository.get_status_breakdown(cursor)
-            
+
             return ChannelMapper.to_response(
                 data=breakdown,
                 status_code=200,
                 message="Status breakdown retrieved successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -1185,11 +1199,11 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error getting status breakdown: {e}")
             raise ChannelError(f"Failed to get status breakdown: {str(e)}")
-    
+
     # =====================================================
     # RANKING / TOP LISTS
     # =====================================================
-    
+
     @staticmethod
     def get_top_channels(
         cursor,
@@ -1198,34 +1212,34 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get top channels by song count.
-        
+
         Args:
             cursor: Database cursor
             limit: Number of channels to return
             min_songs: Minimum songs filter
-            
+
         Returns:
             Dict with top channels
         """
         try:
             logger.debug(f"Getting top {limit} channels")
-            
+
             top_channels = ChannelStatisticsRepository.get_top_channels_by_songs(
                 cursor,
                 limit=limit,
                 min_songs=min_songs,
             )
-            
+
             return ChannelMapper.to_response(
                 data=top_channels,
                 status_code=200,
                 message=f"Top {len(top_channels)} channels retrieved successfully"
             )
-            
+
         except Exception as e:
             logger.error(f"Error getting top channels: {e}")
             raise ChannelError(f"Failed to get top channels: {str(e)}")
-    
+
     @staticmethod
     def get_top_artists(
         cursor,
@@ -1234,33 +1248,33 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get top artists by song count.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Optional channel ID filter
             limit: Number of artists to return
-            
+
         Returns:
             Dict with top artists
         """
         try:
             logger.debug(f"Getting top {limit} artists for channel {channel_id}")
-            
+
             if channel_id:
                 ChannelValidator.validate_channel_exists(cursor, channel_id)
-            
+
             top_artists = ChannelStatisticsRepository.get_top_artists_by_songs(
                 cursor,
                 channel_id=channel_id,
                 limit=limit,
             )
-            
+
             return ChannelMapper.to_response(
                 data=top_artists,
                 status_code=200,
                 message=f"Top {len(top_artists)} artists retrieved successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -1269,11 +1283,11 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error getting top artists: {e}")
             raise ChannelError(f"Failed to get top artists: {str(e)}")
-    
+
     # =====================================================
     # TIMESERIES
     # =====================================================
-    
+
     @staticmethod
     def get_daily_stats(
         cursor,
@@ -1282,33 +1296,33 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get daily statistics.
-        
+
         Args:
             cursor: Database cursor
             days: Number of days to look back
             channel_id: Optional channel ID filter
-            
+
         Returns:
             Dict with daily statistics
         """
         try:
             logger.debug(f"Getting daily stats for last {days} days")
-            
+
             if channel_id:
                 ChannelValidator.validate_channel_exists(cursor, channel_id)
-            
+
             daily_stats = ChannelStatisticsRepository.get_daily_stats(
                 cursor,
                 days=days,
                 channel_id=channel_id,
             )
-            
+
             return ChannelMapper.to_response(
                 data=daily_stats,
                 status_code=200,
                 message="Daily statistics retrieved successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -1317,7 +1331,7 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error getting daily stats: {e}")
             raise ChannelError(f"Failed to get daily statistics: {str(e)}")
-    
+
     @staticmethod
     def get_growth_data(
         cursor,
@@ -1326,32 +1340,32 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Get channel growth data.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             months: Number of months to look back
-            
+
         Returns:
             Dict with growth data
         """
         try:
             logger.debug(f"Getting growth data for channel {channel_id}")
-            
+
             ChannelValidator.validate_channel_exists(cursor, channel_id)
-            
+
             growth_data = ChannelStatisticsRepository.get_channel_growth(
                 cursor,
                 channel_id=channel_id,
                 months=months,
             )
-            
+
             return ChannelMapper.to_response(
                 data=growth_data,
                 status_code=200,
                 message="Growth data retrieved successfully"
             )
-            
+
         except ChannelNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -1360,11 +1374,11 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error getting growth data for {channel_id}: {e}")
             raise ChannelError(f"Failed to get growth data: {str(e)}")
-    
+
     # =====================================================
     # COMPARE
     # =====================================================
-    
+
     @staticmethod
     def compare_channels(
         cursor,
@@ -1372,11 +1386,11 @@ class ChannelService:
     ) -> Dict[str, Any]:
         """
         Compare multiple channels.
-        
+
         Args:
             cursor: Database cursor
             channel_ids: List of channel IDs to compare
-            
+
         Returns:
             Dict with comparison data
         """
@@ -1386,27 +1400,27 @@ class ChannelService:
                     error="No channel IDs provided",
                     status_code=400
                 )
-            
+
             if len(channel_ids) < 2:
                 return ChannelMapper.to_error_response(
                     error="At least 2 channels required for comparison",
                     status_code=400
                 )
-            
+
             # Validate channels exist
             ChannelValidator.validate_channels_exist(cursor, channel_ids)
-            
+
             # Get comparison data
             comparison = ChannelStatisticsRepository.compare_channels(
                 cursor, channel_ids
             )
-            
+
             return ChannelMapper.to_response(
                 data=comparison,
                 status_code=200,
                 message="Channel comparison retrieved successfully"
             )
-            
+
         except ChannelsNotFoundError as e:
             return ChannelMapper.to_error_response(
                 error=str(e),

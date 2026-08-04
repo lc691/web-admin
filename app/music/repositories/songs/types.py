@@ -18,11 +18,13 @@ from typing_extensions import TypedDict
 # ==========================================================
 
 SongStatus = Literal[
-    "Live",
-    "Review",
-    "Approved",
+    "review",
+    "approved",
+    "live",
+    "take_down",
+    "topic",
+    "no_ads",
 ]
-
 
 # ==========================================================
 # SONG

@@ -2,139 +2,99 @@
 Songs Filters Repository
 ========================
 
-Repository untuk data filter pada halaman Songs.
-
-Repository hanya bertanggung jawab menjalankan
-query PostgreSQL.
+Helper untuk membuat filter query songs.
 """
 
 from __future__ import annotations
 
-from app.core.database import get_dict_cursor
+from typing import Any
+
+from .types import SongFilters
 
 
-# ==========================================================
-# STATUS FILTERS
-# ==========================================================
-
-
-def get_status_filters() -> list[dict]:
+class SongFilterRepository:
     """
-    Return available song status filters.
+    Repository helper untuk WHERE clause.
     """
 
-    return [
-        {
-            "value": "Live",
-            "label": "Live",
-        },
-        {
-            "value": "Review",
-            "label": "Review",
-        },
-        {
-            "value": "Approved",
-            "label": "Approved",
-        },
-    ]
+    @staticmethod
+    def build(
+        filters: SongFilters,
+    ) -> tuple[str, list[Any]]:
+        where: list[str] = []
+        params: list[Any] = []
 
+        keyword = filters.get("keyword")
 
-# ==========================================================
-# CHANNEL FILTERS
-# ==========================================================
+        if keyword:
+            like = f"%{keyword}%"
 
+            where.append(
+                """
+                (
+                    s.title ILIKE %s
+                    OR a.name ILIKE %s
+                    OR c.name ILIKE %s
+                )
+                """
+            )
 
-def get_channel_filters() -> list[dict]:
-    """
-    Return available channel filters.
-    """
+            params.extend(
+                (
+                    like,
+                    like,
+                    like,
+                )
+            )
 
-    with get_dict_cursor() as (cursor, _):
-        cursor.execute(
-            """
-            SELECT
-                c.id,
-                c.name,
+        channel_id = filters.get("channel_id")
 
-                COUNT(s.id) AS song_count
+        if channel_id is not None:
+            where.append(
+                "c.id = %s"
+            )
 
-            FROM channels c
+            params.append(
+                channel_id,
+            )
 
-            LEFT JOIN artists a
-                ON c.id = a.channel_id
+        artist_id = filters.get("artist_id")
 
-            LEFT JOIN songs s
-                ON a.id = s.artist_id
+        if artist_id is not None:
+            where.append(
+                "a.id = %s"
+            )
 
-            GROUP BY
-                c.id,
-                c.name
+            params.append(
+                artist_id,
+            )
 
-            ORDER BY
-                c.name
-            """
+        status = filters.get("status")
+
+        if status is not None:
+            where.append(
+                "s.status = %s"
+            )
+
+            params.append(
+                status,
+            )
+
+        release_date = filters.get("release_date")
+
+        if release_date is not None:
+            where.append(
+                "s.release_date = %s"
+            )
+
+            params.append(
+                release_date,
+            )
+
+        if not where:
+            return "", params
+
+        return (
+            "WHERE " + " AND ".join(where),
+            params,
         )
-
-        return cursor.fetchall()
-
-
-# ==========================================================
-# ARTIST FILTERS
-# ==========================================================
-
-
-def get_artist_filters() -> list[dict]:
-    """
-    Return available artist filters.
-    """
-
-    with get_dict_cursor() as (cursor, _):
-        cursor.execute(
-            """
-            SELECT
-                a.id,
-                a.name,
-
-                c.id AS channel_id,
-                c.name AS channel,
-
-                COUNT(s.id) AS song_count
-
-            FROM artists a
-
-            JOIN channels c
-                ON a.channel_id = c.id
-
-            LEFT JOIN songs s
-                ON a.id = s.artist_id
-
-            GROUP BY
-                a.id,
-                a.name,
-                c.id,
-                c.name
-
-            ORDER BY
-                c.name,
-                a.name
-            """
-        )
-
-        return cursor.fetchall()
-
-
-# ==========================================================
-# ALL FILTERS
-# ==========================================================
-
-
-def get_song_filters() -> dict:
-    """
-    Return all filters for Songs page.
-    """
-
-    return {
-        "statuses": get_status_filters(),
-        "channels": get_channel_filters(),
-        "artists": get_artist_filters(),
-    }

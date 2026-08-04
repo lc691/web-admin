@@ -10,6 +10,7 @@ Repository untuk tabel artists dengan:
 """
 
 from typing import Any, Optional, List, Dict, Tuple
+from psycopg2.extras import DictCursor
 from datetime import datetime
 import logging
 
@@ -29,11 +30,11 @@ class ArtistRepository:
     def get_by_id(cursor, artist_id: int) -> Optional[Dict[str, Any]]:
         """
         Get artist by ID with song count.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             Artist data with song count or None
         """
@@ -71,7 +72,7 @@ class ArtistRepository:
                 a.created_at,
                 a.updated_at
         """, (artist_id,))
-        
+
         row = cursor.fetchone()
         return dict(row) if row else None
 
@@ -90,12 +91,12 @@ class ArtistRepository:
     ) -> Optional[Dict[str, Any]]:
         """
         Get artist by channel ID and name (case-insensitive, trimmed).
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             name: Artist name
-            
+
         Returns:
             Artist data or None
         """
@@ -111,10 +112,69 @@ class ArtistRepository:
               AND LOWER(TRIM(name)) = LOWER(TRIM(%s))
             LIMIT 1
         """, (channel_id, name))
-        
+
         row = cursor.fetchone()
         return dict(row) if row else None
 
+    # ==========================================================
+    # SIMPLE LIST
+    # ==========================================================
+
+    @staticmethod
+    def get_simple_list(
+        cursor: DictCursor,
+    ) -> list[dict]:
+        """
+        Return all artists.
+        """
+
+        cursor.execute(
+            """
+            SELECT
+                id,
+                name
+            FROM artists
+            ORDER BY
+                name ASC
+            """
+        )
+
+        return [
+            dict(row)
+            for row in cursor.fetchall()
+        ]
+
+    # ==========================================================
+    # SIMPLE LIST BY CHANNEL
+    # ==========================================================
+
+    @staticmethod
+    def get_by_channel_simple_list(
+        cursor: DictCursor,
+        channel_id: int,
+    ) -> list[dict]:
+        """
+        Return artists for a channel.
+        """
+
+        cursor.execute(
+            """
+            SELECT
+                id,
+                name
+            FROM artists
+            WHERE
+                channel_id = %s
+            ORDER BY
+                name ASC
+            """,
+            (channel_id,),
+        )
+
+        return [
+            dict(row)
+            for row in cursor.fetchall()
+        ]
     # =====================================================
     # READ - List
     # =====================================================
@@ -131,7 +191,7 @@ class ArtistRepository:
     ) -> List[Dict[str, Any]]:
         """
         Get all artists with filtering and pagination.
-        
+
         Args:
             cursor: Database cursor
             limit: Max records
@@ -140,7 +200,7 @@ class ArtistRepository:
             channel_id: Filter by channel
             order_by: Sort column
             order_dir: Sort direction
-            
+
         Returns:
             List of artists
         """
@@ -162,17 +222,17 @@ class ArtistRepository:
             WHERE 1=1
         """
         params = []
-        
+
         if search:
             query += " AND LOWER(a.name) LIKE LOWER(%s)"
             params.append(f"%{search}%")
-        
+
         if channel_id:
             query += " AND a.channel_id = %s"
             params.append(channel_id)
-        
+
         query += " GROUP BY a.id, a.channel_id, c.name, a.name, a.created_at, a.updated_at"
-        
+
         # Order by
         valid_order_columns = {
             "id": "a.id",
@@ -182,14 +242,14 @@ class ArtistRepository:
             "created_at": "a.created_at",
             "updated_at": "a.updated_at"
         }
-        
+
         order_column = valid_order_columns.get(order_by, "LOWER(a.name)")
         order_direction = "ASC" if order_dir.lower() == "asc" else "DESC"
         query += f" ORDER BY {order_column} {order_direction}"
-        
+
         query += " LIMIT %s OFFSET %s"
         params.extend([limit, offset])
-        
+
         cursor.execute(query, params)
         return [dict(row) for row in cursor.fetchall()]
 
@@ -203,14 +263,14 @@ class ArtistRepository:
     ) -> List[Dict[str, Any]]:
         """
         Get all artists for a specific channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             limit: Max records
             offset: Pagination offset
             search: Search keyword
-            
+
         Returns:
             List of artists
         """
@@ -226,11 +286,11 @@ class ArtistRepository:
     def get_simple_list(cursor, channel_id: Optional[int] = None) -> List[Dict[str, Any]]:
         """
         Get simple list of artists (id, name) for dropdowns.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Optional channel filter
-            
+
         Returns:
             List of {id, name, channel_name}
         """
@@ -243,13 +303,13 @@ class ArtistRepository:
             INNER JOIN channels c ON c.id = a.channel_id
         """
         params = []
-        
+
         if channel_id:
             query += " WHERE a.channel_id = %s"
             params.append(channel_id)
-        
+
         query += " ORDER BY LOWER(a.name)"
-        
+
         cursor.execute(query, params)
         return [dict(row) for row in cursor.fetchall()]
 
@@ -260,11 +320,11 @@ class ArtistRepository:
     ) -> Optional[Dict[str, Any]]:
         """
         Get artist with detailed statistics.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             Artist with statistics
         """
@@ -350,7 +410,7 @@ class ArtistRepository:
             FROM artist_stats;
             """
         , (artist_id,))
-        
+
         row = cursor.fetchone()
         return dict(row) if row else None
 
@@ -362,11 +422,11 @@ class ArtistRepository:
     def exists(cursor, artist_id: int) -> bool:
         """
         Check if artist exists by ID.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             True if exists, False otherwise
         """
@@ -388,13 +448,13 @@ class ArtistRepository:
     ) -> bool:
         """
         Check if artist name exists in a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             name: Artist name
             exclude_id: ID to exclude (for updates)
-            
+
         Returns:
             True if exists, False otherwise
         """
@@ -406,13 +466,13 @@ class ArtistRepository:
                   AND LOWER(TRIM(name)) = LOWER(TRIM(%s))
         """
         params = [channel_id, name]
-        
+
         if exclude_id is not None:
             query += " AND id <> %s"
             params.append(exclude_id)
-        
+
         query += ")"
-        
+
         cursor.execute(query, params)
         return cursor.fetchone()[0]
 
@@ -428,12 +488,12 @@ class ArtistRepository:
     ) -> int:
         """
         Create a new artist.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             name: Artist name
-            
+
         Returns:
             ID of created artist
         """
@@ -442,7 +502,7 @@ class ArtistRepository:
             VALUES (%s, %s)
             RETURNING id
         """, (channel_id, name))
-        
+
         return cursor.fetchone()["id"]
 
     @staticmethod
@@ -452,17 +512,17 @@ class ArtistRepository:
     ) -> Tuple[int, List[Dict[str, Any]]]:
         """
         Bulk create artists.
-        
+
         Args:
             cursor: Database cursor
             artists: List of artist dicts with channel_id and name
-            
+
         Returns:
             Tuple of (success_count, failed_items)
         """
         success_count = 0
         failed = []
-        
+
         for artist in artists:
             try:
                 ArtistRepository.create(
@@ -474,7 +534,7 @@ class ArtistRepository:
             except Exception as e:
                 artist['error'] = str(e)
                 failed.append(artist)
-        
+
         return success_count, failed
 
     # =====================================================
@@ -490,13 +550,13 @@ class ArtistRepository:
     ) -> bool:
         """
         Update an artist.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
             channel_id: New channel ID
             name: New name
-            
+
         Returns:
             True if updated, False otherwise
         """
@@ -508,7 +568,7 @@ class ArtistRepository:
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = %s
         """, (channel_id, name, artist_id))
-        
+
         return cursor.rowcount > 0
 
     @staticmethod
@@ -519,12 +579,12 @@ class ArtistRepository:
     ) -> bool:
         """
         Update only artist name.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
             name: New name
-            
+
         Returns:
             True if updated, False otherwise
         """
@@ -535,7 +595,7 @@ class ArtistRepository:
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = %s
         """, (name, artist_id))
-        
+
         return cursor.rowcount > 0
 
     @staticmethod
@@ -546,12 +606,12 @@ class ArtistRepository:
     ) -> bool:
         """
         Update only artist channel.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
             channel_id: New channel ID
-            
+
         Returns:
             True if updated, False otherwise
         """
@@ -562,7 +622,7 @@ class ArtistRepository:
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = %s
         """, (channel_id, artist_id))
-        
+
         return cursor.rowcount > 0
 
     # =====================================================
@@ -573,11 +633,11 @@ class ArtistRepository:
     def delete(cursor, artist_id: int) -> bool:
         """
         Delete an artist (cascade deletes songs).
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             True if deleted, False otherwise
         """
@@ -585,40 +645,40 @@ class ArtistRepository:
             DELETE FROM artists
             WHERE id = %s
         """, (artist_id,))
-        
+
         return cursor.rowcount > 0
 
     @staticmethod
     def delete_bulk(cursor, artist_ids: List[int]) -> int:
         """
         Bulk delete artists.
-        
+
         Args:
             cursor: Database cursor
             artist_ids: List of artist IDs
-            
+
         Returns:
             Number of artists deleted
         """
         if not artist_ids:
             return 0
-        
+
         cursor.execute("""
             DELETE FROM artists
             WHERE id = ANY(%s)
         """, (artist_ids,))
-        
+
         return cursor.rowcount
 
     @staticmethod
     def delete_by_channel(cursor, channel_id: int) -> int:
         """
         Delete all artists in a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Number of artists deleted
         """
@@ -626,7 +686,7 @@ class ArtistRepository:
             DELETE FROM artists
             WHERE channel_id = %s
         """, (channel_id,))
-        
+
         return cursor.rowcount
 
     # =====================================================
@@ -641,26 +701,26 @@ class ArtistRepository:
     ) -> int:
         """
         Count total artists with filters.
-        
+
         Args:
             cursor: Database cursor
             search: Search keyword
             channel_id: Filter by channel
-            
+
         Returns:
             Total count
         """
         query = "SELECT COUNT(*) FROM artists WHERE 1=1"
         params = []
-        
+
         if search:
             query += " AND LOWER(name) LIKE LOWER(%s)"
             params.append(f"%{search}%")
-        
+
         if channel_id:
             query += " AND channel_id = %s"
             params.append(channel_id)
-        
+
         cursor.execute(query, params)
         return cursor.fetchone()[0]
 
@@ -668,11 +728,11 @@ class ArtistRepository:
     def total_songs(cursor, artist_id: int) -> int:
         """
         Get total songs for an artist.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             Total songs
         """
@@ -681,18 +741,18 @@ class ArtistRepository:
             FROM songs
             WHERE artist_id = %s
         """, (artist_id,))
-        
+
         return cursor.fetchone()["total"]
 
     @staticmethod
     def get_status_breakdown(cursor, artist_id: int) -> List[Dict[str, Any]]:
         """
         Get song status breakdown for an artist.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             List of status breakdown
         """
@@ -705,7 +765,7 @@ class ArtistRepository:
             GROUP BY status
             ORDER BY count DESC
         """, (artist_id,))
-        
+
         return [dict(row) for row in cursor.fetchall()]
 
     @staticmethod
@@ -717,13 +777,13 @@ class ArtistRepository:
     ) -> List[Dict[str, Any]]:
         """
         Get top artists by song count.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Optional channel filter
             limit: Number of artists
             min_songs: Minimum songs
-            
+
         Returns:
             List of top artists
         """
@@ -745,11 +805,11 @@ class ArtistRepository:
             WHERE 1=1
         """
         params = []
-        
+
         if channel_id:
             query += " AND a.channel_id = %s"
             params.append(channel_id)
-        
+
         query += """
             GROUP BY a.id, a.name, a.channel_id, c.name
             HAVING COUNT(DISTINCT s.id) >= %s
@@ -757,7 +817,7 @@ class ArtistRepository:
             LIMIT %s
         """
         params.extend([min_songs, limit])
-        
+
         cursor.execute(query, params)
         return [dict(row) for row in cursor.fetchall()]
 
@@ -769,10 +829,10 @@ class ArtistRepository:
     def get_channels(cursor) -> List[Dict[str, Any]]:
         """
         Get all channels for dropdown.
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             List of channels
         """
@@ -789,11 +849,11 @@ class ArtistRepository:
     def get_channel(cursor, channel_id: int) -> Optional[Dict[str, Any]]:
         """
         Get channel by ID.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Channel data or None
         """
@@ -809,7 +869,7 @@ class ArtistRepository:
             FROM channels
             WHERE id = %s
         """, (channel_id,))
-        
+
         row = cursor.fetchone()
         return dict(row) if row else None
 
@@ -817,11 +877,11 @@ class ArtistRepository:
     def get_channel_stats(cursor, channel_id: int) -> Dict[str, Any]:
         """
         Get channel statistics for artists.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Channel stats
         """
@@ -844,7 +904,7 @@ class ArtistRepository:
             WHERE c.id = %s
             GROUP BY c.id
         """, (channel_id,))
-        
+
         row = cursor.fetchone()
         return dict(row) if row else {}
 
@@ -861,13 +921,13 @@ class ArtistRepository:
     ) -> List[Dict[str, Any]]:
         """
         Search artists by keyword.
-        
+
         Args:
             cursor: Database cursor
             keyword: Search keyword
             channel_id: Optional channel filter
             limit: Max records
-            
+
         Returns:
             List of matching artists
         """
@@ -884,18 +944,18 @@ class ArtistRepository:
             WHERE LOWER(a.name) LIKE LOWER(%s)
         """
         params = [f"%{keyword}%"]
-        
+
         if channel_id:
             query += " AND a.channel_id = %s"
             params.append(channel_id)
-        
+
         query += """
             GROUP BY a.id, a.channel_id, c.name, a.name
             ORDER BY LOWER(a.name)
             LIMIT %s
         """
         params.append(limit)
-        
+
         cursor.execute(query, params)
         return [dict(row) for row in cursor.fetchall()]
 
@@ -907,24 +967,24 @@ class ArtistRepository:
     def bulk_exists(cursor, artist_ids: List[int]) -> List[int]:
         """
         Get existing artist IDs from a list.
-        
+
         Args:
             cursor: Database cursor
             artist_ids: List of artist IDs
-            
+
         Returns:
             List of existing IDs
         """
         if not artist_ids:
             return []
-        
+
         cursor.execute("""
             SELECT id
             FROM artists
             WHERE id = ANY(%s)
             ORDER BY id
         """, (artist_ids,))
-        
+
         return [row[0] for row in cursor.fetchall()]
 
     @staticmethod
@@ -935,18 +995,18 @@ class ArtistRepository:
     ) -> int:
         """
         Bulk update channel for artists.
-        
+
         Args:
             cursor: Database cursor
             artist_ids: List of artist IDs
             channel_id: New channel ID
-            
+
         Returns:
             Number of artists updated
         """
         if not artist_ids:
             return 0
-        
+
         cursor.execute("""
             UPDATE artists
             SET
@@ -954,7 +1014,7 @@ class ArtistRepository:
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = ANY(%s)
         """, (channel_id, artist_ids))
-        
+
         return cursor.rowcount
 
     # =====================================================
@@ -969,12 +1029,12 @@ class ArtistRepository:
     ) -> List[Dict[str, Any]]:
         """
         Export all artists in a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             format: Export format (csv or json)
-            
+
         Returns:
             List of artists with song counts
         """
@@ -999,7 +1059,7 @@ class ArtistRepository:
             GROUP BY a.id, a.name, a.created_at, a.updated_at
             ORDER BY LOWER(a.name)
         """, (channel_id,))
-        
+
         return [dict(row) for row in cursor.fetchall()]
 
     # =====================================================
@@ -1010,25 +1070,25 @@ class ArtistRepository:
     def validate_name(name: str) -> str:
         """
         Validate and clean artist name.
-        
+
         Args:
             name: Artist name
-            
+
         Returns:
             Cleaned name
-            
+
         Raises:
             ValueError: If name is invalid
         """
         if not name:
             raise ValueError("Artist name is required")
-        
+
         name = name.strip()
-        
+
         if len(name) < 2:
             raise ValueError("Artist name must be at least 2 characters")
-        
+
         if len(name) > 255:
             raise ValueError("Artist name must be less than 255 characters")
-        
+
         return name

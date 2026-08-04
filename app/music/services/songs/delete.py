@@ -7,84 +7,88 @@ Business logic untuk menghapus lagu.
 
 from __future__ import annotations
 
-from app.music.repositories.songs.songs import (
-    delete_song,
-    get_song,
-    song_exists,
+from app.music.repositories.songs.bulk import (
+    SongBulkRepository,
+)
+from app.music.repositories.songs.repository import (
+    SongRepository,
 )
 from app.music.repositories.songs.types import (
     SongDetail,
 )
 
 from .validator import (
-    validate_delete_song,
+    SongValidator,
 )
 
-# ==========================================================
-# DELETE SONG
-# ==========================================================
 
-
-def delete(
-    song_id: int,
-) -> SongDetail:
+class SongDeleteService:
     """
-    Delete a song.
-
-    Workflow
-
-    1. Validate request
-    2. Validate song exists
-    3. Load song
-    4. Delete song
-    5. Return deleted song
+    Business logic untuk delete song.
     """
 
-    validate_delete_song(
-        song_id,
-    )
+    # ==========================================================
+    # DELETE
+    # ==========================================================
 
-    if not song_exists(song_id):
-        raise ValueError(
-            "Song not found."
+    @classmethod
+    def delete(
+        cls,
+        song_id: int,
+    ) -> SongDetail:
+        """
+        Delete a song.
+
+        Workflow
+
+        1. Validate request
+        2. Validate song exists
+        3. Load song
+        4. Delete song
+        5. Return deleted song
+        """
+
+        SongValidator.delete(
+            song_id,
         )
 
-    song = get_song(song_id)
+        if not SongRepository.exists(
+            song_id,
+        ):
+            raise ValueError(
+                "Song not found."
+            )
 
-    delete_song(
-        song_id,
-    )
+        song = SongRepository.get(
+            song_id,
+        )
 
-    return song
+        SongRepository.delete(
+            song_id,
+        )
 
+        return song
 
-# ==========================================================
-# DELETE MULTIPLE
-# ==========================================================
+    # ==========================================================
+    # BULK DELETE
+    # ==========================================================
 
+    @classmethod
+    def bulk(
+        cls,
+        song_ids: list[int],
+    ) -> int:
+        """
+        Delete multiple songs.
 
-def delete_multiple(
-    song_ids: list[int],
-) -> int:
-    """
-    Delete multiple songs.
+        Returns
+            Number of deleted songs.
+        """
 
-    Returns
-        Number of deleted songs.
-    """
+        SongValidator.bulk(
+            song_ids,
+        )
 
-    from app.music.repositories.songs.bulk import (
-        bulk_delete,
-    )
-
-    from .validator import (
-        validate_bulk_song_ids,
-    )
-
-    validate_bulk_song_ids(
-        song_ids,
-    )
-
-    return bulk_delete(
-        song_ids,
-    )
+        return SongBulkRepository.delete(
+            song_ids,
+        )

@@ -7,20 +7,41 @@ HTML routes untuk feature Songs.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse
 
-from app.music.services.songs import service
+from app.core.database import get_dict_cursor_dep
+from app.music.services.songs.service import SongService
+from app.music.songs.presenter import SongPresenter
 from app.templates import templates
 
-from .presenter import (
-    build_dashboard_context,
-    build_detail_context,
-    build_form_context,
-    build_index_context,
+router = APIRouter(
+    tags=["Songs Pages"],
 )
 
-router = APIRouter(tags=["Songs Pages"])
+
+# ==========================================================
+# RENDER
+# ==========================================================
+
+def render(
+    *,
+    request: Request,
+    template: str,
+    context: dict,
+):
+    """
+    Render template.
+    """
+
+    return templates.TemplateResponse(
+        request=request,
+        name=template,
+        context={
+            "request": request,
+            **context,
+        },
+    )
 
 
 # ==========================================================
@@ -31,17 +52,20 @@ router = APIRouter(tags=["Songs Pages"])
     "/songs",
     response_class=HTMLResponse,
 )
-async def index(request: Request):
-    context = build_index_context()
+def index(
+    request: Request,
+    db=Depends(get_dict_cursor_dep),
+):
+    cursor, _ = db
 
-    return templates.TemplateResponse(
+    return render(
         request=request,
-        name="songs/index.html",
-        context={
-            "request": request,
-            **context,
-        },
+        template="songs/index.html",
+        context=SongPresenter.index(
+            cursor,
+        ),
     )
+
 
 # ==========================================================
 # YOUTUBE GENERATOR
@@ -51,15 +75,13 @@ async def index(request: Request):
     "/songs/youtube-generator",
     response_class=HTMLResponse,
 )
-async def youtube_generator(
+def youtube_generator(
     request: Request,
 ):
-    return templates.TemplateResponse(
+    return render(
         request=request,
-        name="songs/generate.html",
-        context={
-            "request": request,
-        },
+        template="songs/generate.html",
+        context={},
     )
 
 
@@ -71,16 +93,18 @@ async def youtube_generator(
     "/songs/new",
     response_class=HTMLResponse,
 )
-async def create(request: Request):
-    context = build_form_context()
+def create(
+    request: Request,
+    db=Depends(get_dict_cursor_dep),
+):
+    cursor, _ = db
 
-    return templates.TemplateResponse(
+    return render(
         request=request,
-        name="songs/form.html",
-        context={
-            "request": request,
-            **context,
-        },
+        template="songs/form.html",
+        context=SongPresenter.form(
+            cursor,
+        ),
     )
 
 
@@ -92,21 +116,27 @@ async def create(request: Request):
     "/songs/{song_id}/edit",
     response_class=HTMLResponse,
 )
-async def edit(
+def edit(
     request: Request,
     song_id: int,
+    db=Depends(get_dict_cursor_dep),
 ):
-    song = service.get_song(song_id)
+    cursor, _ = db
 
-    context = build_detail_context(song)
+    song = SongService.get(
+        song_id,
+    )
 
-    return templates.TemplateResponse(
+    context = SongPresenter.form(
+        cursor,
+    )
+
+    context["song"] = song
+
+    return render(
         request=request,
-        name="songs/form.html",
-        context={
-            "request": request,
-            **context,
-        },
+        template="songs/form.html",
+        context=context,
     )
 
 
@@ -118,24 +148,19 @@ async def edit(
     "/songs/{song_id}",
     response_class=HTMLResponse,
 )
-async def detail(
+def detail(
     request: Request,
     song_id: int,
 ):
-    song = service.get_song(song_id)
-
-    context = build_form_context(song)
-
-    return templates.TemplateResponse(
+    return render(
         request=request,
-        name="songs/detail.html",
-        context={
-            "request": request,
-            **context,
-        },
+        template="songs/detail.html",
+        context=SongPresenter.detail(
+            SongService.get(
+                song_id,
+            ),
+        ),
     )
-
-
 
 
 # ==========================================================
@@ -146,16 +171,11 @@ async def detail(
     "/songs/dashboard",
     response_class=HTMLResponse,
 )
-async def dashboard(
+def dashboard(
     request: Request,
 ):
-    context = build_dashboard_context()
-
-    return templates.TemplateResponse(
+    return render(
         request=request,
-        name="songs/dashboard.html",
-        context={
-            "request": request,
-            **context,
-        },
+        template="songs/dashboard.html",
+        context=SongPresenter.dashboard(),
     )

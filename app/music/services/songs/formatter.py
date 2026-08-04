@@ -18,83 +18,85 @@ from app.music.repositories.songs.types import (
     SongStatistics,
 )
 
-# ==========================================================
-# SONG
-# ==========================================================
 
-
-def format_song(
-    song: SongDetail | SongRow | None,
-):
+class SongFormatter:
     """
-    Format single song.
+    Formatter untuk Songs.
     """
 
-    if song is None:
-        return None
+    # ==========================================================
+    # SONG
+    # ==========================================================
 
-    return dict(song)
+    @staticmethod
+    def song(
+        song: SongDetail | SongRow | None,
+    ) -> dict | None:
+        """
+        Format single song.
+        """
 
+        if song is None:
+            return None
 
-# ==========================================================
-# SONG LIST
-# ==========================================================
+        return dict(song)
 
+    # ==========================================================
+    # SONG LIST
+    # ==========================================================
 
-def format_song_list(
-    result: SongListResult,
-) -> SongListResult:
-    """
-    Format song list.
-    """
+    @classmethod
+    def songs(
+        cls,
+        result: SongListResult,
+    ) -> SongListResult:
+        """
+        Format song list.
+        """
 
-    return {
-        "total": result["total"],
-        "filtered": result["filtered"],
-        "songs": [
-            format_song(song)
-            for song in result["songs"]
-        ],
-    }
+        return {
+            "total": result["total"],
+            "filtered": result["filtered"],
+            "songs": [
+                cls.song(song)
+                for song in result["songs"]
+            ],
+        }
 
+    # ==========================================================
+    # STATISTICS
+    # ==========================================================
 
-# ==========================================================
-# STATISTICS
-# ==========================================================
+    @staticmethod
+    def statistics(
+        statistics: SongStatistics,
+    ) -> SongStatistics:
+        """
+        Format statistics.
+        """
 
+        return dict(
+            statistics,
+        )
 
-def format_statistics(
-    statistics: SongStatistics,
-) -> SongStatistics:
-    """
-    Format statistics.
-    """
+    # ==========================================================
+    # DATATABLE
+    # ==========================================================
 
-    return {
-        "total": statistics["total"],
-        "live": statistics["live"],
-        "review": statistics["review"],
-        "approved": statistics["approved"],
-    }
+    @classmethod
+    def datatable(
+        cls,
+        result: SongListResult,
+    ) -> dict:
+        """
+        Format DataTables response.
+        """
 
-
-# ==========================================================
-# DATATABLE
-# ==========================================================
-
-
-def format_datatable(
-    result: SongListResult,
-) -> dict:
-    """
-    Format DataTables response.
-    """
-
-    return {
-        "recordsTotal": result["total"],
-        "recordsFiltered": result["filtered"],
-        "data": [
-            format_song(song)
-            for song in result["songs"]
-        ],
-    }
+        return {
+            "recordsTotal": result["total"],
+            "recordsFiltered": result["filtered"],
+            "data": [
+                cls.song(song)
+                for song in result["songs"]
+            ],
+        }

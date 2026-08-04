@@ -2,56 +2,74 @@
 Songs Data Router
 =================
 
-Server-side DataTables endpoint.
+Endpoint DataTables untuk feature Songs.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter
-from fastapi import Query
+from fastapi import APIRouter, Query
 
-from app.music.services.songs import service
-from app.music.services.songs.search import build_response
+from app.music.repositories.songs.types import SongStatus
+from app.music.services.songs.service import SongService
 
-router = APIRouter(
-    prefix="/songs",
-    tags=["Songs Data"],
-)
+router = APIRouter()
 
 
 # ==========================================================
-# DATATABLES
+# DATATABLE
 # ==========================================================
-
 
 @router.get("/data")
 def data(
-    draw: int = Query(1),
-    start: int = Query(0, ge=0),
-    length: int = Query(25, ge=1, le=100),
-    keyword: str | None = Query(None),
-    channel_id: int | None = Query(None),
-    artist_id: int | None = Query(None),
-    status: str | None = Query(None),
-    order_by: str = Query("s.id"),
-    descending: bool = Query(True),
+    draw: int = Query(
+        default=1,
+    ),
+    start: int = Query(
+        default=0,
+        ge=0,
+    ),
+    length: int = Query(
+        default=25,
+        ge=1,
+        le=100,
+    ),
+    keyword: str | None = Query(
+        default=None,
+    ),
+    channel_id: int | None = Query(
+        default=None,
+    ),
+    artist_id: int | None = Query(
+        default=None,
+    ),
+    status: SongStatus | None = Query(
+        default=None,
+    ),
+    order_column: int = Query(
+        default=0,
+        ge=0,
+    ),
+    order_dir: str = Query(
+        default="desc",
+        pattern="^(asc|desc)$",
+    ),
 ):
     """
-    DataTables endpoint.
+    Songs DataTables endpoint.
     """
 
-    filters = service.get_filters(
+    filters = SongService.filters(
         keyword=keyword,
         channel_id=channel_id,
         artist_id=artist_id,
         status=status,
     )
 
-    return build_response(
+    return SongService.datatable(
         draw=draw,
         filters=filters,
         start=start,
         length=length,
-        order_by=order_by,
-        descending=descending,
+        order_column=order_column,
+        order_dir=order_dir,
     )

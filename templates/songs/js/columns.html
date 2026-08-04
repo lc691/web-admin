@@ -1,0 +1,175 @@
+<script>
+
+    class SongColumns {
+
+        // ==========================================================
+        // COLUMNS
+        // ==========================================================
+
+        static columns() {
+
+            return [
+
+                // ==================================================
+                // CHECKBOX
+                // ==================================================
+
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center",
+
+                    render(data, type, row) {
+
+                        return `
+                        <input
+                            type="checkbox"
+                            class="row-check form-check-input"
+                            value="${row.id}">
+                    `;
+
+                    },
+
+                },
+
+                // ==================================================
+                // ID
+                // ==================================================
+
+                {
+                    data: "id",
+                    className: "text-secondary fw-bold",
+                },
+
+                // ==================================================
+                // TITLE
+                // ==================================================
+
+                {
+                    data: "title",
+
+                    render(title) {
+
+                        return `
+                        <span class="fw-semibold">
+                            ${title}
+                        </span>
+                    `;
+
+                    },
+
+                },
+
+                // ==================================================
+                // ARTIST
+                // ==================================================
+
+                {
+                    data: "artist_name",
+                },
+
+
+
+                // ==================================================
+                // CHANNEL
+                // ==================================================
+
+                {
+                    data: "channel_name",
+                },
+
+                // ==================================================
+                // STATUS
+                // ==================================================
+
+                {
+                    data: "status",
+                    className: "text-center",
+
+                    render(status) {
+
+                        const badges = {
+                            review: "bg-warning-lt text-warning",
+                            approved: "bg-primary-lt text-primary",
+                            live: "bg-success-lt text-success",
+                            take_down: "bg-danger-lt text-danger",
+                            topic: "bg-info-lt text-info",
+                            no_ads: "bg-dark-lt text-dark",
+                        };
+
+                        const labels = {
+                            review: "Review",
+                            approved: "Approved",
+                            live: "Live",
+                            take_down: "Take Down",
+                            topic: "Topic",
+                            no_ads: "No Ads",
+                        };
+
+                        return `
+                        <span class="badge ${badges[status] ?? "bg-secondary-lt"}">
+                            ${labels[status] ?? status}
+                        </span>
+                    `;
+
+                    },
+
+                },
+
+                // ==================================================
+                // RELEASE DATE
+                // ==================================================
+
+                {
+                    data: "release_date",
+
+                    render(date) {
+
+                        return date ?? "-";
+
+                    },
+
+                },
+
+                // ==================================================
+                // ACTIONS
+                // ==================================================
+
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: "text-end",
+
+                    render(data, type, row) {
+
+                        return `
+                        <div class="btn-group btn-group-sm">
+
+                            <button
+                                class="btn btn-outline-primary btn-edit"
+                                data-id="${row.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+
+                            <button
+                                class="btn btn-outline-danger btn-delete"
+                                data-id="${row.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+
+                        </div>
+                    `;
+
+                    },
+
+                },
+
+            ];
+
+        }
+
+    }
+
+</script>

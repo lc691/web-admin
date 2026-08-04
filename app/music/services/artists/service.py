@@ -23,8 +23,10 @@ from app.music.services.channels.service import ChannelService
 
 from app.music.services.artists.mapper import ArtistMapper
 from app.music.services.artists.validator import ArtistValidator
-from app.music.repositories.songs.songs import get_by_artist
-
+from app.music.repositories.songs.repository import SongRepository
+from .options import (
+    ArtistOptionService,
+)
 from app.music.constants.status import VALID_STATUS
 
 from app.music.services.artists.exceptions import (
@@ -62,14 +64,14 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Get artist by ID.
-        
+
         Args:
             artist_id: Artist ID
             include_stats: Include statistics
-            
+
         Returns:
             Artist data
-            
+
         Raises:
             ArtistNotFoundError: If artist not found
             ArtistDatabaseError: For database errors
@@ -90,7 +92,7 @@ class ArtistService:
                     return ArtistMapper.to_response_with_stats(
                         artist, artist
                     )
-                
+
                 return ArtistMapper.to_response(artist)
 
         except ArtistNotFoundError:
@@ -110,14 +112,14 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Get detailed artist information.
-        
+
         Args:
             artist_id: Artist ID
             include_songs: Include song details
-            
+
         Returns:
             Detailed artist data
-            
+
         Raises:
             ArtistNotFoundError: If artist not found
             ArtistDatabaseError: For database errors
@@ -141,7 +143,7 @@ class ArtistService:
                 # Get songs
                 songs = []
                 if include_songs:
-                    songs = get_by_artist(artist_id)
+                    songs = SongRepository.get_by_artist(artist_id)
 
                 # Format detail
                 detail = ArtistMapper.to_detail(artist)
@@ -171,7 +173,7 @@ class ArtistService:
     ) -> List[Dict[str, Any]]:
         """
         Get all artists with filters.
-        
+
         Args:
             channel_id: Optional channel filter
             limit: Max records
@@ -179,10 +181,10 @@ class ArtistService:
             search: Search keyword
             order_by: Sort column
             order_dir: Sort direction
-            
+
         Returns:
             List of artists
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -206,6 +208,32 @@ class ArtistService:
             logger.error(f"Error getting all artists: {exc}")
             raise ArtistDatabaseError(f"Failed to get artists: {str(exc)}")
 
+
+    @staticmethod
+    def options(
+        cursor,
+    ) -> list[dict]:
+        """
+        Return artist options.
+        """
+
+        return ArtistOptionService.options(
+            cursor,
+        )
+
+    @staticmethod
+    def options_by_channel(
+        cursor,
+        channel_id: int,
+    ) -> list[dict]:
+        """
+        Return artist options by channel.
+        """
+
+        return ArtistOptionService.by_channel(
+            cursor,
+            channel_id,
+        )
     # =====================================================
     # GET BY CHANNEL
     # =====================================================
@@ -219,16 +247,16 @@ class ArtistService:
     ) -> List[Dict[str, Any]]:
         """
         Get artists by channel.
-        
+
         Args:
             channel_id: Channel ID
             limit: Max records
             offset: Pagination offset
             search: Search keyword
-            
+
         Returns:
             List of artists
-            
+
         Raises:
             ChannelNotFoundError: If channel not found
             ArtistDatabaseError: For database errors
@@ -369,15 +397,15 @@ class ArtistService:
     ) -> List[Dict[str, Any]]:
         """
         Search artists by keyword.
-        
+
         Args:
             keyword: Search keyword
             channel_id: Optional channel filter
             limit: Max results
-            
+
         Returns:
             List of matching artists
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -420,10 +448,10 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Advanced filter for artists.
-        
+
         Returns:
             Dict with data and metadata
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -464,10 +492,10 @@ class ArtistService:
     def get_channels() -> List[Dict[str, Any]]:
         """
         Get all channels for dropdown.
-        
+
         Returns:
             List of channels
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -489,14 +517,14 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Get channel by ID.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Channel data
-            
+
         Raises:
             ChannelNotFoundError: If channel not found
             ArtistDatabaseError: For database errors
@@ -531,14 +559,14 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Create a new artist.
-        
+
         Args:
             channel_id: Channel ID
             name: Artist name
-            
+
         Returns:
             Created artist data
-            
+
         Raises:
             InvalidArtistNameError: If name is invalid
             InvalidChannelError: If channel not found
@@ -599,15 +627,15 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Update an artist.
-        
+
         Args:
             artist_id: Artist ID
             channel_id: New channel ID
             name: New name
-            
+
         Returns:
             Updated artist data
-            
+
         Raises:
             ArtistNotFoundError: If artist not found
             InvalidArtistNameError: If name is invalid
@@ -672,14 +700,14 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Delete an artist.
-        
+
         Args:
             artist_id: Artist ID
             force: Force delete even if has songs (cascade)
-            
+
         Returns:
             Deletion result
-            
+
         Raises:
             ArtistNotFoundError: If artist not found
             ArtistHasSongsError: If artist has songs and force=False
@@ -737,14 +765,14 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Bulk delete artists.
-        
+
         Args:
             artist_ids: List of artist IDs
             force: Force delete even if has songs
-            
+
         Returns:
             Bulk deletion result
-            
+
         Raises:
             EmptySelectionError: If no IDs provided
             ArtistNotFoundError: If any artist not found
@@ -806,14 +834,14 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Bulk update channel for artists.
-        
+
         Args:
             artist_ids: List of artist IDs
             channel_id: New channel ID
-            
+
         Returns:
             Bulk update result
-            
+
         Raises:
             EmptySelectionError: If no IDs provided
             ArtistNotFoundError: If any artist not found
@@ -869,13 +897,13 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Bulk update names for artists.
-        
+
         Args:
             updates: Dict mapping artist_id -> new_name
-            
+
         Returns:
             Bulk update result
-            
+
         Raises:
             EmptySelectionError: If no updates provided
             InvalidArtistNameError: If any name is invalid
@@ -933,14 +961,14 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Bulk insert artists.
-        
+
         Args:
             artists: List of artist data
             skip_duplicates: Skip duplicates
-            
+
         Returns:
             Bulk insert result
-            
+
         Raises:
             EmptySelectionError: If no artists provided
             InvalidArtistDataError: If any data is invalid
@@ -1027,7 +1055,7 @@ class ArtistService:
             raise ArtistDatabaseError(
                 f"Failed to get statistics: {str(exc)}"
             )
-    
+
     # =====================================================
     # TOTAL ARTISTS
     # =====================================================
@@ -1038,13 +1066,13 @@ class ArtistService:
     ) -> int:
         """
         Get total artists count.
-        
+
         Args:
             channel_id: Optional channel filter
-            
+
         Returns:
             Total artists count
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -1069,13 +1097,13 @@ class ArtistService:
     ) -> int:
         """
         Get total songs for an artist.
-        
+
         Args:
             artist_id: Artist ID
-            
+
         Returns:
             Total songs count
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -1098,10 +1126,10 @@ class ArtistService:
     def active_channels() -> int:
         """
         Get active channels count.
-        
+
         Returns:
             Active channels count
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -1123,13 +1151,13 @@ class ArtistService:
     ) -> List[Dict[str, Any]]:
         """
         Get song status breakdown for an artist.
-        
+
         Args:
             artist_id: Artist ID
-            
+
         Returns:
             List of status breakdown
-            
+
         Raises:
             ArtistNotFoundError: If artist not found
             ArtistDatabaseError: For database errors
@@ -1160,13 +1188,13 @@ class ArtistService:
     ) -> Dict[str, Any]:
         """
         Get channel summary.
-        
+
         Args:
             channel_id: Channel ID
-            
+
         Returns:
             Channel summary data
-            
+
         Raises:
             ChannelNotFoundError: If channel not found
             ArtistDatabaseError: For database errors
@@ -1203,15 +1231,15 @@ class ArtistService:
     ) -> List[Dict[str, Any]]:
         """
         Get top artists by song count.
-        
+
         Args:
             channel_id: Optional channel filter
             limit: Number of artists
             min_songs: Minimum songs
-            
+
         Returns:
             List of top artists
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -1243,14 +1271,14 @@ class ArtistService:
     ) -> Union[List[Dict[str, Any]], str]:
         """
         Export artists by channel.
-        
+
         Args:
             channel_id: Channel ID
             format: Export format (json or csv)
-            
+
         Returns:
             Export data
-            
+
         Raises:
             ChannelNotFoundError: If channel not found
             ArtistDatabaseError: For database errors
@@ -1270,7 +1298,7 @@ class ArtistService:
                 if format == "csv":
                     # TODO: Implement CSV export
                     return artists
-                
+
                 return artists
 
         except ChannelNotFoundError:
@@ -1289,13 +1317,13 @@ class ArtistService:
     ) -> Dict[int, bool]:
         """
         Check existence of multiple artists.
-        
+
         Args:
             artist_ids: List of artist IDs
-            
+
         Returns:
             Dict mapping ID -> exists
-            
+
         Raises:
             ArtistDatabaseError: For database errors
         """
@@ -1312,5 +1340,3 @@ class ArtistService:
         except Exception as exc:
             logger.error(f"Error checking bulk existence: {exc}")
             raise ArtistDatabaseError(f"Failed to check existence: {str(exc)}")
-
-

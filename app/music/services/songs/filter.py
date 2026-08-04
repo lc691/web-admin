@@ -9,85 +9,75 @@ Service tidak mengandung query SQL.
 
 from __future__ import annotations
 
-from app.music.repositories.songs.filters import (
-    get_song_filters,
-)
 from app.music.repositories.songs.types import (
     SongFilters,
+    SongStatus,
 )
 
 
-# ==========================================================
-# DEFAULT FILTERS
-# ==========================================================
-
-
-def default_filters() -> SongFilters:
+class SongFilterService:
     """
-    Return default search filters.
+    Business logic untuk filter songs.
     """
 
-    return {
-        "keyword": None,
-        "channel_id": None,
-        "artist_id": None,
-        "status": None,
-    }
+    # ==========================================================
+    # DEFAULT
+    # ==========================================================
 
+    @staticmethod
+    def default() -> SongFilters:
+        """
+        Return default filters.
+        """
 
-# ==========================================================
-# BUILD FILTERS
-# ==========================================================
+        return {
+            "keyword": None,
+            "channel_id": None,
+            "artist_id": None,
+            "status": None,
+        }
 
+    # ==========================================================
+    # BUILD
+    # ==========================================================
 
-def build_filters(
-    *,
-    keyword: str | None = None,
-    channel_id: int | None = None,
-    artist_id: int | None = None,
-    status: str | None = None,
-) -> SongFilters:
-    """
-    Build search filters.
-    """
+    @classmethod
+    def build(
+        cls,
+        *,
+        keyword: str | None = None,
+        channel_id: int | None = None,
+        artist_id: int | None = None,
+        status: SongStatus | None = None,
+    ) -> SongFilters:
+        """
+        Build filters.
+        """
 
-    filters = default_filters()
+        filters = cls.default()
 
-    filters["keyword"] = (
-        keyword.strip()
-        if keyword
-        else None
-    )
+        filters["keyword"] = (
+            keyword.strip()
+            if keyword
+            else None
+        )
 
-    filters["channel_id"] = channel_id
-    filters["artist_id"] = artist_id
-    filters["status"] = status
+        filters["channel_id"] = channel_id
+        filters["artist_id"] = artist_id
+        filters["status"] = status
 
-    return filters
+        return filters
 
+    # ==========================================================
+    # RESET
+    # ==========================================================
 
-# ==========================================================
-# AVAILABLE FILTERS
-# ==========================================================
+    @classmethod
+    def reset(
+        cls,
+    ) -> SongFilters:
+        """
+        Reset filters.
+        """
 
-
-def available_filters() -> dict:
-    """
-    Return available filters
-    for Songs page.
-    """
-
-    return get_song_filters()
-
-
-# ==========================================================
-# RESET FILTERS
-# ==========================================================
-
-
-def reset_filters() -> SongFilters:
-    """
-    Reset all filters.
-    """
-
-    return default_filters()
+        return cls.default()

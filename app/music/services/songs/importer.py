@@ -3,106 +3,111 @@ Songs Import Service
 ====================
 
 Business logic untuk import lagu.
-
-Service ini bertanggung jawab melakukan:
-
-- Validasi data import
-- Validasi artist
-- Validasi duplicate
-- Membuat lagu baru
 """
 
 from __future__ import annotations
 
-from app.music.repositories.songs.artists import (
-    artist_exists,
+from app.music.repositories.artists.repository import (
+    ArtistRepository,
 )
-from app.music.repositories.songs.duplicate import (
-    find_duplicate_title,
-)
-from app.music.repositories.songs.songs import (
-    create_song,
+from app.music.repositories.songs.repository import (
+    SongRepository,
 )
 from app.music.repositories.songs.types import (
     CreateSong,
 )
 
+from .duplicate import (
+    SongDuplicateService,
+)
 from .validator import (
-    validate_create_song,
+    SongValidator,
 )
 
-# ==========================================================
-# IMPORT SONG
-# ==========================================================
 
-
-def import_song(
-    data: CreateSong,
-) -> bool:
+class SongImportService:
     """
-    Import single song.
-
-    Duplicate songs will be skipped.
-
-    Returns
-    -------
-    bool
-        True if imported.
-        False if skipped.
+    Business logic untuk import songs.
     """
 
-    validate_create_song(data)
+    # ==========================================================
+    # IMPORT ONE
+    # ==========================================================
 
-    if not artist_exists(
-        data["artist_id"],
-    ):
-        raise ValueError(
-            "Artist not found."
+    @classmethod
+    def import_song(
+        cls,
+        data: CreateSong,
+    ) -> bool:
+        """
+        Import single song.
+
+        Returns
+        -------
+        True
+            Song imported.
+
+        False
+            Duplicate song.
+        """
+
+        SongValidator.create(
+            data,
         )
 
-    if find_duplicate_title(
-        artist_id=data["artist_id"],
-        title=data["title"],
-    ):
-        return False
+        if not ArtistRepository.exists(
+            data["artist_id"],
+        ):
+            raise ValueError(
+                "Artist not found."
+            )
 
-    create_song(data)
+        if SongDuplicateService.exists(
+            artist_id=data["artist_id"],
+            title=data["title"],
+        ):
+            return False
 
-    return True
+        SongRepository.create(
+            data,
+        )
 
+        return True
 
-# ==========================================================
-# IMPORT SONGS
-# ==========================================================
+    # ==========================================================
+    # IMPORT
+    # ==========================================================
 
+    @classmethod
+    def import_songs(
+        cls,
+        songs: list[CreateSong],
+    ) -> dict:
+        """
+        Import multiple songs.
 
-def import_songs(
-    songs: list[CreateSong],
-) -> dict:
-    """
-    Import multiple songs.
+        Returns
+        -------
+        {
+            total,
+            imported,
+            skipped,
+        }
+        """
 
-    Returns
-    -------
-    {
-        imported,
-        skipped,
-        total,
-    }
-    """
+        imported = 0
+        skipped = 0
 
-    imported = 0
-    skipped = 0
+        for song in songs:
+            if cls.import_song(
+                song,
+            ):
+                imported += 1
+            else:
+                skipped += 1
 
-    for song in songs:
-
-        if import_song(song):
-            imported += 1
-        else:
-            skipped += 1
-
-    return {
-        "total": len(songs),
-        "imported": imported,
-        "skipped": skipped,
-    }
+        return {
+            "total": len(songs),
+            "imported": imported,
+            "skipped": skipped,
+        }

@@ -1,0 +1,107 @@
+<script>
+    class SongsApp {
+
+        init() {
+
+            console.log(
+                "Songs module initialized",
+            );
+
+            this.bindRefresh();
+
+            this.bindShortcuts();
+
+        }
+
+        // ==========================================================
+        // REFRESH
+        // ==========================================================
+
+        bindRefresh() {
+
+            $("#btn-refresh").on(
+                "click",
+                () => this.refresh(),
+            );
+
+        }
+
+        refresh() {
+
+            if (!window.songsTable) {
+                return;
+            }
+
+            window.songsTable.ajax.reload();
+
+            showToast(
+                "Table refreshed",
+                "success",
+            );
+
+        }
+
+        // ==========================================================
+        // SHORTCUTS
+        // ==========================================================
+
+        bindShortcuts() {
+
+            $(document).on(
+                "keydown",
+                (e) => {
+
+                    // Ctrl + R
+                    if (
+                        (e.ctrlKey || e.metaKey) &&
+                        e.key === "r"
+                    ) {
+
+                        e.preventDefault();
+
+                        this.refresh();
+
+                        return;
+
+                    }
+
+                    // Ctrl + N
+                    if (
+                        (e.ctrlKey || e.metaKey) &&
+                        e.key === "n"
+                    ) {
+
+                        e.preventDefault();
+
+                        $("#btn-create").trigger(
+                            "click",
+                        );
+
+                        return;
+
+                    }
+
+                    // ESC
+                    if (e.key === "Escape") {
+
+                        $(".modal.show").modal(
+                            "hide",
+                        );
+
+                    }
+
+                },
+            );
+
+        }
+
+    }
+
+    $(function () {
+
+        window.songApp = new SongsApp();
+
+        songApp.init();
+
+    });
+</script>

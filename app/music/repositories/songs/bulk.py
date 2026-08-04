@@ -10,167 +10,160 @@ query PostgreSQL.
 
 from __future__ import annotations
 
+from datetime import date
+
 from app.core.database import get_dict_cursor
 
 from .types import SongStatus
 
-# ==========================================================
-# BULK UPDATE STATUS
-# ==========================================================
 
-
-def bulk_update_status(
-    song_ids: list[int],
-    status: SongStatus,
-) -> int:
+class SongBulkRepository:
     """
-    Update status for multiple songs.
-
-    Returns:
-        Number of affected rows.
+    Repository bulk songs.
     """
 
-    if not song_ids:
-        return 0
+    # ==========================================================
+    # UPDATE STATUS
+    # ==========================================================
 
-    with get_dict_cursor() as (cursor, conn):
-        cursor.execute(
-            """
-            UPDATE songs
-            SET
-                status = %s,
-                updated_at = NOW()
-            WHERE
-                id = ANY(%s)
-            """,
-            (
-                status,
-                song_ids,
-            ),
-        )
+    @staticmethod
+    def update_status(
+        song_ids: list[int],
+        status: SongStatus,
+    ) -> int:
+        """
+        Update status for multiple songs.
+        """
 
-        affected = cursor.rowcount
+        if not song_ids:
+            return 0
 
-        conn.commit()
+        with get_dict_cursor() as (cursor, conn):
+            cursor.execute(
+                """
+                UPDATE songs
+                SET
+                    status = %s,
+                    updated_at = NOW()
+                WHERE
+                    id = ANY(%s)
+                """,
+                (
+                    status,
+                    song_ids,
+                ),
+            )
 
-        return affected
+            affected = cursor.rowcount
 
+            conn.commit()
 
-# ==========================================================
-# BULK DELETE
-# ==========================================================
+            return affected
 
+    # ==========================================================
+    # DELETE
+    # ==========================================================
 
-def bulk_delete(
-    song_ids: list[int],
-) -> int:
-    """
-    Delete multiple songs.
+    @staticmethod
+    def delete(
+        song_ids: list[int],
+    ) -> int:
+        """
+        Delete multiple songs.
+        """
 
-    Returns:
-        Number of affected rows.
-    """
+        if not song_ids:
+            return 0
 
-    if not song_ids:
-        return 0
+        with get_dict_cursor() as (cursor, conn):
+            cursor.execute(
+                """
+                DELETE
+                FROM songs
+                WHERE
+                    id = ANY(%s)
+                """,
+                (song_ids,),
+            )
 
-    with get_dict_cursor() as (cursor, conn):
-        cursor.execute(
-            """
-            DELETE
-            FROM songs
-            WHERE
-                id = ANY(%s)
-            """,
-            (song_ids,),
-        )
+            affected = cursor.rowcount
 
-        affected = cursor.rowcount
+            conn.commit()
 
-        conn.commit()
+            return affected
 
-        return affected
+    # ==========================================================
+    # UPDATE ARTIST
+    # ==========================================================
 
+    @staticmethod
+    def update_artist(
+        song_ids: list[int],
+        artist_id: int,
+    ) -> int:
+        """
+        Move multiple songs to another artist.
+        """
 
-# ==========================================================
-# BULK UPDATE ARTIST
-# ==========================================================
+        if not song_ids:
+            return 0
 
+        with get_dict_cursor() as (cursor, conn):
+            cursor.execute(
+                """
+                UPDATE songs
+                SET
+                    artist_id = %s,
+                    updated_at = NOW()
+                WHERE
+                    id = ANY(%s)
+                """,
+                (
+                    artist_id,
+                    song_ids,
+                ),
+            )
 
-def bulk_update_artist(
-    song_ids: list[int],
-    artist_id: int,
-) -> int:
-    """
-    Move multiple songs to another artist.
+            affected = cursor.rowcount
 
-    Returns:
-        Number of affected rows.
-    """
+            conn.commit()
 
-    if not song_ids:
-        return 0
+            return affected
 
-    with get_dict_cursor() as (cursor, conn):
-        cursor.execute(
-            """
-            UPDATE songs
-            SET
-                artist_id = %s,
-                updated_at = NOW()
-            WHERE
-                id = ANY(%s)
-            """,
-            (
-                artist_id,
-                song_ids,
-            ),
-        )
+    # ==========================================================
+    # UPDATE RELEASE DATE
+    # ==========================================================
 
-        affected = cursor.rowcount
+    @staticmethod
+    def update_release_date(
+        song_ids: list[int],
+        release_date: date | None,
+    ) -> int:
+        """
+        Update release date for multiple songs.
+        """
 
-        conn.commit()
+        if not song_ids:
+            return 0
 
-        return affected
+        with get_dict_cursor() as (cursor, conn):
+            cursor.execute(
+                """
+                UPDATE songs
+                SET
+                    release_date = %s,
+                    updated_at = NOW()
+                WHERE
+                    id = ANY(%s)
+                """,
+                (
+                    release_date,
+                    song_ids,
+                ),
+            )
 
+            affected = cursor.rowcount
 
-# ==========================================================
-# BULK UPDATE RELEASE DATE
-# ==========================================================
+            conn.commit()
 
-
-def bulk_update_release_date(
-    song_ids: list[int],
-    release_date,
-) -> int:
-    """
-    Update release date for multiple songs.
-
-    Returns:
-        Number of affected rows.
-    """
-
-    if not song_ids:
-        return 0
-
-    with get_dict_cursor() as (cursor, conn):
-        cursor.execute(
-            """
-            UPDATE songs
-            SET
-                release_date = %s,
-                updated_at = NOW()
-            WHERE
-                id = ANY(%s)
-            """,
-            (
-                release_date,
-                song_ids,
-            ),
-        )
-
-        affected = cursor.rowcount
-
-        conn.commit()
-
-        return affected
+            return affected

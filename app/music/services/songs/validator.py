@@ -16,185 +16,154 @@ from app.music.repositories.songs.types import (
     UpdateSong,
 )
 
-# ==========================================================
-# CONSTANTS
-# ==========================================================
 
-MAX_TITLE_LENGTH = 255
-
-VALID_STATUSES: tuple[SongStatus, ...] = (
-    "Live",
-    "Review",
-    "Approved",
-)
-
-# ==========================================================
-# TITLE
-# ==========================================================
-
-
-def validate_title(
-    title: str,
-) -> None:
+class SongValidator:
     """
-    Validate song title.
+    Validator untuk Songs.
     """
 
-    title = title.strip()
+    MAX_TITLE_LENGTH = 255
 
-    if not title:
-        raise ValueError(
-            "Title is required."
+    VALID_STATUSES: tuple[SongStatus, ...] = (
+        "Live",
+        "Review",
+        "Approved",
+    )
+
+    # ==========================================================
+    # TITLE
+    # ==========================================================
+
+    @classmethod
+    def title(
+        cls,
+        title: str,
+    ) -> None:
+        title = title.strip()
+
+        if not title:
+            raise ValueError(
+                "Title is required."
+            )
+
+        if len(title) > cls.MAX_TITLE_LENGTH:
+            raise ValueError(
+                f"Title must not exceed {cls.MAX_TITLE_LENGTH} characters."
+            )
+
+    # ==========================================================
+    # ARTIST
+    # ==========================================================
+
+    @staticmethod
+    def artist_id(
+        artist_id: int,
+    ) -> None:
+        if artist_id <= 0:
+            raise ValueError(
+                "Invalid artist."
+            )
+
+    # ==========================================================
+    # STATUS
+    # ==========================================================
+
+    @classmethod
+    def status(
+        cls,
+        status: SongStatus,
+    ) -> None:
+        if status not in cls.VALID_STATUSES:
+            raise ValueError(
+                f"Invalid status: {status}"
+            )
+
+    # ==========================================================
+    # SONG ID
+    # ==========================================================
+
+    @staticmethod
+    def song_id(
+        song_id: int,
+    ) -> None:
+        if song_id <= 0:
+            raise ValueError(
+                "Invalid song."
+            )
+
+    # ==========================================================
+    # CREATE
+    # ==========================================================
+
+    @classmethod
+    def create(
+        cls,
+        data: CreateSong,
+    ) -> None:
+        cls.artist_id(
+            data["artist_id"],
         )
 
-    if len(title) > MAX_TITLE_LENGTH:
-        raise ValueError(
-            f"Title must not exceed {MAX_TITLE_LENGTH} characters."
+        cls.title(
+            data["title"],
         )
 
-
-# ==========================================================
-# ARTIST
-# ==========================================================
-
-
-def validate_artist_id(
-    artist_id: int,
-) -> None:
-    """
-    Validate artist id.
-    """
-
-    if artist_id <= 0:
-        raise ValueError(
-            "Invalid artist."
+        cls.status(
+            data["status"],
         )
 
+    # ==========================================================
+    # UPDATE
+    # ==========================================================
 
-# ==========================================================
-# STATUS
-# ==========================================================
-
-
-def validate_status(
-    status: SongStatus,
-) -> None:
-    """
-    Validate song status.
-    """
-
-    if status not in VALID_STATUSES:
-        raise ValueError(
-            f"Invalid status: {status}"
+    @classmethod
+    def update(
+        cls,
+        song_id: int,
+        data: UpdateSong,
+    ) -> None:
+        cls.song_id(
+            song_id,
         )
 
-
-# ==========================================================
-# SONG ID
-# ==========================================================
-
-
-def validate_song_id(
-    song_id: int,
-) -> None:
-    """
-    Validate song id.
-    """
-
-    if song_id <= 0:
-        raise ValueError(
-            "Invalid song."
+        cls.artist_id(
+            data["artist_id"],
         )
 
-
-# ==========================================================
-# CREATE
-# ==========================================================
-
-
-def validate_create_song(
-    data: CreateSong,
-) -> None:
-    """
-    Validate create payload.
-    """
-
-    validate_artist_id(
-        data["artist_id"],
-    )
-
-    validate_title(
-        data["title"],
-    )
-
-    validate_status(
-        data["status"],
-    )
-
-
-# ==========================================================
-# UPDATE
-# ==========================================================
-
-
-def validate_update_song(
-    song_id: int,
-    data: UpdateSong,
-) -> None:
-    """
-    Validate update payload.
-    """
-
-    validate_song_id(
-        song_id,
-    )
-
-    validate_artist_id(
-        data["artist_id"],
-    )
-
-    validate_title(
-        data["title"],
-    )
-
-    validate_status(
-        data["status"],
-    )
-
-
-# ==========================================================
-# DELETE
-# ==========================================================
-
-
-def validate_delete_song(
-    song_id: int,
-) -> None:
-    """
-    Validate delete request.
-    """
-
-    validate_song_id(
-        song_id,
-    )
-
-
-# ==========================================================
-# BULK
-# ==========================================================
-
-
-def validate_bulk_song_ids(
-    song_ids: list[int],
-) -> None:
-    """
-    Validate bulk operation.
-    """
-
-    if not song_ids:
-        raise ValueError(
-            "No songs selected."
+        cls.title(
+            data["title"],
         )
 
-    for song_id in song_ids:
-        validate_song_id(song_id)
+        cls.status(
+            data["status"],
+        )
+
+    # ==========================================================
+    # DELETE
+    # ==========================================================
+
+    @classmethod
+    def delete(
+        cls,
+        song_id: int,
+    ) -> None:
+        cls.song_id(
+            song_id,
+        )
+
+    # ==========================================================
+    # BULK
+    # ==========================================================
+
+    @classmethod
+    def bulk(
+        cls,
+        song_ids: list[int],
+    ) -> None:
+        if not song_ids:
+            raise ValueError(
+                "No songs selected."
+            )
+
+        for song_id in song_ids:
+            cls.song_id(song_id)
