@@ -12,7 +12,8 @@ from datetime import datetime
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, Response, HTMLResponse
+from app.templates import templates
 
 from app.core.database import get_dict_cursor_dep, get_dict_cursor
 from app.music.constants.status import VALID_STATUS
@@ -224,6 +225,12 @@ def import_songs(
     payload: list[CreateSong],
 ):
     return service.import_song_list(payload)
+
+
+# ===========================
+# SONGS IMPORT PAGE
+# ===========================
+
 
 
 # ==========================================================
