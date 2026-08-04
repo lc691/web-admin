@@ -57,3 +57,72 @@ Traceback (most recent call last):
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
     raise TemplateNotFound(
 jinja2.exceptions.TemplateNotFound: 'music/blacklists/list.html' not found in search path: 'templates'
+[2026-08-04 11:30:44] [ERROR] [soundon] Unhandled exception: No route exists for name "songs" and params "path".
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 284, in run_endpoint_function
+    return await dependant.call(**values)
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in index
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
+    return _TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
+    content = template.render(context)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "templates/songs/index.html", line 2, in top-level template code
+    {% extends "base.html" %}
+  File "templates/base.html", line 134, in top-level template code
+    {% block scripts %}{% endblock %}
+  File "templates/songs/index.html", line 54, in block 'scripts'
+    {% include "songs/partials/scripts.html" %}
+  File "templates/songs/partials/scripts.html", line 5, in top-level template code
+    <script src="{{ url_for('songs', path='js/api.js') }}"></script>
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 127, in url_for
+    return request.url_for(name, **path_params)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/requests.py", line 188, in url_for
+    url_path = url_path_provider.url_path_for(name, **path_params)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 663, in url_path_for
+    raise NoMatchFound(name, path_params)
+starlette.routing.NoMatchFound: No route exists for name "songs" and params "path".
