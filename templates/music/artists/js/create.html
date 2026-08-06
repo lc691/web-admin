@@ -1,0 +1,153 @@
+<script>
+
+    class ArtistCreate {
+
+        // ==========================================================
+        // OPEN
+        // ==========================================================
+
+        static open() {
+
+            $("#create-form")[0].reset();
+
+            $("#create-modal").modal(
+                "show",
+            );
+
+        }
+
+        // ==========================================================
+        // SAVE
+        // ==========================================================
+
+        static async save() {
+
+            const payload = {
+
+                name: $("#create-artist-name")
+                    .val()
+                    .trim(),
+
+                channel_id: Number(
+                    $("#create-channel-id").val(),
+                ),
+
+            };
+
+            // ======================================================
+            // VALIDATION
+            // ======================================================
+
+            if (!payload.name) {
+
+                showToast(
+                    "Artist name is required",
+                    "warning",
+                );
+
+                return;
+
+            }
+
+            if (!payload.channel_id) {
+
+                showToast(
+                    "Channel is required",
+                    "warning",
+                );
+
+                return;
+
+            }
+
+            const $button = $("#btn-create-save");
+
+            try {
+
+                $button
+                    .prop("disabled", true)
+                    .html(`
+                    <span class="spinner-border spinner-border-sm me-1"></span>
+                    Saving...
+                `);
+
+                await ArtistAPI.create(
+                    payload,
+                );
+
+                $("#create-modal").modal(
+                    "hide",
+                );
+
+                $("#create-form")[0].reset();
+
+                ArtistSelection.clear();
+
+                window.artistTable.reload();
+
+                showToast(
+                    "Artist created successfully",
+                    "success",
+                );
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    error.message,
+                    "error",
+                );
+
+            }
+            finally {
+
+                $button
+                    .prop("disabled", false)
+                    .html(`
+                    <i class="ti ti-plus me-1"></i>
+                    Create
+                `);
+
+            }
+
+        }
+
+    }
+
+    // ==========================================================
+    // EVENTS
+    // ==========================================================
+
+    $(function () {
+
+        // ----------------------------------------------------------
+        // OPEN
+        // ----------------------------------------------------------
+
+        $("#btn-create").on(
+            "click",
+            function () {
+
+                ArtistCreate.open();
+
+            },
+        );
+
+        // ----------------------------------------------------------
+        // SAVE
+        // ----------------------------------------------------------
+
+        $("#btn-create-save").on(
+            "click",
+            function () {
+
+                ArtistCreate.save();
+
+            },
+        );
+
+    });
+
+</script>

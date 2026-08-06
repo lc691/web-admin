@@ -1,66 +1,120 @@
-<!-- ===================================================== -->
-<!-- STATISTICS SCRIPTS -->
-<!-- ===================================================== -->
-
 <script>
-    async function updateStatistics() {
 
-        try {
+    $(function () {
 
-            const match = window.location.pathname.match(/^\/channels\/(\d+)\/artists$/);
+        const Statistics = {
 
-            const channelId = match
-                ? match[1]
-                : document.getElementById("filter-channel")?.value;
+            interval: 60000,
 
-            let url = "/api/artists/statistics";
+            init() {
 
-            if (channelId) {
-                url += `?channel_id=${channelId}`;
-            }
+                this.load();
 
-            const response = await fetch(url);
-
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-            const json = await response.json();
-            const stats = json.data ?? json;
-
-            document.getElementById('stat-total-artists').textContent = formatNumber(stats.total_artists ?? 0);
-            document.getElementById('stat-total-songs').textContent = formatNumber(stats.total_songs ?? 0);
-            document.getElementById('stat-active-channels').textContent = formatNumber(stats.active_channels ?? 0);
-            document.getElementById('stat-artists-with-songs').textContent = formatNumber(stats.artists_with_songs ?? 0);
-            document.getElementById('stat-artists-without-songs').textContent = formatNumber(stats.artists_without_songs ?? 0);
-            document.getElementById('stat-avg-songs').textContent = Number(stats.avg_songs_per_artist ?? 0).toFixed(1);
-
-            const utilization =
-                Number(stats.utilization_rate ?? (
-                    stats.total_artists > 0
-                        ? (stats.artists_with_songs / stats.total_artists) * 100
-                        : 0
-                ));
-
-            document.getElementById("stat-utilization-rate").textContent =
-                utilization.toFixed(1) + "%";
-
-            const bar = document.getElementById("stat-utilization-bar");
-
-            bar.style.width = `${utilization}%`;
-
-            bar.className =
-                "progress-bar " +
-                (
-                    utilization >= 70
-                        ? "bg-success"
-                        : utilization >= 40
-                            ? "bg-warning"
-                            : "bg-danger"
+                setInterval(
+                    () => this.load(),
+                    this.interval,
                 );
-        } catch (error) {
-            console.error("Error updating statistics:", error);
-        }
-    }
 
-    // Update statistics every 30 seconds
-    setInterval(updateStatistics, 30000);
+            },
+
+            async load() {
+
+                try {
+
+                    const statistics = await ArtistAPI.getStatistics();
+
+                    Object.entries(statistics).forEach(
+                        ([key, value]) => {
+
+                            this.animate(
+                                `#stat-${key}`,
+                                value ?? 0,
+                            );
+
+                        },
+                    );
+
+                }
+                catch (error) {
+
+                    console.error(
+                        "Failed to load statistics",
+                        error,
+                    );
+
+                }
+
+            },
+
+            animate(
+                selector,
+                target = 0,
+            ) {
+
+                const $el = $(selector);
+
+                if (!$el.length) {
+                    return;
+                }
+
+                const current =
+                    parseInt(
+                        $el.text(),
+                        10,
+                    ) || 0;
+
+                if (current === target) {
+                    return;
+                }
+
+                const duration = 500;
+
+                const start = performance.now();
+
+                const update = (now) => {
+
+                    const progress = Math.min(
+                        (now - start) / duration,
+                        1,
+                    );
+
+                    const eased =
+                        1 - Math.pow(
+                            1 - progress,
+                            3,
+                        );
+
+                    const value = Math.round(
+                        current +
+                        (
+                            target - current
+                        ) * eased,
+                    );
+
+                    $el.text(
+                        value,
+                    );
+
+                    if (progress < 1) {
+
+                        requestAnimationFrame(
+                            update,
+                        );
+
+                    }
+
+                };
+
+                requestAnimationFrame(
+                    update,
+                );
+
+            },
+
+        };
+
+        Statistics.init();
+
+    });
+
 </script>

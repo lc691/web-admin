@@ -2,7 +2,7 @@
 Songs Presenter Constants
 =========================
 
-Konstanta untuk Presenter Songs.
+Konstanta yang digunakan oleh seluruh presenter Songs.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from typing import Final
 # STATUS OPTIONS
 # ==========================================================
 
-STATUS_OPTIONS = [
+STATUS_OPTIONS: Final[list[dict[str, str]]] = [
     {"value": "review", "label": "Review"},
     {"value": "approved", "label": "Approved"},
     {"value": "live", "label": "Live"},
@@ -26,7 +26,7 @@ STATUS_OPTIONS = [
 # STATISTICS CARDS
 # ==========================================================
 
-STATISTIC_CARDS: Final[list[dict]] = [
+STATISTIC_CARDS: Final[list[dict[str, str]]] = [
     {
         "key": "total",
         "label": "Total Songs",
@@ -70,71 +70,6 @@ STATISTIC_CARDS: Final[list[dict]] = [
         "icon": "fa-ad",
     },
 ]
-
-# ==========================================================
-# STATUS LABELS
-# ==========================================================
-
-STATUS_LABELS: Final[dict[str, str]] = {
-    "Review": "Review",
-    "Approved": "Approved",
-    "Live": "Live",
-    "Take Down": "Take Down",
-    "Topic": "Topic",
-    "No Ads": "No Ads",
-}
-
-# ==========================================================
-# STATUS COLORS
-# ==========================================================
-
-STATUS_COLORS: Final[dict[str, str]] = {
-    "Review": "warning",
-    "Approved": "info",
-    "Live": "success",
-    "Take Down": "danger",
-    "Topic": "secondary",
-    "No Ads": "dark",
-}
-
-# ==========================================================
-# STATUS BADGES
-# ==========================================================
-
-STATUS_BADGES: Final[dict[str, str]] = {
-    "Review": "bg-warning text-dark",
-    "Approved": "bg-info text-white",
-    "Live": "bg-success text-white",
-    "Take Down": "bg-danger text-white",
-    "Topic": "bg-secondary text-white",
-    "No Ads": "bg-dark text-white",
-}
-
-# ==========================================================
-# STATUS ICONS
-# ==========================================================
-
-STATUS_ICONS: Final[dict[str, str]] = {
-    "Review": "fa-clock",
-    "Approved": "fa-check-circle",
-    "Live": "fa-play-circle",
-    "Take Down": "fa-ban",
-    "Topic": "fa-tags",
-    "No Ads": "fa-ad",
-}
-
-# ==========================================================
-# STATUS VALUES
-# ==========================================================
-
-STATUS_VALUES: Final[dict[str, str]] = {
-    "review": "Review",
-    "approved": "Approved",
-    "live": "Live",
-    "take_down": "Take Down",
-    "topic": "Topic",
-    "no_ads": "No Ads",
-}
 
 # ==========================================================
 # STATUS STYLES

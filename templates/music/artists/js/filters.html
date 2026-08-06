@@ -1,0 +1,88 @@
+<script>
+
+    $(function () {
+
+        // ==========================================================
+        // RELOAD
+        // ==========================================================
+
+        function reload() {
+
+            if (window.artistTable) {
+
+                window.artistTable.reload();
+
+            }
+
+        }
+
+        // ==========================================================
+        // DEBOUNCE
+        // ==========================================================
+
+        function debounce(fn, delay) {
+
+            let timer;
+
+            return (...args) => {
+
+                clearTimeout(timer);
+
+                timer = setTimeout(
+                    () => fn(...args),
+                    delay,
+                );
+
+            };
+
+        }
+
+        // ==========================================================
+        // EVENTS
+        // ==========================================================
+
+        $("#filter-keyword").on(
+            "keyup",
+            debounce(reload, 300),
+        );
+
+        $("#filter-keyword").on(
+            "keydown",
+            function (e) {
+
+                if (e.key === "Enter") {
+
+                    e.preventDefault();
+
+                    reload();
+
+                }
+
+            },
+        );
+
+        $("#filter-channel").on(
+            "change",
+            reload,
+        );
+
+        // ==========================================================
+        // RESET
+        // ==========================================================
+
+        $("#btn-reset-filter").on(
+            "click",
+            function () {
+
+                $("#filter-keyword").val("");
+
+                $("#filter-channel").val("");
+
+                reload();
+
+            },
+        );
+
+    });
+
+</script>

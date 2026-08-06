@@ -1,0 +1,109 @@
+<script>
+
+    class ArtistsApp {
+
+        init() {
+
+            console.log(
+                "Artists module initialized",
+            );
+
+            this.bindRefresh();
+
+            this.bindShortcuts();
+
+        }
+
+        // ==========================================================
+        // REFRESH
+        // ==========================================================
+
+        bindRefresh() {
+
+            $("#btn-refresh").on(
+                "click",
+                () => this.refresh(),
+            );
+
+        }
+
+        refresh() {
+
+            if (!window.artistsTable) {
+                return;
+            }
+
+            window.artistsTable.ajax.reload();
+
+            showToast(
+                "Table refreshed",
+                "success",
+            );
+
+        }
+
+        // ==========================================================
+        // SHORTCUTS
+        // ==========================================================
+
+        bindShortcuts() {
+
+            $(document).on(
+                "keydown",
+                (e) => {
+
+                    // Ctrl + R
+                    if (
+                        (e.ctrlKey || e.metaKey) &&
+                        e.key === "r"
+                    ) {
+
+                        e.preventDefault();
+
+                        this.refresh();
+
+                        return;
+
+                    }
+
+                    // Ctrl + N
+                    if (
+                        (e.ctrlKey || e.metaKey) &&
+                        e.key === "n"
+                    ) {
+
+                        e.preventDefault();
+
+                        $("#btn-create").trigger(
+                            "click",
+                        );
+
+                        return;
+
+                    }
+
+                    // ESC
+                    if (e.key === "Escape") {
+
+                        $(".modal.show").modal(
+                            "hide",
+                        );
+
+                    }
+
+                },
+            );
+
+        }
+
+    }
+
+    $(function () {
+
+        window.artistApp = new ArtistsApp();
+
+        artistApp.init();
+
+    });
+
+</script>

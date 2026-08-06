@@ -1,0 +1,55 @@
+<form id="edit-form" autocomplete="off">
+
+    <input id="edit-artist-id" name="id" type="hidden">
+
+    <div class="row">
+
+        <div class="col-12">
+
+            <div class="mb-3">
+
+                <label class="form-label" for="edit-artist-name">
+
+                    Name
+
+                </label>
+
+                <input id="edit-artist-name" name="name" class="form-control" type="text" maxlength="255" required>
+
+            </div>
+
+        </div>
+
+        <div class="col-12">
+
+            <div class="mb-3">
+
+                <label class="form-label" for="edit-channel-id">
+
+                    Channel
+
+                </label>
+
+                <select id="edit-channel-id" name="channel_id" class="form-select" required>
+
+                    <option value="">
+                        Select Channel
+                    </option>
+
+                    {% for channel in channels %}
+
+                    <option value="{{ channel.id }}">
+                        {{ channel.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

@@ -1,22 +1,76 @@
-<!-- ===================================================== -->
-<!-- ARTISTS TABLE -->
-<!-- ===================================================== -->
+<div class="card">
 
-<table id="artists-table" class="table table-hover table-vcenter card-table">
-    <thead>
-        <tr>
-            <th class="w-1">
-                <input type="checkbox" id="select-all" class="form-check-input m-0 align-middle" onchange="toggleAllCheckboxes()">
-            </th>
-            <th>Artist</th>
-            <th>Channel</th>
-            <th class="text-center" width="120">Status</th>
-            <th class="text-center" width="120">Songs</th>
-            <th class="text-center" width="170">Progress</th>
-            <th width="140">Last Song</th>
-            <th width="140">Updated</th>
-            <th class="text-end" width="70">Actions</th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
+    <!-- Header -->
+
+    <div class="card-header">
+
+        <div class="d-flex justify-content-between align-items-center w-100">
+
+            <h3 class="card-title mb-0">
+
+                <i class="fas fa-user me-2"></i>
+                Artists
+
+            </h3>
+
+            <span id="selected-counter" class="badge bg-secondary-lt">
+
+                0 selected
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Table -->
+
+    <div class="table-responsive">
+
+        <table id="artists-table" class="table table-vcenter table-hover card-table w-100">
+
+            <thead>
+
+                <tr>
+
+                    <th width="40">
+
+                        <input id="check-all" type="checkbox" class="form-check-input">
+
+                    </th>
+
+                    <th width="70">
+                        ID
+                    </th>
+
+                    <th>
+                        Artist
+                    </th>
+
+                    <th width="220">
+                        Channel
+                    </th>
+
+                    <th width="120" class="text-center">
+                        Songs
+                    </th>
+
+                    <th width="120" class="text-center">
+                        Uploaded
+                    </th>
+
+                    <th width="120" class="text-end">
+                        Actions
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody></tbody>
+
+        </table>
+
+    </div>
+
+</div>

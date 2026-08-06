@@ -1,143 +1,98 @@
-<!-- ===================================================== -->
-<!-- BULK OPERATIONS HANDLER -->
-<!-- ===================================================== -->
-
 <script>
-    function bulkDelete() {
-        const selected = getSelectedIds();
-        if (selected.length === 0) {
-            showToast('Pilih minimal satu artist untuk dihapus', 'warning');
-            return;
-        }
 
-        if (!confirm(`Yakin ingin menghapus ${selected.length} artist yang dipilih?`)) return;
+    class ArtistBulk {
 
-        const modal = bootstrap.Modal.getInstance(document.getElementById('modal-bulk'));
-        if (modal) modal.hide();
+        // ==========================================================
+        // UPDATE CHANNEL
+        // ==========================================================
 
-        showToast(`Menghapus ${selected.length} artist...`, 'info');
+        static async updateChannel(channelId) {
 
-        apiFetch('/api/artists/bulk', {
-            method: 'DELETE',
-            body: JSON.stringify({ ids: selected, force: false })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                showToast(data.message || `${selected.length} artist berhasil dihapus`, 'success');
-                refreshTable();
-            } else {
-                showToast(data.message || 'Gagal menghapus artist', 'error');
+            const ids = ArtistSelection.ids();
+
+            if (!ids.length) {
+                return;
             }
-        })
-        .catch(err => {
-            showToast('Gagal menghapus artist: ' + err.message, 'error');
-        });
-    }
 
-    function bulkDeleteSelected() {
-        document.getElementById('modal-bulk').querySelector('.btn-close').click();
-        bulkDelete();
-    }
+            try {
 
-    function bulkUpdateChannelSelected() {
-        const selected = getSelectedIds();
-        if (selected.length === 0) {
-            showToast('Pilih minimal satu artist', 'warning');
-            return;
-        }
+                await ArtistAPI.bulkUpdateChannel(
+                    ids,
+                    channelId,
+                );
 
-        document.getElementById('channel-artist-ids').value = JSON.stringify(selected);
-        document.getElementById('channel-artist-count').textContent = selected.length;
-        document.getElementById('channel-select').value = '';
+                ArtistSelection.clear();
 
-        document.getElementById('modal-bulk').querySelector('.btn-close').click();
-        const modal = new bootstrap.Modal(document.getElementById('modal-channel'));
-        modal.show();
-    }
+                window.artistTable.reload();
 
-    function bulkUpdateChannel() {
-        const selected = getSelectedIds();
-        if (selected.length === 0) {
-            showToast('Pilih minimal satu artist', 'warning');
-            return;
-        }
+                $("#bulk-channel-modal").modal("hide");
 
-        document.getElementById('channel-artist-ids').value = JSON.stringify(selected);
-        document.getElementById('channel-artist-count').textContent = selected.length;
-        document.getElementById('channel-select').value = '';
+                showToast(
+                    "Channel updated successfully",
+                    "success",
+                );
 
-        const modal = new bootstrap.Modal(document.getElementById('modal-channel'));
-        modal.show();
-    }
-
-    function confirmBulkUpdateChannel() {
-        const artistIds = JSON.parse(document.getElementById('channel-artist-ids').value || '[]');
-        const channelId = document.getElementById('channel-select').value;
-
-        if (!channelId) {
-            showToast('Pilih channel tujuan', 'warning');
-            return;
-        }
-
-        if (artistIds.length === 0) {
-            showToast('Tidak ada artist yang dipilih', 'error');
-            return;
-        }
-
-        document.getElementById('modal-channel').querySelector('.btn-close').click();
-
-        showToast(`Memindahkan ${artistIds.length} artist ke channel baru...`, 'info');
-
-        apiFetch('/api/artists/bulk/update-channel', {
-            method: 'POST',
-            body: JSON.stringify({ ids: artistIds, channel_id: parseInt(channelId) })
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                showToast(data.message || `${artistIds.length} artist berhasil dipindahkan`, 'success');
-                refreshTable();
-            } else {
-                showToast(data.message || 'Gagal memindahkan artist', 'error');
             }
-        })
-        .catch(err => {
-            showToast('Gagal memindahkan artist: ' + err.message, 'error');
-        });
-    }
+            catch (error) {
 
-    function bulkExportSelected() {
-        const selected = getSelectedIds();
-        if (selected.length === 0) {
-            showToast('Pilih minimal satu artist untuk diexport', 'warning');
-            return;
+                console.error(error);
+
+                showToast(
+                    error.message,
+                    "error",
+                );
+
+            }
+
         }
 
-        document.getElementById('modal-bulk').querySelector('.btn-close').click();
+        // ==========================================================
+        // DELETE
+        // ==========================================================
 
-        apiFetch('/api/artists/bulk/export?format=csv&include_stats=true', {
-            method: 'POST',
-            body: JSON.stringify(selected)
-        })
-        .then(res => res.blob())
-        .then(blob => {
-            const downloadUrl = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = downloadUrl;
-            a.download = `artists_export_${new Date().toISOString().split('T')[0]}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            window.URL.revokeObjectURL(downloadUrl);
-            showToast(`Berhasil mengexport ${selected.length} artist`, 'success');
-        })
-        .catch(err => {
-            showToast('Gagal mengexport data: ' + err.message, 'error');
-        });
+        static async delete() {
+
+            const ids = ArtistSelection.ids();
+
+            if (!ids.length) {
+                return;
+            }
+
+            if (!confirm(`Delete ${ids.length} artists?`)) {
+                return;
+            }
+
+            try {
+
+                await ArtistAPI.bulkDelete(
+                    ids,
+                );
+
+                ArtistSelection.clear();
+
+                window.artistTable.reload();
+
+                $("#bulk-delete-modal").modal("hide");
+
+                showToast(
+                    "Artists deleted successfully",
+                    "success",
+                );
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    error.message,
+                    "error",
+                );
+
+            }
+
+        }
+
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('btn-confirm-channel').addEventListener('click', confirmBulkUpdateChannel);
-    });
 </script>

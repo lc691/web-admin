@@ -1,92 +1,35 @@
-<!-- ===================================================== -->
-<!-- STATISTICS CARDS -->
-<!-- ===================================================== -->
+<div class="row row-deck row-cards mb-4">
 
-<div class="row mb-3">
-    <div class="col-md-3 col-sm-6">
-        <div class="card">
-            <div class="card-body">
-                <div class="subheader">Total Artists</div>
-                <div class="h1 mb-3" id="stat-total-artists">
-                    {{ statistics.total_artists|default(0)|format_number }}
-                </div>
-                <div class="d-flex mb-2">
-                    <div class="text-muted">
-                        <i class="ti ti-users me-1 text-primary"></i>
-                        With songs: <span id="stat-artists-with-songs">{{
-                            statistics.artists_with_songs|default(0)|format_number }}</span>
-                    </div>
-                    <div class="ms-auto text-muted">
-                        <i class="ti ti-users me-1 text-secondary"></i>
-                        No songs: <span id="stat-artists-without-songs">{{
-                            statistics.artists_without_songs|default(0)|format_number }}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    {% for stat in statistics %}
 
-    <div class="col-md-3 col-sm-6">
-        <div class="card">
-            <div class="card-body">
-                <div class="subheader">Total Songs</div>
-                <div class="h1 mb-3" id="stat-total-songs">
-                    {{ statistics.total_songs|default(0)|format_number }}
-                </div>
-                <div class="d-flex mb-2">
-                    <div class="text-muted">
-                        <i class="ti ti-music me-1 text-success"></i>
-                        Avg per artist: <strong id="stat-avg-songs">{{
-                            statistics.avg_songs_per_artist|default(0)|round(1) }}</strong>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div class="col-sm-6 col-lg-3">
 
-    <div class="col-md-3 col-sm-6">
         <div class="card">
-            <div class="card-body">
-                <div class="subheader">Active Channels</div>
-                <div class="h1 mb-3" id="stat-active-channels">
-                    {{ statistics.active_channels|default(0)|format_number }}
-                </div>
-                <div class="d-flex mb-2">
-                    <div class="text-muted">
-                        <i class="ti ti-building me-1 text-info"></i>
-                        Channels with artists
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="col-md-3 col-sm-6">
-        <div class="card">
             <div class="card-body">
 
-                <div class="subheader">
-                    Utilization Rate
-                </div>
+                <div class="d-flex align-items-center">
 
-                <div class="h1 mb-3" id="stat-utilization-rate">
-                    {{ statistics.utilization_rate|default(0)|round(1) }}%
-                </div>
-
-                <div class="d-flex mb-2">
-                    <div class="text-muted">
-                        <i class="ti ti-percent me-1 text-warning"></i>
-                        Artists with songs
+                    <div class="subheader text-{{ stat.color }}">
+                        {{ stat.label }}
                     </div>
+
+                    <div class="ms-auto">
+                        <i class="fas {{ stat.icon }} text-{{ stat.color }}"></i>
+                    </div>
+
                 </div>
 
-                <div class="progress">
-                    <div id="stat-utilization-bar"
-                        class="progress-bar bg-{{ 'success' if statistics.utilization_rate|default(0) >= 70 else 'warning' if statistics.utilization_rate|default(0) >= 40 else 'danger' }}"
-                        style="width: {{ statistics.utilization_rate|default(0) }}%" role="progressbar"></div>
+                <div id="stat-{{ stat.key }}" class="h1 mb-0 mt-2">
+                    {{ stat.value }}
                 </div>
 
             </div>
+
         </div>
+
     </div>
+
+    {% endfor %}
+
 </div>

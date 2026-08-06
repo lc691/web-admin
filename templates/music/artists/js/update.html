@@ -1,0 +1,185 @@
+<script>
+
+    class ArtistUpdate {
+
+        // ==========================================================
+        // OPEN
+        // ==========================================================
+
+        static async open(artistId) {
+
+            try {
+
+                const artist = await ArtistAPI.getArtist(
+                    artistId,
+                );
+
+                $("#edit-artist-id").val(
+                    artist.id,
+                );
+
+                $("#edit-artist-name").val(
+                    artist.name,
+                );
+
+                $("#edit-channel-id").val(
+                    artist.channel_id,
+                );
+
+                $("#edit-modal").modal(
+                    "show",
+                );
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    error.message,
+                    "error",
+                );
+
+            }
+
+        }
+
+        // ==========================================================
+        // SAVE
+        // ==========================================================
+
+        static async save() {
+
+            const id = $("#edit-artist-id").val();
+
+            const payload = {
+
+                name: $("#edit-artist-name")
+                    .val()
+                    .trim(),
+
+                channel_id: Number(
+                    $("#edit-channel-id").val(),
+                ),
+
+            };
+
+            // ======================================================
+            // VALIDATION
+            // ======================================================
+
+            if (!payload.name) {
+
+                showToast(
+                    "Artist name is required",
+                    "warning",
+                );
+
+                return;
+
+            }
+
+            if (!payload.channel_id) {
+
+                showToast(
+                    "Channel is required",
+                    "warning",
+                );
+
+                return;
+
+            }
+
+            const $button = $("#btn-update");
+
+            try {
+
+                $button
+                    .prop("disabled", true)
+                    .html(`
+                        <span class="spinner-border spinner-border-sm me-1"></span>
+                        Saving...
+                    `);
+
+                await ArtistAPI.update(
+                    id,
+                    payload,
+                );
+
+                $("#edit-modal").modal(
+                    "hide",
+                );
+
+                ArtistSelection.clear();
+
+                window.artistTable.reload();
+
+                showToast(
+                    "Artist updated successfully",
+                    "success",
+                );
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    error.message,
+                    "error",
+                );
+
+            }
+            finally {
+
+                $button
+                    .prop("disabled", false)
+                    .html(`
+                        <i class="ti ti-device-floppy me-1"></i>
+                        Save
+                    `);
+
+            }
+
+        }
+
+    }
+
+    // ==========================================================
+    // EVENTS
+    // ==========================================================
+
+    $(function () {
+
+        // ----------------------------------------------------------
+        // EDIT BUTTON
+        // ----------------------------------------------------------
+
+        $(document).on(
+            "click",
+            ".btn-edit",
+            function () {
+
+                ArtistUpdate.open(
+                    $(this).data("id"),
+                );
+
+            },
+        );
+
+        // ----------------------------------------------------------
+        // SAVE
+        // ----------------------------------------------------------
+
+        $("#btn-update").on(
+            "click",
+            function () {
+
+                ArtistUpdate.save();
+
+            },
+        );
+
+    });
+
+</script>

@@ -32,7 +32,7 @@ class SongDuplicateService:
         Raise ValueError if duplicate exists.
         """
 
-        if SongDuplicateRepository.title_exists(
+        if SongDuplicateService.exists(
             artist_id=artist_id,
             title=title,
             exclude_song_id=exclude_song_id,
@@ -82,15 +82,3 @@ class SongDuplicateService:
             title=title,
             exclude_song_id=exclude_song_id,
         )
-
-    # ==========================================================
-    # ALL
-    # ==========================================================
-
-    @staticmethod
-    def all() -> list[dict]:
-        """
-        Return all duplicate songs.
-        """
-
-        return SongDuplicateRepository.all()

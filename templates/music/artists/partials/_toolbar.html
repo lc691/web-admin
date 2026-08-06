@@ -1,0 +1,66 @@
+<div class="d-flex flex-wrap gap-2 mb-4 align-items-center">
+
+    <!-- ================================================== -->
+    <!-- Left -->
+    <!-- ================================================== -->
+
+    <div class="d-flex flex-wrap gap-2">
+
+        <button id="btn-create" class="btn btn-success btn-sm" type="button">
+
+            <i class="fas fa-plus me-1"></i>
+            Add Artist
+
+        </button>
+
+    </div>
+
+    <!-- ================================================== -->
+    <!-- Right -->
+    <!-- ================================================== -->
+
+    <div class="d-flex flex-wrap gap-2 ms-auto">
+
+        <div class="btn-group">
+
+            <button id="btn-bulk" class="btn btn-outline-primary btn-sm dropdown-toggle" type="button"
+                data-bs-toggle="dropdown" disabled>
+
+                <i class="ti ti-list-check me-1"></i>
+                Bulk Actions
+
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-end">
+
+                <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#bulk-channel-modal">
+
+                    <i class="ti ti-building me-2"></i>
+                    Change Channel
+
+                </button>
+
+                <div class="dropdown-divider"></div>
+
+                <button class="dropdown-item text-danger" type="button" data-bs-toggle="modal"
+                    data-bs-target="#bulk-delete-modal">
+
+                    <i class="ti ti-trash me-2"></i>
+                    Delete Artists
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <button id="btn-refresh" class="btn btn-outline-secondary btn-sm" type="button">
+
+            <i class="ti ti-refresh me-1"></i>
+            Refresh
+
+        </button>
+
+    </div>
+
+</div>

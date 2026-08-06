@@ -1,0 +1,94 @@
+<script>
+
+    class ArtistTable {
+
+        constructor() {
+
+            this.table = null;
+
+        }
+
+        // ==========================================================
+        // INIT
+        // ==========================================================
+
+        init() {
+
+            if ($.fn.DataTable.isDataTable("#artists-table")) {
+
+                $("#artists-table")
+                    .DataTable()
+                    .destroy();
+
+            }
+
+            this.table = $("#artists-table").DataTable({
+
+                processing: true,
+
+                serverSide: true,
+
+                responsive: true,
+
+                autoWidth: false,
+
+                pageLength: 25,
+
+                order: [
+                    [1, "desc"], // ID
+                ],
+
+                ajax: ArtistAPI.datatable,
+
+                columns: ArtistColumns.columns(),
+
+                language: {
+
+                    processing: "Loading...",
+
+                    emptyTable: "No artists found",
+
+                    zeroRecords: "No matching artists",
+
+                },
+
+                drawCallback: () => {
+
+                    ArtistSelection.update();
+
+                },
+
+            });
+
+            window.artistsTable = this.table;
+
+        }
+
+        // ==========================================================
+        // RELOAD
+        // ==========================================================
+
+        reload(resetPaging = false) {
+
+            if (!this.table) {
+                return;
+            }
+
+            this.table.ajax.reload(
+                null,
+                resetPaging,
+            );
+
+        }
+
+    }
+
+    window.artistTable = new ArtistTable();
+
+    $(function () {
+
+        window.artistTable.init();
+
+    });
+
+</script>

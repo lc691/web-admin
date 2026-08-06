@@ -1,0 +1,51 @@
+<!-- music/artists/modals/create.html -->
+
+<div class="modal modal-blur fade" id="create-modal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="ti ti-plus me-2"></i>
+                    Create Artist
+
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                {% include "music/artists/form/create.html" %}
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-link" data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button id="btn-create-save" class="btn btn-primary ms-auto">
+
+                    <i class="ti ti-device-floppy me-1"></i>
+
+                    Create Artist
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

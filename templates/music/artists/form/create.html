@@ -1,0 +1,64 @@
+<form id="create-form" autocomplete="off">
+
+    <div class="row">
+
+        <!-- ========================================= -->
+        <!-- NAME -->
+        <!-- ========================================= -->
+
+        <div class="col-12">
+
+            <div class="mb-3">
+
+                <label class="form-label" for="create-artist-name">
+
+                    Name
+
+                </label>
+
+                <input id="create-artist-name" name="name" class="form-control" type="text" maxlength="255" required
+                    autofocus>
+
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- CHANNEL -->
+        <!-- ========================================= -->
+
+        <div class="col-12">
+
+            <div class="mb-3">
+
+                <label class="form-label" for="create-channel-id">
+
+                    Channel
+
+                </label>
+
+                <select id="create-channel-id" name="channel_id" class="form-select" required>
+
+                    <option value="">
+                        Select Channel
+                    </option>
+
+                    {% for channel in channels %}
+
+                    <option value="{{ channel.id }}">
+
+                        {{ channel.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

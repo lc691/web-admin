@@ -1,0 +1,58 @@
+<div class="modal modal-blur fade" id="bulk-channel-modal" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Bulk Change Channel
+                </h5>
+
+                <button class="btn-close" data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <label class="form-label">
+                    Channel
+                </label>
+
+                <select id="bulk-channel" class="form-select">
+
+                    {% for channel in channels %}
+
+                    <option value="{{ channel.id }}">
+                        {{ channel.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-link" data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary" onclick="ArtistBulk.updateChannel($('#bulk-channel').val())">
+
+                    Apply
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

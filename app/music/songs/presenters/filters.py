@@ -5,8 +5,8 @@ Songs Filters Presenter
 
 from __future__ import annotations
 
-from app.music.services.artists.service import (
-    ArtistService,
+from app.music.services.artists.options import (
+    ArtistOptionsService,
 )
 from app.music.services.channels.service import (
     ChannelService,
@@ -26,7 +26,7 @@ def build_filters(
         "channels": ChannelService.options(
             cursor,
         ),
-        "artists": ArtistService.options(
+        "artists": ArtistOptionsService.options(
             cursor,
         ),
         "statuses": STATUS_OPTIONS,

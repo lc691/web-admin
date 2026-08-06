@@ -1,39 +1,52 @@
-from __future__ import annotations
+"""
+Artists Options Service
+=======================
 
-from psycopg2.extras import DictCursor
+Business logic untuk dropdown Artist.
+"""
+
+from __future__ import annotations
 
 from app.music.repositories.artists.repository import (
     ArtistRepository,
 )
 
 
-class ArtistOptionService:
+class ArtistOptionsService:
     """
-    Business logic untuk option artist.
+    Business logic untuk artist options.
     """
+
+    # ==========================================================
+    # OPTIONS
+    # ==========================================================
 
     @staticmethod
     def options(
-        cursor: DictCursor,
+        cursor,
     ) -> list[dict]:
         """
-        Return artist options.
+        Return all artist options.
         """
 
-        return ArtistRepository.get_simple_list(
+        return ArtistRepository.options(
             cursor,
         )
 
+    # ==========================================================
+    # OPTIONS BY CHANNEL
+    # ==========================================================
+
     @staticmethod
-    def by_channel(
-        cursor: DictCursor,
+    def options_by_channel(
+        cursor,
         channel_id: int,
     ) -> list[dict]:
         """
         Return artist options by channel.
         """
 
-        return ArtistRepository.get_by_channel_simple_list(
+        return ArtistRepository.options_by_channel(
             cursor,
             channel_id,
         )

@@ -100,26 +100,8 @@ def detail(
         request=request,
         template="music/songs/detail.html",
         context=SongPresenter.detail(
-            SongService.get(
+            SongService.detail(
                 song_id,
             ),
         ),
-    )
-
-
-# ==========================================================
-# DASHBOARD
-# ==========================================================
-
-@router.get(
-    "/songs/dashboard",
-    response_class=HTMLResponse,
-)
-def dashboard(
-    request: Request,
-):
-    return render(
-        request=request,
-        template="music/songs/dashboard.html",
-        context=SongPresenter.dashboard(),
     )
