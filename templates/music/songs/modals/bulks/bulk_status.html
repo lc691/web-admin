@@ -1,0 +1,62 @@
+<div class="modal modal-blur fade" id="bulk-status-modal" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Bulk Update Status
+                </h5>
+
+                <button class="btn-close" data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Status
+                    </label>
+
+                    <select id="bulk-status" class="form-select">
+
+                        {% for status in statuses %}
+
+                        <option value="{{ status.value }}">
+                            {{ status.label }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-link" data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary" onclick="SongBulk.updateStatus($('#bulk-status').val())">
+
+                    Apply
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,202 @@
+<script>
+
+    class SongColumns {
+
+        // ==========================================================
+        // COLUMNS
+        // ==========================================================
+
+        static columns() {
+
+            return [
+
+                // ==================================================
+                // CHECKBOX
+                // ==================================================
+
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center",
+
+                    render(data, type, row) {
+
+                        return `
+                        <input
+                            type="checkbox"
+                            class="row-check form-check-input"
+                            value="${row.id}">
+                    `;
+
+                    },
+
+                },
+
+                // ==================================================
+                // ID
+                // ==================================================
+
+                {
+                    data: "id",
+                    className: "text-secondary fw-bold",
+                },
+
+                // ==================================================
+                // TITLE
+                // ==================================================
+
+                {
+                    data: "title",
+
+                    render(title) {
+
+                        return `
+                        <span class="fw-semibold">
+                            ${title}
+                        </span>
+                    `;
+
+                    },
+
+                },
+
+                // ==================================================
+                // ARTIST
+                // ==================================================
+
+                {
+                    data: "artist_name",
+                },
+
+
+
+                // ==================================================
+                // CHANNEL
+                // ==================================================
+
+                {
+                    data: "channel_name",
+                },
+
+                // ==================================================
+                // STATUS
+                // ==================================================
+
+                {
+                    data: "status",
+                    className: "text-center",
+
+                    render(status) {
+
+                        const badges = {
+                            review: "bg-warning-lt text-warning",
+                            approved: "bg-primary-lt text-primary",
+                            live: "bg-success-lt text-success",
+                            take_down: "bg-danger-lt text-danger",
+                            topic: "bg-info-lt text-info",
+                            no_ads: "bg-dark-lt text-dark",
+                        };
+
+                        const labels = {
+                            review: "Review",
+                            approved: "Approved",
+                            live: "Live",
+                            take_down: "Take Down",
+                            topic: "Topic",
+                            no_ads: "No Ads",
+                        };
+
+                        return `
+                        <span class="badge ${badges[status] ?? "bg-secondary-lt"}">
+                            ${labels[status] ?? status}
+                        </span>
+                    `;
+
+                    },
+
+                },
+
+                // ==================================================
+                // RELEASE DATE
+                // ==================================================
+
+                {
+                    data: "release_date",
+
+                    render(date) {
+
+                        return date ?? "-";
+
+                    },
+
+                },
+
+                // ==================================================
+                // ACTIONS
+                // ==================================================
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: "text-end",
+
+                    render(data, type, row) {
+
+                        return `
+                        <div class="dropdown">
+
+                            <button
+                                class="btn btn-icon"
+                                data-bs-toggle="dropdown">
+
+                                <i class="ti ti-dots-vertical"></i>
+
+                            </button>
+
+                            <div class="dropdown-menu dropdown-menu-end">
+
+                                <a
+                                    class="dropdown-item"
+                                    href="/songs/${row.id}">
+
+                                    <i class="ti ti-eye me-2"></i>
+                                    Detail
+
+                                </a>
+
+                                <button
+                                    type="button"
+                                    class="dropdown-item btn-edit"
+                                    data-id="${row.id}">
+
+                                    <i class="ti ti-edit me-2"></i>
+                                    Edit
+
+                                </button>
+
+                                <div class="dropdown-divider"></div>
+
+                                <button
+                                    type="button"
+                                    class="dropdown-item text-danger"
+                                    onclick="confirmDelete(${row.id}, ${JSON.stringify(row.title)})">
+
+                                    <i class="ti ti-trash me-2"></i>
+                                    Delete
+
+                                </button>
+
+                            </div>
+
+                        </div>
+                        `;
+                    },
+                },
+            ];
+
+        }
+
+    }
+
+</script>

@@ -1,0 +1,114 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<div class="page-header d-print-none mb-4">
+
+    <div class="row align-items-center">
+
+        <div class="col">
+
+            <!-- ================================================= -->
+            <!-- BREADCRUMB -->
+            <!-- ================================================= -->
+
+            <div class="page-pretitle">
+
+                <ol class="breadcrumb breadcrumb-arrows mb-0">
+
+                    <li class="breadcrumb-item">
+
+                        <a href="/songs">
+
+                            Songs
+
+                        </a>
+
+                    </li>
+
+                    <li class="breadcrumb-item active">
+
+                        {{ song.title }}
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- TITLE -->
+            <!-- ================================================= -->
+
+            <h2 class="page-title mt-1">
+
+                {{ song.title }}
+
+            </h2>
+
+            <!-- ================================================= -->
+            <!-- SUBTITLE -->
+            <!-- ================================================= -->
+
+            <div class="text-secondary mt-1">
+
+                <a href="/channels/{{ song.channel_id }}" class="text-decoration-none">
+
+                    <i class="ti ti-building me-1"></i>
+
+                    {{ song.channel }}
+
+                </a>
+
+                <span class="mx-2">/</span>
+
+                <a href="/artists/{{ song.artist_id }}" class="text-decoration-none">
+
+                    <i class="ti ti-user me-1"></i>
+
+                    {{ song.artist }}
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- ACTIONS -->
+        <!-- ================================================= -->
+
+        <div class="col-auto ms-auto">
+
+            <div class="btn-list">
+
+                <a href="/songs" class="btn btn-outline-secondary">
+
+                    <i class="ti ti-arrow-left me-1"></i>
+
+                    Back
+
+                </a>
+
+                <button type="button" class="dropdown-item btn-edit" data-id="${row.id}">
+
+                    <i class="ti ti-edit me-2"></i>
+                    Edit
+
+                </button>
+
+                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal-delete-song">
+
+                    <i class="ti ti-trash me-1"></i>
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

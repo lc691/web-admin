@@ -1,0 +1,193 @@
+<script>
+
+    class SongCreate {
+
+        // ==========================================================
+        // OPEN
+        // ==========================================================
+
+        static open() {
+
+            $("#create-form")[0].reset();
+
+            $("#create-channel-id").val("");
+
+            $("#create-artist-id")
+                .val("")
+                .find("option")
+                .prop("hidden", false);
+
+            $("#create-modal").modal(
+                "show",
+            );
+
+        }
+
+        // ==========================================================
+        // SAVE
+        // ==========================================================
+
+        static async save() {
+
+            const payload = {
+
+                title: $("#create-song-title")
+                    .val()
+                    .trim(),
+
+                artist_id: Number(
+                    $("#create-artist-id").val(),
+                ),
+
+                status: $("#create-song-status").val(),
+
+                release_date:
+                    $("#create-release-date").val() || null,
+
+            };
+
+            // ======================================================
+            // VALIDATION
+            // ======================================================
+
+            if (!payload.title) {
+
+                showToast(
+                    "Title is required",
+                    "warning",
+                );
+
+                return;
+
+            }
+
+            if (!payload.artist_id) {
+
+                showToast(
+                    "Artist is required",
+                    "warning",
+                );
+
+                return;
+
+            }
+
+            const $button = $("#btn-create-save");
+
+            try {
+
+                $button
+                    .prop("disabled", true)
+                    .html(`
+                        <span class="spinner-border spinner-border-sm me-1"></span>
+                        Saving...
+                    `);
+
+                await SongsAPI.create(
+                    payload,
+                );
+
+                $("#create-modal").modal(
+                    "hide",
+                );
+
+                $("#create-form")[0].reset();
+
+                SongSelection.clear();
+
+                window.songTable.reload();
+
+                showToast(
+                    "Song created successfully",
+                    "success",
+                );
+
+            }
+            catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    error.message,
+                    "error",
+                );
+
+            }
+            finally {
+
+                $button
+                    .prop("disabled", false)
+                    .html(`
+                        <i class="ti ti-plus me-1"></i>
+                        Create
+                    `);
+
+            }
+
+        }
+
+    }
+
+    // ==========================================================
+    // EVENTS
+    // ==========================================================
+
+    $(function () {
+
+        // ----------------------------------------------------------
+        // OPEN
+        // ----------------------------------------------------------
+
+        $("#btn-create").on(
+            "click",
+            function () {
+
+                SongCreate.open();
+
+            },
+        );
+
+        // ----------------------------------------------------------
+        // CHANNEL CHANGE
+        // ----------------------------------------------------------
+
+        $("#create-channel-id").on(
+            "change",
+            function () {
+
+                const channelId = $(this).val();
+
+                $("#create-artist-id option").each(function () {
+
+                    if (!$(this).val()) {
+                        return;
+                    }
+
+                    $(this).prop(
+                        "hidden",
+                        $(this).data("channel") != channelId,
+                    );
+
+                });
+
+                $("#create-artist-id").val("");
+
+            },
+        );
+
+        // ----------------------------------------------------------
+        // SAVE
+        // ----------------------------------------------------------
+
+        $("#btn-create-save").on(
+            "click",
+            function () {
+
+                SongCreate.save();
+
+            },
+        );
+
+    });
+
+</script>

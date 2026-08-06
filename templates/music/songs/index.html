@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+Songs
+{% endblock %}
+
+
+{# ========================================================== #}
+{# Styles #}
+{# ========================================================== #}
+
+{% block extra_styles %}
+
+{{ super() }}
+
+{% include "music/songs/partials/head.html" %}
+
+{% endblock %}
+
+
+{# ========================================================== #}
+{# Content #}
+{# ========================================================== #}
+
+{% block content %}
+
+<div class="page-wrapper">
+
+    <div class="page-header d-print-none">
+
+        <div class="container-xl">
+
+            <div class="row align-items-center">
+
+                <div class="col">
+
+                    <h2 class="page-title">
+                        Songs
+                    </h2>
+
+                    <div class="text-secondary">
+                        Songs Management
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="page-body">
+
+        <div class="container-xl">
+
+            {# Dashboard #}
+
+            {% include "music/songs/components/stats.html" %}
+
+            {% include "music/songs/components/toolbar.html" %}
+
+            {% include "music/songs/components/filters.html" %}
+
+            {% include "music/songs/components/table.html" %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{# ========================================================== #}
+{# Modals #}
+{# ========================================================== #}
+
+{# ========================================================== #}
+{# CRUD MODALS #}
+{# ========================================================== #}
+
+{% include "music/songs/modals/create.html" %}
+{% include "music/songs/modals/edit.html" %}
+{% include "music/songs/modals/delete.html" %}
+
+{# ========================================================== #}
+{# BULK MODALS #}
+{# ========================================================== #}
+
+{% include "music/songs/modals/bulk.html" %}
+{% include "music/songs/modals/release.html" %}
+
+{# ========================================================== #}
+{# IMPORT / EXPORT #}
+{# ========================================================== #}
+
+{% include "music/songs/modals/import.html" %}
+{% include "music/songs/modals/export.html" %}
+
+{# ========================================================== #}
+{# USAGE #}
+{# ========================================================== #}
+
+{% include "music/songs/modals/usage.html" %}
+
+{% endblock %}
+
+
+{# ========================================================== #}
+{# Scripts #}
+{# ========================================================== #}
+
+{% block scripts %}
+
+{{ super() }}
+
+{% include "music/songs/partials/scripts.html" %}
+
+{% endblock %}

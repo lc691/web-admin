@@ -1,0 +1,51 @@
+<!-- music/songs/modals/edit.html -->
+
+<div class="modal modal-blur fade" id="edit-modal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="ti ti-edit me-2"></i>
+                    Edit Song
+
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                {% include "music/songs/forms/edit.html" %}
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-link" data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button id="btn-update" class="btn btn-primary ms-auto">
+
+                    <i class="ti ti-device-floppy me-1"></i>
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

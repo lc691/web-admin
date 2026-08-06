@@ -60,7 +60,7 @@ def index(
 
     return render(
         request=request,
-        template="songs/index.html",
+        template="music/songs/index.html",
         context=SongPresenter.index(
             cursor,
         ),
@@ -80,65 +80,9 @@ def youtube_generator(
 ):
     return render(
         request=request,
-        template="songs/generate.html",
+        template="/music/songs/generate.html",
         context={},
     )
-
-
-# ==========================================================
-# CREATE
-# ==========================================================
-
-@router.get(
-    "/songs/new",
-    response_class=HTMLResponse,
-)
-def create(
-    request: Request,
-    db=Depends(get_dict_cursor_dep),
-):
-    cursor, _ = db
-
-    return render(
-        request=request,
-        template="songs/form.html",
-        context=SongPresenter.form(
-            cursor,
-        ),
-    )
-
-
-# ==========================================================
-# EDIT
-# ==========================================================
-
-@router.get(
-    "/songs/{song_id}/edit",
-    response_class=HTMLResponse,
-)
-def edit(
-    request: Request,
-    song_id: int,
-    db=Depends(get_dict_cursor_dep),
-):
-    cursor, _ = db
-
-    song = SongService.get(
-        song_id,
-    )
-
-    context = SongPresenter.form(
-        cursor,
-    )
-
-    context["song"] = song
-
-    return render(
-        request=request,
-        template="songs/form.html",
-        context=context,
-    )
-
 
 # ==========================================================
 # DETAIL
@@ -154,7 +98,7 @@ def detail(
 ):
     return render(
         request=request,
-        template="songs/detail.html",
+        template="music/songs/detail.html",
         context=SongPresenter.detail(
             SongService.get(
                 song_id,
@@ -176,6 +120,6 @@ def dashboard(
 ):
     return render(
         request=request,
-        template="songs/dashboard.html",
+        template="music/songs/dashboard.html",
         context=SongPresenter.dashboard(),
     )

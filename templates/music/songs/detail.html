@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block meta_description %}
+{{ subtitle }}
+{% endblock %}
+
+{% block content %}
+
+{% include "music/songs/detail/_header.html" %}
+
+<div class="container-fluid px-3 px-md-4 px-lg-5">
+
+    {% if error %}
+
+    <div class="alert alert-danger">
+
+        <i class="ti ti-alert-circle me-2"></i>
+
+        {{ error }}
+
+    </div>
+
+    {% else %}
+
+    {% include "music/songs/detail/_summary_cards.html" %}
+
+    {% include "music/songs/detail/_information.html" %}
+
+    {% endif %}
+
+</div>
+
+{% include "music/songs/modals/delete.html" %}
+
+{% endblock %}
+
+{% block scripts %}
+
+{{ super() }}
+
+{% include "music/songs/js/delete.html" %}
+
+{% endblock %}

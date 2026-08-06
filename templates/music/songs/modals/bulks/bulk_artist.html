@@ -1,0 +1,58 @@
+<div class="modal modal-blur fade" id="bulk-artist-modal" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Bulk Change Artist
+                </h5>
+
+                <button class="btn-close" data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <label class="form-label">
+                    Artist
+                </label>
+
+                <select id="bulk-artist" class="form-select">
+
+                    {% for artist in artists %}
+
+                    <option value="{{ artist.id }}">
+                        {{ artist.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-link" data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary" onclick="SongBulk.updateArtist($('#bulk-artist').val())">
+
+                    Apply
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

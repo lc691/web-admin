@@ -356,3 +356,2012 @@
 [2026-08-06 09:06:48] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.97 status=200
 [2026-08-06 09:07:48] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.75 status=200
 [2026-08-06 09:08:48] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.28 status=200
+[2026-08-06 09:09:48] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.5 status=200
+[2026-08-06 09:10:48] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.88 status=200
+[2026-08-06 09:11:33] [ERROR] [soundon] Unhandled exception: 'stat' is undefined
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 61, in index
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
+    return _TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
+    content = template.render(context)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "templates/songs/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "templates/base.html", line 95, in top-level template code
+    {% block content %}
+  File "templates/songs/index.html", line 60, in block 'content'
+    {% include "songs/components/stats.html" %}
+  File "templates/songs/components/stats.html", line 10, in top-level template code
+    {{ stat.label }}
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'stat' is undefined
+[2026-08-06 09:25:57] [ERROR] [soundon] Unhandled exception: 'stat' is undefined
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 61, in index
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
+    return _TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
+    content = template.render(context)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "templates/songs/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "templates/base.html", line 95, in top-level template code
+    {% block content %}
+  File "templates/songs/index.html", line 60, in block 'content'
+    {% include "songs/components/stats.html" %}
+  File "templates/songs/components/stats.html", line 10, in top-level template code
+    {{ stat.label }}
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'stat' is undefined
+[2026-08-06 09:26:07] [INFO] [soundon] [REQ DONE] path=/songs ms=218.86 status=200
+[2026-08-06 09:26:08] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=23.74 status=200
+[2026-08-06 09:26:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.18 status=200
+[2026-08-06 09:27:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.22 status=200
+[2026-08-06 09:28:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.8 status=200
+[2026-08-06 09:29:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.17 status=200
+[2026-08-06 09:30:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.93 status=200
+[2026-08-06 09:31:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.15 status=200
+[2026-08-06 09:32:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.29 status=200
+[2026-08-06 09:33:09] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.49 status=200
+[2026-08-06 09:34:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=21.47 status=200
+[2026-08-06 09:35:11] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.47 status=200
+[2026-08-06 09:35:12] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 09:35:12] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 09:35:13] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 09:35:14] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 09:35:16] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 09:35:16] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 09:35:16] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 09:35:16] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 09:35:16] [INFO] [soundon] Mode debug: False
+[2026-08-06 09:35:16] [INFO] [soundon] Environment: production
+[2026-08-06 09:35:16] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 09:35:16] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 09:35:16] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 09:35:16] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 09:35:16] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 09:35:16] [INFO] [soundon] Mode debug: False
+[2026-08-06 09:35:16] [INFO] [soundon] Environment: production
+[2026-08-06 09:35:16] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 09:35:16] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 09:35:16] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 09:35:16] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 09:35:16] [INFO] [soundon] [REQ DONE] path=/songs ms=271.79 status=200
+[2026-08-06 09:35:16] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=14.1 status=200
+[2026-08-06 09:35:16] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 09:35:16] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.67 status=200
+[2026-08-06 09:36:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.44 status=200
+[2026-08-06 09:37:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.73 status=200
+[2026-08-06 09:38:15] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 09:38:15] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 09:38:16] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 09:38:16] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 09:38:19] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 09:38:19] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 09:38:19] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 09:38:19] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 09:38:19] [INFO] [soundon] Mode debug: False
+[2026-08-06 09:38:19] [INFO] [soundon] Environment: production
+[2026-08-06 09:38:19] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 09:38:19] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 09:38:19] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 09:38:19] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.62 status=200
+[2026-08-06 09:38:19] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 09:38:19] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 09:38:19] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 09:38:19] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 09:38:19] [INFO] [soundon] Mode debug: False
+[2026-08-06 09:38:19] [INFO] [soundon] Environment: production
+[2026-08-06 09:38:19] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 09:38:19] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 09:38:19] [INFO] [soundon] [REQ DONE] path=/songs ms=325.67 status=200
+[2026-08-06 09:38:19] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 09:38:19] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.21 status=200
+[2026-08-06 09:38:19] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=18.29 status=200
+[2026-08-06 09:38:23] [ERROR] [soundon] Unhandled exception: 'songs/form.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form.html' not found in search path: 'templates'
+[2026-08-06 09:38:55] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 09:38:55] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 09:38:56] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 09:38:56] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 09:38:59] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 09:38:59] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 09:38:59] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 09:38:59] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 09:38:59] [INFO] [soundon] Mode debug: False
+[2026-08-06 09:38:59] [INFO] [soundon] Environment: production
+[2026-08-06 09:38:59] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 09:38:59] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 09:38:59] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 09:38:59] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 09:38:59] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 09:38:59] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 09:38:59] [INFO] [soundon] Mode debug: False
+[2026-08-06 09:38:59] [INFO] [soundon] Environment: production
+[2026-08-06 09:38:59] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 09:38:59] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 09:39:01] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 09:39:01] [INFO] [soundon] [REQ DONE] path=/songs ms=500.63 status=200
+[2026-08-06 09:39:02] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 09:39:02] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=19.25 status=200
+[2026-08-06 09:39:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.05 status=200
+[2026-08-06 09:39:05] [ERROR] [soundon] Unhandled exception: 'songs/form.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form.html' not found in search path: 'templates'
+[2026-08-06 09:40:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.24 status=200
+[2026-08-06 09:41:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.4 status=200
+[2026-08-06 09:42:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.32 status=200
+[2026-08-06 09:42:17] [WARNING] [soundon] [AUTH] No token found for path=/robots.txt
+[2026-08-06 09:43:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.04 status=200
+[2026-08-06 09:44:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.53 status=200
+[2026-08-06 09:45:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.67 status=200
+[2026-08-06 09:46:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.0 status=200
+[2026-08-06 09:47:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.93 status=200
+[2026-08-06 09:47:45] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 09:47:45] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 09:47:47] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 09:47:47] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 09:47:49] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 09:47:49] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 09:47:49] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 09:47:49] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 09:47:49] [INFO] [soundon] Mode debug: False
+[2026-08-06 09:47:49] [INFO] [soundon] Environment: production
+[2026-08-06 09:47:49] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 09:47:49] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 09:47:49] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 09:47:49] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 09:47:49] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 09:47:49] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 09:47:49] [INFO] [soundon] Mode debug: False
+[2026-08-06 09:47:49] [INFO] [soundon] Environment: production
+[2026-08-06 09:47:49] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 09:47:49] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 09:48:02] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 09:48:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.78 status=200
+[2026-08-06 09:49:02] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 09:49:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.96 status=200
+[2026-08-06 09:50:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.45 status=200
+[2026-08-06 09:51:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.61 status=200
+[2026-08-06 09:52:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.47 status=200
+[2026-08-06 09:53:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.48 status=200
+[2026-08-06 09:54:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.91 status=200
+[2026-08-06 09:55:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=24.44 status=200
+[2026-08-06 09:56:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.6 status=200
+[2026-08-06 09:57:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.69 status=200
+[2026-08-06 09:58:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.28 status=200
+[2026-08-06 09:59:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.97 status=200
+[2026-08-06 10:00:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.21 status=200
+[2026-08-06 10:01:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.15 status=200
+[2026-08-06 10:02:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.45 status=200
+[2026-08-06 10:03:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.97 status=200
+[2026-08-06 10:04:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.92 status=200
+[2026-08-06 10:05:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.93 status=200
+[2026-08-06 10:06:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.83 status=200
+[2026-08-06 10:07:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=26.21 status=200
+[2026-08-06 10:07:28] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 10:07:29] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 10:07:30] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 10:07:30] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 10:08:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.5 status=200
+[2026-08-06 10:09:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.87 status=200
+[2026-08-06 10:10:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.82 status=200
+[2026-08-06 10:11:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.05 status=200
+[2026-08-06 10:12:06] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.67 status=200
+[2026-08-06 10:13:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.09 status=200
+[2026-08-06 10:14:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.24 status=200
+[2026-08-06 10:15:09] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.05 status=200
+[2026-08-06 10:16:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.45 status=200
+[2026-08-06 10:17:11] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.74 status=200
+[2026-08-06 10:18:12] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.43 status=200
+[2026-08-06 10:19:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.24 status=200
+[2026-08-06 10:20:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.0 status=200
+[2026-08-06 10:21:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.19 status=200
+[2026-08-06 10:22:06] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.26 status=200
+[2026-08-06 10:23:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.57 status=200
+[2026-08-06 10:24:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.24 status=200
+[2026-08-06 10:25:09] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.73 status=200
+[2026-08-06 10:26:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.15 status=200
+[2026-08-06 10:27:11] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.08 status=200
+[2026-08-06 10:28:12] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.22 status=200
+[2026-08-06 10:29:13] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.03 status=200
+[2026-08-06 10:30:14] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.66 status=200
+[2026-08-06 10:31:15] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.34 status=200
+[2026-08-06 10:32:16] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.55 status=200
+[2026-08-06 10:33:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.91 status=200
+[2026-08-06 10:34:18] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.7 status=200
+[2026-08-06 10:35:19] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.02 status=200
+[2026-08-06 10:36:20] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.19 status=200
+[2026-08-06 10:37:21] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.71 status=200
+[2026-08-06 10:38:22] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.25 status=200
+[2026-08-06 10:39:23] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.81 status=200
+[2026-08-06 10:40:24] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.98 status=200
+[2026-08-06 10:41:25] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.58 status=200
+[2026-08-06 10:42:26] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.9 status=200
+[2026-08-06 10:43:27] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.9 status=200
+[2026-08-06 10:44:28] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.86 status=200
+[2026-08-06 10:45:29] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.29 status=200
+[2026-08-06 10:46:30] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.06 status=200
+[2026-08-06 10:47:31] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.83 status=200
+[2026-08-06 10:48:32] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.77 status=200
+[2026-08-06 10:49:33] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.18 status=200
+[2026-08-06 10:50:34] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.67 status=200
+[2026-08-06 10:51:35] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.06 status=200
+[2026-08-06 10:52:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.9 status=200
+[2026-08-06 10:53:37] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.03 status=200
+[2026-08-06 10:54:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.13 status=200
+[2026-08-06 10:55:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.78 status=200
+[2026-08-06 10:56:25] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.7 status=200
+[2026-08-06 10:56:26] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 10:56:27] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 10:57:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.7 status=200
+[2026-08-06 10:58:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.08 status=200
+[2026-08-06 10:59:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.73 status=200
+[2026-08-06 11:00:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.68 status=200
+[2026-08-06 11:01:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.76 status=200
+[2026-08-06 11:02:06] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.82 status=200
+[2026-08-06 11:03:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.1 status=200
+[2026-08-06 11:04:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.62 status=200
+[2026-08-06 11:05:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.52 status=200
+[2026-08-06 11:06:06] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.6 status=200
+[2026-08-06 11:07:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.63 status=200
+[2026-08-06 11:08:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.95 status=200
+[2026-08-06 11:09:09] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.69 status=200
+[2026-08-06 11:10:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.55 status=200
+[2026-08-06 11:11:11] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.61 status=200
+[2026-08-06 11:12:12] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.07 status=200
+[2026-08-06 11:12:24] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 11:13:13] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.16 status=200
+[2026-08-06 11:14:14] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.85 status=200
+[2026-08-06 11:15:15] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.08 status=200
+[2026-08-06 11:16:16] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.71 status=200
+[2026-08-06 11:17:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.98 status=200
+[2026-08-06 11:18:18] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.61 status=200
+[2026-08-06 11:19:19] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.81 status=200
+[2026-08-06 11:20:20] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.78 status=200
+[2026-08-06 11:21:21] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.41 status=200
+[2026-08-06 11:22:22] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.4 status=200
+[2026-08-06 11:23:23] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.75 status=200
+[2026-08-06 11:23:58] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=11.69 status=200
+[2026-08-06 11:23:58] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=3.82 status=200
+[2026-08-06 11:24:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.48 status=200
+[2026-08-06 11:24:26] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=6.65 status=200
+[2026-08-06 11:25:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=18.98 status=200
+[2026-08-06 11:26:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.27 status=200
+[2026-08-06 11:27:03] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.1 status=200
+[2026-08-06 11:27:18] [INFO] [soundon] [REQ DONE] path=/api/songs/export/day/6 ms=70.1 status=200
+[2026-08-06 11:28:28] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.67 status=200
+[2026-08-06 11:28:28] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.07 status=200
+[2026-08-06 11:28:28] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=3.54 status=200
+[2026-08-06 11:46:57] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 11:46:57] [WARNING] [soundon] [AUTH] No token found for path=/_next/webpack-hmr
+[2026-08-06 11:46:58] [WARNING] [soundon] [AUTH] No token found for path=/administrator/
+[2026-08-06 11:46:58] [WARNING] [soundon] [AUTH] No token found for path=/wp-admin/
+[2026-08-06 11:46:58] [WARNING] [soundon] [AUTH] No token found for path=/components/
+[2026-08-06 11:46:58] [WARNING] [soundon] [AUTH] No token found for path=/_next/static/
+[2026-08-06 11:46:58] [WARNING] [soundon] [AUTH] No token found for path=/_ignition/health-check
+[2026-08-06 11:46:58] [WARNING] [soundon] [AUTH] No token found for path=/wp-login.php
+[2026-08-06 11:46:58] [WARNING] [soundon] [AUTH] No token found for path=/wp-includes/js/wp-emoji.js
+[2026-08-06 11:46:58] [WARNING] [soundon] [AUTH] No token found for path=/media/jui/js/jquery.min.js
+[2026-08-06 11:52:03] [WARNING] [soundon] [AUTH] No token found for path=/wp-json/gravitysmtp/v1/tests/mock-data
+[2026-08-06 11:52:04] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 11:52:05] [WARNING] [soundon] [AUTH] No token found for path=/wp-json/gravitysmtp/v1/tests/mock-data
+[2026-08-06 12:00:56] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 12:00:57] [WARNING] [soundon] [AUTH] No token found for path=/wp-json/batch/v1
+[2026-08-06 12:00:57] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 13:27:03] [WARNING] [soundon] [AUTH] No token found for path=/wp-includes/css/buttons.css
+[2026-08-06 13:27:04] [WARNING] [soundon] [AUTH] No token found for path=/media/system/js/core.js
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/wordpress/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/app/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/html/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/public/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/src/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/htdocs/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/api/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/backend/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/www/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/var/www/.git/config
+[2026-08-06 13:28:41] [WARNING] [soundon] [AUTH] No token found for path=/site/.git/config
+[2026-08-06 13:57:11] [WARNING] [soundon] [AUTH] No token found for path=/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[2026-08-06 14:16:08] [WARNING] [soundon] [AUTH] No token found for path=/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php
+[2026-08-06 14:27:48] [WARNING] [soundon] [AUTH] No token found for path=/
+[2026-08-06 14:31:50] [INFO] [soundon] Login attempt: admin | IP: 162.158.162.147
+[2026-08-06 14:31:50] [INFO] [soundon] Login success: admin | IP: 162.158.162.147 | Remember: False
+[2026-08-06 14:31:50] [INFO] [soundon] [Dashboard] Loaded Users=7500 Shows=4483
+[2026-08-06 14:31:50] [INFO] [soundon] [REQ DONE] path=/ ms=354.95 status=200
+[2026-08-06 14:31:56] [INFO] [soundon] [REQ DONE] path=/songs ms=254.67 status=200
+[2026-08-06 14:31:56] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.79 status=200
+[2026-08-06 14:31:56] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=25.05 status=200
+[2026-08-06 14:32:57] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.41 status=200
+[2026-08-06 14:33:57] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.87 status=200
+[2026-08-06 14:34:34] [INFO] [soundon] [REQ DONE] path=/songs ms=75.45 status=200
+[2026-08-06 14:34:35] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.07 status=200
+[2026-08-06 14:34:35] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=10.7 status=200
+[2026-08-06 14:35:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.86 status=200
+[2026-08-06 14:36:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.39 status=200
+[2026-08-06 14:37:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=16.83 status=200
+[2026-08-06 14:38:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.58 status=200
+[2026-08-06 14:38:48] [INFO] [soundon] [REQ DONE] path=/songs ms=291.65 status=200
+[2026-08-06 14:38:49] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.0 status=200
+[2026-08-06 14:38:49] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=10.36 status=200
+[2026-08-06 14:39:16] [INFO] [soundon] [REQ DONE] path=/songs ms=129.23 status=200
+[2026-08-06 14:39:16] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=14.96 status=200
+[2026-08-06 14:39:16] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.86 status=200
+[2026-08-06 14:40:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.36 status=200
+[2026-08-06 14:41:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.0 status=200
+[2026-08-06 14:42:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.16 status=200
+[2026-08-06 14:43:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.83 status=200
+[2026-08-06 14:44:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.16 status=200
+[2026-08-06 14:45:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.91 status=200
+[2026-08-06 14:45:44] [ERROR] [soundon] Unhandled exception: 'songs/modals/bulk/bulk_artist.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 61, in index
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
+    return _TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
+    content = template.render(context)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "templates/songs/index.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "templates/base.html", line 95, in top-level template code
+    {% block content %}
+  File "templates/songs/index.html", line 82, in block 'content'
+    {% include "songs/modals/bulk.html" %}
+  File "templates/songs/modals/bulk.html", line 5, in top-level template code
+    {% include "songs/modals/bulk/bulk_artist.html" %}
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/modals/bulk/bulk_artist.html' not found in search path: 'templates'
+[2026-08-06 14:46:33] [INFO] [soundon] [REQ DONE] path=/songs ms=116.19 status=200
+[2026-08-06 14:46:34] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.49 status=200
+[2026-08-06 14:46:34] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=18.36 status=200
+[2026-08-06 14:46:57] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 14:46:57] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 14:46:59] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 14:46:59] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 14:47:01] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 14:47:01] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 14:47:01] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 14:47:01] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 14:47:01] [INFO] [soundon] Mode debug: False
+[2026-08-06 14:47:01] [INFO] [soundon] Environment: production
+[2026-08-06 14:47:01] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 14:47:01] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 14:47:02] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 14:47:02] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 14:47:02] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 14:47:02] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 14:47:02] [INFO] [soundon] Mode debug: False
+[2026-08-06 14:47:02] [INFO] [soundon] Environment: production
+[2026-08-06 14:47:02] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 14:47:02] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 14:47:03] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 14:47:04] [INFO] [soundon] [REQ DONE] path=/songs ms=275.18 status=200
+[2026-08-06 14:47:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.21 status=200
+[2026-08-06 14:47:04] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=16.52 status=200
+[2026-08-06 14:48:05] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 14:48:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.74 status=200
+[2026-08-06 14:49:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.6 status=200
+[2026-08-06 14:50:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.41 status=200
+[2026-08-06 14:51:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.31 status=200
+[2026-08-06 14:52:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.29 status=200
+[2026-08-06 14:53:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.57 status=200
+[2026-08-06 14:54:06] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.23 status=200
+[2026-08-06 14:55:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.43 status=200
+[2026-08-06 14:56:08] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.7 status=200
+[2026-08-06 14:56:33] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 14:56:33] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 14:56:34] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 14:56:34] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 14:56:37] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 14:56:37] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 14:56:37] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 14:56:37] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 14:56:37] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 14:56:37] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 14:56:37] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 14:56:37] [INFO] [soundon] Mode debug: False
+[2026-08-06 14:56:37] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 14:56:37] [INFO] [soundon] Environment: production
+[2026-08-06 14:56:37] [INFO] [soundon] Mode debug: False
+[2026-08-06 14:56:37] [INFO] [soundon] Environment: production
+[2026-08-06 14:56:37] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 14:56:37] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 14:56:37] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 14:56:37] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 14:56:38] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 14:56:38] [INFO] [soundon] [REQ DONE] path=/songs ms=256.22 status=200
+[2026-08-06 14:56:39] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 14:56:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.21 status=200
+[2026-08-06 14:56:39] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=15.84 status=200
+[2026-08-06 14:57:11] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=17.53 status=200
+[2026-08-06 14:57:33] [ERROR] [soundon] Unhandled exception: 'songs/form.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form.html' not found in search path: 'templates'
+[2026-08-06 14:58:03] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 14:58:03] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 14:58:04] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 14:58:04] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 14:58:07] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 14:58:07] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 14:58:07] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 14:58:07] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 14:58:07] [INFO] [soundon] Mode debug: False
+[2026-08-06 14:58:07] [INFO] [soundon] Environment: production
+[2026-08-06 14:58:07] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 14:58:07] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 14:58:07] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 14:58:07] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 14:58:07] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 14:58:07] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 14:58:07] [INFO] [soundon] Mode debug: False
+[2026-08-06 14:58:07] [INFO] [soundon] Environment: production
+[2026-08-06 14:58:07] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 14:58:07] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 14:58:08] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 14:58:09] [INFO] [soundon] [REQ DONE] path=/songs ms=321.53 status=200
+[2026-08-06 14:58:10] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 14:58:10] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=12.47 status=200
+[2026-08-06 14:58:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.17 status=200
+[2026-08-06 14:58:26] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=11.77 status=200
+[2026-08-06 14:59:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.21 status=200
+[2026-08-06 15:00:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.86 status=200
+[2026-08-06 15:00:42] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:00:42] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:00:44] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:00:44] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:00:46] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:00:46] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:00:46] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:00:46] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:00:46] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:00:46] [INFO] [soundon] Environment: production
+[2026-08-06 15:00:46] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:00:46] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:00:46] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:00:46] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:00:46] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:00:46] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:00:46] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:00:46] [INFO] [soundon] Environment: production
+[2026-08-06 15:00:46] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:00:47] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:00:47] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:00:47] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:00:47] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=18.37 status=200
+[2026-08-06 15:00:47] [INFO] [soundon] [REQ DONE] path=/songs ms=330.75 status=200
+[2026-08-06 15:00:49] [INFO] [soundon] [REQ DONE] path=/songs ms=78.33 status=200
+[2026-08-06 15:00:50] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=13.89 status=200
+[2026-08-06 15:00:50] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.2 status=200
+[2026-08-06 15:00:56] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=14.44 status=200
+[2026-08-06 15:01:07] [ERROR] [soundon] Unhandled exception: 'songs/form.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form.html' not found in search path: 'templates'
+[2026-08-06 15:01:15] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=5.48 status=200
+[2026-08-06 15:01:44] [INFO] [soundon] [REQ DONE] path=/channels ms=181.91 status=200
+[2026-08-06 15:01:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=12.42 status=200
+[2026-08-06 15:01:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=21.58 status=200
+[2026-08-06 15:01:45] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=18.7 status=200
+[2026-08-06 15:01:46] [INFO] [soundon] [REQ DONE] path=/channels/1 ms=101.31 status=200
+[2026-08-06 15:01:48] [INFO] [soundon] [REQ DONE] path=/channels/1/artists ms=79.62 status=200
+[2026-08-06 15:01:49] [INFO] [soundon] [REQ DONE] path=/api/artists/statistics ms=12.06 status=200
+[2026-08-06 15:01:49] [INFO] [soundon] [REQ DONE] path=/api/artists/channels ms=14.22 status=200
+[2026-08-06 15:01:49] [INFO] [soundon] [REQ DONE] path=/api/artists/data ms=21.67 status=200
+[2026-08-06 15:01:52] [INFO] [soundon] 🔍 Loading artist detail for ID: 11
+[2026-08-06 15:01:52] [INFO] [soundon] ✅ Artist 11 loaded successfully
+[2026-08-06 15:01:52] [INFO] [soundon] 📊 Context keys: ['module', 'icon', 'module_name', 'module_description', 'status_colors', 'current_year', 'page', 'title', 'subtitle', 'artist', 'statistics', 'channel_info', 'can_edit', 'can_delete', 'breadcrumb', 'request']
+[2026-08-06 15:01:53] [INFO] [soundon] [REQ DONE] path=/artists/11 ms=99.77 status=200
+[2026-08-06 15:02:03] [INFO] [soundon] 🔍 Loading artist detail for ID: 11
+[2026-08-06 15:02:03] [INFO] [soundon] ✅ Artist 11 loaded successfully
+[2026-08-06 15:02:03] [INFO] [soundon] 📊 Context keys: ['module', 'icon', 'module_name', 'module_description', 'status_colors', 'current_year', 'page', 'title', 'subtitle', 'artist', 'statistics', 'channel_info', 'can_edit', 'can_delete', 'breadcrumb', 'request']
+[2026-08-06 15:02:03] [INFO] [soundon] [REQ DONE] path=/artists/11 ms=36.9 status=200
+[2026-08-06 15:02:39] [INFO] [soundon] [REQ DONE] path=/songs/11 ms=12.56 status=200
+[2026-08-06 15:06:37] [ERROR] [soundon] Unhandled exception: unexpected char '\\' at 5894
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 155, in detail
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 138, in load
+    code = environment.compile(source, name, filename)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 771, in compile
+    self.handle_exception(source=source_hint)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "templates/songs/detail.html", line 271, in template
+    <button class="btn btn-danger" onclick="confirmDelete({{ song.id }}, '{{ song.title|replace(\"'\", \"\\\\'
+jinja2.exceptions.TemplateSyntaxError: unexpected char '\\' at 5894
+[2026-08-06 15:14:36] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:14:36] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:14:37] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:14:37] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:14:39] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:14:39] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:14:39] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:14:39] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:14:39] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:14:39] [INFO] [soundon] Environment: production
+[2026-08-06 15:14:39] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:14:39] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:14:39] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:14:39] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:14:39] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:14:40] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:14:40] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:14:40] [INFO] [soundon] Environment: production
+[2026-08-06 15:14:40] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:14:40] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:14:44] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:14:44] [INFO] [soundon] [REQ DONE] path=/songs/11 ms=123.88 status=200
+[2026-08-06 15:18:44] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:18:44] [INFO] [soundon] [REQ DONE] path=/songs/11 ms=133.36 status=200
+[2026-08-06 15:19:05] [WARNING] [soundon] [AUTH] No token found for path=/wp-admin/install.php
+[2026-08-06 15:19:07] [WARNING] [soundon] [AUTH] No token found for path=/wp/wp-admin/install.php
+[2026-08-06 15:19:13] [INFO] [soundon] [REQ DONE] path=/artists ms=87.67 status=200
+[2026-08-06 15:19:13] [INFO] [soundon] [REQ DONE] path=/api/artists/data ms=30.9 status=200
+[2026-08-06 15:19:13] [INFO] [soundon] [REQ DONE] path=/api/artists/channels ms=4.19 status=200
+[2026-08-06 15:19:13] [INFO] [soundon] [REQ DONE] path=/api/artists/statistics ms=12.2 status=200
+[2026-08-06 15:19:15] [WARNING] [soundon] [AUTH] No token found for path=/new/wp-admin/install.php
+[2026-08-06 15:19:19] [INFO] [soundon] 🔍 Loading artist detail for ID: 219
+[2026-08-06 15:19:19] [INFO] [soundon] ✅ Artist 219 loaded successfully
+[2026-08-06 15:19:19] [INFO] [soundon] 📊 Context keys: ['module', 'icon', 'module_name', 'module_description', 'status_colors', 'current_year', 'page', 'title', 'subtitle', 'artist', 'statistics', 'channel_info', 'can_edit', 'can_delete', 'breadcrumb', 'request']
+[2026-08-06 15:19:19] [INFO] [soundon] [REQ DONE] path=/artists/219 ms=97.73 status=200
+[2026-08-06 15:19:21] [WARNING] [soundon] [AUTH] No token found for path=/old/wp-admin/install.php
+[2026-08-06 15:19:25] [WARNING] [soundon] [AUTH] No token found for path=/wordpress/wp-admin/install.php
+[2026-08-06 15:19:41] [WARNING] [soundon] [AUTH] No token found for path=/.vscode/sftp.json
+[2026-08-06 15:20:41] [WARNING] [soundon] [AUTH] No token found for path=/test/wp-admin/install.php
+[2026-08-06 15:20:46] [WARNING] [soundon] [AUTH] No token found for path=/blog/wp-admin/install.php
+[2026-08-06 15:20:49] [WARNING] [soundon] [AUTH] No token found for path=/cms/wp-admin/install.php
+[2026-08-06 15:21:00] [WARNING] [soundon] [AUTH] No token found for path=/web/wp-admin/install.php
+[2026-08-06 15:21:05] [WARNING] [soundon] [AUTH] No token found for path=/backup/wp-admin/install.php
+[2026-08-06 15:21:10] [WARNING] [soundon] [AUTH] No token found for path=/site/wp-admin/install.php
+[2026-08-06 15:21:19] [WARNING] [soundon] [AUTH] No token found for path=/oldsite/wp-admin/install.php
+[2026-08-06 15:21:29] [WARNING] [soundon] [AUTH] No token found for path=/shop/wp-admin/install.php
+[2026-08-06 15:24:32] [INFO] [soundon] [REQ DONE] path=/songs ms=254.35 status=200
+[2026-08-06 15:24:32] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=22.59 status=200
+[2026-08-06 15:24:32] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.16 status=200
+[2026-08-06 15:24:36] [ERROR] [soundon] Unhandled exception: 'artist' is undefined
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 155, in detail
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
+    return _TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
+    content = template.render(context)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "templates/songs/detail.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "templates/base.html", line 95, in top-level template code
+    {% block content %}
+  File "templates/songs/detail.html", line 46, in block 'content'
+    {% if artist.songs %}
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'artist' is undefined
+[2026-08-06 15:30:47] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:30:47] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:30:49] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:30:49] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:30:55] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:30:55] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:30:55] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:30:55] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:30:55] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:30:55] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:30:55] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:30:55] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:30:55] [INFO] [soundon] Environment: production
+[2026-08-06 15:30:55] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:30:55] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:30:55] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:30:55] [INFO] [soundon] Environment: production
+[2026-08-06 15:30:55] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:30:55] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:30:55] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:31:04] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:31:05] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=223.6 status=200
+[2026-08-06 15:31:16] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:31:16] [ERROR] [soundon] Unhandled exception: 'songs/form.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form.html' not found in search path: 'templates'
+[2026-08-06 15:31:24] [ERROR] [soundon] Unhandled exception: 'songs/form.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form.html' not found in search path: 'templates'
+[2026-08-06 15:31:37] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=23.95 status=200
+[2026-08-06 15:32:41] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=37.74 status=200
+[2026-08-06 15:33:07] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=33.09 status=200
+[2026-08-06 15:33:50] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=36.82 status=200
+[2026-08-06 15:33:56] [ERROR] [soundon] Unhandled exception: 'songs/form.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form.html' not found in search path: 'templates'
+[2026-08-06 15:35:56] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:35:56] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:35:58] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:35:58] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:36:00] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:36:00] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:36:00] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:36:01] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:36:01] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:36:01] [INFO] [soundon] Environment: production
+[2026-08-06 15:36:01] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:36:01] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:36:01] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:36:01] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:36:01] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:36:01] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:36:01] [INFO] [soundon] Environment: production
+[2026-08-06 15:36:01] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:36:01] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:36:01] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:36:02] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:36:02] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=275.02 status=200
+[2026-08-06 15:36:03] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:36:04] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=185.41 status=200
+[2026-08-06 15:36:05] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=39.82 status=200
+[2026-08-06 15:36:06] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=29.18 status=200
+[2026-08-06 15:36:12] [INFO] [soundon] [REQ DONE] path=/songs ms=198.29 status=200
+[2026-08-06 15:36:14] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.28 status=200
+[2026-08-06 15:36:14] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=24.45 status=200
+[2026-08-06 15:36:19] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=26.06 status=200
+[2026-08-06 15:41:22] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:41:22] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:41:23] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:41:23] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:41:25] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:41:25] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:41:25] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:41:25] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:41:25] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:41:25] [INFO] [soundon] Environment: production
+[2026-08-06 15:41:25] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:41:25] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:41:25] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:41:25] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:41:25] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:41:25] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:41:25] [INFO] [soundon] Environment: production
+[2026-08-06 15:41:25] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:41:25] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:41:25] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:41:27] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:41:27] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=157.59 status=200
+[2026-08-06 15:41:29] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:41:29] [ERROR] [soundon] Unhandled exception: 'songs/form.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form.html' not found in search path: 'templates'
+[2026-08-06 15:42:54] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:42:54] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:42:55] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:42:55] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:42:58] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:42:58] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:42:58] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:42:58] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:42:58] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:42:58] [INFO] [soundon] Environment: production
+[2026-08-06 15:42:58] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:42:58] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:42:58] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:42:58] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:42:58] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:42:58] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:42:58] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:42:58] [INFO] [soundon] Environment: production
+[2026-08-06 15:42:58] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:42:58] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:42:59] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:42:59] [INFO] [soundon] [REQ DONE] path=/songs/939/edit ms=49.9 status=200
+[2026-08-06 15:49:41] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:49:41] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 15:49:44] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:49:44] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 15:49:46] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:49:46] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 15:49:46] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:49:46] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 15:49:46] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:49:46] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 15:49:46] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:49:46] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 15:49:46] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:49:46] [INFO] [soundon] Environment: production
+[2026-08-06 15:49:46] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:49:46] [INFO] [soundon] Mode debug: False
+[2026-08-06 15:49:46] [INFO] [soundon] Environment: production
+[2026-08-06 15:49:46] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 15:49:46] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:49:46] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 15:49:47] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 15:49:47] [INFO] [soundon] [REQ DONE] path=/songs/939/edit ms=60.26 status=200
+[2026-08-06 16:02:04] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:02:04] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:02:06] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:02:06] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:02:08] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:02:08] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:02:08] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:02:08] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:02:08] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:02:08] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:02:08] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:02:08] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:02:08] [INFO] [soundon] Environment: production
+[2026-08-06 16:02:08] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:02:08] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:02:08] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:02:08] [INFO] [soundon] Environment: production
+[2026-08-06 16:02:08] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:02:08] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:02:08] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:02:11] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:02:11] [INFO] [soundon] [REQ DONE] path=/songs ms=318.5 status=200
+[2026-08-06 16:02:11] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:02:11] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=15.67 status=200
+[2026-08-06 16:02:11] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.48 status=200
+[2026-08-06 16:02:12] [INFO] [soundon] [REQ DONE] path=/songs ms=80.09 status=200
+[2026-08-06 16:02:13] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.21 status=200
+[2026-08-06 16:02:13] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=16.28 status=200
+[2026-08-06 16:02:17] [INFO] [soundon] [REQ DONE] path=/songs/939/edit ms=366.78 status=200
+[2026-08-06 16:02:17] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=9.89 status=200
+[2026-08-06 16:02:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.73 status=200
+[2026-08-06 16:03:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.93 status=200
+[2026-08-06 16:04:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=4.62 status=200
+[2026-08-06 16:05:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.81 status=200
+[2026-08-06 16:06:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.86 status=200
+[2026-08-06 16:07:18] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=19.45 status=200
+[2026-08-06 16:08:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.88 status=200
+[2026-08-06 16:08:39] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:08:39] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:08:40] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:08:40] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:08:43] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:08:43] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:08:43] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:08:43] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:08:43] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:08:43] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:08:43] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:08:43] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:08:43] [INFO] [soundon] Environment: production
+[2026-08-06 16:08:43] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:08:43] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:08:43] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:08:43] [INFO] [soundon] Environment: production
+[2026-08-06 16:08:43] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:08:43] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:08:43] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:08:44] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:08:44] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.18 status=200
+[2026-08-06 16:08:46] [INFO] [soundon] [REQ DONE] path=/songs ms=308.12 status=200
+[2026-08-06 16:08:46] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:08:46] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.15 status=200
+[2026-08-06 16:08:46] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=12.11 status=200
+[2026-08-06 16:09:04] [ERROR] [soundon] Unhandled exception: 'songs/form/edit.html' not found in search path: 'templates'
+Traceback (most recent call last):
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
+    response = await f(request)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
+    raw_response = await run_endpoint_function(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
+    return await future
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/opt/web-admin/app/music/songs/page.py", line 136, in edit
+    return render(
+  File "/opt/web-admin/app/music/songs/page.py", line 37, in render
+    return templates.TemplateResponse(
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 209, in TemplateResponse
+    template = self.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 132, in get_template
+    return self.env.get_template(name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
+    raise TemplateNotFound(
+jinja2.exceptions.TemplateNotFound: 'songs/form/edit.html' not found in search path: 'templates'
+[2026-08-06 16:09:59] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:09:59] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:10:01] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:10:01] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:10:04] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:10:04] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:10:04] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:10:04] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:10:04] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:10:04] [INFO] [soundon] Environment: production
+[2026-08-06 16:10:04] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:10:04] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:10:04] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:10:04] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:10:04] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:10:04] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:10:04] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:10:04] [INFO] [soundon] Environment: production
+[2026-08-06 16:10:04] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:10:04] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:10:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=21.49 status=200
+[2026-08-06 16:10:04] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:10:05] [INFO] [soundon] [REQ DONE] path=/songs ms=370.52 status=200
+[2026-08-06 16:10:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.41 status=200
+[2026-08-06 16:10:05] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=23.08 status=200
+[2026-08-06 16:10:13] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:10:14] [INFO] [soundon] [REQ DONE] path=/songs/939/edit ms=46.7 status=200
+[2026-08-06 16:13:53] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:13:53] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:13:55] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:13:55] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:13:57] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:13:57] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:13:57] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:13:57] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:13:57] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:13:57] [INFO] [soundon] Environment: production
+[2026-08-06 16:13:57] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:13:57] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:13:57] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:13:57] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:13:57] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:13:57] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:13:57] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:13:57] [INFO] [soundon] Environment: production
+[2026-08-06 16:13:57] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:13:57] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:13:59] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:13:59] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.13 status=200
+[2026-08-06 16:14:00] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:14:00] [INFO] [soundon] [REQ DONE] path=/songs ms=276.28 status=200
+[2026-08-06 16:14:02] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=26.31 status=200
+[2026-08-06 16:14:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.41 status=200
+[2026-08-06 16:14:07] [INFO] [soundon] [REQ DONE] path=/songs/939/edit ms=3.82 status=404
+[2026-08-06 16:27:26] [WARNING] [soundon] [AUTH] No token found for path=/wp-login.php
+[2026-08-06 16:27:26] [WARNING] [soundon] [AUTH] No token found for path=/wp-admin/
+[2026-08-06 16:27:59] [INFO] [soundon] [REQ DONE] path=/api/songs/1 ms=19.76 status=200
+[2026-08-06 16:32:53] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:32:53] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:32:55] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:32:55] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:32:57] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:32:57] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:32:57] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:32:57] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:32:57] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:32:57] [INFO] [soundon] Environment: production
+[2026-08-06 16:32:57] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:32:58] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:32:58] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:32:58] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:32:58] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:32:58] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:32:58] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:32:58] [INFO] [soundon] Environment: production
+[2026-08-06 16:32:58] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:32:58] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:33:02] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:33:03] [INFO] [soundon] [REQ DONE] path=/songs ms=389.84 status=200
+[2026-08-06 16:33:03] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:33:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.96 status=200
+[2026-08-06 16:33:04] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=21.76 status=200
+[2026-08-06 16:33:09] [INFO] [soundon] [REQ DONE] path=/api/songs/939 ms=6.29 status=200
+[2026-08-06 16:33:38] [INFO] [soundon] [REQ DONE] path=/api/songs/939 ms=4.61 status=200
+[2026-08-06 16:34:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.99 status=200
+[2026-08-06 16:35:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=19.36 status=200
+[2026-08-06 16:36:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.68 status=200
+[2026-08-06 16:37:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.05 status=200
+[2026-08-06 16:38:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.96 status=200
+[2026-08-06 16:38:18] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:38:18] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 16:38:20] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:38:20] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 16:38:22] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:38:22] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:38:22] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:38:22] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:38:22] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:38:22] [INFO] [soundon] Environment: production
+[2026-08-06 16:38:22] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:38:22] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:38:22] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 16:38:22] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 16:38:22] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 16:38:22] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 16:38:22] [INFO] [soundon] Mode debug: False
+[2026-08-06 16:38:22] [INFO] [soundon] Environment: production
+[2026-08-06 16:38:22] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 16:38:22] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 16:38:27] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:38:27] [INFO] [soundon] [REQ DONE] path=/songs ms=282.67 status=200
+[2026-08-06 16:38:28] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 16:38:28] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=17.04 status=200
+[2026-08-06 16:38:28] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.93 status=200
+[2026-08-06 16:38:43] [INFO] [soundon] [REQ DONE] path=/api/songs/939 ms=6.7 status=200
+[2026-08-06 16:38:55] [INFO] [soundon] [REQ DONE] path=/api/songs/939 ms=4.92 status=200
+[2026-08-06 16:39:12] [INFO] [soundon] [REQ DONE] path=/api/songs/939 ms=5.5 status=200
+[2026-08-06 16:39:28] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.56 status=200
+[2026-08-06 16:39:56] [INFO] [soundon] [REQ DONE] path=/artists ms=95.16 status=200
+[2026-08-06 16:39:56] [INFO] [soundon] [REQ DONE] path=/api/artists/statistics ms=14.2 status=200
+[2026-08-06 16:39:56] [INFO] [soundon] [REQ DONE] path=/api/artists/data ms=25.92 status=200
+[2026-08-06 16:39:56] [INFO] [soundon] [REQ DONE] path=/api/artists/channels ms=4.18 status=200
+[2026-08-06 16:40:08] [INFO] [soundon] [REQ DONE] path=/channels ms=245.48 status=200
+[2026-08-06 16:40:08] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=11.08 status=200
+[2026-08-06 16:40:08] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.76 status=200
+[2026-08-06 16:40:08] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=12.8 status=200
+[2026-08-06 16:40:13] [INFO] [soundon] [REQ DONE] path=/channels/1 ms=112.82 status=200
+[2026-08-06 16:40:15] [INFO] [soundon] [REQ DONE] path=/channels ms=76.57 status=200
+[2026-08-06 16:40:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=6.0 status=200
+[2026-08-06 16:40:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.27 status=200
+[2026-08-06 16:40:15] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=12.73 status=200
+[2026-08-06 16:40:17] [INFO] [soundon] [REQ DONE] path=/channels/1/edit ms=73.88 status=200
+[2026-08-06 16:40:20] [INFO] [soundon] [REQ DONE] path=/channels ms=27.4 status=200
+[2026-08-06 16:40:20] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=6.55 status=200
+[2026-08-06 16:40:20] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.28 status=200
+[2026-08-06 16:40:20] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=15.13 status=200
+[2026-08-06 16:40:51] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=17.18 status=200
+[2026-08-06 16:41:21] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=14.55 status=200
+[2026-08-06 16:41:51] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.41 status=200
+[2026-08-06 16:42:21] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.27 status=200
+[2026-08-06 16:42:51] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.74 status=200
+[2026-08-06 16:43:21] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.58 status=200
+[2026-08-06 16:43:51] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.3 status=200
+[2026-08-06 16:44:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.98 status=200
+[2026-08-06 16:45:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.8 status=200
+[2026-08-06 16:46:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.64 status=200
+[2026-08-06 16:47:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.99 status=200
+[2026-08-06 16:48:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.0 status=200
+[2026-08-06 16:49:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.56 status=200
+[2026-08-06 16:50:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.79 status=200
+[2026-08-06 16:51:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=16.36 status=200
+[2026-08-06 16:52:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=17.24 status=200
+[2026-08-06 16:53:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.13 status=200
+[2026-08-06 16:54:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.62 status=200
+[2026-08-06 16:55:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.92 status=200
+[2026-08-06 16:56:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.15 status=200
+[2026-08-06 16:57:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.84 status=200
+[2026-08-06 16:58:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.71 status=200
+[2026-08-06 16:59:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.58 status=200
+[2026-08-06 16:59:57] [WARNING] [soundon] [AUTH] No token found for path=/.git/HEAD
+[2026-08-06 17:00:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.62 status=200
+[2026-08-06 17:01:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.29 status=200
+[2026-08-06 17:02:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.3 status=200
+[2026-08-06 17:03:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.37 status=200
+[2026-08-06 17:04:37] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=16.1 status=200
+[2026-08-06 17:04:51] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.24 status=200
+[2026-08-06 17:05:21] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.55 status=200
+[2026-08-06 17:06:22] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.1 status=200
+[2026-08-06 17:06:51] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.73 status=200
+[2026-08-06 17:07:21] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.83 status=200
+[2026-08-06 17:08:22] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.64 status=200
+[2026-08-06 17:09:23] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.77 status=200
+[2026-08-06 17:10:24] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.34 status=200
+[2026-08-06 17:11:25] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.42 status=200
+[2026-08-06 17:12:25] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.01 status=200
+[2026-08-06 17:12:33] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=12.2 status=200
+[2026-08-06 17:12:38] [INFO] [soundon] [REQ DONE] path=/api/channels/27 ms=17.32 status=200
+[2026-08-06 17:12:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.86 status=200
+[2026-08-06 17:12:38] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=10.95 status=200
+[2026-08-06 17:12:44] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=13.65 status=200
+[2026-08-06 17:12:50] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=17.98 status=200
+[2026-08-06 17:12:50] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.79 status=200
+[2026-08-06 17:13:20] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.26 status=200
+[2026-08-06 17:13:25] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.89 status=200
+[2026-08-06 17:13:25] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=15.86 status=200
+[2026-08-06 17:13:35] [INFO] [soundon] [REQ DONE] path=/channels/4 ms=47.09 status=200
+[2026-08-06 17:13:36] [INFO] [soundon] [REQ DONE] path=/channels/4/artists ms=48.3 status=200
+[2026-08-06 17:13:37] [INFO] [soundon] [REQ DONE] path=/api/artists/statistics ms=9.21 status=200
+[2026-08-06 17:13:37] [INFO] [soundon] [REQ DONE] path=/api/artists/data ms=23.4 status=200
+[2026-08-06 17:13:37] [INFO] [soundon] [REQ DONE] path=/api/artists/channels ms=7.39 status=200
+[2026-08-06 17:13:55] [INFO] [soundon] 🔍 Loading artist detail for ID: 49
+[2026-08-06 17:13:55] [INFO] [soundon] ✅ Artist 49 loaded successfully
+[2026-08-06 17:13:55] [INFO] [soundon] 📊 Context keys: ['module', 'icon', 'module_name', 'module_description', 'status_colors', 'current_year', 'page', 'title', 'subtitle', 'artist', 'statistics', 'channel_info', 'can_edit', 'can_delete', 'breadcrumb', 'request']
+[2026-08-06 17:13:56] [INFO] [soundon] [REQ DONE] path=/artists/49 ms=125.69 status=200
+[2026-08-06 17:13:57] [INFO] [soundon] [REQ DONE] path=/songs/63 ms=54.39 status=200
+[2026-08-06 17:14:03] [INFO] [soundon] [REQ DONE] path=/songs ms=102.51 status=200
+[2026-08-06 17:14:04] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=14.8 status=200
+[2026-08-06 17:14:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.47 status=200
+[2026-08-06 17:15:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.26 status=200
+[2026-08-06 17:15:05] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=6.73 status=200
+[2026-08-06 17:15:05] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/6 ms=15.46 status=200
+[2026-08-06 17:15:09] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/5 ms=15.66 status=200
+[2026-08-06 17:16:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.11 status=200
+[2026-08-06 17:16:09] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=4.73 status=200
+[2026-08-06 17:16:13] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=4.55 status=200
+[2026-08-06 17:16:13] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/6 ms=10.7 status=200
+[2026-08-06 17:16:15] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=4.24 status=200
+[2026-08-06 17:16:15] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/2 ms=8.69 status=200
+[2026-08-06 17:16:21] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/1 ms=9.89 status=200
+[2026-08-06 17:16:23] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=5.7 status=200
+[2026-08-06 17:16:23] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/6 ms=15.93 status=200
+[2026-08-06 17:17:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.29 status=200
+[2026-08-06 17:18:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.99 status=200
+[2026-08-06 17:19:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.48 status=200
+[2026-08-06 17:19:43] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 17:19:43] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 17:19:44] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 17:19:44] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 17:19:47] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 17:19:47] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 17:19:47] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 17:19:47] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 17:19:47] [INFO] [soundon] Mode debug: False
+[2026-08-06 17:19:47] [INFO] [soundon] Environment: production
+[2026-08-06 17:19:47] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 17:19:47] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 17:19:47] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 17:19:47] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 17:19:47] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 17:19:47] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 17:19:47] [INFO] [soundon] Mode debug: False
+[2026-08-06 17:19:47] [INFO] [soundon] Environment: production
+[2026-08-06 17:19:47] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 17:19:47] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 17:19:49] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 17:19:49] [INFO] [soundon] [REQ DONE] path=/songs ms=255.13 status=200
+[2026-08-06 17:19:49] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 17:19:49] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=18.7 status=200
+[2026-08-06 17:19:49] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.73 status=200
+[2026-08-06 17:19:51] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=7.38 status=200
+[2026-08-06 17:19:51] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/6 ms=12.78 status=200
+[2026-08-06 17:20:22] [INFO] [soundon] [REQ DONE] path=/channels ms=70.8 status=200
+[2026-08-06 17:20:23] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=10.86 status=200
+[2026-08-06 17:20:23] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.82 status=200
+[2026-08-06 17:20:23] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=18.01 status=200
+[2026-08-06 17:20:26] [INFO] [soundon] [REQ DONE] path=/artists ms=151.75 status=200
+[2026-08-06 17:20:26] [INFO] [soundon] [REQ DONE] path=/api/artists/statistics ms=15.0 status=200
+[2026-08-06 17:20:26] [INFO] [soundon] [REQ DONE] path=/api/artists/channels ms=8.86 status=200
+[2026-08-06 17:20:26] [INFO] [soundon] [REQ DONE] path=/api/artists/data ms=26.69 status=200
+[2026-08-06 17:20:41] [INFO] [soundon] [REQ DONE] path=/songs ms=163.68 status=200
+[2026-08-06 17:20:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.68 status=200
+[2026-08-06 17:20:42] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=14.62 status=200
+[2026-08-06 17:20:43] [INFO] [soundon] [REQ DONE] path=/channels ms=25.97 status=200
+[2026-08-06 17:20:44] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=8.68 status=200
+[2026-08-06 17:20:44] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.21 status=200
+[2026-08-06 17:20:44] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=20.09 status=200
+[2026-08-06 17:21:14] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.37 status=200
+[2026-08-06 17:21:25] [INFO] [soundon] [REQ DONE] path=/artists ms=38.16 status=200
+[2026-08-06 17:21:26] [INFO] [soundon] [REQ DONE] path=/api/artists/channels ms=6.31 status=200
+[2026-08-06 17:21:26] [INFO] [soundon] [REQ DONE] path=/api/artists/statistics ms=22.27 status=200
+[2026-08-06 17:21:26] [INFO] [soundon] [REQ DONE] path=/api/artists/data ms=30.82 status=200
+[2026-08-06 17:21:36] [INFO] [soundon] [REQ DONE] path=/channels ms=69.19 status=200
+[2026-08-06 17:21:36] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=6.43 status=200
+[2026-08-06 17:21:36] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.1 status=200
+[2026-08-06 17:21:36] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=11.67 status=200
+[2026-08-06 17:21:43] [INFO] [soundon] [REQ DONE] path=/songs ms=79.11 status=200
+[2026-08-06 17:21:44] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=14.3 status=200
+[2026-08-06 17:21:44] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.43 status=200
+[2026-08-06 17:22:03] [INFO] [soundon] [REQ DONE] path=/channel-blacklists ms=3.53 status=404
+[2026-08-06 17:22:44] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.24 status=200
+[2026-08-06 17:23:12] [INFO] [soundon] [REQ DONE] path=/artists ms=35.12 status=200
+[2026-08-06 17:23:13] [INFO] [soundon] [REQ DONE] path=/api/artists/data ms=31.34 status=200
+[2026-08-06 17:23:13] [INFO] [soundon] [REQ DONE] path=/api/artists/channels ms=4.28 status=200
+[2026-08-06 17:23:13] [INFO] [soundon] [REQ DONE] path=/api/artists/statistics ms=12.58 status=200
+[2026-08-06 17:23:16] [INFO] [soundon] [REQ DONE] path=/channels ms=32.78 status=200
+[2026-08-06 17:23:16] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=9.01 status=200
+[2026-08-06 17:23:16] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.08 status=200
+[2026-08-06 17:23:16] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=16.68 status=200
+[2026-08-06 17:23:47] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.0 status=200
+[2026-08-06 17:24:17] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.65 status=200
+[2026-08-06 17:24:47] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.08 status=200
+[2026-08-06 17:25:17] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.13 status=200
+[2026-08-06 17:25:47] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=5.6 status=200
+[2026-08-06 17:26:17] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.39 status=200
+[2026-08-06 17:26:47] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.27 status=200
+[2026-08-06 17:27:28] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 17:27:28] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 17:27:29] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 17:27:29] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 17:27:31] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 17:27:31] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 17:27:31] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 17:27:31] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 17:27:31] [INFO] [soundon] Mode debug: False
+[2026-08-06 17:27:31] [INFO] [soundon] Environment: production
+[2026-08-06 17:27:31] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 17:27:31] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 17:27:31] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 17:27:31] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.92 status=200
+[2026-08-06 17:27:31] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 17:27:31] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 17:27:31] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 17:27:31] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 17:27:31] [INFO] [soundon] Mode debug: False
+[2026-08-06 17:27:31] [INFO] [soundon] Environment: production
+[2026-08-06 17:27:31] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 17:27:31] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 17:27:32] [INFO] [soundon] [REQ DONE] path=/channels ms=147.08 status=200
+[2026-08-06 17:27:33] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=7.22 status=200
+[2026-08-06 17:27:33] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.73 status=200
+[2026-08-06 17:27:33] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=13.28 status=200
+[2026-08-06 17:27:34] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 17:27:35] [INFO] [soundon] [REQ DONE] path=/songs ms=267.71 status=200
+[2026-08-06 17:27:35] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.4 status=200
+[2026-08-06 17:27:35] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=17.83 status=200
+[2026-08-06 17:27:41] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=2.69 status=404
+[2026-08-06 17:29:19] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 17:29:19] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-08-06 17:29:20] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 17:29:20] [INFO] [soundon] ✅ Middleware setup completed
+[2026-08-06 17:29:23] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 17:29:23] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 17:29:23] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 17:29:23] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 17:29:23] [INFO] [soundon] Mode debug: False
+[2026-08-06 17:29:23] [INFO] [soundon] Environment: production
+[2026-08-06 17:29:23] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 17:29:23] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 17:29:23] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 17:29:23] [INFO] [soundon] [REQ DONE] path=/songs/939 ms=224.74 status=200
+[2026-08-06 17:29:24] [INFO] [soundon] ✅ Registered 34 routers
+[2026-08-06 17:29:24] [INFO] [soundon] ✅ All routers registered successfully
+[2026-08-06 17:29:24] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-08-06 17:29:24] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-08-06 17:29:24] [INFO] [soundon] Mode debug: False
+[2026-08-06 17:29:24] [INFO] [soundon] Environment: production
+[2026-08-06 17:29:24] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-08-06 17:29:24] [INFO] [soundon] ✅ Database connected successfully
+[2026-08-06 17:29:42] [INFO] [soundon] [REQ DONE] path=/songs ms=168.14 status=200
+[2026-08-06 17:29:43] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=13.8 status=200
+[2026-08-06 17:29:43] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-08-06 17:29:43] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.92 status=200
+[2026-08-06 17:29:45] [INFO] [soundon] [REQ DONE] path=/api/songs/939 ms=5.86 status=200
+[2026-08-06 17:30:43] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.52 status=200
+[2026-08-06 17:31:43] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.37 status=200

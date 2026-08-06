@@ -19,10 +19,10 @@ from app.music.repositories.songs.types import (
 def build_detail(
     song: SongDetail,
 ) -> dict:
-    """
-    Build detail page context.
-    """
-
     return {
+        "title": song["title"],
+        "subtitle": f"{song['artist']} • {song['channel']}",
+        "page": "songs",
+        "view": "detail",
         "song": song,
     }

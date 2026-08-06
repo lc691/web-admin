@@ -1,0 +1,126 @@
+<script>
+
+    class SongSelection {
+
+        // ==========================================================
+        // INIT
+        // ==========================================================
+
+        static init() {
+
+            $(document).on(
+                "change",
+                "#check-all",
+                function () {
+
+                    $(".row-check").prop(
+                        "checked",
+                        this.checked,
+                    );
+
+                    SongSelection.update();
+
+                },
+            );
+
+            $(document).on(
+                "change",
+                ".row-check",
+                function () {
+
+                    $("#check-all").prop(
+                        "checked",
+                        $(".row-check").length > 0 &&
+                        $(".row-check").length === $(".row-check:checked").length,
+                    );
+
+                    SongSelection.update();
+
+                },
+            );
+
+        }
+
+        // ==========================================================
+        // IDS
+        // ==========================================================
+
+        static ids() {
+
+            return $(".row-check:checked")
+                .map(function () {
+
+                    return Number(
+                        this.value,
+                    );
+
+                })
+                .get();
+
+        }
+
+        // ==========================================================
+        // COUNT
+        // ==========================================================
+
+        static count() {
+
+            return $(".row-check:checked").length;
+
+        }
+
+        // ==========================================================
+        // UPDATE
+        // ==========================================================
+
+        static update() {
+
+            const count = this.count();
+
+            $("#selected-counter").text(
+                `${count} selected`
+            );
+
+            const $btn = $("#btn-bulk");
+
+            $btn.prop(
+                "disabled",
+                count === 0,
+            );
+
+            $btn.html(`
+                <i class="ti ti-list-check me-1"></i>
+                Bulk Actions${count ? ` (${count})` : ""}
+            `);
+
+        }
+
+        // ==========================================================
+        // CLEAR
+        // ==========================================================
+
+        static clear() {
+
+            $("#check-all").prop(
+                "checked",
+                false,
+            );
+
+            $(".row-check").prop(
+                "checked",
+                false,
+            );
+
+            this.update();
+
+        }
+
+    }
+
+    $(function () {
+
+        SongSelection.init();
+
+    });
+
+</script>

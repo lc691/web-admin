@@ -19,9 +19,6 @@ from .routers.export import (router as export_router)
 from .routers.usage import (router as usage_router)
 from .routers.crud import (router as crud_router)
 
-
-
-
 router = APIRouter(
     prefix="/songs",
     tags=["Songs"],
