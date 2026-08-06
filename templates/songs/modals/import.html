@@ -1,9 +1,4 @@
-<div
-    class="modal modal-blur fade"
-    id="modal-import"
-    tabindex="-1"
-    aria-hidden="true"
->
+<div class="modal modal-blur fade" id="modal-import" tabindex="-1" aria-hidden="true">
 
     <div class="modal-dialog modal-lg">
 
@@ -19,12 +14,7 @@
                     Import Songs
                 </h5>
 
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal"
-                    aria-label="Close"
-                ></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 
             </div>
 
@@ -36,100 +26,44 @@
 
                 <div class="mb-3">
 
-                    <label
-                        class="form-label"
-                        for="import-file"
-                    >
-                        Import File
+                    <label for="import-channel" class="form-label">
+                        Channel
                     </label>
 
-                    <input
-                        id="import-file"
-                        class="form-control"
-                        type="file"
-                        accept=".csv,.xlsx,.xls"
-                    >
+                    <select id="import-channel" class="form-select">
 
-                    <small class="form-hint">
-                        Supported formats:
-                        CSV, XLSX, XLS
-                    </small>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label
-                        class="form-label"
-                        for="import-mode"
-                    >
-                        Import Mode
-                    </label>
-
-                    <select
-                        id="import-mode"
-                        class="form-select"
-                    >
-
-                        <option value="skip">
-                            Skip Duplicate Songs
+                        <option value="">
+                            Select Channel
                         </option>
 
-                        <option value="update">
-                            Update Existing Songs
+                        {% for channel in channels %}
+                        <option value="{{ channel.id }}">
+                            {{ channel.name }}
                         </option>
+                        {% endfor %}
 
                     </select>
 
                 </div>
 
-                <div
-                    id="import-preview"
-                    class="d-none"
-                >
+                <div class="mb-3">
 
-                    <hr>
+                    <label for="import-content" class="form-label">
+                        Songs
+                    </label>
 
-                    <h4 class="mb-3">
-                        Preview
-                    </h4>
+                    <textarea id="import-content" class="form-control" rows="15"
+                        placeholder="Song Title&#9;Artist&#9;Status"></textarea>
 
-                    <div
-                        id="import-summary"
-                        class="alert alert-info mb-3"
-                    >
-                        Waiting for file...
-                    </div>
+                    <small class="form-hint">
 
-                    <div class="table-responsive">
+                        Format:
 
-                        <table
-                            id="import-table"
-                            class="table table-sm table-striped"
-                        >
+                        <pre class="mb-0 mt-2">Song Title[TAB]Artist[TAB]review
+Song Title[TAB]Artist[TAB]live
+Song Title[TAB]Artist[TAB]topic</pre>
 
-                            <thead>
-
-                                <tr>
-
-                                    <th>#</th>
-                                    <th>Title</th>
-                                    <th>Artist</th>
-                                    <th>Status</th>
-
-                                </tr>
-
-                            </thead>
-
-                            <tbody>
-
-                                {# Filled by JavaScript #}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
+                    </small>
 
                 </div>
 
@@ -141,22 +75,13 @@
 
             <div class="modal-footer">
 
-                <button
-                    type="button"
-                    class="btn btn-link"
-                    data-bs-dismiss="modal"
-                >
+                <button type="button" class="btn btn-link" data-bs-dismiss="modal">
                     Cancel
                 </button>
 
-                <button
-                    id="btn-import-start"
-                    type="button"
-                    class="btn btn-success"
-                >
+                <button id="btn-import-start" type="button" class="btn btn-primary">
                     <i class="ti ti-upload me-1"></i>
-
-                    Import Songs
+                    Import
                 </button>
 
             </div>

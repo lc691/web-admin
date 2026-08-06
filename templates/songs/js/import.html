@@ -1,0 +1,117 @@
+<script>
+
+    class SongImport {
+
+        constructor() {
+
+            this.modal = null;
+
+        }
+
+        // ==========================================================
+        // INIT
+        // ==========================================================
+
+        init() {
+
+            this.modal = new bootstrap.Modal(
+                document.getElementById("modal-import"),
+            );
+
+            $("#btn-import").on(
+                "click",
+                () => this.open(),
+            );
+
+            $("#btn-import-start").on(
+                "click",
+                () => this.submit(),
+            );
+
+        }
+
+        // ==========================================================
+        // OPEN
+        // ==========================================================
+
+        open() {
+
+            $("#import-channel").val("");
+
+            $("#import-content").val("");
+
+            this.modal.show();
+
+        }
+
+        // ==========================================================
+        // SUBMIT
+        // ==========================================================
+
+        async submit() {
+
+            const channelId = $("#import-channel").val();
+
+            const content = $("#import-content")
+                .val()
+                .trim();
+
+            if (!channelId) {
+                return alert("Select channel.");
+            }
+
+            if (!content) {
+                return alert("Songs is required.");
+            }
+
+            const button = $("#btn-import-start");
+
+            button.prop("disabled", true);
+
+            try {
+
+                const result = await SongsAPI.importSongs({
+                    channel_id: Number(channelId),
+                    content,
+                });
+
+                alert(
+                    `Import selesai.\n\n` +
+                    `Inserted : ${result.inserted}\n` +
+                    `Updated : ${result.updated}`
+                );
+
+                this.modal.hide();
+
+                window.songTable.reload();
+
+            }
+            catch (error) {
+
+                alert(
+                    error.message,
+                );
+
+            }
+            finally {
+
+                button.prop(
+                    "disabled",
+                    false,
+                );
+
+            }
+
+        }
+
+    }
+
+    window.songImport = new SongImport();
+
+    $(function () {
+
+        window.songImport.init();
+
+    });
+
+</script>

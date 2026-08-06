@@ -13,7 +13,7 @@
             ajax: {
                 url: "/api/channels/data",
                 type: "GET",
-                data: function(d) {
+                data: function (d) {
                     d.vermuk = $('#filter-vermuk').val();
                     d.has_songs = $('#filter-has-songs').val();
                     d.has_artists = $('#filter-has-artists').val();
@@ -22,7 +22,7 @@
             columns: [
                 {
                     data: 'id',
-                    render: function(data) {
+                    render: function (data) {
                         return `
                             <input
                                 type="checkbox"
@@ -37,14 +37,14 @@
                 { data: 'id' },
                 {
                     data: 'name',
-                    render: function(data, type, row) {
+                    render: function (data, type, row) {
                         return `<a href="/channels/${row.id}" class="text-primary">${data}</a>`;
                     }
                 },
                 { data: 'email' },
                 {
                     data: 'vermuk',
-                    render: function(data) {
+                    render: function (data) {
                         return data
                             ? '<span class="badge bg-danger text-white">Vermuk</span>'
                             : '<span class="badge bg-success text-white">Normal</span>';
@@ -53,27 +53,27 @@
                 {
                     data: 'total_artists',
                     className: 'text-center',
-                    render: function(data) {
+                    render: function (data) {
                         return formatNumber(data || 0);
                     }
                 },
                 {
                     data: 'total_songs',
                     className: 'text-center',
-                    render: function(data) {
+                    render: function (data) {
                         return formatNumber(data || 0);
                     }
                 },
                 {
                     data: 'uploaded_songs',
                     className: 'text-center',
-                    render: function(data) {
+                    render: function (data) {
                         return formatNumber(data || 0);
                     }
                 },
                 {
                     data: 'created_at',
-                    render: function(data) {
+                    render: function (data) {
                         return formatDate(data);
                     }
                 },
@@ -81,31 +81,60 @@
                     data: null,
                     orderable: false,
                     searchable: false,
-                    render: function(data, type, row) {
-                        return `
-                            <div class="btn-group">
-                                <a
-                                    href="/channels/${row.id}"
-                                    class="btn btn-sm btn-outline-secondary"
-                                    title="Detail">
-                                    <i class="ti ti-eye"></i>
-                                </a>
+                    className: "text-end",
+                    render: function (data, type, row) {
 
-                                <a
-                                    href="/channels/${row.id}/edit"
-                                    class="btn btn-sm btn-outline-primary"
-                                    title="Edit">
-                                    <i class="ti ti-edit"></i>
-                                </a>
+                        return `
+                            <div class="dropdown">
 
                                 <button
-                                    class="btn btn-sm btn-outline-danger"
-                                    onclick="confirmDelete(${row.id}, '${row.name.replace(/'/g, "\\'")}')"
-                                    title="Hapus">
-                                    <i class="ti ti-trash"></i>
+                                    class="btn btn-icon"
+                                    data-bs-toggle="dropdown">
+                                    <i class="ti ti-dots-vertical"></i>
                                 </button>
+
+                                <div class="dropdown-menu dropdown-menu-end">
+
+                                    <a
+                                        class="dropdown-item"
+                                        href="/channels/${row.id}">
+
+                                        <i class="ti ti-eye me-2"></i>
+                                        Detail
+
+                                    </a>
+
+                                    <a
+                                        class="dropdown-item"
+                                        href="/channels/${row.id}/artists">
+
+                                        <i class="ti ti-users me-2"></i>
+                                        Artists
+
+                                    </a>
+
+                                    <a
+                                        class="dropdown-item"
+                                        href="/channels/${row.id}/edit">
+
+                                        <i class="ti ti-edit me-2"></i>
+                                        Edit
+
+                                    </a>
+
+                                    <div class="dropdown-divider"></div>
+
+                                    <button
+                                        class="dropdown-item text-danger"
+                                        onclick="confirmDelete(${row.id}, '${(row.name || '').replace(/'/g, "\\'")}')">
+                                        <i class="ti ti-trash me-2"></i>Delete
+                                    </button>
+
+                                </div>
+
                             </div>
                         `;
+
                     }
                 },
             ],
@@ -127,7 +156,7 @@
                     previous: 'Sebelumnya'
                 }
             },
-            drawCallback: function() {
+            drawCallback: function () {
                 updateBulkButtons();
             }
         });
@@ -197,21 +226,21 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(selected)
         })
-        .then(res => res.blob())
-        .then(blob => {
-            const downloadUrl = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = downloadUrl;
-            a.download = `channels_export_${new Date().toISOString().split('T')[0]}.${format}`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            window.URL.revokeObjectURL(downloadUrl);
-            showToast(`Berhasil mengeksport ${selected.length} channel`, 'success');
-        })
-        .catch(err => {
-            showToast('Gagal mengeksport data: ' + err.message, 'error');
-        });
+            .then(res => res.blob())
+            .then(blob => {
+                const downloadUrl = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = downloadUrl;
+                a.download = `channels_export_${new Date().toISOString().split('T')[0]}.${format}`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(downloadUrl);
+                showToast(`Berhasil mengeksport ${selected.length} channel`, 'success');
+            })
+            .catch(err => {
+                showToast('Gagal mengeksport data: ' + err.message, 'error');
+            });
     }
 
     function exportSelected() {
@@ -220,7 +249,7 @@
     }
 
     // Initialize on page load
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         initDataTable();
         updateStatistics();
     });

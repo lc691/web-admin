@@ -13,11 +13,13 @@
                 <div class="d-flex mb-2">
                     <div class="text-muted">
                         <i class="ti ti-users me-1 text-primary"></i>
-                        With songs: <span id="stat-artists-with-songs">{{ statistics.artists_with_songs|default(0)|format_number }}</span>
+                        With songs: <span id="stat-artists-with-songs">{{
+                            statistics.artists_with_songs|default(0)|format_number }}</span>
                     </div>
                     <div class="ms-auto text-muted">
                         <i class="ti ti-users me-1 text-secondary"></i>
-                        No songs: <span id="stat-artists-without-songs">{{ statistics.artists_without_songs|default(0)|format_number }}</span>
+                        No songs: <span id="stat-artists-without-songs">{{
+                            statistics.artists_without_songs|default(0)|format_number }}</span>
                     </div>
                 </div>
             </div>
@@ -34,7 +36,8 @@
                 <div class="d-flex mb-2">
                     <div class="text-muted">
                         <i class="ti ti-music me-1 text-success"></i>
-                        Avg per artist: <strong id="stat-avg-songs">{{ statistics.avg_songs_per_artist|default(0)|round(1) }}</strong>
+                        Avg per artist: <strong id="stat-avg-songs">{{
+                            statistics.avg_songs_per_artist|default(0)|round(1) }}</strong>
                     </div>
                 </div>
             </div>
@@ -61,19 +64,28 @@
     <div class="col-md-3 col-sm-6">
         <div class="card">
             <div class="card-body">
-                <div class="subheader">Utilization Rate</div>
+
+                <div class="subheader">
+                    Utilization Rate
+                </div>
+
                 <div class="h1 mb-3" id="stat-utilization-rate">
                     {{ statistics.utilization_rate|default(0)|round(1) }}%
                 </div>
+
                 <div class="d-flex mb-2">
                     <div class="text-muted">
                         <i class="ti ti-percent me-1 text-warning"></i>
                         Artists with songs
                     </div>
                 </div>
+
                 <div class="progress">
-                    <div class="progress-bar bg-{{ 'success' if statistics.utilization_rate|default(0) >= 70 else 'warning' if statistics.utilization_rate|default(0) >= 40 else 'danger' }}" style="width: {{ statistics.utilization_rate|default(0) }}%" role="progressbar"></div>
+                    <div id="stat-utilization-bar"
+                        class="progress-bar bg-{{ 'success' if statistics.utilization_rate|default(0) >= 70 else 'warning' if statistics.utilization_rate|default(0) >= 40 else 'danger' }}"
+                        style="width: {{ statistics.utilization_rate|default(0) }}%" role="progressbar"></div>
                 </div>
+
             </div>
         </div>
     </div>

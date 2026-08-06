@@ -245,23 +245,23 @@
 
                         return `
                             <div class="d-flex justify-content-center flex-wrap gap-1">
-                                <span class="badge bg-primary-lt" 
-                                      data-bs-toggle="tooltip" 
+                                <span class="badge bg-primary-lt"
+                                      data-bs-toggle="tooltip"
                                       title="Total lagu: ${total}">
                                     ${total}
                                 </span>
-                                <span class="badge bg-success-lt" 
-                                      data-bs-toggle="tooltip" 
+                                <span class="badge bg-success-lt"
+                                      data-bs-toggle="tooltip"
                                       title="Sudah diupload: ${uploaded}">
                                     ${uploaded}
                                 </span>
-                                <span class="badge bg-warning-lt" 
-                                      data-bs-toggle="tooltip" 
+                                <span class="badge bg-warning-lt"
+                                      data-bs-toggle="tooltip"
                                       title="Pending upload: ${pending}">
                                     ${pending}
                                 </span>
-                                <span class="badge bg-danger-lt" 
-                                      data-bs-toggle="tooltip" 
+                                <span class="badge bg-danger-lt"
+                                      data-bs-toggle="tooltip"
                                       title="Take down: ${takedown}">
                                     ${takedown}
                                 </span>
@@ -281,7 +281,7 @@
 
                         return `
                             <div class="progress progress-xs">
-                                <div class="progress-bar ${color}" 
+                                <div class="progress-bar ${color}"
                                      style="width:${percent}%"
                                      data-bs-toggle="tooltip"
                                      title="${percent}% selesai (${uploaded}/${total})">
@@ -309,21 +309,41 @@
                     render: function(data, type, row) {
                         return `
                             <div class="dropdown">
-                                <button class="btn btn-icon" data-bs-toggle="dropdown">
+
+                                <button
+                                    class="btn btn-icon"
+                                    data-bs-toggle="dropdown">
                                     <i class="ti ti-dots-vertical"></i>
                                 </button>
+
                                 <div class="dropdown-menu dropdown-menu-end">
-                                    <a class="dropdown-item" href="/artists/${row.id}">
-                                        <i class="ti ti-eye me-2"></i>Detail
+                                    <a
+                                        class="dropdown-item"
+                                        href="/artists/${row.id}">
+
+                                        <i class="ti ti-eye me-2"></i>
+                                        Detail
                                     </a>
-                                    <a class="dropdown-item" href="/artists/${row.id}/songs">
-                                        <i class="ti ti-music me-2"></i>Songs
+
+                                    <a
+                                        class="dropdown-item"
+                                        href="/artists/${row.id}/songs">
+                                        <i class="ti ti-music me-2"></i>
+                                        Songs
                                     </a>
-                                    <a class="dropdown-item" href="/artists/${row.id}/edit">
-                                        <i class="ti ti-edit me-2"></i>Edit
+
+                                    <a
+                                        class="dropdown-item"
+                                        href="/artists/${row.id}/edit">
+                                        <i class="ti ti-edit me-2"></i>
+                                        Edit
                                     </a>
+
                                     <div class="dropdown-divider"></div>
-                                    <button class="dropdown-item text-danger" onclick="confirmDelete(${row.id}, '${(row.name || '').replace(/'/g, "\\'")}')">
+
+                                    <button
+                                        class="dropdown-item text-danger"
+                                        onclick="confirmDelete(${row.id}, '${(row.name || '').replace(/'/g, "\\'")}')">
                                         <i class="ti ti-trash me-2"></i>Delete
                                     </button>
                                 </div>

@@ -42,34 +42,65 @@ class ArtistStatisticsRepository:
     ) -> Dict[str, Any]:
         """
         Statistik Artist secara keseluruhan atau per channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Optional channel filter
-            
+
         Returns:
             Dict with statistics
         """
-        sql = """
+        if channel_id is None:
+            active_channels = """
+                COUNT(DISTINCT c.id)
+            """
+        else:
+            active_channels = """
+                1
+            """
+
+        sql = f"""
             SELECT
                 COUNT(DISTINCT a.id) AS total_artists,
                 COUNT(DISTINCT s.id) AS total_songs,
-                COUNT(DISTINCT c.id) AS active_channels,
+                {active_channels} AS active_channels,
+
                 COUNT(DISTINCT a.id) FILTER (
-                    WHERE EXISTS (SELECT 1 FROM songs s2 WHERE s2.artist_id = a.id)
+                    WHERE EXISTS (
+                        SELECT 1
+                        FROM songs s2
+                        WHERE s2.artist_id = a.id
+                    )
                 ) AS artists_with_songs,
+
                 COUNT(DISTINCT a.id) FILTER (
-                    WHERE NOT EXISTS (SELECT 1 FROM songs s2 WHERE s2.artist_id = a.id)
+                    WHERE NOT EXISTS (
+                        SELECT 1
+                        FROM songs s2
+                        WHERE s2.artist_id = a.id
+                    )
                 ) AS artists_without_songs,
-                AVG(song_counts.song_count)::DECIMAL(10,2) AS avg_songs_per_artist
+
+                AVG(song_counts.song_count)::DECIMAL(10,2)
+                    AS avg_songs_per_artist
+
             FROM artists a
-            INNER JOIN channels c ON c.id = a.channel_id
-            LEFT JOIN songs s ON s.artist_id = a.id
+
+            JOIN channels c
+                ON c.id = a.channel_id
+
+            LEFT JOIN songs s
+                ON s.artist_id = a.id
+
             LEFT JOIN (
-                SELECT artist_id, COUNT(*) AS song_count
+                SELECT
+                    artist_id,
+                    COUNT(*) AS song_count
                 FROM songs
                 GROUP BY artist_id
-            ) song_counts ON song_counts.artist_id = a.id
+            ) song_counts
+                ON song_counts.artist_id = a.id
+
             WHERE TRUE
         """
 
@@ -79,9 +110,17 @@ class ArtistStatisticsRepository:
             sql += " AND a.channel_id = %s"
             params.append(channel_id)
 
+            logger.info("statistics channel_id=%s", channel_id)
+
         cursor.execute(sql, params)
 
         row = cursor.fetchone()
+
+        utilization_rate = (
+            (row["artists_with_songs"] / row["total_artists"]) * 100
+            if row["total_artists"]
+            else 0
+        )
 
         return {
             "total_artists": row["total_artists"] or 0,
@@ -90,16 +129,17 @@ class ArtistStatisticsRepository:
             "artists_with_songs": row["artists_with_songs"] or 0,
             "artists_without_songs": row["artists_without_songs"] or 0,
             "avg_songs_per_artist": float(row["avg_songs_per_artist"] or 0),
+            "utilization_rate": round(utilization_rate, 1),
         }
 
     @staticmethod
     def summary_simple(cursor) -> Dict[str, Any]:
         """
         Simple summary statistics (faster).
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             Dict with basic statistics
         """
@@ -136,11 +176,11 @@ class ArtistStatisticsRepository:
     ) -> int:
         """
         Total artists, optionally filtered by channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Optional channel filter
-            
+
         Returns:
             Total artists count
         """
@@ -158,11 +198,11 @@ class ArtistStatisticsRepository:
     def total_songs(cursor, artist_id: int) -> int:
         """
         Total songs for an artist.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             Total songs count
         """
@@ -178,10 +218,10 @@ class ArtistStatisticsRepository:
     def active_channels(cursor) -> int:
         """
         Jumlah channel yang memiliki minimal satu artist.
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             Active channels count
         """
@@ -196,10 +236,10 @@ class ArtistStatisticsRepository:
     def total_artists_by_channel(cursor) -> Dict[int, int]:
         """
         Total artists per channel.
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             Dict mapping channel_id -> artist_count
         """
@@ -222,11 +262,11 @@ class ArtistStatisticsRepository:
     def artist_detail_stats(cursor, artist_id: int) -> Dict[str, Any]:
         """
         Detailed statistics for a specific artist.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             Dict with detailed statistics
         """
@@ -319,11 +359,11 @@ class ArtistStatisticsRepository:
     def song_status(cursor, artist_id: int) -> List[Dict[str, Any]]:
         """
         Statistik status lagu per artist.
-        
+
         Args:
             cursor: Database cursor
             artist_id: Artist ID
-            
+
         Returns:
             List of status breakdown
         """
@@ -347,11 +387,11 @@ class ArtistStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Statistik status lagu per channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             List of status breakdown
         """
@@ -377,11 +417,11 @@ class ArtistStatisticsRepository:
     def channel_summary(cursor, channel_id: int) -> Dict[str, Any]:
         """
         Ringkasan artist dalam satu channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Dict with channel summary
         """
@@ -420,14 +460,14 @@ class ArtistStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         List artists in a channel with stats.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             order_by: Sort column
             order_dir: Sort direction
             limit: Max records
-            
+
         Returns:
             List of artists with stats
         """
@@ -482,14 +522,14 @@ class ArtistStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Get top artists by song count.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Optional channel filter
             limit: Number of artists
             min_songs: Minimum songs
             order_by: Sort column (song_count, uploaded_songs, pending_songs)
-            
+
         Returns:
             List of top artists
         """
@@ -546,11 +586,11 @@ class ArtistStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Get top channels by number of artists.
-        
+
         Args:
             cursor: Database cursor
             limit: Number of channels
-            
+
         Returns:
             List of top channels
         """
@@ -587,12 +627,12 @@ class ArtistStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Monthly growth of artists in a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             months: Number of months
-            
+
         Returns:
             List of monthly growth data
         """
@@ -633,12 +673,12 @@ class ArtistStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Daily artist creation activity.
-        
+
         Args:
             cursor: Database cursor
             days: Number of days
             channel_id: Optional channel filter
-            
+
         Returns:
             List of daily activity data
         """
@@ -689,11 +729,11 @@ class ArtistStatisticsRepository:
     ) -> Dict[str, Any]:
         """
         Compare multiple artists.
-        
+
         Args:
             cursor: Database cursor
             artist_ids: List of artist IDs
-            
+
         Returns:
             Dict with comparison data
         """
@@ -755,12 +795,12 @@ class ArtistStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Export all artists in a channel with their songs.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             include_songs: Include song details
-            
+
         Returns:
             List of artists with data
         """

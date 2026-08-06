@@ -1,36 +1,80 @@
 """
-Channel Router - Complete Implementation
+Songs Router
+============
 
-Main router untuk Channel dengan:
-- Page routes (Jinja2 templates)
-- API routes (JSON responses)
-- CRUD operations
-- Bulk operations
-- Statistics endpoints
-- DataTable endpoints
+Main router untuk feature Songs.
 """
+
+from __future__ import annotations
 
 from fastapi import APIRouter
 
 from .page import router as page_router
-from .routers.bulk import router as bulk_router
-from .routers.crud import router as crud_router
-from .routers.data import router as data_router
-from .routers.statistics import router as statistics_router
+from .routers.data import (router as data_router)
+from .routers.statistics import (router as statistics_router)
+from .routers.filters import (router as filters_router)
+from .routers.importer import (router as import_router)
+from .routers.bulk import (router as bulk_router)
+from .routers.export import (router as export_router)
+from .routers.usage import (router as usage_router)
+from .routers.crud import (router as crud_router)
+
+
+
 
 router = APIRouter(
     prefix="/songs",
     tags=["Songs"],
 )
 
-# Page routes (Jinja2 templates)
-router.include_router(page_router)
+# ==========================================================
+# PAGE
+# ==========================================================
 
-# API routes (JSON responses)
-router.include_router(data_router)
-router.include_router(statistics_router)
-router.include_router(crud_router)
-router.include_router(bulk_router)
+router.include_router(
+    page_router,
+)
 
-# Export router
-__all__ = ['router']
+# ==========================================================
+# API
+# ==========================================================
+
+router.include_router(
+    data_router,
+)
+
+router.include_router(
+    statistics_router,
+)
+
+router.include_router(
+    filters_router,
+)
+
+router.include_router(
+    import_router,
+)
+
+router.include_router(
+    export_router,
+)
+
+router.include_router(
+    usage_router,
+)
+
+router.include_router(
+    bulk_router,
+)
+
+# ==========================================================
+# CRUD (HARUS PALING BAWAH)
+# ==========================================================
+
+router.include_router(
+    crud_router,
+)
+
+__all__ = [
+    "router",
+]

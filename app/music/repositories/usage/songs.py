@@ -37,11 +37,13 @@ def get_usage_songs(
 
                 s.title,
 
-                a.name AS artist,
+                a.name AS artist_name,
 
-                c.name AS channel,
+                c.name AS channel_name,
 
-                bi.order_index
+                s.status,
+
+                bi.order_index AS "order"
 
             FROM song_export_batch_items bi
 

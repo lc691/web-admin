@@ -30,8 +30,7 @@ def bulk_insert(
         INSERT INTO songs (
             artist_id,
             title,
-            status,
-            release_date
+            status
         )
         VALUES %s
         """,
@@ -40,7 +39,6 @@ def bulk_insert(
                 item.artist_id,
                 item.title,
                 item.status,
-                item.release_date,
             )
             for item in items
         ],

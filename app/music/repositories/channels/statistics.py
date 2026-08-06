@@ -21,194 +21,257 @@ class ChannelStatisticsRepository:
     """
     Repository untuk semua operasi statistik terkait channels, artists, dan songs.
     """
-    
+
     # =====================================================
     # CONSTANTS
     # =====================================================
-    
+
     UPLOADED_STATUSES = ('released', 'topic', 'live', 'no_ads')
     PENDING_STATUSES = ('draft', 'review', 'approved', 'scheduled', 'unreleased')
     TAKEDOWN_STATUS = ('take_down',)
-    
+
     # =====================================================
     # DASHBOARD / SUMMARY
     # =====================================================
-    
+
     @staticmethod
     def summary(cursor) -> Dict[str, Any]:
         """
         Get comprehensive dashboard summary for channels.
-        
-        Returns:
-            Dict with all summary statistics
         """
-        try:
-            cursor.execute("""
+
+        cursor.execute(
+            """
+            WITH artist_counts AS (
                 SELECT
-                    -- Channel counts
-                    COUNT(DISTINCT c.id)::INTEGER AS total_channels,
-                    COUNT(DISTINCT c.id) FILTER (WHERE c.vermuk = TRUE)::INTEGER AS total_vermuk,
-                    COUNT(DISTINCT c.id) FILTER (WHERE c.vermuk = FALSE)::INTEGER AS total_normal,
-                    
-                    -- Channel with artists/songs
-                    COUNT(DISTINCT c.id) FILTER (
-                        WHERE EXISTS (
-                            SELECT 1 FROM artists a WHERE a.channel_id = c.id
-                        )
-                    )::INTEGER AS channels_with_artists,
-                    
-                    COUNT(DISTINCT c.id) FILTER (
-                        WHERE EXISTS (
-                            SELECT 1 FROM songs s 
-                            JOIN artists a ON s.artist_id = a.id 
-                            WHERE a.channel_id = c.id
-                        )
-                    )::INTEGER AS channels_with_songs,
-                    
-                    -- Artist counts
-                    COUNT(DISTINCT a.id)::INTEGER AS total_artists,
-                    COUNT(DISTINCT a.id) FILTER (
-                        WHERE EXISTS (SELECT 1 FROM songs s WHERE s.artist_id = a.id)
-                    )::INTEGER AS artists_with_songs,
-                    
-                    -- Song counts by status
-                    COUNT(DISTINCT s.id)::INTEGER AS total_songs,
-                    COUNT(DISTINCT s.id) FILTER (WHERE s.status = ANY(%s::release_status[]))::INTEGER AS uploaded_songs,
-                    COUNT(DISTINCT s.id) FILTER (WHERE s.status = ANY(%s::release_status[]))::INTEGER AS pending_songs,
-                    COUNT(DISTINCT s.id) FILTER (WHERE s.status = ANY(%s::release_status[]))::INTEGER AS takedown_songs,
-                    
-                    -- Song status breakdown
-                    jsonb_object_agg(
-                        COALESCE(CAST(s.status AS text), 'no_songs'),
-                        COUNT(DISTINCT s.id)
-                    ) FILTER (WHERE s.id IS NOT NULL) AS status_breakdown,
-                    
-                    -- Timestamps
-                    MIN(c.created_at) AS oldest_channel,
-                    MAX(c.created_at) AS newest_channel,
-                    MIN(s.created_at) AS oldest_song,
-                    MAX(s.created_at) AS newest_song,
-                    
-                    -- Averages
-                    AVG(artist_counts.artist_count)::DECIMAL(10,2) AS avg_artists_per_channel,
-                    AVG(song_counts.song_count)::DECIMAL(10,2) AS avg_songs_per_channel,
-                    AVG(songs_per_artist.song_count)::DECIMAL(10,2) AS avg_songs_per_artist
-                    
-                FROM channels c
-                
-                LEFT JOIN artists a ON a.channel_id = c.id
-                LEFT JOIN songs s ON s.artist_id = a.id
-                
-                LEFT JOIN (
-                    SELECT channel_id, COUNT(*) as artist_count
-                    FROM artists
-                    GROUP BY channel_id
-                ) artist_counts ON artist_counts.channel_id = c.id
-                
-                LEFT JOIN (
-                    SELECT channel_id, COUNT(s.id) as song_count
+                    channel_id,
+                    COUNT(*) AS artist_count
+                FROM artists
+                GROUP BY channel_id
+            ),
+            song_counts AS (
+                SELECT
+                    a.channel_id,
+                    COUNT(s.id) AS song_count
+                FROM artists a
+                LEFT JOIN songs s
+                    ON s.artist_id = a.id
+                GROUP BY a.channel_id
+            ),
+            songs_per_artist AS (
+                SELECT
+                    artist_id,
+                    COUNT(*) AS song_count
+                FROM songs
+                GROUP BY artist_id
+            )
+
+            SELECT
+
+                -- Channels
+                (SELECT COUNT(*) FROM channels) AS total_channels,
+
+                (SELECT COUNT(*) FROM channels WHERE vermuk)
+                    AS total_vermuk,
+
+                (SELECT COUNT(*) FROM channels WHERE NOT vermuk)
+                    AS total_normal,
+
+                (SELECT COUNT(DISTINCT channel_id)
+                FROM artists)
+                    AS channels_with_artists,
+
+                (
+                    SELECT COUNT(DISTINCT a.channel_id)
                     FROM artists a
-                    LEFT JOIN songs s ON s.artist_id = a.id
-                    GROUP BY a.channel_id
-                ) song_counts ON song_counts.channel_id = c.id
-                
-                LEFT JOIN (
-                    SELECT artist_id, COUNT(*) as song_count
+                    JOIN songs s
+                        ON s.artist_id = a.id
+                ) AS channels_with_songs,
+
+                -- Artists
+                (SELECT COUNT(*) FROM artists)
+                    AS total_artists,
+
+                (
+                    SELECT COUNT(DISTINCT artist_id)
                     FROM songs
-                    GROUP BY artist_id
-                ) songs_per_artist ON songs_per_artist.artist_id = a.id
-                
-                GROUP BY 
-                    artist_counts.artist_count,
-                    song_counts.song_count,
-                    songs_per_artist.song_count
-            """, (
+                ) AS artists_with_songs,
+
+                -- Songs
+                (SELECT COUNT(*) FROM songs)
+                    AS total_songs,
+
+                (
+                    SELECT COUNT(*)
+                    FROM songs
+                    WHERE status = ANY(%s::release_status[])
+                ) AS uploaded_songs,
+
+                (
+                    SELECT COUNT(*)
+                    FROM songs
+                    WHERE status = ANY(%s::release_status[])
+                ) AS pending_songs,
+
+                (
+                    SELECT COUNT(*)
+                    FROM songs
+                    WHERE status = ANY(%s::release_status[])
+                ) AS takedown_songs,
+
+                (
+                    SELECT jsonb_object_agg(status, total)
+                    FROM (
+                        SELECT
+                            status::text,
+                            COUNT(*) AS total
+                        FROM songs
+                        GROUP BY status
+                    ) x
+                ) AS status_breakdown,
+
+                (SELECT MIN(created_at) FROM channels)
+                    AS oldest_channel,
+
+                (SELECT MAX(created_at) FROM channels)
+                    AS newest_channel,
+
+                (SELECT MIN(created_at) FROM songs)
+                    AS oldest_song,
+
+                (SELECT MAX(created_at) FROM songs)
+                    AS newest_song,
+
+                (SELECT AVG(artist_count)::numeric(10,2)
+                FROM artist_counts)
+                    AS avg_artists_per_channel,
+
+                (SELECT AVG(song_count)::numeric(10,2)
+                FROM song_counts)
+                    AS avg_songs_per_channel,
+
+                (SELECT AVG(song_count)::numeric(10,2)
+                FROM songs_per_artist)
+                    AS avg_songs_per_artist
+            """,
+            (
                 list(ChannelStatisticsRepository.UPLOADED_STATUSES),
                 list(ChannelStatisticsRepository.PENDING_STATUSES),
-                list(ChannelStatisticsRepository.TAKEDOWN_STATUS)
-            ))
-            
-            result = dict(cursor.fetchone())
-            
-            # Calculate derived metrics
-            if result.get('total_channels', 0) > 0:
-                result['utilization_rate'] = round(
-                    (result.get('channels_with_songs', 0) / result['total_channels']) * 100, 
-                    2
-                )
-            else:
-                result['utilization_rate'] = 0.0
-                
-            # Calculate growth metrics
-            result['has_data'] = result.get('total_songs', 0) > 0
-            
-            return result
-            
-        except Exception as e:
-            logger.error(f"Error getting dashboard summary: {e}")
-            raise
-    
+                list(ChannelStatisticsRepository.TAKEDOWN_STATUS),
+            ),
+        )
+
+        result = dict(cursor.fetchone())
+
+        total = result["total_channels"] or 0
+        active = result["channels_with_songs"] or 0
+
+        result["utilization_rate"] = round(
+            active / total * 100,
+            2,
+        ) if total else 0
+
+        result["has_data"] = (result["total_songs"] or 0) > 0
+
+        return result
+
     @staticmethod
     def summary_simple(cursor) -> Dict[str, Any]:
         """
         Get simple summary (faster, less detailed).
-        
+
         Returns:
             Dict with basic summary statistics
         """
         try:
             cursor.execute("""
-                SELECT
-                    COUNT(*)::INTEGER AS total_channels,
-                    COUNT(*) FILTER (WHERE vermuk = TRUE)::INTEGER AS total_vermuk,
-                    COUNT(*) FILTER (WHERE vermuk = FALSE)::INTEGER AS total_normal,
-                    (
-                        SELECT COUNT(*)::INTEGER FROM artists
-                    ) AS total_artists,
-                    (
-                        SELECT COUNT(*)::INTEGER FROM songs
-                    ) AS total_songs,
-                    (
-                        SELECT COUNT(*)::INTEGER 
-                        FROM songs 
-                        WHERE status = ANY(%s::release_status[])
-                    ) AS uploaded_songs,
-                    (
-                        SELECT COUNT(*)::INTEGER 
-                        FROM songs 
-                        WHERE status = ANY(%s::release_status[])
-                    ) AS pending_songs,
-                    (
-                        SELECT COUNT(*)::INTEGER
-                        FROM songs
-                        WHERE status = ANY(%s::release_status[])
-                    ) AS takedown_songs
-                FROM channels
+            SELECT
+                COUNT(*)::INTEGER AS total_channels,
+
+                COUNT(*) FILTER (
+                    WHERE vermuk = TRUE
+                )::INTEGER AS total_vermuk,
+
+                COUNT(*) FILTER (
+                    WHERE vermuk = FALSE
+                )::INTEGER AS total_normal,
+
+                (
+                    SELECT COUNT(*)::INTEGER
+                    FROM artists
+                ) AS total_artists,
+
+                (
+                    SELECT COUNT(*)::INTEGER
+                    FROM songs
+                ) AS total_songs,
+
+                (
+                    SELECT COUNT(DISTINCT channel_id)::INTEGER
+                    FROM artists
+                ) AS channels_with_artists,
+
+                (
+                    SELECT COUNT(DISTINCT a.channel_id)::INTEGER
+                    FROM artists a
+                    JOIN songs s
+                        ON s.artist_id = a.id
+                ) AS channels_with_songs,
+
+                (
+                    SELECT COUNT(*)::INTEGER
+                    FROM songs
+                    WHERE status = ANY(%s::release_status[])
+                ) AS uploaded_songs,
+
+                (
+                    SELECT COUNT(*)::INTEGER
+                    FROM songs
+                    WHERE status = ANY(%s::release_status[])
+                ) AS pending_songs,
+
+                (
+                    SELECT COUNT(*)::INTEGER
+                    FROM songs
+                    WHERE status = ANY(%s::release_status[])
+                ) AS takedown_songs
+
+            FROM channels
             """, (
                 list(ChannelStatisticsRepository.UPLOADED_STATUSES),
                 list(ChannelStatisticsRepository.PENDING_STATUSES),
-                list(ChannelStatisticsRepository.TAKEDOWN_STATUS)
+                list(ChannelStatisticsRepository.TAKEDOWN_STATUS),
             ))
-            
-            return dict(cursor.fetchone())
-            
+
+            result = dict(cursor.fetchone())
+
+            total = result["total_channels"] or 0
+            active = result["channels_with_songs"] or 0
+
+            result["utilization_rate"] = round(
+                (active / total) * 100,
+                2,
+            ) if total else 0
+
+            return result
+
         except Exception as e:
             logger.error(f"Error getting simple summary: {e}")
             raise
-    
+
     # =====================================================
     # CHANNEL-SPECIFIC STATISTICS
     # =====================================================
-    
+
     @staticmethod
     def get_channel_stats(cursor, channel_id: int) -> Optional[Dict[str, Any]]:
         """
         Get comprehensive statistics for a specific channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Dict with channel statistics or None if channel not found
         """
@@ -221,47 +284,47 @@ class ChannelStatisticsRepository:
                         c.vermuk,
                         c.created_at,
                         c.updated_at,
-                        
+
                         -- Artists
                         COUNT(DISTINCT a.id) AS total_artists,
                         COUNT(DISTINCT a.id) FILTER (
                             WHERE EXISTS (SELECT 1 FROM songs s WHERE s.artist_id = a.id)
                         ) AS artists_with_songs,
-                        
+
                         -- Songs
                         COUNT(DISTINCT s.id) AS total_songs,
-                        
+
                         -- Songs by status
                         COUNT(DISTINCT s.id) FILTER (WHERE s.status = ANY(%s::release_status[])) AS uploaded_songs,
                         COUNT(DISTINCT s.id) FILTER (WHERE s.status = ANY(%s::release_status[])) AS pending_songs,
                         COUNT(DISTINCT s.id) FILTER (WHERE s.status = ANY(%s::release_status[])) AS takedown_songs,
-                        
+
                         -- Song date range
                         MIN(s.release_date) AS earliest_release,
                         MAX(s.release_date) AS latest_release,
                         MIN(s.created_at) AS oldest_song,
                         MAX(s.created_at) AS newest_song,
-                        
+
                         -- Status breakdown as JSON
                         jsonb_object_agg(
                             COALESCE(CAST(s.status AS text), 'no_songs'),
                             COUNT(DISTINCT s.id)
                         ) FILTER (WHERE s.id IS NOT NULL) AS status_breakdown,
-                        
+
                         -- Release stats
                         COUNT(DISTINCT s.id) FILTER (
                             WHERE s.release_date IS NOT NULL
                         ) AS songs_with_release_date,
-                        
+
                         COUNT(DISTINCT s.id) FILTER (
                             WHERE s.release_date > CURRENT_DATE
                         ) AS upcoming_releases,
-                        
+
                         COUNT(DISTINCT s.id) FILTER (
                             WHERE s.release_date <= CURRENT_DATE
                               AND s.status = 'released'::release_status
                         ) AS released_songs
-                        
+
                     FROM channels c
                     LEFT JOIN artists a ON a.channel_id = c.id
                     LEFT JOIN songs s ON s.artist_id = a.id
@@ -275,11 +338,11 @@ class ChannelStatisticsRepository:
                 list(ChannelStatisticsRepository.TAKEDOWN_STATUS),
                 channel_id
             ))
-            
+
             row = cursor.fetchone()
             if not row:
                 return None
-                
+
             result = dict(row)
 
             numeric_fields = [
@@ -299,7 +362,7 @@ class ChannelStatisticsRepository:
             for field in numeric_fields:
                 if result.get(field) is None:
                     result[field] = 0
-            
+
             # Calculate derived metrics
             total_songs = result.get('total_songs', 0)
             if total_songs > 0:
@@ -312,7 +375,7 @@ class ChannelStatisticsRepository:
             else:
                 result['upload_rate'] = 0.0
                 result['pending_rate'] = 0.0
-                
+
             # Activity days
             if result.get('oldest_song') and result.get('newest_song'):
                 days_active = (result['newest_song'] - result['oldest_song']).days
@@ -324,23 +387,23 @@ class ChannelStatisticsRepository:
             else:
                 result['days_active'] = 0
                 result['songs_per_day'] = 0.0
-                
+
             return result
-            
+
         except Exception as e:
             logger.error(f"Error getting stats for channel {channel_id}: {e}")
             raise
-    
+
     @staticmethod
     def get_channel_growth(cursor, channel_id: int, months: int = 12) -> List[Dict[str, Any]]:
         """
         Get monthly growth statistics for a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
             months: Number of months to look back
-            
+
         Returns:
             List of monthly growth data
         """
@@ -377,17 +440,17 @@ class ChannelStatisticsRepository:
                 FROM cumulative
                 ORDER BY month DESC
             """, (channel_id, months))
-            
+
             return [dict(row) for row in cursor.fetchall()]
-            
+
         except Exception as e:
             logger.error(f"Error getting growth data for channel {channel_id}: {e}")
             raise
-    
+
     # =====================================================
     # TIME-SERIES STATISTICS
     # =====================================================
-    
+
     @staticmethod
     def get_daily_stats(
         cursor,
@@ -396,23 +459,23 @@ class ChannelStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Get daily statistics for the last N days.
-        
+
         Args:
             cursor: Database cursor
             days: Number of days to look back
             channel_id: Optional channel filter
-            
+
         Returns:
             List of daily statistics
         """
         try:
             channel_filter = ""
             params = [days]
-            
+
             if channel_id:
                 channel_filter = "AND a.channel_id = %s"
                 params.append(channel_id)
-            
+
             cursor.execute(f"""
                 WITH daily_data AS (
                     SELECT
@@ -453,22 +516,22 @@ class ChannelStatisticsRepository:
                 days,
                 *params[1:]  # Additional params (channel_id if exists)
             ))
-            
+
             return [dict(row) for row in cursor.fetchall()]
-            
+
         except Exception as e:
             logger.error(f"Error getting daily stats: {e}")
             raise
-    
+
     @staticmethod
     def get_weekly_stats(cursor, weeks: int = 12) -> List[Dict[str, Any]]:
         """
         Get weekly statistics.
-        
+
         Args:
             cursor: Database cursor
             weeks: Number of weeks to look back
-            
+
         Returns:
             List of weekly statistics
         """
@@ -501,22 +564,22 @@ class ChannelStatisticsRepository:
                 list(ChannelStatisticsRepository.UPLOADED_STATUSES),
                 weeks
             ))
-            
+
             return [dict(row) for row in cursor.fetchall()]
-            
+
         except Exception as e:
             logger.error(f"Error getting weekly stats: {e}")
             raise
-    
+
     # =====================================================
     # STATUS BREAKDOWN
     # =====================================================
-    
+
     @staticmethod
     def get_status_breakdown(cursor) -> Dict[str, Any]:
         """
         Get breakdown of all songs by status across all channels.
-        
+
         Returns:
             Dict with status breakdown
         """
@@ -530,12 +593,12 @@ class ChannelStatisticsRepository:
                 GROUP BY status
                 ORDER BY count DESC
             """)
-            
+
             rows = [dict(row) for row in cursor.fetchall()]
-            
+
             # Summary
             total = sum(row['count'] for row in rows)
-            
+
             return {
                 'breakdown': rows,
                 'total': total,
@@ -543,20 +606,20 @@ class ChannelStatisticsRepository:
                 'counts': [row['count'] for row in rows],
                 'percentages': [row['percentage'] for row in rows]
             }
-            
+
         except Exception as e:
             logger.error(f"Error getting status breakdown: {e}")
             raise
-    
+
     @staticmethod
     def get_status_breakdown_by_channel(cursor, channel_id: int) -> List[Dict[str, Any]]:
         """
         Get status breakdown for a specific channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             List of status breakdown by channel
         """
@@ -572,17 +635,17 @@ class ChannelStatisticsRepository:
                 GROUP BY s.status
                 ORDER BY count DESC
             """, (channel_id,))
-            
+
             return [dict(row) for row in cursor.fetchall()]
-            
+
         except Exception as e:
             logger.error(f"Error getting status breakdown for channel {channel_id}: {e}")
             raise
-    
+
     # =====================================================
     # RANKING / TOP LISTS
     # =====================================================
-    
+
     @staticmethod
     def get_top_channels_by_songs(
         cursor,
@@ -591,12 +654,12 @@ class ChannelStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Get top channels by number of songs.
-        
+
         Args:
             cursor: Database cursor
             limit: Number of channels to return
             min_songs: Minimum songs filter
-            
+
         Returns:
             List of top channels
         """
@@ -626,13 +689,13 @@ class ChannelStatisticsRepository:
                 min_songs,
                 limit
             ))
-            
+
             return [dict(row) for row in cursor.fetchall()]
-            
+
         except Exception as e:
             logger.error(f"Error getting top channels: {e}")
             raise
-    
+
     @staticmethod
     def get_top_artists_by_songs(
         cursor,
@@ -641,23 +704,23 @@ class ChannelStatisticsRepository:
     ) -> List[Dict[str, Any]]:
         """
         Get top artists by number of songs.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Optional channel filter
             limit: Number of artists to return
-            
+
         Returns:
             List of top artists
         """
         try:
             channel_filter = ""
             params = []
-            
+
             if channel_id:
                 channel_filter = "WHERE a.channel_id = %s"
                 params.append(channel_id)
-            
+
             cursor.execute(f"""
                 SELECT
                     a.id,
@@ -682,17 +745,17 @@ class ChannelStatisticsRepository:
                 *params,
                 limit
             ))
-            
+
             return [dict(row) for row in cursor.fetchall()]
-            
+
         except Exception as e:
             logger.error(f"Error getting top artists: {e}")
             raise
-    
+
     # =====================================================
     # COMPARATIVE STATISTICS
     # =====================================================
-    
+
     @staticmethod
     def compare_channels(
         cursor,
@@ -700,18 +763,18 @@ class ChannelStatisticsRepository:
     ) -> Dict[str, Any]:
         """
         Compare multiple channels side by side.
-        
+
         Args:
             cursor: Database cursor
             channel_ids: List of channel IDs to compare
-            
+
         Returns:
             Dict with comparison data
         """
         try:
             if not channel_ids:
                 return {'channels': [], 'metrics': []}
-            
+
             cursor.execute("""
                 WITH channel_stats AS (
                     SELECT
@@ -741,9 +804,9 @@ class ChannelStatisticsRepository:
                 list(ChannelStatisticsRepository.TAKEDOWN_STATUS),
                 channel_ids
             ))
-            
+
             channels = [dict(row) for row in cursor.fetchall()]
-            
+
             # Calculate metrics for comparison
             metrics = {
                 'total_channels': len(channels),
@@ -753,20 +816,20 @@ class ChannelStatisticsRepository:
                     sum(c['songs'] for c in channels) / len(channels), 2
                 ) if channels else 0
             }
-            
+
             return {
                 'channels': channels,
                 'metrics': metrics
             }
-            
+
         except Exception as e:
             logger.error(f"Error comparing channels: {e}")
             raise
-    
+
     # =====================================================
     # BASIC COUNTS (Simple methods)
     # =====================================================
-    
+
     @staticmethod
     def total_channels(cursor) -> int:
         """Get total number of channels."""
@@ -776,7 +839,7 @@ class ChannelStatisticsRepository:
         except Exception as e:
             logger.error(f"Error counting total channels: {e}")
             raise
-    
+
     @staticmethod
     def total_artists(cursor) -> int:
         """Get total number of artists."""
@@ -786,7 +849,7 @@ class ChannelStatisticsRepository:
         except Exception as e:
             logger.error(f"Error counting total artists: {e}")
             raise
-    
+
     @staticmethod
     def total_songs(cursor) -> int:
         """Get total number of songs."""
@@ -796,7 +859,7 @@ class ChannelStatisticsRepository:
         except Exception as e:
             logger.error(f"Error counting total songs: {e}")
             raise
-    
+
     @staticmethod
     def total_vermuk(cursor) -> int:
         """Get total number of vermuk channels."""
@@ -806,7 +869,7 @@ class ChannelStatisticsRepository:
         except Exception as e:
             logger.error(f"Error counting vermuk channels: {e}")
             raise
-    
+
     @staticmethod
     def total_normal(cursor) -> int:
         """Get total number of normal (non-vermuk) channels."""
@@ -816,7 +879,7 @@ class ChannelStatisticsRepository:
         except Exception as e:
             logger.error(f"Error counting normal channels: {e}")
             raise
-    
+
     @staticmethod
     def total_songs_by_status(cursor, status: str) -> int:
         """Get total songs by status."""
@@ -826,16 +889,16 @@ class ChannelStatisticsRepository:
         except Exception as e:
             logger.error(f"Error counting songs by status {status}: {e}")
             raise
-    
+
     # =====================================================
     # ADVANCED ANALYTICS
     # =====================================================
-    
+
     @staticmethod
     def get_channel_activity_score(cursor, channel_id: int) -> Dict[str, Any]:
         """
         Calculate activity score for a channel based on various metrics.
-        
+
         Returns:
             Dict with activity scores
         """
@@ -847,32 +910,32 @@ class ChannelStatisticsRepository:
                         COUNT(DISTINCT s.id) FILTER (
                             WHERE s.created_at >= CURRENT_DATE - INTERVAL '30 days'
                         ) AS recent_songs,
-                        
+
                         -- Consistency score (songs per month average)
-                        COUNT(DISTINCT s.id)::DECIMAL / 
-                        NULLIF(EXTRACT(MONTH FROM AGE(CURRENT_DATE, MIN(s.created_at))) + 1, 0) 
+                        COUNT(DISTINCT s.id)::DECIMAL /
+                        NULLIF(EXTRACT(MONTH FROM AGE(CURRENT_DATE, MIN(s.created_at))) + 1, 0)
                         AS avg_songs_per_month,
-                        
+
                         -- Engagement score (upload rate)
                         COUNT(DISTINCT s.id) FILTER (WHERE s.status = ANY(%s::release_status[]))::DECIMAL /
                         NULLIF(COUNT(DISTINCT s.id), 0) * 100 AS upload_rate,
-                        
+
                         -- Growth score
                         COUNT(DISTINCT s.id) FILTER (
                             WHERE s.created_at >= CURRENT_DATE - INTERVAL '90 days'
                         ) AS songs_last_90_days,
-                        
+
                         COUNT(DISTINCT s.id) FILTER (
-                            WHERE s.created_at BETWEEN 
-                            CURRENT_DATE - INTERVAL '180 days' AND 
+                            WHERE s.created_at BETWEEN
+                            CURRENT_DATE - INTERVAL '180 days' AND
                             CURRENT_DATE - INTERVAL '91 days'
                         ) AS songs_previous_90_days,
-                        
+
                         -- Total metrics
                         COUNT(DISTINCT s.id) AS total_songs,
                         COUNT(DISTINCT a.id) AS total_artists,
                         MAX(s.created_at) AS last_activity
-                        
+
                     FROM artists a
                     LEFT JOIN songs s ON s.artist_id = a.id
                     WHERE a.channel_id = %s
@@ -880,7 +943,7 @@ class ChannelStatisticsRepository:
                 SELECT
                     *,
                     -- Calculate scores (0-100)
-                    CASE 
+                    CASE
                         WHEN recent_songs >= 30 THEN 100
                         WHEN recent_songs >= 20 THEN 80
                         WHEN recent_songs >= 10 THEN 60
@@ -888,16 +951,16 @@ class ChannelStatisticsRepository:
                         WHEN recent_songs >= 1 THEN 20
                         ELSE 0
                     END AS recency_score,
-                    
-                    CASE 
+
+                    CASE
                         WHEN avg_songs_per_month >= 20 THEN 100
                         WHEN avg_songs_per_month >= 10 THEN 75
                         WHEN avg_songs_per_month >= 5 THEN 50
                         WHEN avg_songs_per_month >= 1 THEN 25
                         ELSE 0
                     END AS consistency_score,
-                    
-                    CASE 
+
+                    CASE
                         WHEN upload_rate >= 90 THEN 100
                         WHEN upload_rate >= 70 THEN 80
                         WHEN upload_rate >= 50 THEN 60
@@ -905,19 +968,19 @@ class ChannelStatisticsRepository:
                         WHEN upload_rate >= 10 THEN 20
                         ELSE 0
                     END AS engagement_score,
-                    
-                    CASE 
+
+                    CASE
                         WHEN songs_last_90_days > songs_previous_90_days THEN 100
                         WHEN songs_last_90_days = songs_previous_90_days THEN 50
                         ELSE 0
                     END AS growth_score
-                    
+
                 FROM metrics
             """, (
                 list(ChannelStatisticsRepository.UPLOADED_STATUSES),
                 channel_id
             ))
-            
+
             row = cursor.fetchone()
             if not row:
                 return {
@@ -931,9 +994,9 @@ class ChannelStatisticsRepository:
                     'overall_score': 0,
                     'level': 'Inactive'
                 }
-            
+
             result = dict(row)
-            
+
             # Calculate overall score
             result['overall_score'] = round(
                 (result.get('recency_score', 0) * 0.35 +
@@ -942,7 +1005,7 @@ class ChannelStatisticsRepository:
                  result.get('growth_score', 0) * 0.15),
                 2
             )
-            
+
             # Determine level
             score = result['overall_score']
             if score >= 80:
@@ -955,35 +1018,35 @@ class ChannelStatisticsRepository:
                 result['level'] = 'Low Activity'
             else:
                 result['level'] = 'Inactive'
-            
+
             return result
-            
+
         except Exception as e:
             logger.error(f"Error calculating activity score for channel {channel_id}: {e}")
             raise
-    
+
     # =====================================================
     # EXPORT / REPORTING
     # =====================================================
-    
+
     @staticmethod
     def export_channel_report(cursor, channel_id: int) -> Dict[str, Any]:
         """
         Generate a complete report for a channel.
-        
+
         Args:
             cursor: Database cursor
             channel_id: Channel ID
-            
+
         Returns:
             Dict with complete channel report
         """
         try:
             report = {}
-            
+
             # Basic info
             cursor.execute("""
-                SELECT 
+                SELECT
                     id,
                     name,
                     email,
@@ -994,39 +1057,39 @@ class ChannelStatisticsRepository:
                 FROM channels
                 WHERE id = %s
             """, (channel_id,))
-            
+
             report['channel'] = dict(cursor.fetchone())
-            
+
             # Statistics
             report['stats'] = ChannelStatisticsRepository.get_channel_stats(
                 cursor, channel_id
             )
-            
+
             # Status breakdown
             report['status_breakdown'] = ChannelStatisticsRepository.get_status_breakdown_by_channel(
                 cursor, channel_id
             )
-            
+
             # Top artists
             report['top_artists'] = ChannelStatisticsRepository.get_top_artists_by_songs(
                 cursor, channel_id=channel_id, limit=5
             )
-            
+
             # Activity score
             report['activity'] = ChannelStatisticsRepository.get_channel_activity_score(
                 cursor, channel_id
             )
-            
+
             # Growth data (last 6 months)
             report['growth'] = ChannelStatisticsRepository.get_channel_growth(
                 cursor, channel_id, months=6
             )
-            
+
             # Timestamp
             report['generated_at'] = datetime.now().isoformat()
-            
+
             return report
-            
+
         except Exception as e:
             logger.error(f"Error generating report for channel {channel_id}: {e}")
             raise

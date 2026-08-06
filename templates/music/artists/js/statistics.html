@@ -4,12 +4,23 @@
 
 <script>
     async function updateStatistics() {
+
         try {
-            const channelId = document.getElementById('filter-channel')?.value;
-            let url = '/api/artists/statistics';
-            if (channelId) url += `?channel_id=${channelId}`;
+
+            const match = window.location.pathname.match(/^\/channels\/(\d+)\/artists$/);
+
+            const channelId = match
+                ? match[1]
+                : document.getElementById("filter-channel")?.value;
+
+            let url = "/api/artists/statistics";
+
+            if (channelId) {
+                url += `?channel_id=${channelId}`;
+            }
 
             const response = await fetch(url);
+
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
             const json = await response.json();
@@ -21,6 +32,30 @@
             document.getElementById('stat-artists-with-songs').textContent = formatNumber(stats.artists_with_songs ?? 0);
             document.getElementById('stat-artists-without-songs').textContent = formatNumber(stats.artists_without_songs ?? 0);
             document.getElementById('stat-avg-songs').textContent = Number(stats.avg_songs_per_artist ?? 0).toFixed(1);
+
+            const utilization =
+                Number(stats.utilization_rate ?? (
+                    stats.total_artists > 0
+                        ? (stats.artists_with_songs / stats.total_artists) * 100
+                        : 0
+                ));
+
+            document.getElementById("stat-utilization-rate").textContent =
+                utilization.toFixed(1) + "%";
+
+            const bar = document.getElementById("stat-utilization-bar");
+
+            bar.style.width = `${utilization}%`;
+
+            bar.className =
+                "progress-bar " +
+                (
+                    utilization >= 70
+                        ? "bg-success"
+                        : utilization >= 40
+                            ? "bg-warning"
+                            : "bg-danger"
+                );
         } catch (error) {
             console.error("Error updating statistics:", error);
         }

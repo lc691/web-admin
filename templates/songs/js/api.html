@@ -1,37 +1,83 @@
 <script>
-    const SongsAPI = {
-        baseUrl: '/api/songs',
 
-        async request(endpoint, options = {}) {
+    const SongsAPI = {
+
+        baseUrl: "/api/songs",
+
+        // ==========================================================
+        // REQUEST
+        // ==========================================================
+
+        async request(
+            endpoint,
+            options = {},
+        ) {
+
             const url = `${this.baseUrl}${endpoint}`;
-            const response = await fetch(url, {
-                ...options,
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...options.headers
-                }
-            });
+
+            const response = await fetch(
+                url,
+                {
+                    ...options,
+                    headers: {
+                        "Content-Type": "application/json",
+                        ...options.headers,
+                    },
+                },
+            );
 
             if (response.status === 401) {
-                window.location.href = '/login';
-                throw new Error('Unauthorized');
+
+                window.location.href = "/login";
+
+                throw new Error(
+                    "Unauthorized",
+                );
+
             }
 
             if (!response.ok) {
-                const error = await response.json().catch(() => ({}));
-                throw new Error(error.detail || error.message || 'API Error');
+
+                const error = await response
+                    .json()
+                    .catch(
+                        () => ({}),
+                    );
+
+                throw new Error(
+                    error.detail ||
+                    error.message ||
+                    "API Error",
+                );
+
             }
 
             return response.json();
+
         },
 
-        // Data & Statistics
-        getData(params) {
-            const query = new URLSearchParams(params).toString();
-            return this.request(`/data?${query}`);
+        // ==========================================================
+        // DATA
+        // ==========================================================
+
+        getData(
+            params,
+        ) {
+
+            const query = new URLSearchParams(
+                params,
+            ).toString();
+
+            return this.request(
+                `/data?${query}`,
+            );
+
         },
 
-        datatable(d, callback) {
+        datatable(
+            d,
+            callback,
+        ) {
 
             const params = {
                 draw: d.draw,
@@ -44,169 +90,364 @@
             }
 
             const channelId = $("#filter-channel").val();
+
             if (channelId) {
-                params.channel_id = parseInt(channelId, 10);
+                params.channel_id = parseInt(
+                    channelId,
+                    10,
+                );
             }
 
             const artistId = $("#filter-artist").val();
+
             if (artistId) {
-                params.artist_id = parseInt(artistId, 10);
+                params.artist_id = parseInt(
+                    artistId,
+                    10,
+                );
             }
 
             const status = $("#filter-status").val();
+
             if (status) {
                 params.status = status;
             }
 
-            if (d.order && d.order.length) {
+            if (
+                d.order &&
+                d.order.length
+            ) {
 
-                params.order_column = d.order[0].column;
-                params.order_dir = d.order[0].dir;
+                params.order_column =
+                    d.order[0].column;
+
+                params.order_dir =
+                    d.order[0].dir;
 
             }
 
             SongsAPI.getData(params)
-                .then((response) => {
+                .then(
+                    (response) => {
 
-                    callback(response);
+                        callback(
+                            response,
+                        );
 
-                })
-                .catch((error) => {
+                    },
+                )
+                .catch(
+                    (error) => {
 
-                    console.error(
-                        "DataTable Error:",
-                        error,
-                    );
+                        console.error(
+                            "DataTable Error:",
+                            error,
+                        );
 
-                    callback({
-                        draw: d.draw,
-                        recordsTotal: 0,
-                        recordsFiltered: 0,
-                        data: [],
-                    });
+                        callback({
+                            draw: d.draw,
+                            recordsTotal: 0,
+                            recordsFiltered: 0,
+                            data: [],
+                        });
 
-                });
+                    },
+                );
 
         },
 
         getStatistics() {
-            return this.request('/statistics');
+
+            return this.request(
+                "/statistics",
+            );
+
         },
 
+        // ==========================================================
         // CRUD
-        getSong(id) {
-            return this.request(`/${id}`);
+        // ==========================================================
+
+        getSong(
+            id,
+        ) {
+
+            return this.request(
+                `/${id}`,
+            );
+
         },
 
-        create(data) {
-            return this.request('', {
-                method: 'POST',
-                body: JSON.stringify(data)
-            });
+        create(
+            data,
+        ) {
+
+            return this.request(
+                "",
+                {
+                    method: "POST",
+                    body: JSON.stringify(
+                        data,
+                    ),
+                },
+            );
+
         },
 
-        update(id, data) {
-            return this.request(`/${id}`, {
-                method: 'PUT',
-                body: JSON.stringify(data)
-            });
+        update(
+            id,
+            data,
+        ) {
+
+            return this.request(
+                `/${id}`,
+                {
+                    method: "PUT",
+                    body: JSON.stringify(
+                        data,
+                    ),
+                },
+            );
+
         },
 
-        delete(id) {
-            return this.request(`/${id}`, {
-                method: 'DELETE'
-            });
+        delete(
+            id,
+        ) {
+
+            return this.request(
+                `/${id}`,
+                {
+                    method: "DELETE",
+                },
+            );
+
         },
 
-        // Bulk Operations
-        bulkUpdateStatus(songIds, status) {
-            return this.request('/bulk/status', {
-                method: 'PATCH',
-                body: JSON.stringify({ song_ids: songIds, status })
-            });
+        // ==========================================================
+        // BULK
+        // ==========================================================
+
+        bulkUpdateStatus(
+            songIds,
+            status,
+        ) {
+
+            return this.request(
+                "/bulk/status",
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                        status,
+                    }),
+                },
+            );
+
         },
 
-        bulkUpdateArtist(songIds, artistId) {
-            return this.request('/bulk/artist', {
-                method: 'PATCH',
-                body: JSON.stringify({ song_ids: songIds, artist_id: artistId })
-            });
+        bulkUpdateArtist(
+            songIds,
+            artistId,
+        ) {
+
+            return this.request(
+                "/bulk/artist",
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                        artist_id: artistId,
+                    }),
+                },
+            );
+
         },
 
-        bulkUpdateReleaseDate(songIds, releaseDate) {
-            return this.request('/bulk/release-date', {
-                method: 'PATCH',
-                body: JSON.stringify({ song_ids: songIds, release_date: releaseDate })
-            });
+        bulkUpdateReleaseDate(
+            songIds,
+            releaseDate,
+        ) {
+
+            return this.request(
+                "/bulk/release-date",
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                        release_date: releaseDate,
+                    }),
+                },
+            );
+
         },
 
-        bulkDelete(songIds) {
-            return this.request('/bulk', {
-                method: 'DELETE',
-                body: JSON.stringify({ song_ids: songIds })
-            });
+        bulkDelete(
+            songIds,
+        ) {
+
+            return this.request(
+                "/bulk",
+                {
+                    method: "DELETE",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                    }),
+                },
+            );
+
         },
 
-        // Import & Export
-        importSongs(songs) {
-            return this.request('/import', {
-                method: 'POST',
-                body: JSON.stringify(songs)
-            });
+        // ==========================================================
+        // IMPORT
+        // ==========================================================
+
+        importSongs(
+            data,
+        ) {
+
+            return this.request(
+                "/import",
+                {
+                    method: "POST",
+                    body: JSON.stringify(
+                        data,
+                    ),
+                },
+            );
+
         },
 
-        exportPlaylist(day, mode, params = {}) {
+        // ==========================================================
+        // EXPORT
+        // ==========================================================
+
+        exportPlaylist(
+            day,
+            mode,
+            params = {},
+        ) {
+
             const query = new URLSearchParams({
-                mode: mode,
+                mode,
                 target: params.target || 160,
                 duplicate: params.duplicate || 2,
                 channel_limit: params.channel_limit || 2,
-                ...params
+                ...params,
             }).toString();
-            window.location.href = `${this.baseUrl}/export/day/${day}?${query}`;
+
+            window.location.href =
+                `${this.baseUrl}/export/day/${day}?${query}`;
+
         },
 
-        getExportStatus(mode) {
-            return this.request(`/export/status?mode=${mode}`);
+        getExportStatus(
+            mode,
+        ) {
+
+            return this.request(
+                `/export/status?mode=${mode}`,
+            );
+
         },
 
-        exportExists(day, mode) {
-            return this.request(`/export/exists?day=${day}&mode=${mode}`);
+        exportExists(
+            day,
+            mode,
+        ) {
+
+            return this.request(
+                `/export/exists?day=${day}&mode=${mode}`,
+            );
+
         },
 
-        // Usage
-        getUsageBatches(mode = 'normal') {
-            return this.request(`/usage?mode=${mode}`);
+        // ==========================================================
+        // USAGE
+        // ==========================================================
+
+        getUsageBatches(
+            mode = "normal",
+        ) {
+
+            return this.request(
+                `/usage?mode=${mode}`,
+            );
+
         },
 
-        getUsageDetail(day, mode = 'normal') {
-            return this.request(`/usage/day/${day}?mode=${mode}`);
+        getUsageDetail(
+            day,
+            mode = "normal",
+        ) {
+
+            return this.request(
+                `/usage/day/${day}?mode=${mode}`,
+            );
+
         },
 
-        deleteUsageBatch(day, mode = 'normal') {
-            return this.request(`/usage/day/${day}?mode=${mode}`, {
-                method: 'DELETE'
-            });
+        deleteUsageBatch(
+            day,
+            mode = "normal",
+        ) {
+
+            return this.request(
+                `/usage/day/${day}?mode=${mode}`,
+                {
+                    method: "DELETE",
+                },
+            );
+
         },
 
-        resetUsage(mode = 'normal') {
-            return this.request(`/usage?mode=${mode}`, {
-                method: 'DELETE'
-            });
+        resetUsage(
+            mode = "normal",
+        ) {
+
+            return this.request(
+                `/usage?mode=${mode}`,
+                {
+                    method: "DELETE",
+                },
+            );
+
         },
 
-        // Filters
+        // ==========================================================
+        // FILTERS
+        // ==========================================================
+
         getFilters() {
-            return this.request('/filters');
+
+            return this.request(
+                "/filters",
+            );
+
         },
 
         getChannels() {
-            return this.request('/channels');
+
+            return this.request(
+                "/channels",
+            );
+
         },
 
-        getArtists(channelId) {
-            const query = channelId ? `?channel_id=${channelId}` : '';
-            return this.request(`/artists${query}`);
-        }
+        getArtists(
+            channelId,
+        ) {
+
+            const query = channelId
+                ? `?channel_id=${channelId}`
+                : "";
+
+            return this.request(
+                `/artists${query}`,
+            );
+
+        },
+
     };
+
 </script>
