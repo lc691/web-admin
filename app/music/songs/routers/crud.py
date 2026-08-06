@@ -43,7 +43,7 @@ def detail(
     Get song detail.
     """
 
-    return SongService.get(
+    return SongService.detail(
         song_id,
     )
 

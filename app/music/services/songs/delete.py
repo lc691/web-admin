@@ -59,7 +59,7 @@ class SongDeleteService:
                 "Song not found."
             )
 
-        song = SongRepository.get(
+        song = SongRepository.detail(
             song_id,
         )
 

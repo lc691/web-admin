@@ -27,7 +27,7 @@ class SongRepository:
     # ==========================================================
 
     @staticmethod
-    def get(
+    def detail(
         song_id: int,
     ) -> SongDetail | None:
         """
@@ -69,20 +69,6 @@ class SongRepository:
             row = cursor.fetchone()
 
             return dict(row) if row else None
-
-    # ==========================================================
-    # GET SONG BY ID
-    # ==========================================================
-
-    @staticmethod
-    def get_by_id(
-        song_id: int,
-    ) -> SongDetail | None:
-        """
-        Alias of get().
-        """
-
-        return SongRepository.get(song_id)
 
     # ==========================================================
     # GET SONG BY ARTIST + TITLE

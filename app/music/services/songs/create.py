@@ -72,6 +72,6 @@ class SongCreateService:
             data,
         )
 
-        return SongRepository.get(
+        return SongRepository.detail(
             song_id,
         )

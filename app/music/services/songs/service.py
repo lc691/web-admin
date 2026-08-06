@@ -80,10 +80,10 @@ class SongService:
     # ==========================================================
 
     @staticmethod
-    def get(
+    def detail(
         song_id: int,
     ) -> SongDetail:
-        return SongDetailService.get(
+        return SongDetailService.detail(
             song_id,
         )
 
@@ -139,7 +139,7 @@ class SongService:
         artist_id: int | None = None,
         status: SongStatus | None = None,
     ) -> SongFilters:
-        return SongFilterService.build(
+        return SongFilterService.filters(
             keyword=keyword,
             channel_id=channel_id,
             artist_id=artist_id,

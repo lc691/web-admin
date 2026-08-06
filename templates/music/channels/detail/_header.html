@@ -3,154 +3,154 @@
 <!-- ===================================================== -->
 
 <style>
-/* ============================================================
+    /* ============================================================
    DETAIL HEADER CUSTOM STYLES
    ============================================================ */
-   
-   .detail-header .page-title {
-       font-size: 1.5rem;
-       font-weight: 700;
-       color: #1a2332;
-   }
-   
-   .detail-header .page-pretitle {
-       font-size: 0.75rem;
-       font-weight: 500;
-       text-transform: uppercase;
-       letter-spacing: 0.04em;
-       color: #6c7a91;
-   }
-   
-   .detail-header .channel-avatar {
-       width: 56px;
-       height: 56px;
-       border-radius: 14px;
-       display: flex;
-       align-items: center;
-       justify-content: center;
-       font-size: 1.5rem;
-       font-weight: 700;
-       color: #ffffff;
-       flex-shrink: 0;
-       transition: transform 0.2s ease, box-shadow 0.2s ease;
-   }
-   
-   .detail-header .channel-avatar:hover {
-       transform: scale(1.05);
-       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-   }
-   
-   .detail-header .channel-name {
-       font-size: 1.35rem;
-       font-weight: 700;
-       color: #1a2332;
-       display: flex;
-       align-items: center;
-       flex-wrap: wrap;
-       gap: 0.5rem;
-   }
-   
-   .detail-header .channel-name .badge {
-       font-size: 0.7rem;
-       padding: 0.3rem 0.75rem;
-       font-weight: 600;
-       border-radius: 6px;
-   }
-   
-   .detail-header .channel-meta {
-       font-size: 0.85rem;
-       color: #6c7a91;
-       margin-top: 0.2rem;
-   }
-   
-   .detail-header .channel-meta .meta-separator {
-       color: #d0d5dd;
-       margin: 0 0.4rem;
-   }
-   
-   .detail-header .channel-meta .meta-item {
-       display: inline-flex;
-       align-items: center;
-       gap: 0.25rem;
-   }
-   
-   .detail-header .channel-meta .meta-item i {
-       font-size: 0.85rem;
-       opacity: 0.7;
-   }
-   
-   .detail-header .btn-list .btn {
-       border-radius: 8px;
-       font-weight: 500;
-       padding: 0.45rem 1rem;
-       transition: all 0.2s ease;
-   }
-   
-   .detail-header .btn-list .btn i {
-       font-size: 1rem;
-   }
-   
-   .detail-header .btn-list .btn-outline-secondary {
-       border-color: #d0d5dd;
-       color: #1a2332;
-   }
-   
-   .detail-header .btn-list .btn-outline-secondary:hover {
-       background: #f0f2f5;
-       border-color: #b0b5bd;
-   }
-   
-   .detail-header .btn-list .btn-primary {
-       background: #206bc4;
-       border: none;
-       color: #ffffff;
-   }
-   
-   .detail-header .btn-list .btn-primary:hover {
-       background: #0d4a8a;
-       transform: translateY(-1px);
-       box-shadow: 0 4px 12px rgba(32, 107, 196, 0.3);
-   }
-   
-   .detail-header .btn-list .btn-outline-danger {
-       border-color: #d63939;
-       color: #d63939;
-   }
-   
-   .detail-header .btn-list .btn-outline-danger:hover {
-       background: #d63939;
-       color: #ffffff;
-       transform: translateY(-1px);
-       box-shadow: 0 4px 12px rgba(214, 57, 57, 0.25);
-   }
-   
-   /* Responsive */
-   @media (max-width: 576px) {
-       .detail-header .channel-avatar {
-           width: 44px;
-           height: 44px;
-           font-size: 1.1rem;
-           border-radius: 10px;
-           margin-right: 0.75rem !important;
-       }
-       
-       .detail-header .channel-name {
-           font-size: 1.05rem;
-       }
-       
-       .detail-header .channel-meta {
-           font-size: 0.75rem;
-       }
-       
-       .detail-header .btn-list .btn {
-           padding: 0.35rem 0.7rem;
-           font-size: 0.8rem;
-       }
-       
-       .detail-header .btn-list .btn i {
-           font-size: 0.85rem;
-       }
-   }
+
+    .detail-header .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a2332;
+    }
+
+    .detail-header .page-pretitle {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6c7a91;
+    }
+
+    .detail-header .channel-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .detail-header .channel-avatar:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .detail-header .channel-name {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #1a2332;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .detail-header .channel-name .badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.75rem;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+
+    .detail-header .channel-meta {
+        font-size: 0.85rem;
+        color: #6c7a91;
+        margin-top: 0.2rem;
+    }
+
+    .detail-header .channel-meta .meta-separator {
+        color: #d0d5dd;
+        margin: 0 0.4rem;
+    }
+
+    .detail-header .channel-meta .meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .detail-header .channel-meta .meta-item i {
+        font-size: 0.85rem;
+        opacity: 0.7;
+    }
+
+    .detail-header .btn-list .btn {
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 0.45rem 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .detail-header .btn-list .btn i {
+        font-size: 1rem;
+    }
+
+    .detail-header .btn-list .btn-outline-secondary {
+        border-color: #d0d5dd;
+        color: #1a2332;
+    }
+
+    .detail-header .btn-list .btn-outline-secondary:hover {
+        background: #f0f2f5;
+        border-color: #b0b5bd;
+    }
+
+    .detail-header .btn-list .btn-primary {
+        background: #206bc4;
+        border: none;
+        color: #ffffff;
+    }
+
+    .detail-header .btn-list .btn-primary:hover {
+        background: #0d4a8a;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(32, 107, 196, 0.3);
+    }
+
+    .detail-header .btn-list .btn-outline-danger {
+        border-color: #d63939;
+        color: #d63939;
+    }
+
+    .detail-header .btn-list .btn-outline-danger:hover {
+        background: #d63939;
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(214, 57, 57, 0.25);
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .detail-header .channel-avatar {
+            width: 44px;
+            height: 44px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            margin-right: 0.75rem !important;
+        }
+
+        .detail-header .channel-name {
+            font-size: 1.05rem;
+        }
+
+        .detail-header .channel-meta {
+            font-size: 0.75rem;
+        }
+
+        .detail-header .btn-list .btn {
+            padding: 0.35rem 0.7rem;
+            font-size: 0.8rem;
+        }
+
+        .detail-header .btn-list .btn i {
+            font-size: 0.85rem;
+        }
+    }
 </style>
 
 <!-- ============================================================
@@ -176,9 +176,7 @@
                 <h2 class="page-title d-flex align-items-center">
 
                     <!-- Avatar -->
-                    <span
-                        class="channel-avatar me-3"
-                        style="background-color: {{ channel.name|color_hash }};">
+                    <span class="channel-avatar me-3" style="background-color: {{ channel.name|color_hash }};">
 
                         {{ channel.name[:1]|upper }}
 
@@ -191,7 +189,8 @@
 
                             {{ channel.name }}
 
-                            <span class="badge bg-{{ 'danger text-white' if channel.vermuk else 'secondary text-white' }}">
+                            <span
+                                class="badge bg-{{ 'danger text-white' if channel.vermuk else 'secondary text-white' }}">
 
                                 <i class="ti ti-flag me-1" style="font-size:0.6rem;"></i>
 
@@ -213,29 +212,29 @@
 
                             {% if channel.email %}
 
-                                <span class="meta-separator">•</span>
+                            <span class="meta-separator">•</span>
 
-                                <span class="meta-item">
+                            <span class="meta-item">
 
-                                    <i class="ti ti-mail"></i>
+                                <i class="ti ti-mail"></i>
 
-                                    {{ channel.email }}
+                                {{ channel.email }}
 
-                                </span>
+                            </span>
 
                             {% endif %}
 
                             {% if channel.created_at %}
 
-                                <span class="meta-separator">•</span>
+                            <span class="meta-separator">•</span>
 
-                                <span class="meta-item">
+                            <span class="meta-item">
 
-                                    <i class="ti ti-calendar"></i>
+                                <i class="ti ti-calendar"></i>
 
-                                    Bergabung {{ channel.created_at|format_date }}
+                                Bergabung {{ channel.created_at|format_date }}
 
-                                </span>
+                            </span>
 
                             {% endif %}
 
@@ -252,9 +251,7 @@
                 <div class="btn-list">
 
                     <!-- Kembali -->
-                    <a
-                        href="/channels"
-                        class="btn btn-outline-secondary">
+                    <a href="/channels" class="btn btn-outline-secondary">
 
                         <i class="ti ti-arrow-left me-1"></i>
 
@@ -263,9 +260,7 @@
                     </a>
 
                     <!-- Edit -->
-                    <a
-                        href="/channels/{{ channel.id }}/edit"
-                        class="btn btn-primary">
+                    <a href="/channels/{{ channel.id }}/edit" class="btn btn-primary">
 
                         <i class="ti ti-edit me-1"></i>
 
@@ -274,9 +269,7 @@
                     </a>
 
                     <!-- Hapus -->
-                    <button
-                        type="button"
-                        class="btn btn-outline-danger"
+                    <button type="button" class="btn btn-outline-danger"
                         onclick="confirmDelete({{ channel.id }}, {{ channel.name|tojson }})">
 
                         <i class="ti ti-trash me-1"></i>

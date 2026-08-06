@@ -84,6 +84,6 @@ class SongUpdateService:
             data,
         )
 
-        return SongRepository.get(
+        return SongRepository.detail(
             song_id,
         )

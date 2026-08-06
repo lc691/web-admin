@@ -42,7 +42,7 @@ class SongFilterService:
     # ==========================================================
 
     @classmethod
-    def build(
+    def filters(
         cls,
         *,
         keyword: str | None = None,

@@ -80,7 +80,7 @@ def youtube_generator(
 ):
     return render(
         request=request,
-        template="/music/songs/generate.html",
+        template="music/songs/generate.html",
         context={},
     )
 

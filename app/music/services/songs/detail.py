@@ -27,14 +27,14 @@ class SongDetailService:
     # ==========================================================
 
     @staticmethod
-    def get(
+    def detail(
         song_id: int,
     ) -> SongDetail:
         """
         Get song by id.
         """
 
-        song = SongRepository.get(
+        song = SongRepository.detail(
             song_id,
         )
 

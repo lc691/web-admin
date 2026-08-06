@@ -13,7 +13,7 @@ Songs
 
 {{ super() }}
 
-{% include "music/songs/partials/head.html" %}
+{% include "music/songs/partials/_head.html" %}
 
 {% endblock %}
 
@@ -57,13 +57,13 @@ Songs
 
             {# Dashboard #}
 
-            {% include "music/songs/components/stats.html" %}
+            {% include "music/songs/partials/_statistics.html" %}
 
-            {% include "music/songs/components/toolbar.html" %}
+            {% include "music/songs/partials/_toolbar.html" %}
 
-            {% include "music/songs/components/filters.html" %}
+            {% include "music/songs/partials/_filter.html" %}
 
-            {% include "music/songs/components/table.html" %}
+            {% include "music/songs/partials/_table.html" %}
 
         </div>
 
@@ -115,6 +115,6 @@ Songs
 
 {{ super() }}
 
-{% include "music/songs/partials/scripts.html" %}
+{% include "music/songs/partials/_scripts.html" %}
 
 {% endblock %}
