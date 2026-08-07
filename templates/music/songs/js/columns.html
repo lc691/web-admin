@@ -232,10 +232,12 @@
 
                             <button
                                 type="button"
-                                class="dropdown-item text-danger"
-                                onclick="confirmDelete(${row.id}, ${JSON.stringify(row.title)})">
+                                class="dropdown-item text-danger btn-delete"
+                                data-id="${row.id}"
+                                data-title="${row.title}">
 
                                 <i class="ti ti-trash me-2"></i>
+
                                 Delete
 
                             </button>

@@ -11,7 +11,7 @@ from datetime import date
 from datetime import datetime
 from typing import Literal
 from typing_extensions import TypedDict
-
+from enum import Enum
 
 # ==========================================================
 # SONG STATUS
@@ -29,6 +29,14 @@ SongStatus = Literal[
     "take_down",
     "no_ads",
 ]
+
+class ImportMode(str, Enum):
+
+    NORMAL = "normal"
+
+    FULL = "full"
+
+    RELEASE_DATE = "release_date"
 
 # ==========================================================
 # BULK REQUESTS

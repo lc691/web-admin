@@ -1,44 +1,144 @@
 from __future__ import annotations
 
-from app.music.repositories.songs.types import SongStatus
+from datetime import date
 
-from .types import ParsedSong
+from app.music.repositories.importer.types import (
+    ImportMode,
+    ParsedResult,
+    ParsedSong,
+)
 
 
 class ParseService:
-    @staticmethod
-    def text(content: str) -> list[ParsedSong]:
+    """
+    Parse imported text.
+    """
+
+    DELIMITERS = (
+        "\t",
+        ",",
+        "|",
+    )
+
+    @classmethod
+    def text(
+        cls,
+        content: str,
+    ) -> ParsedResult:
+
         songs: list[ParsedSong] = []
 
-        for line in content.splitlines():
+        mode: ImportMode | None = None
+
+        for row, line in enumerate(
+            content.splitlines(),
+            start=1,
+        ):
+
             line = line.strip()
 
             if not line:
                 continue
 
-            parts = line.split("\t")
+            parts = None
 
-            if len(parts) == 1:
-                parts = line.split(",")
+            for delimiter in cls.DELIMITERS:
 
-            if len(parts) == 1:
-                parts = line.split("|")
+                values = [
+                    part.strip()
+                    for part in line.split(delimiter)
+                ]
 
-            parts = [part.strip() for part in parts if part.strip()]
+                if len(values) in (2, 3, 4):
+                    parts = values
+                    break
 
-            if len(parts) != 3:
+            if parts is None:
                 raise ValueError(
-                    f"Format tidak valid: {line}"
+                    f"Baris {row}: Format tidak valid."
                 )
 
-            title, artist, status = parts
+            # ------------------------------------------
+            # Detect mode
+            # ------------------------------------------
 
-            songs.append(
-                ParsedSong(
-                    title=title,
-                    artist=artist,
-                    status=status.strip().lower().replace(" ", "_"),
+            if mode is None:
+
+                mode = {
+                    2: ImportMode.RELEASE_DATE,
+                    3: ImportMode.NORMAL,
+                    4: ImportMode.FULL,
+                }[
+                    len(parts)
+                ]
+
+            elif len(parts) != {
+                ImportMode.RELEASE_DATE: 2,
+                ImportMode.NORMAL: 3,
+                ImportMode.FULL: 4,
+            }[
+                mode
+            ]:
+                raise ValueError(
+                    f"Baris {row}: Jumlah kolom tidak konsisten."
                 )
-            )
 
-        return songs
+            # ------------------------------------------
+            # Parse
+            # ------------------------------------------
+
+            if mode is ImportMode.RELEASE_DATE:
+
+                title, release_date = parts
+
+                songs.append(
+                    ParsedSong(
+                        title=title,
+                        release_date=date.fromisoformat(
+                            release_date,
+                        ),
+                    )
+                )
+
+            elif mode is ImportMode.NORMAL:
+
+                title, artist, status = parts
+
+                songs.append(
+                    ParsedSong(
+                        title=title,
+                        artist=artist,
+                        status=status.casefold().replace(
+                            " ",
+                            "_",
+                        ),
+                    )
+                )
+
+            else:
+
+                (
+                    title,
+                    artist,
+                    status,
+                    release_date,
+                ) = parts
+
+                songs.append(
+                    ParsedSong(
+                        title=title,
+                        artist=artist,
+                        status=status.casefold().replace(
+                            " ",
+                            "_",
+                        ),
+                        release_date=date.fromisoformat(
+                            release_date,
+                        ),
+                    )
+                )
+
+        return ParsedResult(
+            mode=mode or ImportMode.NORMAL,
+            songs=songs,
+        )

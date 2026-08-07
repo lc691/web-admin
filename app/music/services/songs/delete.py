@@ -42,8 +42,8 @@ class SongDeleteService:
         Workflow
 
         1. Validate request
-        2. Validate song exists
-        3. Load song
+        2. Load song
+        3. Validate song exists
         4. Delete song
         5. Return deleted song
         """
@@ -52,16 +52,14 @@ class SongDeleteService:
             song_id,
         )
 
-        if not SongRepository.exists(
-            song_id,
-        ):
-            raise ValueError(
-                "Song not found."
-            )
-
         song = SongRepository.detail(
             song_id,
         )
+
+        if song is None:
+            raise ValueError(
+                "Song not found."
+            )
 
         SongRepository.delete(
             song_id,

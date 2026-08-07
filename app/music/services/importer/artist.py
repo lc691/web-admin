@@ -1,10 +1,12 @@
-# app/music/services/import/artist.py
-
 from __future__ import annotations
 
-from app.music.repositories.artists.repository import ArtistRepository
-
-from .types import ImportSong, ParsedSong
+from app.music.repositories.artists.repository import (
+    ArtistRepository,
+)
+from app.music.repositories.importer.types import (
+    ImportItem,
+    ParsedSong,
+)
 
 
 class ArtistService:
@@ -14,39 +16,74 @@ class ArtistService:
         cursor,
         channel_id: int,
         songs: list[ParsedSong],
-    ) -> list[ImportSong]:
+    ) -> list[ImportItem]:
+        """
+        Resolve artist names into artist IDs.
 
-        artist_map: dict[str, int] = {}
+        Missing artists will be created automatically.
+        """
 
-        result: list[ImportSong] = []
+        # ======================================================
+        # UNIQUE ARTIST NAMES
+        # ======================================================
+
+        artist_names = sorted(
+            {
+                song.artist.casefold()
+                for song in songs
+                if song.artist
+            }
+        )
+
+        # ======================================================
+        # LOAD EXISTING ARTISTS (1 QUERY)
+        # ======================================================
+
+        artist_map = ArtistRepository.get_by_channel_names(
+            cursor=cursor,
+            channel_id=channel_id,
+            names=artist_names,
+        )
+
+        # ======================================================
+        # CREATE MISSING ARTISTS
+        # ======================================================
 
         for song in songs:
+
+            if not song.artist:
+                continue
+
             key = song.artist.casefold()
 
-            if key not in artist_map:
-                artist = ArtistRepository.get_by_channel_and_name(
-                    cursor=cursor,
-                    channel_id=channel_id,
-                    name=song.artist,
-                )
+            if key in artist_map:
+                continue
 
-                if artist is None:
-                    artist_id = ArtistRepository.create(
-                        cursor=cursor,
-                        channel_id=channel_id,
-                        name=song.artist,
-                    )
-                else:
-                    artist_id = artist["id"]
+            artist_id = ArtistRepository.create_with_cursor(
+                cursor=cursor,
+                channel_id=channel_id,
+                name=song.artist,
+            )
 
-                artist_map[key] = artist_id
+            artist_map[key] = artist_id
 
-            result.append(
-                ImportSong(
-                    artist_id=artist_map[key],
+        # ======================================================
+        # BUILD IMPORT ITEMS
+        # ======================================================
+
+        items: list[ImportItem] = []
+
+        for song in songs:
+
+            items.append(
+                ImportItem(
+                    artist_id=artist_map[
+                        song.artist.casefold()
+                    ],
                     title=song.title,
                     status=song.status,
+                    release_date=song.release_date,
                 )
             )
 
-        return result
+        return items

@@ -1,5 +1,3 @@
-# app/music/routers/songs/crud.py
-
 from __future__ import annotations
 
 from fastapi import APIRouter
@@ -13,6 +11,7 @@ from app.music.services.songs.service import (
 )
 
 router = APIRouter()
+
 
 # ==========================================================
 # CREATE

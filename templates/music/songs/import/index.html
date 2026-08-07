@@ -1,0 +1,42 @@
+<div class="modal modal-blur fade" id="modal-import" tabindex="-1">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content">
+
+            {% include "music/songs/import/header.html" %}
+
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <div class="col-lg-4">
+
+                        {% include "music/songs/import/channel.html" %}
+
+                        {% include "music/songs/import/guide.html" %}
+
+                        {% include "music/songs/import/counter.html" %}
+
+                    </div>
+
+                    <div class="col-lg-8">
+
+                        {% include "music/songs/import/textarea.html" %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% include "music/songs/import/footer.html" %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include "music/songs/import/style.html" %}
+{% include "music/songs/import/script.html" %}

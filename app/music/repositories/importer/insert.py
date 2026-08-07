@@ -1,12 +1,32 @@
-# app/music/repositories/import/insert.py
+"""
+Importer Insert Repository
+==========================
+
+Bulk insert songs menggunakan PostgreSQL
+execute_values().
+"""
 
 from __future__ import annotations
 
 from collections.abc import Sequence
 
-from psycopg2.extras import DictCursor, execute_values
+from psycopg2.extras import (
+    DictCursor,
+    execute_values,
+)
 
 from .types import ImportItem
+
+
+QUERY = """
+INSERT INTO songs (
+    artist_id,
+    title,
+    status,
+    release_date
+)
+VALUES %s
+"""
 
 
 def bulk_insert(
@@ -19,30 +39,27 @@ def bulk_insert(
     Returns
     -------
     int
-        Total inserted rows.
+        Number of inserted rows.
     """
+
     if not items:
         return 0
 
+    values: list[tuple] = [
+        (
+            item.artist_id,
+            item.title,
+            item.status,
+            item.release_date,
+        )
+        for item in items
+    ]
+
     execute_values(
         cursor,
-        """
-        INSERT INTO songs (
-            artist_id,
-            title,
-            status
-        )
-        VALUES %s
-        """,
-        [
-            (
-                item.artist_id,
-                item.title,
-                item.status,
-            )
-            for item in items
-        ],
+        QUERY,
+        values,
         page_size=500,
     )
 
-    return len(items)
+    return cursor.rowcount

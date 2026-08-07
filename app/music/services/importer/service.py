@@ -1,21 +1,28 @@
-# app/music/services/import/service.py
-
 from __future__ import annotations
 
 from psycopg2.extras import DictCursor
 
-from app.music.repositories.channels.repository import ChannelRepository
-from app.music.repositories.songs.repository import SongRepository
+from app.music.repositories.importer.repository import (
+    ImportRepository,
+)
+from app.music.repositories.importer.types import (
+    ImportMode,
+)
+from app.music.repositories.songs.repository import (
+    SongRepository,
+)
 
 from .artist import ArtistService
-from .insert import InsertService
 from .parse import ParseService
+from .release_date import ReleaseDateService
 from .result import ImportResult
-from .update import UpdateService
 from .validate import ValidateService
 
 
 class ImportService:
+    """
+    Songs import service.
+    """
 
     @classmethod
     def text(
@@ -24,51 +31,102 @@ class ImportService:
         channel_id: int,
         content: str,
     ) -> ImportResult:
-        channel = ChannelRepository.get_by_id(
-            cursor,
-            channel_id,
+        """
+        Import songs from text.
+        """
+
+        # ======================================================
+        # PARSE
+        # ======================================================
+
+        parsed = ParseService.text(
+            content,
         )
 
-        if channel is None:
-            raise ValueError("Channel tidak ditemukan.")
+        # ======================================================
+        # VALIDATE
+        # ======================================================
 
-        parsed = ParseService.text(content)
+        ValidateService.songs(
+            mode=parsed.mode,
+            songs=parsed.songs,
+        )
 
-        ValidateService.songs(parsed)
+        # ======================================================
+        # RELEASE DATE ONLY
+        # ======================================================
+
+        if parsed.mode == ImportMode.RELEASE_DATE:
+
+            return ReleaseDateService.update(
+                cursor=cursor,
+                songs=parsed.songs,
+            )
+
+        # ======================================================
+        # RESOLVE ARTISTS
+        # ======================================================
 
         songs = ArtistService.resolve(
             cursor=cursor,
             channel_id=channel_id,
-            songs=parsed,
+            songs=parsed.songs,
         )
 
-        insert_items = []
-        update_items = []
+        # ======================================================
+        # LOAD EXISTING SONGS
+        # ======================================================
+
+        existing_map = SongRepository.get_existing_map(
+            cursor=cursor,
+            songs=songs,
+        )
+
+        insert_items: list = []
+
+        update_items: list = []
 
         for song in songs:
-            existing = SongRepository.get_by_artist_and_title(
-                artist_id=song.artist_id,
-                title=song.title,
+
+            key = (
+                song.artist_id,
+                song.title.casefold(),
             )
 
-            if existing is None:
-                insert_items.append(song)
-            else:
-                song.song_id = existing["id"]
-                update_items.append(song)
+            song_id = existing_map.get(
+                key,
+            )
 
-        inserted = InsertService.songs(
+            if song_id is None:
+
+                insert_items.append(
+                    song,
+                )
+
+                continue
+
+            song.song_id = song_id
+
+            update_items.append(
+                song,
+            )
+
+        # ======================================================
+        # SAVE
+        # ======================================================
+
+        inserted, updated = ImportRepository.bulk_upsert(
             cursor=cursor,
-            songs=insert_items,
+            insert_items=insert_items,
+            update_items=update_items,
         )
 
-        updated = UpdateService.songs(
-            cursor=cursor,
-            songs=update_items,
-        )
+        # ======================================================
+        # RESULT
+        # ======================================================
 
         return ImportResult(
-            total=len(parsed),
+            total=len(parsed.songs),
             inserted=inserted,
             updated=updated,
         )

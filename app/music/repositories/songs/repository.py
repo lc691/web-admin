@@ -10,6 +10,12 @@ query PostgreSQL.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
+from psycopg2.extras import DictCursor
+
+from app.music.repositories.importer.types import ImportItem
+
 from app.core.database import get_dict_cursor
 
 from .types import (
@@ -323,3 +329,98 @@ class SongRepository:
             cursor.execute(sql, params)
 
             return cursor.fetchone()["exists"]
+
+    # ==========================================================
+    # EXISTING MAP
+    # ==========================================================
+
+    @staticmethod
+    def get_existing_map(
+        cursor: DictCursor,
+        songs: Sequence[ImportItem],
+    ) -> dict[tuple[int, str], int]:
+        """
+        Return mapping:
+
+            (
+                artist_id,
+                title.casefold(),
+            ) -> song_id
+        """
+
+        if not songs:
+            return {}
+
+        artist_ids = sorted(
+            {
+                song.artist_id
+                for song in songs
+            }
+        )
+
+        cursor.execute(
+            """
+            SELECT
+                id,
+                artist_id,
+                title
+            FROM songs
+            WHERE artist_id = ANY(%s)
+            """,
+            (
+                artist_ids,
+            ),
+        )
+
+        rows = cursor.fetchall()
+
+        existing: dict[
+            tuple[int, str],
+            int,
+        ] = {}
+
+        for row in rows:
+
+            existing[
+                (
+                    row["artist_id"],
+                    row["title"].casefold(),
+                )
+            ] = row["id"]
+
+        return existing
+
+    @staticmethod
+    def get_existing_title_map(
+        cursor: DictCursor,
+        titles: Sequence[str],
+    ) -> dict[str, int]:
+        """
+        Return mapping:
+
+            title.casefold() -> song_id
+        """
+
+        if not titles:
+            return {}
+
+        cursor.execute(
+            """
+            SELECT
+                id,
+                title
+            FROM songs
+            WHERE LOWER(title) = ANY(%s)
+            """,
+            (
+                [
+                    title.casefold()
+                    for title in titles
+                ],
+            ),
+        )
+
+        return {
+            row["title"].casefold(): row["id"]
+            for row in cursor.fetchall()
+        }

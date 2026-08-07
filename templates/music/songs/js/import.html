@@ -6,6 +6,8 @@
 
             this.modal = null;
 
+            this.resultModal = null;
+
         }
 
         // ==========================================================
@@ -15,7 +17,15 @@
         init() {
 
             this.modal = new bootstrap.Modal(
-                document.getElementById("modal-import"),
+                document.getElementById(
+                    "modal-import",
+                ),
+            );
+
+            this.resultModal = new bootstrap.Modal(
+                document.getElementById(
+                    "modal-import-result",
+                ),
             );
 
             $("#btn-import").on(
@@ -26,6 +36,47 @@
             $("#btn-import-start").on(
                 "click",
                 () => this.submit(),
+            );
+
+            $("#import-content").on(
+                "input",
+                () => this.updateCounter(),
+            );
+
+            // Auto focus textarea
+            document
+                .getElementById("modal-import")
+                .addEventListener(
+                    "shown.bs.modal",
+                    () => {
+                        $("#import-content").trigger("focus");
+                    },
+                );
+
+            // Allow TAB inside textarea
+            $("#import-content").on(
+                "keydown",
+                function (e) {
+
+                    if (e.key !== "Tab") {
+                        return;
+                    }
+
+                    e.preventDefault();
+
+                    const start = this.selectionStart;
+                    const end = this.selectionEnd;
+
+                    this.value =
+                        this.value.substring(0, start) +
+                        "\t" +
+                        this.value.substring(end);
+
+                    this.selectionStart =
+                        this.selectionEnd =
+                        start + 1;
+
+                },
             );
 
         }
@@ -40,7 +91,107 @@
 
             $("#import-content").val("");
 
+            this.updateCounter();
+
+            this.resetResult();
+
             this.modal.show();
+
+        }
+
+        // ==========================================================
+        // COUNTER
+        // ==========================================================
+
+        updateCounter() {
+
+            const lines = $("#import-content")
+                .val()
+                .split(/\r?\n/)
+                .filter(
+                    line => line.trim(),
+                );
+
+            $("#import-total-lines").text(
+                lines.length,
+            );
+
+            $("#import-footer-count").text(
+                lines.length,
+            );
+
+            let format = "-";
+            let status = "Waiting";
+
+            if (lines.length) {
+
+                const columns = lines[0]
+                    .split(/\t|,|\|/)
+                    .map(
+                        value => value.trim(),
+                    )
+                    .filter(Boolean);
+
+                switch (columns.length) {
+
+                    case 2:
+                        format = "Release Date Update";
+                        status = "Ready";
+                        break;
+
+                    case 3:
+                        format = "Normal Import";
+                        status = "Ready";
+                        break;
+
+                    case 4:
+                        format = "Full Import";
+                        status = "Ready";
+                        break;
+
+                    default:
+                        format = "Unknown";
+                        status = "Invalid";
+                }
+
+            }
+
+            $("#import-detected-format").text(
+                format,
+            );
+
+            $("#import-status")
+                .text(status)
+                .removeClass(
+                    "bg-secondary-lt bg-success-lt bg-danger-lt",
+                )
+                .addClass(
+                    status === "Ready"
+                        ? "bg-success-lt"
+                        : status === "Invalid"
+                            ? "bg-danger-lt"
+                            : "bg-secondary-lt",
+                );
+
+        }
+
+        // ==========================================================
+        // RESET RESULT
+        // ==========================================================
+
+        resetResult() {
+
+            $("#import-result-total").text(0);
+
+            $("#import-result-inserted").text(0);
+
+            $("#import-result-updated").text(0);
+
+            $("#import-result-failed").text(0);
+
+            $("#import-errors-wrapper").hide();
+
+            $("#import-errors-table").empty();
 
         }
 
@@ -50,57 +201,151 @@
 
         async submit() {
 
-            const channelId = $("#import-channel").val();
+            const channelId = Number(
+                $("#import-channel").val(),
+            );
 
             const content = $("#import-content")
                 .val()
                 .trim();
 
             if (!channelId) {
-                return alert("Select channel.");
+
+                showToast(
+                    "Please select a channel.",
+                    "warning",
+                );
+
+                return;
+
             }
 
             if (!content) {
-                return alert("Songs is required.");
+
+                showToast(
+                    "Songs content is required.",
+                    "warning",
+                );
+
+                return;
+
             }
 
-            const button = $("#btn-import-start");
+            const $button = $("#btn-import-start");
 
-            button.prop("disabled", true);
+            const originalHtml = $button.html();
 
             try {
 
-                const result = await SongsAPI.importSongs({
-                    channel_id: Number(channelId),
-                    content,
-                });
+                $button
+                    .prop("disabled", true)
+                    .html(`
+                    <span class="spinner-border spinner-border-sm me-1"></span>
+                    Importing...
+                `);
 
-                alert(
-                    `Import selesai.\n\n` +
-                    `Inserted : ${result.inserted}\n` +
-                    `Updated : ${result.updated}`
-                );
+                const result = await SongsAPI.importSongs({
+
+                    channel_id: channelId,
+
+                    content,
+
+                });
 
                 this.modal.hide();
 
-                window.songTable.reload();
+                this.showResult(
+                    result,
+                );
+
+                await window.songTable.reload();
+
+                SongSelection.clear();
+
+                showToast(
+                    result.failed
+                        ? `Import completed with ${result.failed} error(s).`
+                        : `Successfully imported ${result.success} song(s).`,
+                    result.failed ? "warning" : "success",
+                );
 
             }
             catch (error) {
 
-                alert(
+                console.error(error);
+
+                showToast(
                     error.message,
+                    "error",
                 );
 
             }
             finally {
 
-                button.prop(
-                    "disabled",
-                    false,
+                $button
+                    .prop("disabled", false)
+                    .html(originalHtml);
+
+            }
+
+        }
+
+        // ==========================================================
+        // SHOW RESULT
+        // ==========================================================
+
+        showResult(result) {
+
+            $("#import-result-total")
+                .text(result.total);
+
+            $("#import-result-inserted")
+                .text(result.inserted);
+
+            $("#import-result-updated")
+                .text(result.updated);
+
+            $("#import-result-failed")
+                .text(result.failed);
+
+            const tbody = $("#import-errors-table");
+
+            tbody.empty();
+
+            if (
+                result.errors &&
+                result.errors.length
+            ) {
+
+                $("#import-errors-wrapper")
+                    .show();
+
+                result.errors.forEach(
+                    error => {
+
+                        tbody.append(`
+                        <tr>
+                            <td class="text-danger fw-bold">
+                                ${error.row}
+                            </td>
+                            <td>
+                                ${error.message}
+                            </td>
+                        </tr>
+                    `);
+
+                    },
                 );
 
             }
+            else {
+
+                $("#import-errors-wrapper")
+                    .hide();
+
+            }
+
+            this.resultModal.show();
 
         }
 

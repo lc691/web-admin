@@ -27,12 +27,45 @@ from .filter import ArtistFilterService
 from .search import ArtistSearchService
 from .statistics import ArtistStatisticsService
 from .update import ArtistUpdateService
-
+from .options import (
+    ArtistOptionsService,
+)
 
 class ArtistService:
     """
     Main orchestrator untuk feature Artists.
     """
+
+    # ==========================================================
+    # OPTIONS
+    # ==========================================================
+
+    @staticmethod
+    def options(
+        cursor,
+    ) -> list[dict]:
+        """
+        Return artist options.
+        """
+
+        return ArtistOptionsService.options(
+            cursor,
+        )
+
+
+    @staticmethod
+    def options_by_channel(
+        cursor,
+        channel_id: int,
+    ) -> list[dict]:
+        """
+        Return artist options by channel.
+        """
+
+        return ArtistOptionsService.options_by_channel(
+            cursor,
+            channel_id,
+        )
 
     # ==========================================================
     # CREATE

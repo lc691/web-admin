@@ -1,0 +1,166 @@
+<div class="modal modal-blur fade" id="modal-import-result" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h3 class="modal-title">
+
+                    <i class="ti ti-checklist me-2"></i>
+
+                    Import Result
+
+                </h3>
+
+                <button class="btn-close" data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <!-- Summary -->
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-3">
+
+                        <div class="card">
+
+                            <div class="card-body text-center">
+
+                                <div class="text-secondary">
+                                    Total
+                                </div>
+
+                                <div id="import-result-total" class="h2 mb-0">
+                                    0
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="card">
+
+                            <div class="card-body text-center">
+
+                                <div class="text-success">
+                                    Inserted
+                                </div>
+
+                                <div id="import-result-inserted" class="h2 mb-0 text-success">
+                                    0
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="card">
+
+                            <div class="card-body text-center">
+
+                                <div class="text-primary">
+                                    Updated
+                                </div>
+
+                                <div id="import-result-updated" class="h2 mb-0 text-primary">
+                                    0
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <div class="card">
+
+                            <div class="card-body text-center">
+
+                                <div class="text-danger">
+                                    Failed
+                                </div>
+
+                                <div id="import-result-failed" class="h2 mb-0 text-danger">
+                                    0
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Errors -->
+
+                <div id="import-errors-wrapper" style="display:none;">
+
+                    <div class="alert alert-danger">
+
+                        Some rows could not be imported.
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-sm">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th width="80">
+                                        Row
+                                    </th>
+
+                                    <th>
+                                        Message
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="import-errors-table">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-primary" data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

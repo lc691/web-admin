@@ -1,0 +1,55 @@
+<!-- ================================================== -->
+<!-- CHANNEL -->
+<!-- ================================================== -->
+
+<div class="card mb-3">
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+
+            <i class="ti ti-device-tv me-2"></i>
+
+            Channel
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <label class="form-label" for="import-channel">
+
+            Destination Channel
+
+        </label>
+
+        <select id="import-channel" class="form-select">
+
+            <option value="">
+
+                Select Channel
+
+            </option>
+
+            {% for channel in channels %}
+
+            <option value="{{ channel.id }}">
+
+                {{ channel.name }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <div class="form-hint mt-2">
+
+            Semua lagu akan diimpor ke channel yang dipilih.
+
+        </div>
+
+    </div>
+
+</div>
