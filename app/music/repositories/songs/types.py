@@ -18,13 +18,55 @@ from typing_extensions import TypedDict
 # ==========================================================
 
 SongStatus = Literal[
+    "draft",
     "review",
     "approved",
+    "scheduled",
+    "unreleased",
+    "released",
     "live",
-    "take_down",
     "topic",
+    "take_down",
     "no_ads",
 ]
+
+# ==========================================================
+# BULK REQUESTS
+# ==========================================================
+
+class BulkStatusRequest(TypedDict):
+    """
+    Bulk update status payload.
+    """
+
+    song_ids: list[int]
+    status: SongStatus
+
+
+class BulkArtistRequest(TypedDict):
+    """
+    Bulk update artist payload.
+    """
+
+    song_ids: list[int]
+    artist_id: int
+
+
+class BulkReleaseDateRequest(TypedDict):
+    """
+    Bulk update release date payload.
+    """
+
+    song_ids: list[int]
+    release_date: date | None
+
+
+class BulkDeleteRequest(TypedDict):
+    """
+    Bulk delete payload.
+    """
+
+    song_ids: list[int]
 
 # ==========================================================
 # SONG
@@ -151,11 +193,16 @@ class SongStatistics(TypedDict):
     approved: int
 
 
+
 # ==========================================================
 # PUBLIC EXPORTS
 # ==========================================================
 
 __all__ = [
+    "BulkArtistRequest",
+    "BulkDeleteRequest",
+    "BulkReleaseDateRequest",
+    "BulkStatusRequest",
     "CreateSong",
     "SongDetail",
     "SongFilters",

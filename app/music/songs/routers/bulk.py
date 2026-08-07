@@ -6,7 +6,13 @@ from datetime import date
 
 from fastapi import APIRouter
 
-from app.music.repositories.songs.types import SongStatus
+from app.music.repositories.songs.types import (
+    BulkArtistRequest,
+    BulkDeleteRequest,
+    BulkReleaseDateRequest,
+    BulkStatusRequest,
+)
+
 from app.music.services.songs.service import SongService
 
 router = APIRouter()
@@ -18,8 +24,7 @@ router = APIRouter()
 
 @router.patch("/bulk/status")
 def update_status(
-    song_ids: list[int],
-    status: SongStatus,
+    payload: BulkStatusRequest,
 ):
     """
     Bulk update song status.
@@ -27,8 +32,8 @@ def update_status(
 
     return {
         "updated": SongService.bulk_update_status(
-            song_ids,
-            status,
+            payload["song_ids"],
+            payload["status"],
         )
     }
 
@@ -39,17 +44,12 @@ def update_status(
 
 @router.patch("/bulk/artist")
 def update_artist(
-    song_ids: list[int],
-    artist_id: int,
+    payload: BulkArtistRequest,
 ):
-    """
-    Bulk move songs to another artist.
-    """
-
     return {
         "updated": SongService.bulk_update_artist(
-            song_ids,
-            artist_id,
+            payload["song_ids"],
+            payload["artist_id"],
         )
     }
 
@@ -60,20 +60,14 @@ def update_artist(
 
 @router.patch("/bulk/release-date")
 def update_release_date(
-    song_ids: list[int],
-    release_date: date | None,
+    payload: BulkReleaseDateRequest,
 ):
-    """
-    Bulk update release date.
-    """
-
     return {
         "updated": SongService.bulk_update_release_date(
-            song_ids,
-            release_date,
+            payload["song_ids"],
+            payload["release_date"],
         )
     }
-
 
 # ==========================================================
 # BULK DELETE
@@ -81,14 +75,10 @@ def update_release_date(
 
 @router.delete("/bulk")
 def delete(
-    song_ids: list[int],
+    payload: BulkDeleteRequest,
 ):
-    """
-    Bulk delete songs.
-    """
-
     return {
         "deleted": SongService.bulk_delete(
-            song_ids,
+            payload["song_ids"],
         )
     }

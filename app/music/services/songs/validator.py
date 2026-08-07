@@ -25,9 +25,16 @@ class SongValidator:
     MAX_TITLE_LENGTH = 255
 
     VALID_STATUSES: tuple[SongStatus, ...] = (
-        "Live",
-        "Review",
-        "Approved",
+        "draft",
+        "review",
+        "approved",
+        "scheduled",
+        "unreleased",
+        "released",
+        "live",
+        "topic",
+        "take_down",
+        "no_ads",
     )
 
     # ==========================================================
