@@ -49,6 +49,10 @@ def artists(
 def statuses():
     return [
         {
+            "value": "draft",
+            "label": "Draft",
+        },
+        {
             "value": "review",
             "label": "Review",
         },

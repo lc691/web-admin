@@ -1,232 +1,624 @@
 <!-- ===================================================== -->
-<!-- DATATABLE CONFIGURATION -->
+<!-- CHANNELS GRID CONFIGURATION -->
 <!-- ===================================================== -->
 
 <script>
+    let channelsTable = {
+        page: 0,
+        length: 10,
+        orderColumn: 0,
+        orderDir: 'asc',
+        search: ''
+    };
 
-    let channelsTable = null;
+    let channelsTotal = 0;
+    let channelsFiltered = 0;
 
-    function initDataTable() {
-        channelsTable = $('#channels-table').DataTable({
-            processing: true,
-            serverSide: true,
-            ajax: {
-                url: "/api/channels/data",
-                type: "GET",
-                data: function (d) {
-                    d.vermuk = $('#filter-vermuk').val();
-                    d.has_songs = $('#filter-has-songs').val();
-                    d.has_artists = $('#filter-has-artists').val();
-                }
-            },
-            columns: [
-                {
-                    data: 'id',
-                    render: function (data) {
-                        return `
-                            <input
-                                type="checkbox"
-                                class="form-check-input m-0 align-middle row-checkbox"
-                                value="${data}"
-                                onchange="updateBulkButtons()">
-                        `;
-                    },
-                    orderable: false,
-                    searchable: false
-                },
-                { data: 'id' },
-                {
-                    data: 'name',
-                    render: function (data, type, row) {
-                        return `<a href="/channels/${row.id}" class="text-primary">${data}</a>`;
-                    }
-                },
-                { data: 'email' },
-                {
-                    data: 'vermuk',
-                    render: function (data) {
-                        return data
-                            ? '<span class="badge bg-danger text-white">Vermuk</span>'
-                            : '<span class="badge bg-success text-white">Normal</span>';
-                    }
-                },
-                {
-                    data: 'total_artists',
-                    className: 'text-center',
-                    render: function (data) {
-                        return formatNumber(data || 0);
-                    }
-                },
-                {
-                    data: 'total_songs',
-                    className: 'text-center',
-                    render: function (data) {
-                        return formatNumber(data || 0);
-                    }
-                },
-                {
-                    data: 'uploaded_songs',
-                    className: 'text-center',
-                    render: function (data) {
-                        return formatNumber(data || 0);
-                    }
-                },
-                {
-                    data: 'created_at',
-                    render: function (data) {
-                        return formatDate(data);
-                    }
-                },
-                {
-                    data: null,
-                    orderable: false,
-                    searchable: false,
-                    className: "text-end",
-                    render: function (data, type, row) {
+    // =====================================================
+    // SEARCH DEBOUNCE
+    // =====================================================
 
-                        return `
-                            <div class="dropdown">
+    let searchTimeout = null;
+    let isSearching = false;
 
-                                <button
-                                    class="btn btn-icon"
-                                    data-bs-toggle="dropdown">
-                                    <i class="ti ti-dots-vertical"></i>
-                                </button>
+    /* =====================================================
+       LOAD CHANNELS
+       ===================================================== */
+    function loadChannels(resetPage = false) {
+        if (resetPage) {
+            channelsTable.page = 0;
+        }
 
-                                <div class="dropdown-menu dropdown-menu-end">
+        const start = channelsTable.page * channelsTable.length;
+        const params = new URLSearchParams();
 
-                                    <a
-                                        class="dropdown-item"
-                                        href="/channels/${row.id}">
+        params.set('draw', Date.now());
+        params.set('start', start);
+        params.set('length', channelsTable.length);
+        params.set('search[value]', channelsTable.search);
+        params.set('order[0][column]', channelsTable.orderColumn);
+        params.set('order[0][dir]', channelsTable.orderDir);
+        params.set('vermuk', $('#filter-vermuk').val() || '');
+        params.set('has_songs', $('#filter-has-songs').val() || '');
+        params.set('has_artists', $('#filter-has-artists').val() || '');
 
-                                        <i class="ti ti-eye me-2"></i>
-                                        Detail
+        const grid = document.getElementById('channels-grid');
 
-                                    </a>
+        // Tampilkan loading hanya jika bukan search (agar tidak kedip)
+        if (!isSearching) {
+            grid.innerHTML = `
+                <div class="channels-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Memuat...</span>
+                    </div>
+                    <div class="mt-2">Memuat data...</div>
+                </div>
+            `;
+        }
 
-                                    <a
-                                        class="dropdown-item"
-                                        href="/channels/${row.id}/artists">
+        isSearching = true;
 
-                                        <i class="ti ti-users me-2"></i>
-                                        Artists
-
-                                    </a>
-
-                                    <a
-                                        class="dropdown-item"
-                                        href="/channels/${row.id}/edit">
-
-                                        <i class="ti ti-edit me-2"></i>
-                                        Edit
-
-                                    </a>
-
-                                    <div class="dropdown-divider"></div>
-
-                                    <button
-                                        class="dropdown-item text-danger"
-                                        onclick="confirmDelete(${row.id}, '${(row.name || '').replace(/'/g, "\\'")}')">
-                                        <i class="ti ti-trash me-2"></i>Delete
-                                    </button>
-
-                                </div>
-
-                            </div>
-                        `;
-
-                    }
-                },
-            ],
-            order: [[1, 'asc']],
-            pageLength: 10,
-            lengthMenu: [10, 25, 50, 100],
-            language: {
-                processing: 'Memuat data...',
-                search: 'Cari:',
-                lengthMenu: 'Tampilkan _MENU_ data',
-                info: 'Menampilkan _START_ sampai _END_ dari _TOTAL_ data',
-                infoEmpty: 'Tidak ada data',
-                infoFiltered: '(difilter dari _MAX_ total data)',
-                zeroRecords: 'Tidak ada data yang ditemukan',
-                paginate: {
-                    first: 'Pertama',
-                    last: 'Terakhir',
-                    next: 'Selanjutnya',
-                    previous: 'Sebelumnya'
-                }
-            },
-            drawCallback: function () {
-                updateBulkButtons();
+        fetch(`/api/channels/data?${params.toString()}`, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
             }
-        });
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(result => {
+                isSearching = false;
+                channelsTotal = result.recordsTotal || 0;
+                channelsFiltered = result.recordsFiltered || 0;
+                renderChannels(result.data || []);
+                renderPagination();
+                updateBulkButtons();
+            })
+            .catch(error => {
+                isSearching = false;
+                console.error('Channels error:', error);
+                grid.innerHTML = `
+                <div class="channels-empty">
+                    <i class="ti ti-alert-circle"></i>
+                    <div>Gagal memuat data channel</div>
+                    <small>${escapeHtml(error.message)}</small>
+                </div>
+            `;
+            });
     }
 
-    function refreshTable() {
-        if (channelsTable) {
-            channelsTable.ajax.reload(null, false);
+    /* =====================================================
+       RENDER CHANNELS
+       ===================================================== */
+    function renderChannels(channels) {
+        const grid = document.getElementById('channels-grid');
+
+        if (!channels.length) {
+            grid.innerHTML = `
+                <div class="channels-empty">
+                    <i class="ti ti-music-off"></i>
+                    <div>Tidak ada channel yang ditemukan</div>
+                </div>
+            `;
+            return;
         }
-        updateStatistics();
+
+        grid.innerHTML = channels.map(channel => {
+            return createChannelCard(channel);
+        }).join('');
+
+        restoreSelectedCheckboxes();
     }
 
+    /* =====================================================
+       SEARCH - Fungsi dengan debounce
+       ===================================================== */
+    function handleSearchKey(event) {
+        // Jika tombol Enter, langsung cari
+        if (event.key === 'Enter') {
+            clearTimeout(searchTimeout);
+            applySearch();
+            return;
+        }
+
+        // Hapus timer sebelumnya
+        clearTimeout(searchTimeout);
+
+        // Set timer baru dengan delay 500ms
+        searchTimeout = setTimeout(function () {
+            applySearch();
+        }, 500);
+    }
+
+    /* =====================================================
+       APPLY SEARCH - Eksekusi pencarian
+       ===================================================== */
+    function applySearch() {
+        const input = document.getElementById('search-keyword');
+        const searchValue = input ? input.value.trim() : '';
+
+        channelsTable.search = searchValue;
+        loadChannels(true);
+    }
+
+    /* =====================================================
+       APPLY FILTERS - Untuk dropdown
+       ===================================================== */
     function applyFilters() {
-        if (channelsTable) {
-            channelsTable.ajax.reload(null, false);
+        // Ambil nilai search terbaru
+        const input = document.getElementById('search-keyword');
+        channelsTable.search = input ? input.value.trim() : '';
+
+        loadChannels(true);
+    }
+
+    /* =====================================================
+       RESET FILTERS
+       ===================================================== */
+    function resetFilters() {
+        const search = document.getElementById('search-keyword');
+        if (search) {
+            search.value = '';
+        }
+
+        $('#filter-vermuk').val('');
+        $('#filter-has-songs').val('');
+        $('#filter-has-artists').val('');
+
+        channelsTable.search = '';
+        loadChannels(true);
+    }
+
+    /* =====================================================
+       REFRESH TABLE
+       ===================================================== */
+    function refreshTable() {
+        loadChannels(false);
+        if (typeof updateStatistics === 'function') {
+            updateStatistics();
         }
     }
 
-    function resetFilters() {
-        document.getElementById('search-keyword').value = '';
-        document.getElementById('filter-vermuk').value = '';
-        document.getElementById('filter-has-songs').value = '';
-        document.getElementById('filter-has-artists').value = '';
-        applyFilters();
+    /* =====================================================
+       CREATE CHANNEL CARD
+       ===================================================== */
+    function createChannelCard(row) {
+        const id = Number(row.id);
+        const name = escapeHtml(row.name || 'Unnamed Channel');
+        const email = escapeHtml(row.email || '-');
+        const totalArtists = formatNumber(row.total_artists || 0);
+        const totalSongs = formatNumber(row.total_songs || 0);
+        const uploadedSongs = formatNumber(row.uploaded_songs || 0);
+        const cover = createChannelCover(row);
+        const createdAt = row.created_at ? formatDate(row.created_at) : '-';
+
+        const statusHtml = row.vermuk
+            ? `<span class="badge bg-danger-lt"><span class="status-dot bg-danger"></span>Vermuk</span>`
+            : `<span class="badge bg-success-lt"><span class="status-dot bg-success"></span>Normal</span>`;
+
+        return `
+            <div class="channel-card" data-channel-id="${id}">
+
+                <!-- COVER -->
+                <div class="channel-card-cover">
+                    ${cover}
+
+                    <!-- CHECKBOX -->
+                    <input
+                        type="checkbox"
+                        class="form-check-input channel-card-checkbox row-checkbox"
+                        value="${id}"
+                        onchange="updateBulkButtons()">
+
+                    <!-- ACTION -->
+                    <div class="channel-cover-actions">
+                        <div class="dropdown">
+                            <button
+                                type="button"
+                                class="channel-action-btn"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                title="Actions">
+                                <i class="ti ti-dots-vertical"></i>
+                            </button>
+
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="/channels/${id}">
+                                    <i class="ti ti-eye me-2"></i>Detail
+                                </a>
+                                <a class="dropdown-item" href="/channels/${id}/artists">
+                                    <i class="ti ti-users me-2"></i>Artists
+                                </a>
+                                <a class="dropdown-item" href="/channels/${id}/edit">
+                                    <i class="ti ti-edit me-2"></i>Edit
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <button
+                                    type="button"
+                                    class="dropdown-item text-danger"
+                                    onclick="confirmDelete(${id}, '${escapeJs(row.name || '')}')">
+                                    <i class="ti ti-trash me-2"></i>Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="channel-card-body">
+                    <a href="/channels/${id}" class="channel-card-title">${name}</a>
+                    <div class="channel-card-email">${email}</div>
+                    <div class="channel-card-status">${statusHtml}</div>
+
+                    <!-- STATS -->
+                    <div class="channel-card-stats">
+                        <div class="channel-stat">
+                            <div class="channel-stat-value">${totalArtists}</div>
+                            <div class="channel-stat-label">Artists</div>
+                        </div>
+                        <div class="channel-stat">
+                            <div class="channel-stat-value">${totalSongs}</div>
+                            <div class="channel-stat-label">Songs</div>
+                        </div>
+                        <div class="channel-stat">
+                            <div class="channel-stat-value">${uploadedSongs}</div>
+                            <div class="channel-stat-label">Uploaded</div>
+                        </div>
+                    </div>
+
+                    <!-- CREATED -->
+                    <div class="channel-card-created">
+                        <i class="ti ti-calendar"></i>${createdAt}
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
+    /* =====================================================
+       CREATE CHANNEL COVER
+       ===================================================== */
+    function createChannelCover(row) {
+        const name = row.name || 'Channel';
+        const initials = name
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        return `
+            <div class="channel-generated-cover">
+                <div class="channel-cover-stars top">✦</div>
+                <div class="channel-cover-glow"></div>
+                <div class="channel-cover-initials">${escapeHtml(initials)}</div>
+                <div class="channel-cover-name">${escapeHtml(name)}</div>
+                <div class="channel-cover-stars bottom">✦</div>
+            </div>
+        `;
+    }
+
+    /* =====================================================
+       PAGINATION
+       ===================================================== */
+    function renderPagination() {
+        const totalPages = Math.ceil(channelsFiltered / channelsTable.length);
+        const currentPage = channelsTable.page;
+        const container = document.getElementById('channels-pagination');
+
+        if (!container) return;
+
+        if (totalPages <= 1) {
+            container.innerHTML = '';
+            return;
+        }
+
+        const config = {
+            maxVisible: 7,
+            showFirstLast: true,
+            showPageSize: true,
+            showInfo: true,
+            showJumpTo: true,
+        };
+
+        let html = `
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 w-100">
+                ${config.showInfo ? renderPaginationInfo(currentPage, totalPages) : ''}
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    ${config.showPageSize ? renderPageSizeSelector() : ''}
+                    ${config.showJumpTo ? renderJumpToInput(totalPages) : ''}
+                    ${renderPaginationButtons(currentPage, totalPages, config)}
+                </div>
+            </div>
+        `;
+
+        container.innerHTML = html;
+
+        if (config.showJumpTo) {
+            const jumpInput = container.querySelector('.pagination-jump-input');
+            const jumpBtn = container.querySelector('.pagination-jump-btn');
+            if (jumpInput && jumpBtn) {
+                jumpBtn.addEventListener('click', function () {
+                    jumpToPage(jumpInput.value, totalPages);
+                });
+                jumpInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        jumpToPage(this.value, totalPages);
+                    }
+                });
+            }
+        }
+    }
+
+    function renderPaginationInfo(currentPage, totalPages) {
+        const start = (currentPage * channelsTable.length) + 1;
+        const end = Math.min((currentPage + 1) * channelsTable.length, channelsFiltered);
+        const from = channelsFiltered === 0 ? 0 : start;
+
+        return `
+            <div class="text-secondary small">
+                <i class="ti ti-list me-1"></i>
+                Menampilkan
+                <strong class="text-primary">${formatNumber(from)}</strong>
+                sampai
+                <strong class="text-primary">${formatNumber(end)}</strong>
+                dari
+                <strong class="text-primary">${formatNumber(channelsFiltered)}</strong>
+                channel
+                <span class="text-muted ms-1">
+                    (Halaman ${currentPage + 1} dari ${totalPages})
+                </span>
+            </div>
+        `;
+    }
+
+    function renderPageSizeSelector() {
+        const options = [10, 25, 50, 100];
+        const currentLength = channelsTable.length;
+
+        return `
+            <div class="d-flex align-items-center gap-1">
+                <label class="text-secondary small me-1">Tampil:</label>
+                <select class="form-select form-select-sm pagination-page-size"
+                        style="width: auto; min-width: 60px;"
+                        onchange="changePageLength(this.value)">
+                    ${options.map(size => `
+                        <option value="${size}" ${size === currentLength ? 'selected' : ''}>
+                            ${size}
+                        </option>
+                    `).join('')}
+                </select>
+            </div>
+        `;
+    }
+
+    function renderJumpToInput(totalPages) {
+        return `
+            <div class="d-flex align-items-center gap-1">
+                <label class="text-secondary small me-1">Lompat:</label>
+                <input type="number"
+                    class="form-control form-control-sm pagination-jump-input"
+                    style="width: 60px;"
+                    min="1"
+                    max="${totalPages}"
+                    placeholder="1">
+                <button class="btn btn-sm btn-outline-secondary pagination-jump-btn">
+                    <i class="ti ti-arrow-right"></i>
+                </button>
+            </div>
+        `;
+    }
+
+    function renderPaginationButtons(currentPage, totalPages, config) {
+        const maxVisible = config.maxVisible || 5;
+        const showFirstLast = config.showFirstLast !== false;
+
+        let html = '<ul class="pagination mb-0">';
+
+        if (showFirstLast && currentPage > 0) {
+            html += `
+                <li class="page-item">
+                    <button class="page-link" onclick="changePage(0)" title="Halaman pertama">
+                        <i class="ti ti-chevrons-left"></i>
+                    </button>
+                </li>
+            `;
+        }
+
+        html += `
+            <li class="page-item ${currentPage === 0 ? 'disabled' : ''}">
+                <button class="page-link" ${currentPage === 0 ? 'disabled' : ''}
+                        onclick="changePage(${currentPage - 1})" title="Sebelumnya">
+                    <i class="ti ti-chevron-left"></i>
+                </button>
+            </li>
+        `;
+
+        const { startPage, endPage, showStartEllipsis, showEndEllipsis } =
+            calculatePageRange(currentPage, totalPages, maxVisible);
+
+        if (showStartEllipsis) {
+            html += `
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            `;
+        }
+
+        for (let i = startPage; i < endPage; i++) {
+            const isActive = i === currentPage;
+            html += `
+                <li class="page-item ${isActive ? 'active' : ''}">
+                    <button class="page-link" onclick="changePage(${i})"
+                            ${isActive ? 'aria-current="page"' : ''}>
+                        ${i + 1}
+                        ${isActive ? '<span class="visually-hidden">(current)</span>' : ''}
+                    </button>
+                </li>
+            `;
+        }
+
+        if (showEndEllipsis) {
+            html += `
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            `;
+        }
+
+        html += `
+            <li class="page-item ${currentPage >= totalPages - 1 ? 'disabled' : ''}">
+                <button class="page-link" ${currentPage >= totalPages - 1 ? 'disabled' : ''}
+                        onclick="changePage(${currentPage + 1})" title="Selanjutnya">
+                    <i class="ti ti-chevron-right"></i>
+                </button>
+            </li>
+        `;
+
+        if (showFirstLast && currentPage < totalPages - 1) {
+            html += `
+                <li class="page-item">
+                    <button class="page-link" onclick="changePage(${totalPages - 1})" title="Halaman terakhir">
+                        <i class="ti ti-chevrons-right"></i>
+                    </button>
+                </li>
+            `;
+        }
+
+        html += '</ul>';
+        return html;
+    }
+
+    function calculatePageRange(currentPage, totalPages, maxVisible) {
+        let startPage = Math.max(0, currentPage - Math.floor(maxVisible / 2));
+        let endPage = Math.min(totalPages, startPage + maxVisible);
+
+        if (endPage - startPage < maxVisible) {
+            startPage = Math.max(0, endPage - maxVisible);
+        }
+
+        return {
+            startPage,
+            endPage,
+            showStartEllipsis: startPage > 1,
+            showEndEllipsis: endPage < totalPages - 1
+        };
+    }
+
+    function jumpToPage(pageInput, totalPages) {
+        let page = parseInt(pageInput, 10);
+
+        if (isNaN(page) || page < 1) {
+            page = 1;
+        } else if (page > totalPages) {
+            page = totalPages;
+        }
+
+        const input = document.querySelector('.pagination-jump-input');
+        if (input) {
+            input.value = page;
+        }
+
+        changePage(page - 1);
+    }
+
+    function changePage(page) {
+        const totalPages = Math.ceil(channelsFiltered / channelsTable.length);
+        if (page < 0 || page >= totalPages) return;
+
+        channelsTable.page = page;
+        loadChannels(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changePageLength(length) {
+        channelsTable.length = parseInt(length, 10) || 10;
+        channelsTable.page = 0;
+        loadChannels(false);
+    }
+
+    /* =====================================================
+       SELECT ALL
+       ===================================================== */
     function toggleAllCheckboxes() {
-        const checked = document.getElementById('select-all').checked;
-        document.querySelectorAll('.row-checkbox').forEach(cb => {
+        const selectAll = document.getElementById('select-all');
+        const checked = selectAll ? selectAll.checked : false;
+
+        document.querySelectorAll('#channels-grid .row-checkbox').forEach(cb => {
             cb.checked = checked;
         });
+
         updateBulkButtons();
     }
 
+    /* =====================================================
+       GET SELECTED IDS
+       ===================================================== */
     function getSelectedIds() {
-        const checkboxes = document.querySelectorAll('.row-checkbox:checked');
-        return Array.from(checkboxes).map(cb => parseInt(cb.value));
+        const checkboxes = document.querySelectorAll('#channels-grid .row-checkbox:checked');
+        return Array.from(checkboxes).map(cb => parseInt(cb.value, 10));
     }
 
+    /* =====================================================
+       RESTORE SELECTED
+       ===================================================== */
+    function restoreSelectedCheckboxes() {
+        // Jika ingin selection bertahan antar halaman,
+        // gunakan Set selectedChannelIds.
+    }
+
+    /* =====================================================
+       UPDATE BULK BUTTONS
+       ===================================================== */
     function updateBulkButtons() {
         const selected = getSelectedIds();
         const count = selected.length;
 
         const deleteBtn = document.getElementById('btn-bulk-delete');
         const vermukBtn = document.getElementById('btn-bulk-vermuk');
+        const selectedCount = document.getElementById('bulk-selected-count');
 
         if (count > 0) {
-            deleteBtn.classList.remove('d-none');
-            vermukBtn.classList.remove('d-none');
-            document.getElementById('bulk-selected-count').textContent = count;
+            if (deleteBtn) deleteBtn.classList.remove('d-none');
+            if (vermukBtn) vermukBtn.classList.remove('d-none');
+            if (selectedCount) selectedCount.textContent = count;
         } else {
-            deleteBtn.classList.add('d-none');
-            vermukBtn.classList.add('d-none');
+            if (deleteBtn) deleteBtn.classList.add('d-none');
+            if (vermukBtn) vermukBtn.classList.add('d-none');
+            if (selectedCount) selectedCount.textContent = '0';
         }
     }
 
+    /* =====================================================
+       EXPORT
+       ===================================================== */
     function exportData(format) {
         const selected = getSelectedIds();
+
         if (selected.length === 0) {
             showToast('Pilih minimal satu channel untuk diexport', 'warning');
             return;
         }
 
-        const url = `/api/channels/bulk/export?format=${format}&include_stats=true`;
+        const url = `/api/channels/bulk/export?format=${encodeURIComponent(format)}&include_stats=true`;
+
         fetch(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(selected)
         })
-            .then(res => res.blob())
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                return res.blob();
+            })
             .then(blob => {
                 const downloadUrl = window.URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -236,22 +628,68 @@
                 a.click();
                 a.remove();
                 window.URL.revokeObjectURL(downloadUrl);
+
                 showToast(`Berhasil mengeksport ${selected.length} channel`, 'success');
             })
             .catch(err => {
+                console.error(err);
                 showToast('Gagal mengeksport data: ' + err.message, 'error');
             });
     }
 
     function exportSelected() {
-        document.getElementById('modal-bulk').querySelector('.btn-close').click();
+        const modal = document.getElementById('modal-bulk');
+        if (modal) {
+            const closeButton = modal.querySelector('.btn-close');
+            if (closeButton) {
+                closeButton.click();
+            }
+        }
         exportData('csv');
     }
 
-    // Initialize on page load
-    document.addEventListener('DOMContentLoaded', function () {
-        initDataTable();
-        updateStatistics();
-    });
+    /* =====================================================
+       ESCAPE FUNCTIONS
+       ===================================================== */
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
 
+    function escapeAttribute(value) {
+        return escapeHtml(value);
+    }
+
+    function escapeJs(value) {
+        return String(value)
+            .replace(/\\/g, '\\\\')
+            .replace(/'/g, "\\'")
+            .replace(/"/g, '\\"')
+            .replace(/\r/g, '\\r')
+            .replace(/\n/g, '\\n');
+    }
+
+    /* =====================================================
+       DOM READY
+       ===================================================== */
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('search-keyword');
+
+        if (searchInput) {
+            // Gunakan handleSearchKey untuk debounce
+            searchInput.addEventListener('keydown', handleSearchKey);
+        }
+
+        // Initial load
+        loadChannels(true);
+
+        // Statistics
+        if (typeof updateStatistics === 'function') {
+            updateStatistics();
+        }
+    });
 </script>

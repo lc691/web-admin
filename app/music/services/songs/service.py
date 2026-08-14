@@ -20,6 +20,7 @@ from app.music.repositories.songs.types import (
     SongStatistics,
     SongStatus,
     UpdateSong,
+    DuplicateArtistFilter,
 )
 
 from .bulk import SongBulkService
@@ -138,12 +139,15 @@ class SongService:
         channel_id: int | None = None,
         artist_id: int | None = None,
         status: SongStatus | None = None,
+        duplicate_artist: DuplicateArtistFilter | None = None,
     ) -> SongFilters:
+
         return SongFilterService.filters(
             keyword=keyword,
             channel_id=channel_id,
             artist_id=artist_id,
             status=status,
+            duplicate_artist=duplicate_artist,
         )
 
     # ==========================================================

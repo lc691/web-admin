@@ -38,7 +38,33 @@
                     [1, "desc"], // ID
                 ],
 
-                ajax: SongsAPI.datatable,
+                ajax: {
+                    url: SongsAPI.datatable,
+                    type: "GET",
+
+                    data: function (d) {
+
+                        const filters = {
+                            keyword: $("#filter-keyword").val(),
+                            channel_id: $("#filter-channel").val(),
+                            artist_id: $("#filter-artist").val(),
+                            status: $("#filter-status").val(),
+                            duplicate_artist: $("#filter-duplicate").val(),
+                        };
+
+
+                        Object.entries(filters).forEach(
+                            ([key, value]) => {
+
+                                if (value) {
+                                    d[key] = value;
+                                }
+
+                            }
+                        );
+
+                    }
+                },
 
                 columns: SongColumns.columns(),
 

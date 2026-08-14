@@ -4,6 +4,7 @@
         const Statistics = {
 
             interval: 60000,
+            currentFilters: {},
 
             init() {
 
@@ -14,13 +15,76 @@
                     this.interval,
                 );
 
+                // Listen untuk update dari filter
+                $(document).on('statistics:update', function (event, filters) {
+                    Statistics.currentFilters = filters || {};
+                    Statistics.load();
+                });
+
+            },
+
+            // Set filter dari luar
+            setFilters(filters) {
+                this.currentFilters = {
+                    ...this.currentFilters,
+                    ...filters,
+                };
+                this.load();
+            },
+
+            // Reset filter
+            resetFilters() {
+                this.currentFilters = {};
+                this.load();
             },
 
             async load() {
 
                 try {
 
-                    const statistics = await SongsAPI.getStatistics();
+                    // 🔥 Kirim filter ke endpoint /api/songs/statistics
+                    const params = new URLSearchParams();
+
+                    if (this.currentFilters.channel_id) {
+                        params.set('channel_id', this.currentFilters.channel_id);
+                    }
+
+                    if (this.currentFilters.keyword) {
+                        params.set('keyword', this.currentFilters.keyword);
+                    }
+
+                    if (this.currentFilters.status) {
+                        params.set('status', this.currentFilters.status);
+                    }
+
+                    if (this.currentFilters.artist_id) {
+                        params.set('artist_id', this.currentFilters.artist_id);
+                    }
+
+                    if (this.currentFilters.duplicate) {
+                        params.set('duplicate', this.currentFilters.duplicate);
+                    }
+
+                    const queryString = params.toString();
+                    const url = queryString
+                        ? `/api/songs/statistics?${queryString}`
+                        : '/api/songs/statistics';
+
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const result = await response.json();
+
+                    // Sesuaikan dengan response dari backend
+                    const statistics = result.data || result;
 
                     Object.entries(statistics).forEach(
                         ([key, value]) => {
@@ -111,6 +175,87 @@
         };
 
         Statistics.init();
+
+        // ==========================================================
+        // FUNGSI UPDATE STATISTICS DARI FILTER
+        // ==========================================================
+
+        window.updateStatistics = function () {
+            const filters = {};
+
+            // Ambil semua filter yang aktif
+            const channelId = $('#filter-channel').val();
+            if (channelId) {
+                filters.channel_id = parseInt(channelId, 10);
+            }
+
+            const keyword = $('#filter-keyword').val();
+            if (keyword && keyword.trim()) {
+                filters.keyword = keyword.trim();
+            }
+
+            const status = $('#filter-status').val();
+            if (status) {
+                filters.status = status;
+            }
+
+            const artistId = $('#filter-artist').val();
+            if (artistId) {
+                filters.artist_id = parseInt(artistId, 10);
+            }
+
+            const duplicate = $('#filter-duplicate').val();
+            if (duplicate) {
+                filters.duplicate = duplicate;
+            }
+
+            Statistics.setFilters(filters);
+        };
+
+        window.resetStatistics = function () {
+            Statistics.resetFilters();
+        };
+
+        // ==========================================================
+        // HOOK KE FUNGSI RELOAD YANG SUDAH ADA
+        // ==========================================================
+
+        const originalReload = window.reload;
+        if (typeof originalReload === 'function') {
+            window.reload = function () {
+                originalReload();
+                // Update statistics setelah reload
+                setTimeout(updateStatistics, 300);
+            };
+        }
+
+        // ==========================================================
+        // AUTO UPDATE SAAT FILTER BERUBAH
+        // ==========================================================
+
+        // Filter channel
+        $(document).on('change', '#filter-channel', function () {
+            // filterArtists sudah dipanggil di event asli
+            setTimeout(updateStatistics, 300);
+        });
+
+        // Filter status, artist, duplicate
+        $(document).on('change', '#filter-status, #filter-artist, #filter-duplicate', function () {
+            setTimeout(updateStatistics, 300);
+        });
+
+        // Filter keyword dengan debounce
+        let keywordTimer = null;
+        $(document).on('keyup', '#filter-keyword', function () {
+            clearTimeout(keywordTimer);
+            keywordTimer = setTimeout(updateStatistics, 500);
+        });
+
+        // Reset button
+        $(document).on('click', '#btn-reset-filter', function () {
+            // Tunggu reset selesai, lalu update statistics
+            setTimeout(updateStatistics, 300);
+        });
 
     });
 </script>

@@ -1,7 +1,4 @@
 """
-Songs Filters Repository
-========================
-
 Helper untuk membuat filter query songs.
 """
 
@@ -9,7 +6,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from .types import SongFilters
+from .types import (
+    SongFilters,
+    DuplicateArtistFilter,
+)
 
 
 class SongFilterRepository:
@@ -21,6 +21,7 @@ class SongFilterRepository:
     def build(
         filters: SongFilters,
     ) -> tuple[str, list[Any]]:
+
         where: list[str] = []
         params: list[Any] = []
 
@@ -40,12 +41,13 @@ class SongFilterRepository:
             )
 
             params.extend(
-                (
+                [
                     like,
                     like,
                     like,
-                )
+                ]
             )
+
 
         channel_id = filters.get("channel_id")
 
@@ -54,9 +56,8 @@ class SongFilterRepository:
                 "c.id = %s"
             )
 
-            params.append(
-                channel_id,
-            )
+            params.append(channel_id)
+
 
         artist_id = filters.get("artist_id")
 
@@ -65,9 +66,40 @@ class SongFilterRepository:
                 "a.id = %s"
             )
 
-            params.append(
-                artist_id,
+            params.append(artist_id)
+
+
+        duplicate_artist = filters.get(
+            "duplicate_artist"
+        )
+
+        if duplicate_artist == DuplicateArtistFilter.DUPLICATE:
+
+            where.append(
+                """
+                EXISTS (
+                    SELECT 1
+                    FROM artists a2
+                    WHERE LOWER(a2.name) = LOWER(a.name)
+                    AND a2.id != a.id
+                )
+                """
             )
+
+
+        elif duplicate_artist == DuplicateArtistFilter.UNIQUE:
+
+            where.append(
+                """
+                NOT EXISTS (
+                    SELECT 1
+                    FROM artists a2
+                    WHERE LOWER(a2.name) = LOWER(a.name)
+                    AND a2.id != a.id
+                )
+                """
+            )
+
 
         status = filters.get("status")
 
@@ -76,9 +108,8 @@ class SongFilterRepository:
                 "s.status = %s"
             )
 
-            params.append(
-                status,
-            )
+            params.append(status)
+
 
         release_date = filters.get("release_date")
 
@@ -87,12 +118,12 @@ class SongFilterRepository:
                 "s.release_date = %s"
             )
 
-            params.append(
-                release_date,
-            )
+            params.append(release_date)
+
 
         if not where:
             return "", params
+
 
         return (
             "WHERE " + " AND ".join(where),

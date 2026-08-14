@@ -4,6 +4,8 @@
 
         baseUrl: "/api/songs",
 
+        datatable: "/api/songs/data",
+
         // ==========================================================
         // REQUEST
         // ==========================================================
@@ -74,87 +76,6 @@
 
         },
 
-        datatable(
-            d,
-            callback,
-        ) {
-
-            const params = {
-                draw: d.draw,
-                start: d.start,
-                length: d.length,
-            };
-
-            if (d.search.value) {
-                params.keyword = d.search.value;
-            }
-
-            const channelId = $("#filter-channel").val();
-
-            if (channelId) {
-                params.channel_id = parseInt(
-                    channelId,
-                    10,
-                );
-            }
-
-            const artistId = $("#filter-artist").val();
-
-            if (artistId) {
-                params.artist_id = parseInt(
-                    artistId,
-                    10,
-                );
-            }
-
-            const status = $("#filter-status").val();
-
-            if (status) {
-                params.status = status;
-            }
-
-            if (
-                d.order &&
-                d.order.length
-            ) {
-
-                params.order_column =
-                    d.order[0].column;
-
-                params.order_dir =
-                    d.order[0].dir;
-
-            }
-
-            SongsAPI.getData(params)
-                .then(
-                    (response) => {
-
-                        callback(
-                            response,
-                        );
-
-                    },
-                )
-                .catch(
-                    (error) => {
-
-                        console.error(
-                            "DataTable Error:",
-                            error,
-                        );
-
-                        callback({
-                            draw: d.draw,
-                            recordsTotal: 0,
-                            recordsFiltered: 0,
-                            data: [],
-                        });
-
-                    },
-                );
-
-        },
 
         getStatistics() {
 
@@ -359,6 +280,23 @@
             return this.request(
                 `/export/exists?day=${day}&mode=${mode}`,
             );
+
+        },
+
+        exportChannel(channelId) {
+
+            if (channelId === "all") {
+
+                window.location.href =
+                    `${this.baseUrl}/export/channel/all`;
+
+                return;
+
+            }
+
+
+            window.location.href =
+                `${this.baseUrl}/export/channel/${channelId}`;
 
         },
 

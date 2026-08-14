@@ -41,6 +41,10 @@ class SongStatisticsRepository:
                 COUNT(*) AS total,
 
                 COUNT(*) FILTER (
+                    WHERE s.status = 'draft'
+                ) AS draft,
+
+                COUNT(*) FILTER (
                     WHERE s.status = 'review'
                 ) AS review,
 
@@ -69,19 +73,15 @@ class SongStatisticsRepository:
             JOIN artists a
                 ON a.id = s.artist_id
 
+            JOIN channels c   -- 🔥 TAMBAHKAN INI!
+                ON c.id = a.channel_id
+
             {where_sql}
         """
 
         with get_dict_cursor() as (cursor, _):
-
-            cursor.execute(
-                sql,
-                params,
-            )
-
-            return dict(
-                cursor.fetchone(),
-            )
+            cursor.execute(sql, params)
+            return dict(cursor.fetchone())
 
     # ==========================================================
     # ALL

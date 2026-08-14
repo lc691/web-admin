@@ -25,12 +25,12 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         // Start auto-refresh
         startAutoRefresh();
 
         // Stop auto-refresh when page is hidden
-        document.addEventListener('visibilitychange', function() {
+        document.addEventListener('visibilitychange', function () {
             if (document.hidden) {
                 stopAutoRefresh();
             } else {
@@ -39,7 +39,7 @@
         });
 
         // Keyboard shortcuts
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             // Ctrl+R or Cmd+R to refresh
             if ((e.ctrlKey || e.metaKey) && e.key === 'r') {
                 e.preventDefault();
@@ -61,19 +61,19 @@
         setInterval(updateStatistics, 30000);
 
         // Handle window resize for responsive table
-        let resizeTimer;
-        window.addEventListener('resize', function() {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                if (channelsTable) {
-                    channelsTable.columns.adjust();
-                }
-            }, 250);
-        });
+        // let resizeTimer;
+        // window.addEventListener('resize', function() {
+        //     clearTimeout(resizeTimer);
+        //     resizeTimer = setTimeout(() => {
+        //         if (channelsTable) {
+        //             channelsTable.columns.adjust();
+        //         }
+        //     }, 250);
+        // });
     });
 
     // Cleanup on page unload
-    window.addEventListener('beforeunload', function() {
+    window.addEventListener('beforeunload', function () {
         stopAutoRefresh();
         if (channelsTable) {
             channelsTable.destroy();

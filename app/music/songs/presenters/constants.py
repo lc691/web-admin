@@ -14,6 +14,7 @@ from typing import Final
 # ==========================================================
 
 STATUS_OPTIONS: Final[list[dict[str, str]]] = [
+    {"value": "draft", "label": "Draft"},
     {"value": "review", "label": "Review"},
     {"value": "approved", "label": "Approved"},
     {"value": "live", "label": "Live"},
@@ -37,6 +38,12 @@ STATISTIC_CARDS: Final[list[dict[str, str]]] = [
         "key": "live",
         "label": "Live",
         "color": "success",
+        "icon": "fa-play-circle",
+    },
+    {
+        "key": "draft",
+        "label": "Draft",
+        "color": "secondary",
         "icon": "fa-play-circle",
     },
     {
@@ -76,6 +83,11 @@ STATISTIC_CARDS: Final[list[dict[str, str]]] = [
 # ==========================================================
 
 STATUS_STYLES: Final[dict[str, dict[str, str]]] = {
+    "Draft": {
+        "color": "secondary",
+        "icon": "fa-clock",
+        "badge": "bg-secondary text-dark",
+    },
     "Review": {
         "color": "warning",
         "icon": "fa-clock",

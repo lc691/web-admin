@@ -1,5 +1,4 @@
 <script>
-
     $(function () {
 
         // ==========================================================
@@ -7,34 +6,21 @@
         // ==========================================================
 
         function filterArtists(channelId) {
-
             const $artist = $("#filter-artist");
-
             const selected = $artist.val();
 
             $artist.find("option").each(function () {
-
                 const value = $(this).val();
-
                 if (!value) {
                     return;
                 }
-
                 const artistChannel = $(this).data("channel");
-
-                $(this).toggle(
-                    !channelId ||
-                    artistChannel == channelId
-                );
+                $(this).toggle(!channelId || artistChannel == channelId);
             });
 
-            if (
-                selected &&
-                $artist.find(`option[value="${selected}"]`).is(":hidden")
-            ) {
+            if (selected && $artist.find(`option[value="${selected}"]`).is(":hidden")) {
                 $artist.val("");
             }
-
         }
 
         // ==========================================================
@@ -42,11 +28,14 @@
         // ==========================================================
 
         function reload() {
-
             if (window.songsTable) {
                 window.songsTable.ajax.reload();
             }
 
+            // 🔥 TAMBAHKAN: Update statistics setelah reload
+            if (typeof updateStatistics === 'function') {
+                setTimeout(updateStatistics, 200);
+            }
         }
 
         // ==========================================================
@@ -54,92 +43,64 @@
         // ==========================================================
 
         function debounce(fn, delay) {
-
             let timer;
-
             return (...args) => {
-
                 clearTimeout(timer);
-
-                timer = setTimeout(
-                    () => fn(...args),
-                    delay,
-                );
-
+                timer = setTimeout(() => fn(...args), delay);
             };
-
         }
 
         // ==========================================================
         // EVENTS
         // ==========================================================
 
-        $("#filter-keyword").on(
-            "keyup",
-            debounce(reload, 300),
-        );
+        $("#filter-keyword").on("keyup", debounce(reload, 300));
 
-        $("#filter-keyword").on(
-            "keydown",
-            function (e) {
-
-                if (e.key === "Enter") {
-
-                    e.preventDefault();
-
-                    reload();
-
-                }
-
-            },
-        );
-
-        $("#filter-status").on(
-            "change",
-            reload,
-        );
-
-        $("#filter-channel").on(
-            "change",
-            function () {
-
-                filterArtists(
-                    $(this).val(),
-                );
-
+        $("#filter-keyword").on("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
                 reload();
+            }
+        });
 
-            },
-        );
+        $("#filter-status").on("change", reload);
 
-        $("#filter-artist").on(
-            "change",
-            reload,
-        );
+        $("#filter-channel").on("change", function () {
+            filterArtists($(this).val());
+            reload();
+
+            // 🔥 TAMBAHKAN: Update statistics langsung
+            if (typeof updateStatistics === 'function') {
+                setTimeout(updateStatistics, 300);
+            }
+        });
+
+        $("#filter-artist").on("change", reload);
+
+        $("#filter-duplicate").on("change", reload);
 
         // ==========================================================
         // RESET
         // ==========================================================
 
-        $("#btn-reset-filter").on(
-            "click",
-            function () {
+        $("#btn-reset-filter").on("click", function () {
+            $("#filter-keyword").val("");
+            $("#filter-channel").val("");
+            $("#filter-artist").val("");
+            $("#filter-status").val("");
+            $("#filter-duplicate").val("");
 
-                $("#filter-keyword").val("");
+            $("#filter-artist option").show();
 
-                $("#filter-channel").val("");
+            reload();
 
-                $("#filter-artist").val("");
-
-                $("#filter-status").val("");
-
-                $("#filter-artist option").show();
-
-                reload();
-
-            },
-        );
+            // 🔥 TAMBAHKAN: Reset statistics
+            if (typeof resetStatistics === 'function') {
+                resetStatistics();
+            } else if (typeof updateStatistics === 'function') {
+                setTimeout(updateStatistics, 300);
+            }
+        });
 
     });
-
 </script>

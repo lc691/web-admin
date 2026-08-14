@@ -17,7 +17,8 @@
                     </div>
                 </div>
 
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
             </div>
 
             <!-- ================================================= -->
@@ -90,7 +91,8 @@
                     <div class="col-lg-4">
 
                         <!-- Alert -->
-                        <div class="alert modal-export-alert d-flex align-items-start gap-3 mb-3 shadow-sm" role="alert">
+                        <div class="alert modal-export-alert d-flex align-items-start gap-3 mb-3 shadow-sm"
+                            role="alert">
                             <i class="ti ti-info-circle fs-1 text-info"></i>
                             <div>
                                 <strong class="d-block">Multi Export</strong>
@@ -108,6 +110,76 @@
                             </div>
                             <div class="card-body pt-0">
                                 <input id="export-day" name="day" type="hidden" value="1">
+                                <!-- Export Type -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        <i class="ti ti-file-export me-1 text-primary"></i>
+                                        Export Type
+
+                                    </label>
+
+
+                                    <select id="export-type" class="form-select modal-export-rounded">
+
+
+                                        <option value="playlist">
+                                            🎵 Export Playlist
+                                        </option>
+
+
+                                        <option value="channel">
+                                            📡 Export By Channel
+                                        </option>
+
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- Channel Export -->
+
+                                <div id="channel-export-box" class="mb-3 d-none">
+
+
+                                    <label class="form-label fw-semibold">
+
+                                        <i class="ti ti-broadcast me-1 text-info"></i>
+                                        Channel
+
+                                    </label>
+
+
+                                    <select id="export-channel" class="form-select modal-export-rounded">
+
+
+                                        <option value="">
+                                            Select Channel
+                                        </option>
+
+
+                                        <option value="all">
+                                            🌎 All Channels
+                                        </option>
+
+
+                                        {% for channel in channels %}
+
+                                        <option value="{{ channel.id }}">
+                                            {{ channel.name }}
+                                        </option>
+
+
+                                        {% endfor %}
+
+
+                                    </select>
+
+
+                                </div>
 
                                 <div class="mb-3">
                                     <label class="form-label fw-semibold">
@@ -126,7 +198,8 @@
                                         <i class="ti ti-crosshair me-1 text-primary"></i>
                                         Target Playlist
                                     </label>
-                                    <input id="export-target" class="form-control modal-export-rounded" type="number" min="1" step="1" value="160">
+                                    <input id="export-target" class="form-control modal-export-rounded" type="number"
+                                        min="1" step="1" value="160">
                                 </div>
 
                                 <div class="mb-3">
@@ -134,7 +207,8 @@
                                         <i class="ti ti-copy me-1 text-warning"></i>
                                         Duplicate
                                     </label>
-                                    <input id="export-duplicate" class="form-control modal-export-rounded" type="number" min="1" step="1" value="2">
+                                    <input id="export-duplicate" class="form-control modal-export-rounded" type="number"
+                                        min="1" step="1" value="2">
                                 </div>
 
                                 <div class="mb-0">
@@ -142,7 +216,8 @@
                                         <i class="ti ti-users me-1 text-info"></i>
                                         Channel Limit
                                     </label>
-                                    <input id="export-channel-limit" class="form-control modal-export-rounded" type="number" min="1" step="1" value="2">
+                                    <input id="export-channel-limit" class="form-control modal-export-rounded"
+                                        type="number" min="1" step="1" value="2">
                                 </div>
                             </div>
                         </div>
@@ -153,7 +228,8 @@
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <div>
                                         <div class="text-muted small text-uppercase fw-semibold">Hari Terpilih</div>
-                                        <h1 id="selected-day-title" class="display-4 fw-bold modal-export-gradient-text mb-0">Day 1</h1>
+                                        <h1 id="selected-day-title"
+                                            class="display-4 fw-bold modal-export-gradient-text mb-0">Day 1</h1>
                                     </div>
                                     <span id="selected-status">
                                         <span class="badge bg-success rounded-pill px-3 py-2">
@@ -165,7 +241,8 @@
 
                                 <!-- Progress -->
                                 <div class="progress mb-3" style="height: 8px; background: #e9ecef;">
-                                    <div id="selected-progress" class="progress-bar modal-export-progress" role="progressbar" style="width:50%">
+                                    <div id="selected-progress" class="progress-bar modal-export-progress"
+                                        role="progressbar" style="width:50%">
                                     </div>
                                 </div>
 
@@ -198,7 +275,8 @@
 
                         <!-- Card Days - Ukuran Small -->
                         <div class="card card-sm shadow-sm border-0 modal-export-glass">
-                            <div class="card-header bg-transparent border-0 py-2 d-flex justify-content-between align-items-center">
+                            <div
+                                class="card-header bg-transparent border-0 py-2 d-flex justify-content-between align-items-center">
                                 <h5 class="card-title mb-0">
                                     <i class="ti ti-calendar me-2 text-primary"></i>
                                     Hari Export
@@ -231,7 +309,8 @@
                     Batal
                 </button>
 
-                <button id="btn-export-run" type="button" class="btn btn-success rounded-pill px-4 modal-export-btn-success">
+                <button id="btn-export-run" type="button"
+                    class="btn btn-success rounded-pill px-4 modal-export-btn-success">
                     <i class="ti ti-file-export me-1"></i>
                     Export Playlist
                 </button>

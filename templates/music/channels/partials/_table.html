@@ -1,51 +1,623 @@
-<!-- ===================================================== -->
-<!-- CHANNELS TABLE -->
-<!-- ===================================================== -->
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
 
-<table
-    id="channels-table"
-    class="table table-hover table-vcenter card-table table-nowrap">
+    <!-- ===================================================== -->
+    <!-- CHANNELS GRID -->
+    <!-- ===================================================== -->
 
-    <thead>
+    <div id="channels-grid" class="channels-grid">
+        <!-- Cards dibuat oleh JavaScript. -->
+    </div>
 
-        <tr>
+    <!-- ===================================================== -->
+    <!-- PAGINATION -->
+    <!-- ===================================================== -->
 
-            <th class="w-1">
+    <div id="channels-pagination" class="mt-4">
+        <!-- Pagination dibuat oleh JavaScript. -->
+    </div>
 
-                <input
-                    type="checkbox"
-                    id="select-all"
-                    class="form-check-input m-0 align-middle"
-                    onchange="toggleAllCheckboxes()">
+</div>
 
-            </th>
+<style>
+    /* =========================================================
+       CHANNELS GRID - Enhanced dengan auto-fill
+    ========================================================= */
+    .channels-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        width: 100%;
+    }
 
-            <th>ID</th>
+    /* =========================================================
+       CHANNEL CARD
+    ========================================================= */
+    .channel-card {
+        position: relative;
+        overflow: hidden;
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: 10px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        will-change: transform;
+    }
 
-            <th>Name</th>
+    .channel-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--tblr-primary);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    }
 
-            <th>Email</th>
+    /* =========================================================
+       CHECKBOX - Fix z-index
+    ========================================================= */
+    .channel-card-checkbox {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 10;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 4px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        transition: all 0.2s ease;
+    }
 
-            <th>Status</th>
+    .channel-card-checkbox:checked {
+        background: var(--tblr-primary);
+        border-color: var(--tblr-primary);
+    }
 
-            <th class="text-center">Artists</th>
+    /* =========================================================
+       COVER
+    ========================================================= */
+    .channel-card-cover {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        display: block;
+        background: var(--tblr-bg-surface-secondary);
+    }
 
-            <th class="text-center">Songs</th>
+    .channel-card-cover img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+    }
 
-            <th class="text-center">Uploaded</th>
+    .channel-card:hover .channel-card-cover img {
+        transform: scale(1.04);
+    }
 
-            <th>Created At</th>
+    /* =========================================================
+       BODY
+    ========================================================= */
+    .channel-card-body {
+        padding: 12px;
+    }
 
-            <th class="w-1">Actions</th>
+    /* =========================================================
+       TITLE
+    ========================================================= */
+    .channel-card-title {
+        display: block;
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--tblr-body-color);
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: color 0.2s ease;
+    }
 
-        </tr>
+    .channel-card-title:hover {
+        color: var(--tblr-primary);
+    }
 
-    </thead>
+    /* =========================================================
+       EMAIL
+    ========================================================= */
+    .channel-card-email {
+        margin-top: 3px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--tblr-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
-    <tbody id="table-body">
+    /* =========================================================
+       STATUS
+    ========================================================= */
+    .channel-card-status {
+        margin-top: 8px;
+    }
 
-        <!-- Data akan diisi oleh DataTable -->
+    .channel-card-status .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 500;
+    }
 
-    </tbody>
+    /* =========================================================
+       STATUS DOT
+    ========================================================= */
+    .status-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
 
-</table>
+    /* =========================================================
+       STATS
+    ========================================================= */
+    .channel-card-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    .channel-stat {
+        padding: 7px 4px;
+        text-align: center;
+        border-radius: 6px;
+        background: var(--tblr-bg-surface-secondary);
+        transition: background 0.2s ease;
+    }
+
+    .channel-stat:hover {
+        background: var(--tblr-bg-surface-tertiary);
+    }
+
+    .channel-stat-value {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .channel-stat-label {
+        margin-top: 2px;
+        font-size: 10px;
+        line-height: 1.2;
+        color: var(--tblr-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    /* =========================================================
+       CREATED DATE
+    ========================================================= */
+    .channel-card-created {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 10px;
+        font-size: 11px;
+        color: var(--tblr-secondary);
+    }
+
+    .channel-card-created i {
+        font-size: 13px;
+    }
+
+    /* =========================================================
+       COVER ACTION
+    ========================================================= */
+    .channel-cover-actions {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 15;
+    }
+
+    .channel-action-btn {
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: 7px;
+        color: #fff;
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .channel-action-btn:hover {
+        background: rgba(0, 0, 0, 0.6);
+        transform: scale(1.05);
+    }
+
+    .channel-action-btn i {
+        font-size: 18px;
+    }
+
+    /* =========================================================
+       GENERATED COVER
+    ========================================================= */
+    .channel-generated-cover {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        padding: 20px;
+        text-align: center;
+        background:
+            radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.9), transparent 35%),
+            radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.8), transparent 40%),
+            linear-gradient(135deg, #111827, #312e81, #0f172a);
+        transition: transform 0.35s ease;
+    }
+
+    .channel-card:hover .channel-generated-cover {
+        transform: scale(1.04);
+    }
+
+    .channel-cover-initials {
+        position: relative;
+        z-index: 5;
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: 4px;
+        color: #fff;
+        text-shadow: 0 3px 15px rgba(0, 0, 0, 0.55);
+    }
+
+    .channel-cover-name {
+        position: relative;
+        z-index: 5;
+        max-width: 90%;
+        margin-top: 12px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.95);
+        text-transform: uppercase;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .channel-cover-stars {
+        position: absolute;
+        z-index: 5;
+        color: rgba(255, 255, 255, 0.8);
+        user-select: none;
+    }
+
+    .channel-cover-stars.top {
+        top: 12px;
+        left: 12px;
+        font-size: 20px;
+    }
+
+    .channel-cover-stars.bottom {
+        right: 12px;
+        bottom: 10px;
+        font-size: 16px;
+    }
+
+    .channel-cover-glow {
+        position: absolute;
+        width: 55%;
+        height: 55%;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        filter: blur(25px);
+    }
+
+    /* =========================================================
+       LOADING
+    ========================================================= */
+    .channels-loading {
+        grid-column: 1 / -1;
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: var(--tblr-secondary);
+        transition: opacity 0.3s ease;
+    }
+
+    .channels-loading .spinner-border {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    /* =========================================================
+       SKELETON LOADING
+    ========================================================= */
+    .channel-card-skeleton {
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: 10px;
+        overflow: hidden;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .channel-card-skeleton .skeleton-cover {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background: var(--tblr-bg-surface-secondary);
+    }
+
+    .channel-card-skeleton .skeleton-body {
+        padding: 12px;
+    }
+
+    .channel-card-skeleton .skeleton-line {
+        height: 12px;
+        background: var(--tblr-bg-surface-secondary);
+        border-radius: 4px;
+        margin-bottom: 8px;
+    }
+
+    .channel-card-skeleton .skeleton-line.short {
+        width: 60%;
+    }
+
+    .channel-card-skeleton .skeleton-line:last-child {
+        margin-bottom: 0;
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    /* =========================================================
+       EMPTY STATE
+    ========================================================= */
+    .channels-empty {
+        grid-column: 1 / -1;
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: var(--tblr-secondary);
+    }
+
+    .channels-empty i {
+        margin-bottom: 12px;
+        font-size: 48px;
+        opacity: 0.4;
+    }
+
+    .channels-empty div {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .channels-empty small {
+        margin-top: 4px;
+        font-size: 13px;
+        opacity: 0.7;
+    }
+
+    /* =========================================================
+       PAGINATION ENHANCED
+    ========================================================= */
+    #channels-pagination {
+        width: 100%;
+        padding: 12px 0;
+    }
+
+    #channels-pagination .pagination {
+        gap: 3px;
+        margin-bottom: 0;
+    }
+
+    #channels-pagination .pagination .page-link {
+        min-width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        font-size: 14px;
+        line-height: 1;
+        border: 1px solid var(--tblr-border-color);
+        background: var(--tblr-bg-surface);
+        color: var(--tblr-body-color);
+    }
+
+    #channels-pagination .pagination .page-item.active .page-link {
+        background: var(--tblr-primary);
+        border-color: var(--tblr-primary);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(var(--tblr-primary-rgb), 0.3);
+    }
+
+    #channels-pagination .pagination .page-item:not(.disabled):not(.active) .page-link:hover {
+        background: var(--tblr-bg-surface-secondary);
+        transform: translateY(-1px);
+        border-color: var(--tblr-primary);
+    }
+
+    #channels-pagination .pagination .page-item.disabled .page-link {
+        opacity: 0.4;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    /* =========================================================
+       PAGINATION - Controls
+    ========================================================= */
+    .pagination-page-size {
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 2px 24px 2px 8px;
+        background-position: right 6px center;
+        min-height: 32px;
+        font-size: 13px;
+        border: 1px solid var(--tblr-border-color);
+        background-color: var(--tblr-bg-surface);
+        color: var(--tblr-body-color);
+        transition: border-color 0.2s ease;
+    }
+
+    .pagination-page-size:focus {
+        border-color: var(--tblr-primary);
+        box-shadow: 0 0 0 3px rgba(var(--tblr-primary-rgb), 0.15);
+    }
+
+    .pagination-jump-input {
+        width: 60px !important;
+        text-align: center;
+        border-radius: 6px;
+        min-height: 32px;
+        font-size: 13px;
+        border: 1px solid var(--tblr-border-color);
+        background-color: var(--tblr-bg-surface);
+        color: var(--tblr-body-color);
+        transition: border-color 0.2s ease;
+    }
+
+    .pagination-jump-input:focus {
+        border-color: var(--tblr-primary);
+        box-shadow: 0 0 0 3px rgba(var(--tblr-primary-rgb), 0.15);
+    }
+
+    .pagination-jump-input::-webkit-inner-spin-button,
+    .pagination-jump-input::-webkit-outer-spin-button {
+        opacity: 0.5;
+    }
+
+    .pagination-jump-btn {
+        border-radius: 6px;
+        padding: 2px 10px;
+        min-height: 32px;
+        border: 1px solid var(--tblr-border-color);
+        background: var(--tblr-bg-surface);
+        color: var(--tblr-body-color);
+        transition: all 0.2s ease;
+    }
+
+    .pagination-jump-btn:hover {
+        background: var(--tblr-bg-surface-secondary);
+        border-color: var(--tblr-primary);
+    }
+
+    /* =========================================================
+       RESPONSIVE - Grid
+    ========================================================= */
+    @media (max-width: 1400px) {
+        .channels-grid {
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .channels-grid {
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .channels-grid {
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .channels-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .channels-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* =========================================================
+       RESPONSIVE - Pagination
+    ========================================================= */
+    @media (max-width: 768px) {
+        #channels-pagination>div {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 12px !important;
+        }
+
+        #channels-pagination .pagination {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .pagination-jump-input {
+            width: 50px !important;
+        }
+
+        .pagination-page-size {
+            min-width: 50px !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #channels-pagination .pagination .page-link {
+            min-width: 30px;
+            height: 30px;
+            font-size: 12px;
+            padding: 0 4px;
+        }
+
+        #channels-pagination .pagination .page-item .page-link i {
+            font-size: 13px;
+        }
+
+        .pagination-jump-input {
+            width: 45px !important;
+            font-size: 12px;
+        }
+
+        .pagination-jump-btn {
+            padding: 2px 6px;
+            font-size: 12px;
+        }
+
+        .pagination-page-size {
+            font-size: 12px;
+            padding: 2px 20px 2px 6px;
+        }
+    }
+</style>

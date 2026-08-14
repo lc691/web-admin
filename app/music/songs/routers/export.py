@@ -14,7 +14,14 @@ from fastapi.responses import Response, HTMLResponse
 from app.core.database import get_dict_cursor_dep
 from app.music.repositories.export.types import ExportMode
 from app.music.services.export.service import export, status
-
+from fastapi.responses import StreamingResponse
+from app.music.repositories.export.channel_repository import (
+    ChannelExportRepository,
+)
+from app.music.services.export.channel_service import (
+    export_channel_excel,
+    export_all_channels_excel,
+)
 
 router = APIRouter()
 
@@ -107,4 +114,88 @@ def export_playlist(
         content=text,
         media_type="text/plain; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.get("/export/channel/{channel_id}")
+def export_channel(
+    channel_id: str,
+    db=Depends(get_dict_cursor_dep),
+):
+
+    cursor, _ = db
+
+
+    # ==================================================
+    # ALL CHANNELS
+    # ==================================================
+
+    if channel_id == "all":
+
+
+        songs = ChannelExportRepository.all_channels(
+            cursor
+        )
+
+
+        if not songs:
+
+            raise HTTPException(
+                404,
+                "Tidak ada lagu"
+            )
+
+
+        file = export_all_channels_excel(
+            songs
+        )
+
+
+        filename = "all_channels.xlsx"
+
+
+
+    # ==================================================
+    # SINGLE CHANNEL
+    # ==================================================
+
+    else:
+
+
+        songs = ChannelExportRepository.songs_by_channel(
+            cursor,
+            int(channel_id),
+        )
+
+
+        if not songs:
+
+            raise HTTPException(
+                404,
+                "Tidak ada lagu pada channel ini"
+            )
+
+
+
+        file = export_channel_excel(
+            songs,
+            channel_id,
+        )
+
+
+        filename = f"channel_{channel_id}.xlsx"
+
+
+
+    return StreamingResponse(
+
+        file,
+
+        media_type=
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+
+        headers={
+            "Content-Disposition":
+            f'attachment; filename="{filename}"'
+        }
     )

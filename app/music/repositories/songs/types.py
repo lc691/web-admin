@@ -158,7 +158,12 @@ class UpdateSong(TypedDict):
 # SONG FILTERS
 # ==========================================================
 
-class SongFilters(TypedDict):
+class DuplicateArtistFilter(str, Enum):
+    DUPLICATE = "artist"
+    UNIQUE = "clean"
+
+
+class SongFilters(TypedDict, total=False):
     """
     Song search filters.
     """
@@ -169,6 +174,9 @@ class SongFilters(TypedDict):
     artist_id: int | None
 
     status: SongStatus | None
+
+    duplicate_artist: DuplicateArtistFilter | None
+    duplicate_song: bool | None
 
 
 # ==========================================================
