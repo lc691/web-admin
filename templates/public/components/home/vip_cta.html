@@ -1,0 +1,63 @@
+<!-- ========================================================= -->
+<!-- VIP CTA SECTION -->
+<!-- ========================================================= -->
+
+<section class="py-4">
+
+    <div class="container-xl">
+
+        <div class="vip-cta">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-8">
+
+                    <div class="vip-badge">
+                        <i class="ti ti-star me-1"></i>
+                        Dracin VIP
+                    </div>
+
+                    <h2>
+                        Nikmati Pengalaman Hiburan
+                        <br>
+                        yang Lebih Lengkap
+                    </h2>
+
+                    <p>
+                        Akses drama premium, tanpa iklan, dan nikmati
+                        pengalaman menonton yang lebih nyaman.
+                    </p>
+
+                    <div class="vip-info">
+                        <i class="ti ti-check me-1"></i>
+                        {% if vip_packages %}
+                        {{ vip_packages|length }} paket tersedia
+                        mulai dari
+                        {% for pkg in vip_packages|sort(attribute='price') %}
+                        {% if loop.first %}
+                        <strong>Rp {{ pkg.price|format_price }}</strong>
+                        {% endif %}
+                        {% endfor %}
+                        {% else %}
+                        Paket VIP tersedia dengan harga terjangkau
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+
+                    <a href="/vip" class="btn-vip">
+                        <i class="ti ti-star"></i>
+                        Lihat Paket VIP
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

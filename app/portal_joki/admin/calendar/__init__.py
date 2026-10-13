@@ -12,7 +12,7 @@ from .stats import router as stats_router
 from .holidays import router as holidays_router
 
 router = APIRouter(
-    prefix="/admin/portal-joki/calendar",
+    prefix="/calendar",
     tags=["Portal Joki Admin"],
 )
 

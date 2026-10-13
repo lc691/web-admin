@@ -16,7 +16,7 @@ from .chart_data import router as chart_data_router
 from .refresh import router as refresh_router
 
 router = APIRouter(
-    prefix="/admin/portal-joki/dashboard",
+    prefix="/dashboard",
     tags=["Portal Joki Admin"],
 )
 

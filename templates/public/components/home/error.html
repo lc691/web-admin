@@ -1,0 +1,20 @@
+<!-- ========================================================= -->
+<!-- ERROR MESSAGE (jika ada) -->
+<!-- ========================================================= -->
+
+{% if error_message %}
+
+<section class="py-3">
+    <div class="container-xl">
+        <div class="alert alert-danger border-0" style="border-radius: var(--card-radius);">
+            <div class="d-flex align-items-center">
+                <i class="ti ti-alert-circle me-2" style="font-size: 1.25rem;"></i>
+                <div>
+                    <strong>Perhatian:</strong> {{ error_message }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endif %}

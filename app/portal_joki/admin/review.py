@@ -30,7 +30,7 @@ from app.portal_joki.repositories.penugasan.penugasan_repo import (
 from app.utils.logger import log
 
 router = APIRouter(
-    prefix="/admin/portal-joki/review",
+    prefix="/review",
     tags=["Portal Joki Admin"],
 )
 

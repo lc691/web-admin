@@ -29,9 +29,9 @@ class ChannelBulkService:
     """
     Service untuk bulk operations Channel.
     """
-    
+
     MAX_BULK_SIZE = 1000
-    
+
     @staticmethod
     def bulk_delete(
         cursor,
@@ -48,14 +48,14 @@ class ChannelBulkService:
                     status_code=200,
                     message='No channels to delete'
                 )
-            
+
             if len(ids) > ChannelBulkService.MAX_BULK_SIZE:
                 return ChannelMapper.to_error_response(
                     error=f"Too many IDs. Maximum: {ChannelBulkService.MAX_BULK_SIZE}",
                     status_code=400,
                     details={'provided': len(ids), 'max': ChannelBulkService.MAX_BULK_SIZE}
                 )
-            
+
             # Validate if needed
             if validate_existence:
                 try:
@@ -66,7 +66,7 @@ class ChannelBulkService:
                         status_code=400,
                         details=e.details if hasattr(e, 'details') else None
                     )
-            
+
             # Delete channels
             result = ChannelBulkRepository.bulk_delete(
                 cursor,
@@ -74,19 +74,19 @@ class ChannelBulkService:
                 validate_exists=validate_existence,
                 return_deleted=True,
             )
-            
+
             logger.warning(f"Bulk deleted {result['deleted_count']} channels")
-            
+
             return ChannelMapper.to_response(
                 data=ChannelMapper.format_bulk_result(result, 'deleted'),
                 status_code=200,
                 message=f"Deleted {result['deleted_count']} channels"
             )
-            
+
         except Exception as e:
             logger.error(f"Error in bulk delete: {e}")
             raise BulkChannelError(f"Bulk delete failed: {str(e)}")
-    
+
     @staticmethod
     def bulk_update_vermuk(
         cursor,
@@ -104,44 +104,44 @@ class ChannelBulkService:
                     status_code=200,
                     message='No channels to update'
                 )
-            
+
             if len(ids) > ChannelBulkService.MAX_BULK_SIZE:
                 return ChannelMapper.to_error_response(
                     error=f"Too many IDs. Maximum: {ChannelBulkService.MAX_BULK_SIZE}",
                     status_code=400,
                     details={'provided': len(ids), 'max': ChannelBulkService.MAX_BULK_SIZE}
                 )
-            
+
             # Update channels
             result = ChannelBulkRepository.bulk_update_vermuk(
                 cursor,
                 ids,
                 vermuk,
             )
-            
+
             # Validate existence if requested
             if validate_existence:
                 missing = []
                 for channel_id in ids:
-                    if not ChannelRepository.exists(cursor, channel_id):
+                    if not ChannelRepository.exists(channel_id):
                         missing.append(channel_id)
-                
+
                 if missing:
                     result['not_found'] = missing
                     result['not_found_count'] = len(missing)
-            
+
             logger.info(f"Bulk updated vermuk to {vermuk} for {result['updated_count']} channels")
-            
+
             return ChannelMapper.to_response(
                 data=ChannelMapper.format_bulk_result(result, 'updated'),
                 status_code=200,
                 message=f"Updated {result['updated_count']} channels"
             )
-            
+
         except Exception as e:
             logger.error(f"Error in bulk update vermuk: {e}")
             raise BulkChannelError(f"Bulk update failed: {str(e)}")
-    
+
     @staticmethod
     def bulk_update_notes(
         cursor,
@@ -157,14 +157,14 @@ class ChannelBulkService:
                     status_code=200,
                     message='No channels to update'
                 )
-            
+
             if len(updates) > ChannelBulkService.MAX_BULK_SIZE:
                 return ChannelMapper.to_error_response(
                     error=f"Too many updates. Maximum: {ChannelBulkService.MAX_BULK_SIZE}",
                     status_code=400,
                     details={'provided': len(updates), 'max': ChannelBulkService.MAX_BULK_SIZE}
                 )
-            
+
             # Validate notes
             for channel_id, notes in updates.items():
                 try:
@@ -174,21 +174,21 @@ class ChannelBulkService:
                         error=f"Invalid notes for channel {channel_id}: {str(e)}",
                         status_code=400
                     )
-            
+
             # Update notes
             result = ChannelBulkRepository.bulk_update_notes(
                 cursor,
                 updates
             )
-            
+
             logger.info(f"Bulk updated notes for {result['updated_count']} channels")
-            
+
             return ChannelMapper.to_response(
                 data=ChannelMapper.format_bulk_result(result, 'updated'),
                 status_code=200,
                 message=f"Updated notes for {result['updated_count']} channels"
             )
-            
+
         except Exception as e:
             logger.error(f"Error in bulk update notes: {e}")
             raise BulkChannelError(f"Bulk update notes failed: {str(e)}")

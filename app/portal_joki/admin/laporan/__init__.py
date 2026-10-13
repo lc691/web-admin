@@ -15,7 +15,7 @@ from .perbandingan import router as perbandingan_router
 from .export import router as export_router
 
 router = APIRouter(
-    prefix="/admin/portal-joki/laporan",
+    prefix="/laporan",
     tags=["Portal Joki Admin"],
 )
 

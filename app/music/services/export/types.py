@@ -6,13 +6,14 @@ ExportMode = Literal[
     "blacklist",
 ]
 
-
 class SongRow(TypedDict):
     id: int
     title: str
+    status: str
     artist: str
     channel_id: int
     channel: str
+    order_index: int
 
 
 class ExportInformation(TypedDict):
@@ -21,7 +22,7 @@ class ExportInformation(TypedDict):
     unique_songs: int
     total_available: int
     day: int
-    mode: ExportMode 
+    mode: ExportMode
 
 class ExportBatch(TypedDict):
     id: int

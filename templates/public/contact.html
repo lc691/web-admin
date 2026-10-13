@@ -1,0 +1,1134 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+Hubungi Kami — DracinShort
+{% endblock %}
+
+{% block meta_description %}
+Hubungi tim DracinShort untuk pertanyaan, saran, atau bantuan. Kami siap membantu Anda 24/7.
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .contact-hero {
+        background: linear-gradient(135deg, var(--tblr-bg-surface) 0%, var(--tblr-primary-bg-subtle) 100%);
+        padding: 3rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-hero::before {
+        content: '💬';
+        position: absolute;
+        font-size: 18rem;
+        opacity: 0.05;
+        top: -30%;
+        right: -10%;
+        transform: rotate(10deg);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .contact-hero .container-xl {
+        position: relative;
+        z-index: 1;
+    }
+
+    .contact-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        height: 100%;
+        text-align: center;
+        padding: 2rem 1.5rem;
+        background: var(--tblr-bg-surface);
+        border-radius: var(--tblr-border-radius);
+        border: 1px solid var(--tblr-border-color);
+    }
+
+    .contact-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+    }
+
+    .contact-card .contact-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+        border-radius: 50%;
+        background: var(--tblr-primary-bg-subtle);
+        color: var(--tblr-primary);
+    }
+
+    .contact-card h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-card p {
+        color: var(--tblr-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .contact-card a {
+        color: var(--tblr-primary);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .contact-card a:hover {
+        color: var(--tblr-primary-dark);
+        text-decoration: underline;
+    }
+
+    .contact-form-wrapper {
+        background: var(--tblr-bg-surface);
+        border-radius: var(--tblr-border-radius);
+        padding: 2rem;
+        border: 1px solid var(--tblr-border-color);
+    }
+
+    .contact-form-wrapper .form-label {
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .contact-form-wrapper .form-control {
+        border-radius: var(--tblr-border-radius);
+        border: 1px solid var(--tblr-border-color);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-form-wrapper .form-control:focus {
+        border-color: var(--tblr-primary);
+        box-shadow: 0 0 0 3px rgba(var(--tblr-primary-rgb), 0.15);
+    }
+
+    .contact-form-wrapper .form-control.is-invalid {
+        border-color: var(--tblr-danger);
+    }
+
+    .contact-form-wrapper .form-control.is-valid {
+        border-color: var(--tblr-success);
+    }
+
+    .contact-form-wrapper .invalid-feedback {
+        font-size: 0.85rem;
+        color: var(--tblr-danger);
+    }
+
+    .faq-item {
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+    }
+
+    .faq-item .faq-question {
+        padding: 1rem 1.25rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.2s ease;
+        background: var(--tblr-bg-surface);
+        border: none;
+        width: 100%;
+        text-align: left;
+        color: var(--tblr-body-color);
+    }
+
+    .faq-item .faq-question:hover {
+        background: var(--tblr-bg-surface-secondary);
+    }
+
+    .faq-item .faq-question .ti {
+        transition: transform 0.3s ease;
+        font-size: 1.2rem;
+        color: var(--tblr-secondary);
+    }
+
+    .faq-item .faq-question.active .ti {
+        transform: rotate(180deg);
+    }
+
+    .faq-item .faq-answer {
+        padding: 0 1.25rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+        color: var(--tblr-secondary);
+        line-height: 1.8;
+    }
+
+    .faq-item .faq-answer.open {
+        max-height: 500px;
+        padding: 0 1.25rem 1.25rem;
+    }
+
+    .success-message {
+        background: var(--tblr-success-bg-subtle);
+        border: 2px solid var(--tblr-success);
+        border-radius: var(--tblr-border-radius);
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .success-message .success-icon {
+        font-size: 4rem;
+        color: var(--tblr-success);
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .success-message h3 {
+        color: var(--tblr-success);
+        margin-bottom: 0.5rem;
+    }
+
+    .success-message p {
+        color: var(--tblr-secondary);
+        margin-bottom: 0;
+    }
+
+    .map-placeholder {
+        background: var(--tblr-bg-surface-secondary);
+        border-radius: var(--tblr-border-radius);
+        padding: 3rem 2rem;
+        text-align: center;
+        border: 2px dashed var(--tblr-border-color);
+    }
+
+    .map-placeholder .map-icon {
+        font-size: 3rem;
+        color: var(--tblr-secondary);
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .map-placeholder p {
+        color: var(--tblr-secondary);
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+        .contact-hero {
+            padding: 2rem 0;
+        }
+
+        .contact-hero::before {
+            font-size: 10rem;
+        }
+
+        .contact-card {
+            padding: 1.5rem 1rem;
+        }
+
+        .contact-card .contact-icon {
+            width: 55px;
+            height: 55px;
+            line-height: 55px;
+            font-size: 2rem;
+        }
+
+        .contact-form-wrapper {
+            padding: 1.5rem;
+        }
+
+        .faq-item .faq-question {
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+        }
+
+        .faq-item .faq-answer {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .contact-hero h1 {
+            font-size: 2rem;
+        }
+
+        .contact-form-wrapper {
+            padding: 1rem;
+        }
+
+        .success-message {
+            padding: 1.5rem;
+        }
+
+        .success-message .success-icon {
+            font-size: 3rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================= -->
+<!-- HERO SECTION -->
+<!-- ========================================================= -->
+
+<section class="contact-hero">
+
+    <div class="container-xl">
+
+        <div class="row justify-content-center text-center">
+
+            <div class="col-lg-8">
+
+                <div class="text-secondary mb-3 fw-semibold small text-uppercase">
+                    <i class="ti ti-headset me-1"></i>
+                    HUBUNGI KAMI
+                </div>
+
+                <h1 class="display-4 fw-bold mb-3">
+                    Kami Siap
+                    <span class="text-primary">
+                        Membantu Anda
+                    </span>
+                </h1>
+
+                <p class="text-secondary fs-3" style="font-size: 1.15rem;">
+                    Ada pertanyaan, saran, atau masalah? Tim kami siap
+                    membantu Anda 24/7. Hubungi kami melalui salah satu
+                    saluran di bawah ini.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CONTACT CARDS -->
+<!-- ========================================================= -->
+
+<section class="py-4">
+
+    <div class="container-xl">
+
+        <div class="row g-4">
+
+            <!-- Email -->
+            <div class="col-md-4">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="ti ti-mail"></i>
+                    </div>
+
+                    <h3>Email</h3>
+
+                    <p>
+                        <a href="mailto:support@dracinshort.com">
+                            support@dracinshort.com
+                        </a>
+                    </p>
+
+                    <p class="small text-secondary">
+                        Balas dalam 24 jam
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Telegram -->
+            <div class="col-md-4">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="ti ti-brand-telegram"></i>
+                    </div>
+
+                    <h3>Telegram</h3>
+
+                    <p>
+                        <a href="https://t.me/dracinshort" target="_blank" rel="noopener">
+                            @dracinshort
+                        </a>
+                    </p>
+
+                    <p class="small text-secondary">
+                        Respon cepat
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="col-md-4">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="ti ti-brand-whatsapp"></i>
+                    </div>
+
+                    <h3>WhatsApp</h3>
+
+                    <p>
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">
+                            +62 812-3456-7890
+                        </a>
+                    </p>
+
+                    <p class="small text-secondary">
+                        Senin-Jumat, 09:00-17:00
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CONTACT FORM -->
+<!-- ========================================================= -->
+
+<section class="py-4 bg-surface-secondary">
+
+    <div class="container-xl">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-10">
+
+                <div class="contact-form-wrapper">
+
+                    <div class="text-center mb-4">
+
+                        <div class="text-secondary small text-uppercase fw-semibold">
+                            <i class="ti ti-message me-1"></i>
+                            KIRIM PESAN
+                        </div>
+
+                        <h2>
+                            Kirimkan Pesan Anda
+                        </h2>
+
+                        <p class="text-secondary">
+                            Kami akan merespons pesan Anda secepat mungkin.
+                        </p>
+
+                    </div>
+
+                    <!-- Success Message -->
+                    {% if success %}
+
+                    <div class="success-message">
+
+                        <span class="success-icon">
+                            <i class="ti ti-check-circle"></i>
+                        </span>
+
+                        <h3>Pesan Terkirim!</h3>
+
+                        <p>
+                            Terima kasih telah menghubungi kami.
+                            Tim kami akan merespons dalam waktu 24 jam.
+                        </p>
+
+                    </div>
+
+                    {% else %}
+
+                    <form method="post" action="/contact" id="contactForm" novalidate>
+
+                        <div class="row g-3">
+
+                            <!-- Name -->
+                            <div class="col-md-6">
+
+                                <label for="name" class="form-label">
+                                    <i class="ti ti-user me-1"></i>
+                                    Nama Lengkap
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="text" class="form-control" id="name" name="name"
+                                    placeholder="Masukkan nama Anda" value="{{ form_data.name if form_data else '' }}"
+                                    required minlength="2" maxlength="100">
+
+                                <div class="invalid-feedback">
+                                    Silakan masukkan nama Anda (minimal 2 karakter).
+                                </div>
+
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+
+                                <label for="email" class="form-label">
+                                    <i class="ti ti-mail me-1"></i>
+                                    Alamat Email
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="Masukkan alamat email"
+                                    value="{{ form_data.email if form_data else '' }}" required>
+
+                                <div class="invalid-feedback">
+                                    Silakan masukkan alamat email yang valid.
+                                </div>
+
+                            </div>
+
+                            <!-- Subject -->
+                            <div class="col-md-12">
+
+                                <label for="subject" class="form-label">
+                                    <i class="ti ti-tag me-1"></i>
+                                    Subjek
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <select class="form-select" id="subject" name="subject" required>
+
+                                    <option value="">Pilih subjek...</option>
+
+                                    <option value="general" {% if form_data and form_data.subject=='general'
+                                        %}selected{% endif %}>
+                                        Pertanyaan Umum
+                                    </option>
+
+                                    <option value="technical" {% if form_data and form_data.subject=='technical'
+                                        %}selected{% endif %}>
+                                        Masalah Teknis
+                                    </option>
+
+                                    <option value="billing" {% if form_data and form_data.subject=='billing'
+                                        %}selected{% endif %}>
+                                        Pembayaran & VIP
+                                    </option>
+
+                                    <option value="content" {% if form_data and form_data.subject=='content'
+                                        %}selected{% endif %}>
+                                        Konten & Drama
+                                    </option>
+
+                                    <option value="suggestion" {% if form_data and form_data.subject=='suggestion'
+                                        %}selected{% endif %}>
+                                        Saran & Masukan
+                                    </option>
+
+                                    <option value="other" {% if form_data and form_data.subject=='other' %}selected{%
+                                        endif %}>
+                                        Lainnya
+                                    </option>
+
+                                </select>
+
+                                <div class="invalid-feedback">
+                                    Silakan pilih subjek pesan.
+                                </div>
+
+                            </div>
+
+                            <!-- Message -->
+                            <div class="col-md-12">
+
+                                <label for="message" class="form-label">
+                                    <i class="ti ti-message me-1"></i>
+                                    Pesan
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <textarea class="form-control" id="message" name="message" rows="5"
+                                    placeholder="Tulis pesan Anda di sini..." required minlength="10"
+                                    maxlength="2000">{{ form_data.message if form_data else '' }}</textarea>
+
+                                <div class="invalid-feedback">
+                                    Silakan tulis pesan Anda (minimal 10 karakter).
+                                </div>
+
+                                <small class="text-secondary">
+                                    <span id="charCount">0</span> / 2000 karakter
+                                </small>
+
+                            </div>
+
+                            <!-- Captcha / Honeypot -->
+                            <div class="col-md-12" style="display: none;">
+
+                                <label for="website" class="form-label">Website</label>
+
+                                <input type="text" class="form-control" id="website" name="website"
+                                    placeholder="Leave empty">
+
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="col-md-12">
+
+                                <button type="submit" class="btn btn-primary btn-lg w-100" id="submitBtn">
+
+                                    <span id="submitText">
+                                        <i class="ti ti-send me-2"></i>
+                                        Kirim Pesan
+                                    </span>
+
+                                    <span id="submitLoading" style="display: none;">
+                                        <i class="ti ti-loader me-2 spinner"></i>
+                                        Mengirim...
+                                    </span>
+
+                                </button>
+
+                            </div>
+
+                            <!-- Note -->
+                            <div class="col-md-12">
+
+                                <p class="text-secondary small text-center mb-0">
+                                    <i class="ti ti-info-circle me-1"></i>
+                                    Kami akan merespons pesan Anda dalam waktu
+                                    maksimal 24 jam kerja.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- FAQ SECTION -->
+<!-- ========================================================= -->
+
+<section class="py-4">
+
+    <div class="container-xl">
+
+        <div class="text-center mb-5">
+
+            <div class="text-secondary small text-uppercase fw-semibold">
+                <i class="ti ti-help me-1"></i>
+                FAQ
+            </div>
+
+            <h2>
+                Pertanyaan yang Sering Diajukan
+            </h2>
+
+            <p class="text-secondary">
+                Temukan jawaban atas pertanyaan umum sebelum menghubungi kami.
+            </p>
+
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="faq-section">
+
+                    <div class="faq-item">
+
+                        <button class="faq-question active" type="button">
+
+                            <span>
+                                <i class="ti ti-question-circle me-2 text-primary"></i>
+                                Bagaimana cara mendaftar akun?
+                            </span>
+
+                            <i class="ti ti-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer open">
+
+                            <p>
+                                Anda dapat mendaftar akun dengan mengklik tombol
+                                <strong>"Login"</strong> di pojok kanan atas halaman,
+                                lalu pilih <strong>"Daftar"</strong>. Isi formulir
+                                pendaftaran dengan data yang valid, lalu klik
+                                <strong>"Daftar"</strong>. Anda akan menerima email
+                                konfirmasi untuk mengaktifkan akun.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" type="button">
+
+                            <span>
+                                <i class="ti ti-question-circle me-2 text-primary"></i>
+                                Bagaimana cara membeli paket VIP?
+                            </span>
+
+                            <i class="ti ti-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Anda dapat membeli paket VIP melalui halaman
+                                <a href="/vip">VIP</a>. Pilih paket yang sesuai,
+                                klik <strong>"Pilih Paket"</strong>, lalu ikuti
+                                proses pembayaran. Setelah pembayaran berhasil,
+                                akses VIP akan aktif secara otomatis.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" type="button">
+
+                            <span>
+                                <i class="ti ti-question-circle me-2 text-primary"></i>
+                                Metode pembayaran apa yang tersedia?
+                            </span>
+
+                            <i class="ti ti-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Kami mendukung berbagai metode pembayaran:
+                            </p>
+
+                            <ul>
+                                <li>Transfer Bank (BCA, Mandiri, BRI, BNI)</li>
+                                <li>E-Wallet (OVO, GoPay, DANA)</li>
+                                <li>QRIS</li>
+                            </ul>
+
+                            <p>
+                                Semua transaksi diproses dengan aman dan terenkripsi.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" type="button">
+
+                            <span>
+                                <i class="ti ti-question-circle me-2 text-primary"></i>
+                                Bagaimana jika saya lupa kata sandi?
+                            </span>
+
+                            <i class="ti ti-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Klik tombol <strong>"Lupa Kata Sandi"</strong>
+                                di halaman login. Masukkan alamat email yang
+                                terdaftar, dan kami akan mengirimkan link
+                                untuk mereset kata sandi Anda.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" type="button">
+
+                            <span>
+                                <i class="ti ti-question-circle me-2 text-primary"></i>
+                                Bagaimana cara membatalkan keanggotaan VIP?
+                            </span>
+
+                            <i class="ti ti-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Anda dapat membatalkan keanggotaan VIP melalui
+                                <strong>Pengaturan Akun</strong> → <strong>Langganan</strong>.
+                                Pembatalan akan berlaku pada akhir periode yang
+                                sudah dibayar. Anda tetap bisa menikmati akses
+                                VIP sampai masa aktif berakhir.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" type="button">
+
+                            <span>
+                                <i class="ti ti-question-circle me-2 text-primary"></i>
+                                Bagaimana cara melaporkan masalah teknis?
+                            </span>
+
+                            <i class="ti ti-chevron-down"></i>
+
+                        </button>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Anda dapat melaporkan masalah teknis melalui:
+                            </p>
+
+                            <ul>
+                                <li>
+                                    <strong>Formulir kontak</strong> di atas
+                                    dengan memilih subjek "Masalah Teknis"
+                                </li>
+                                <li>
+                                    <strong>Email</strong> ke
+                                    <a href="mailto:support@dracinshort.com">support@dracinshort.com</a>
+                                </li>
+                                <li>
+                                    <strong>Telegram</strong> ke
+                                    <a href="https://t.me/dracinshort">@dracinshort</a>
+                                </li>
+                            </ul>
+
+                            <p>
+                                Sertakan detail masalah dan langkah-langkah
+                                yang sudah Anda coba.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- MAP / LOCATION -->
+<!-- ========================================================= -->
+
+<section class="py-4 bg-surface-secondary">
+
+    <div class="container-xl">
+
+        <div class="row g-4 align-items-center">
+
+            <div class="col-lg-6">
+
+                <div class="map-placeholder">
+
+                    <span class="map-icon">
+                        <i class="ti ti-map-pin"></i>
+                    </span>
+
+                    <h4>
+                        Temukan Kami
+                    </h4>
+
+                    <p>
+                        DracinShort
+                        <br>
+                        Jakarta, Indonesia
+                    </p>
+
+                    <p class="small text-secondary">
+                        <i class="ti ti-clock me-1"></i>
+                        Senin-Jumat: 09:00 - 17:00 WIB
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="contact-card" style="border: none; text-align: left; padding: 0;">
+
+                    <h3>
+                        <i class="ti ti-clock text-primary me-2"></i>
+                        Jam Operasional
+                    </h3>
+
+                    <ul style="list-style: none; padding: 0; color: var(--tblr-secondary);">
+
+                        <li
+                            style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--tblr-border-color);">
+                            <span>Senin - Jumat</span>
+                            <span>09:00 - 17:00</span>
+                        </li>
+
+                        <li
+                            style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--tblr-border-color);">
+                            <span>Sabtu</span>
+                            <span>09:00 - 13:00</span>
+                        </li>
+
+                        <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                            <span>Minggu & Hari Libur</span>
+                            <span>Tutup</span>
+                        </li>
+
+                    </ul>
+
+                    <div class="mt-3">
+
+                        <p class="text-secondary small mb-0">
+                            <i class="ti ti-info-circle me-1"></i>
+                            Dukungan darurat tersedia 24/7 melalui
+                            <a href="https://t.me/dracinshort" target="_blank" rel="noopener">Telegram</a>.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // =============================================================
+    // FAQ ACCORDION
+    // =============================================================
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+        button.addEventListener('click', function () {
+            const answer = this.nextElementSibling;
+            const isOpen = answer.classList.contains('open');
+
+            // Close all FAQ items in the same section
+            this.closest('.faq-section').querySelectorAll('.faq-answer').forEach(ans => {
+                ans.classList.remove('open');
+                ans.style.maxHeight = null;
+            });
+
+            this.closest('.faq-section').querySelectorAll('.faq-question').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                this.classList.add('active');
+            }
+        });
+    });
+
+    // Open first FAQ by default
+    const firstFaq = document.querySelector('.faq-item:first-child .faq-answer');
+    if (firstFaq) {
+        firstFaq.classList.add('open');
+        firstFaq.style.maxHeight = firstFaq.scrollHeight + 'px';
+    }
+
+
+    // =============================================================
+    // FORM VALIDATION
+    // =============================================================
+
+    const form = document.getElementById('contactForm');
+
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Reset previous validation
+            this.querySelectorAll('.is-invalid').forEach(el => {
+                el.classList.remove('is-invalid');
+            });
+
+            let isValid = true;
+
+            // Validate name
+            const name = document.getElementById('name');
+            if (!name.value || name.value.length < 2) {
+                name.classList.add('is-invalid');
+                isValid = false;
+            }
+
+            // Validate email
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value || !emailRegex.test(email.value)) {
+                email.classList.add('is-invalid');
+                isValid = false;
+            }
+
+            // Validate subject
+            const subject = document.getElementById('subject');
+            if (!subject.value) {
+                subject.classList.add('is-invalid');
+                isValid = false;
+            }
+
+            // Validate message
+            const message = document.getElementById('message');
+            if (!message.value || message.value.length < 10) {
+                message.classList.add('is-invalid');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Show loading state
+                document.getElementById('submitText').style.display = 'none';
+                document.getElementById('submitLoading').style.display = 'inline';
+                document.getElementById('submitBtn').disabled = true;
+
+                // Submit form
+                this.submit();
+            } else {
+                // Scroll to first error
+                const firstError = this.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.focus();
+                    firstError.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            }
+        });
+
+        // Real-time validation
+        form.querySelectorAll('.form-control, .form-select').forEach(input => {
+            input.addEventListener('blur', function () {
+                if (this.value) {
+                    this.classList.remove('is-invalid');
+                    if (this.id === 'email') {
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailRegex.test(this.value)) {
+                            this.classList.add('is-invalid');
+                        }
+                    }
+                }
+            });
+
+            input.addEventListener('input', function () {
+                if (this.value && this.classList.contains('is-invalid')) {
+                    this.classList.remove('is-invalid');
+                }
+            });
+        });
+
+        // Character counter for message
+        const messageField = document.getElementById('message');
+        const charCount = document.getElementById('charCount');
+
+        if (messageField && charCount) {
+            messageField.addEventListener('input', function () {
+                const count = this.value.length;
+                charCount.textContent = count;
+
+                if (count > 2000) {
+                    this.value = this.value.substring(0, 2000);
+                    charCount.textContent = 2000;
+                }
+            });
+
+            // Initial count
+            charCount.textContent = messageField.value.length;
+        }
+    }
+
+
+    // =============================================================
+    // TRACK CONTACT PAGE INTERACTIONS
+    // =============================================================
+
+    // Track FAQ clicks
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const question = this.textContent.trim();
+
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'faq_click', {
+                    'question': question,
+                    'page': 'contact'
+                });
+            }
+        });
+    });
+
+    // Track form submission start
+    if (form) {
+        form.addEventListener('submit', function () {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'contact_form_submit', {
+                    'page': 'contact'
+                });
+            }
+        });
+    }
+
+    // Track contact method clicks
+    document.querySelectorAll('.contact-card a, .contact-card .contact-icon').forEach(el => {
+        el.addEventListener('click', function () {
+            const method = this.closest('.contact-card')?.querySelector('h3')?.textContent || 'Unknown';
+
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'contact_method_click', {
+                    'method': method,
+                    'page': 'contact'
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}

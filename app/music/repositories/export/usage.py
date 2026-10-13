@@ -63,6 +63,47 @@ def save_song_usage(
 
         conn.commit()
 
+def save_song_usage_with_connection(
+    cursor,
+    songs: list[SongRow],
+    mode: ExportMode,
+    day: int,
+) -> None:
+    """
+    Save song usage using an existing database cursor.
+
+    Transaction is controlled by the caller.
+    """
+
+    if not songs:
+        return
+
+    values = [
+        (
+            song["id"],
+            day,
+            mode,
+        )
+        for song in songs
+    ]
+
+    cursor.executemany(
+        """
+        INSERT INTO song_usage
+        (
+            song_id,
+            day,
+            mode
+        )
+        VALUES
+        (
+            %s,
+            %s,
+            %s
+        )
+        """,
+        values,
+    )
 
 # ==========================================================
 # RESET SONG USAGE

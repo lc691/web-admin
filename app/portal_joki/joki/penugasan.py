@@ -12,7 +12,7 @@ from app.portal_joki.services.penugasan.list import (
 
 
 router = APIRouter(
-    prefix="/portal-joki/penugasan",
+    prefix="/penugasan",
     tags=["Portal Joki Penugasan"],
 )
 

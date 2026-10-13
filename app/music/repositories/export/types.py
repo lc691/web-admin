@@ -18,6 +18,21 @@ ExportMode = Literal[
 
 
 # ==========================================================
+# GROUP LABEL
+# ==========================================================
+
+GroupLabel = Literal[
+    "MCL",
+    "FKR",
+    "RHN",
+    "SPX",
+    "ZAM",
+    "XYZ",
+    "IKY",
+    "BPA",
+]
+
+# ==========================================================
 # SONG
 # ==========================================================
 
@@ -50,6 +65,7 @@ class ExportBatch(TypedDict):
     duplicate: int
     channel_limit: int
     selected_unique: int
+    selected_labels: list[str]
 
     excluded_channels: list[int]
 

@@ -21,7 +21,7 @@ from app.utils.logger import log
 # ROUTER & TEMPLATES
 # ==========================================================
 router = APIRouter(
-    prefix="/admin/portal-joki/holiday",
+    prefix="/holiday",
     tags=["Portal Joki Admin"],
 )
 
@@ -53,29 +53,29 @@ async def holiday_list(
     Admin holiday list page.
     """
     log.info(f"Admin holiday list: year={year}, month={month}")
-    
+
     try:
         admin = require_admin(request)
-        
+
         # Get current date
         now = date.today()
-        
+
         if year is None:
             year = now.year
         if month is None:
             month = now.month
-        
+
         # Validate month
         if month < 1 or month > 12:
             month = now.month
             year = now.year
-        
+
         # Get holidays
         result = PortalJokiHolidayService.month(
             tahun=year,
             bulan=month,
         )
-        
+
         # Extract data safely
         holidays = []
         if result.success and result.data:
@@ -85,7 +85,7 @@ async def holiday_list(
                 holidays = result.data
             else:
                 holidays = []
-        
+
         # Get all holidays for year (for calendar view)
         all_result = PortalJokiHolidayService.all(year=year)
         all_holidays = []
@@ -94,9 +94,9 @@ async def holiday_list(
                 all_holidays = all_result.data.get("data", [])
             elif isinstance(all_result.data, list):
                 all_holidays = all_result.data
-        
+
         month_name = get_month_name(month)
-        
+
         return templates.TemplateResponse(
             "portal_joki/admin/holiday.html",
             {
@@ -111,7 +111,7 @@ async def holiday_list(
                 "generated_at": datetime.now(),
             },
         )
-        
+
     except Exception as e:
         log.error(f"Failed to load holiday list: {e}")
         return templates.TemplateResponse(
@@ -147,10 +147,10 @@ async def holiday_create(
     Create new holiday.
     """
     log.info(f"Create holiday: tanggal={tanggal}, nama={nama}")
-    
+
     try:
         require_admin(request)
-        
+
         # Parse date
         try:
             tanggal_date = datetime.strptime(tanggal, "%Y-%m-%d").date()
@@ -159,21 +159,21 @@ async def holiday_create(
                 "success": False,
                 "error": "Format tanggal tidak valid. Gunakan YYYY-MM-DD.",
             }, status_code=400)
-        
+
         # Validate
         if not nama or not nama.strip():
             return JSONResponse({
                 "success": False,
                 "error": "Nama hari libur wajib diisi.",
             }, status_code=400)
-        
+
         # Create holiday
         result = PortalJokiHolidayService.create(
             tanggal=tanggal_date,
             nama=nama.strip(),
             keterangan=keterangan.strip() if keterangan else None,
         )
-        
+
         if result.success:
             log.info(f"Holiday created: {result.data}")
             return JSONResponse({
@@ -186,7 +186,7 @@ async def holiday_create(
                 "success": False,
                 "error": result.message,
             }, status_code=400)
-        
+
     except Exception as e:
         log.error(f"Failed to create holiday: {e}")
         return JSONResponse({
@@ -213,10 +213,10 @@ async def holiday_update(
     Update holiday.
     """
     log.info(f"Update holiday: ID={holiday_id}, tanggal={tanggal}, nama={nama}")
-    
+
     try:
         require_admin(request)
-        
+
         # Parse date
         try:
             tanggal_date = datetime.strptime(tanggal, "%Y-%m-%d").date()
@@ -225,14 +225,14 @@ async def holiday_update(
                 "success": False,
                 "error": "Format tanggal tidak valid. Gunakan YYYY-MM-DD.",
             }, status_code=400)
-        
+
         # Validate
         if not nama or not nama.strip():
             return JSONResponse({
                 "success": False,
                 "error": "Nama hari libur wajib diisi.",
             }, status_code=400)
-        
+
         # Update holiday
         result = PortalJokiHolidayService.update(
             holiday_id=holiday_id,
@@ -240,7 +240,7 @@ async def holiday_update(
             nama=nama.strip(),
             keterangan=keterangan.strip() if keterangan else None,
         )
-        
+
         if result.success:
             log.info(f"Holiday updated: ID={holiday_id}")
             return JSONResponse({
@@ -253,7 +253,7 @@ async def holiday_update(
                 "success": False,
                 "error": result.message,
             }, status_code=400)
-        
+
     except Exception as e:
         log.error(f"Failed to update holiday: {e}")
         return JSONResponse({
@@ -277,12 +277,12 @@ async def holiday_delete(
     Delete holiday.
     """
     log.info(f"Delete holiday: ID={holiday_id}")
-    
+
     try:
         require_admin(request)
-        
+
         result = PortalJokiHolidayService.delete(holiday_id)
-        
+
         if result.success:
             log.info(f"Holiday deleted: ID={holiday_id}")
             return JSONResponse({
@@ -295,7 +295,7 @@ async def holiday_delete(
                 "success": False,
                 "error": result.message,
             }, status_code=400)
-        
+
     except Exception as e:
         log.error(f"Failed to delete holiday: {e}")
         return JSONResponse({
@@ -319,21 +319,21 @@ async def holiday_bulk_delete(
     Bulk delete holidays.
     """
     log.info(f"Bulk delete holidays: {holiday_ids}")
-    
+
     try:
         require_admin(request)
-        
+
         # Parse IDs
         ids = [int(x.strip()) for x in holiday_ids.split(",") if x.strip()]
-        
+
         if not ids:
             return JSONResponse({
                 "success": False,
                 "error": "Tidak ada ID yang dipilih.",
             }, status_code=400)
-        
+
         result = PortalJokiHolidayService.delete_bulk(ids)
-        
+
         if result.success:
             log.info(f"Holidays bulk deleted: {len(ids)} items")
             return JSONResponse({
@@ -347,7 +347,7 @@ async def holiday_bulk_delete(
                 "error": result.message,
                 "errors": result.errors,
             }, status_code=400)
-        
+
     except Exception as e:
         log.error(f"Failed to bulk delete holidays: {e}")
         return JSONResponse({
@@ -371,12 +371,12 @@ async def holiday_detail(
     Get holiday detail as JSON.
     """
     log.info(f"Get holiday detail: ID={holiday_id}")
-    
+
     try:
         require_admin(request)
-        
+
         result = PortalJokiHolidayService.detail(holiday_id)
-        
+
         if result.success:
             return JSONResponse({
                 "success": True,
@@ -387,7 +387,7 @@ async def holiday_detail(
                 "success": False,
                 "error": result.message,
             }, status_code=404)
-        
+
     except Exception as e:
         log.error(f"Failed to get holiday detail: {e}")
         return JSONResponse({
@@ -411,12 +411,12 @@ async def holiday_upcoming(
     Get upcoming holidays as JSON.
     """
     log.info(f"Get upcoming holidays: days={days}")
-    
+
     try:
         require_admin(request)
-        
+
         result = PortalJokiHolidayService.upcoming(days)
-        
+
         if result.success:
             return JSONResponse({
                 "success": True,
@@ -428,7 +428,7 @@ async def holiday_upcoming(
                 "success": False,
                 "error": result.message,
             }, status_code=400)
-        
+
     except Exception as e:
         log.error(f"Failed to get upcoming holidays: {e}")
         return JSONResponse({
@@ -452,12 +452,12 @@ async def holiday_yearly(
     Get yearly holidays as JSON.
     """
     log.info(f"Get yearly holidays: year={year}")
-    
+
     try:
         require_admin(request)
-        
+
         result = PortalJokiHolidayService.all(year=year)
-        
+
         if result.success:
             data = []
             if result.data:
@@ -465,7 +465,7 @@ async def holiday_yearly(
                     data = result.data.get("data", [])
                 elif isinstance(result.data, list):
                     data = result.data
-            
+
             return JSONResponse({
                 "success": True,
                 "data": data,
@@ -477,7 +477,7 @@ async def holiday_yearly(
                 "success": False,
                 "error": result.message,
             }, status_code=400)
-        
+
     except Exception as e:
         log.error(f"Failed to get yearly holidays: {e}")
         return JSONResponse({
@@ -501,10 +501,10 @@ async def holiday_check(
     Check if date is holiday.
     """
     log.info(f"Check holiday: tanggal={tanggal}")
-    
+
     try:
         require_admin(request)
-        
+
         # Parse date
         try:
             tanggal_date = datetime.strptime(tanggal, "%Y-%m-%d").date()
@@ -513,15 +513,15 @@ async def holiday_check(
                 "success": False,
                 "error": "Format tanggal tidak valid. Gunakan YYYY-MM-DD.",
             }, status_code=400)
-        
+
         result = PortalJokiHolidayService.by_date(tanggal_date)
-        
+
         return JSONResponse({
             "success": True,
             "is_holiday": result.success and result.data and result.data.get("is_holiday", False),
             "data": result.data if result.success else None,
         })
-        
+
     except Exception as e:
         log.error(f"Failed to check holiday: {e}")
         return JSONResponse({

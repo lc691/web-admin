@@ -11,9 +11,7 @@
             <div class="mb-3">
 
                 <label class="form-label" for="create-song-title">
-
                     Title
-
                 </label>
 
                 <input id="create-song-title" name="title" class="form-control" type="text" maxlength="255" required
@@ -32,9 +30,7 @@
             <div class="mb-3">
 
                 <label class="form-label" for="create-channel-id">
-
                     Channel
-
                 </label>
 
                 <select id="create-channel-id" name="channel_id" class="form-select" required>
@@ -46,9 +42,7 @@
                     {% for channel in channels %}
 
                     <option value="{{ channel.id }}">
-
                         {{ channel.name }}
-
                     </option>
 
                     {% endfor %}
@@ -68,9 +62,7 @@
             <div class="mb-3">
 
                 <label class="form-label" for="create-artist-id">
-
                     Artist
-
                 </label>
 
                 <select id="create-artist-id" name="artist_id" class="form-select" required>
@@ -82,9 +74,7 @@
                     {% for artist in artists %}
 
                     <option value="{{ artist.id }}" data-channel="{{ artist.channel_id }}">
-
                         {{ artist.name }}
-
                     </option>
 
                     {% endfor %}
@@ -92,9 +82,7 @@
                 </select>
 
                 <div class="form-hint">
-
                     Artist akan difilter sesuai channel yang dipilih.
-
                 </div>
 
             </div>
@@ -110,9 +98,7 @@
             <div class="mb-3">
 
                 <label class="form-label" for="create-song-status">
-
                     Status
-
                 </label>
 
                 <select id="create-song-status" name="status" class="form-select" required>
@@ -120,9 +106,7 @@
                     {% for status in statuses %}
 
                     <option value="{{ status.value }}" {% if status.value=="draft" %}selected{% endif %}>
-
                         {{ status.label }}
-
                     </option>
 
                     {% endfor %}
@@ -142,12 +126,33 @@
             <div class="mb-3">
 
                 <label class="form-label" for="create-release-date">
-
                     Release Date
-
                 </label>
 
                 <input id="create-release-date" name="release_date" class="form-control" type="date">
+
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- YOUTUBE URL -->
+        <!-- ========================================= -->
+
+        <div class="col-12">
+
+            <div class="mb-3">
+
+                <label class="form-label" for="create-youtube-url">
+                    YouTube URL
+                </label>
+
+                <input id="create-youtube-url" name="youtube_url" class="form-control" type="url" maxlength="500"
+                    placeholder="https://www.youtube.com/watch?v=...">
+
+                <div class="form-hint">
+                    Link video YouTube untuk lagu ini. Opsional.
+                </div>
 
             </div>
 

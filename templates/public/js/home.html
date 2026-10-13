@@ -1,0 +1,286 @@
+<!-- ========================================================= -->
+<!-- HERO JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const dataElement = document.getElementById("hero-slides-data");
+
+        if (!dataElement) {
+            return;
+        }
+
+        /* ===================================================== */
+        /* PARSE SLIDES */
+        /* ===================================================== */
+
+        let slides = [];
+
+        try {
+            slides = JSON.parse(dataElement.textContent);
+        } catch (error) {
+            console.error("Hero slides JSON error:", error);
+            return;
+        }
+
+        if (!Array.isArray(slides) || slides.length <= 1) {
+            return;
+        }
+
+        /* ===================================================== */
+        /* ELEMENTS */
+        /* ===================================================== */
+
+        const heroBg = document.getElementById("featuredHeroBg");
+        const heroTitle = document.getElementById("featuredHeroTitle");
+        const heroMeta = document.getElementById("featuredHeroMeta");
+        const heroDescription = document.getElementById("featuredHeroDescription");
+        const heroWatch = document.getElementById("featuredHeroWatch");
+        const heroDetail = document.getElementById("featuredHeroDetail");
+        const indicators = document.querySelectorAll(".hero-indicator");
+
+        if (!heroBg || !heroTitle || !heroMeta || !heroDescription || !heroWatch || !heroDetail) {
+            return;
+        }
+
+        /* ===================================================== */
+        /* STATE */
+        /* ===================================================== */
+
+        let currentIndex = 0;
+        let timer = null;
+        const SLIDE_INTERVAL = 6000;
+        const TRANSITION_TIME = 300;
+
+        /* ===================================================== */
+        /* IMAGE */
+        /* ===================================================== */
+
+        function getHeroImage(show) {
+            return (
+                show.hero_image ||
+                show.thumbnail_display ||
+                show.thumbnail ||
+                ""
+            );
+        }
+
+        /* ===================================================== */
+        /* DESCRIPTION */
+        /* ===================================================== */
+
+        function getDescription(show) {
+            return (
+                show.description ||
+                show.synopsis ||
+                "Temukan drama pilihan dan hiburan digital favoritmu hanya di DracinShort."
+            );
+        }
+
+        /* ===================================================== */
+        /* META */
+        /* ===================================================== */
+
+        function buildMeta(show) {
+            let html = "";
+
+            /* Rating */
+            if (show.score !== null && show.score !== undefined && show.score !== "") {
+                const score = Number(show.score);
+                if (!Number.isNaN(score)) {
+                    html += `
+                        <span class="hero-rating">
+                            <i class="ti ti-star-filled"></i>
+                            ${score.toFixed(1)}
+                        </span>
+                    `;
+                }
+            }
+
+            /* Genre */
+            if (show.genre) {
+                html += `
+                    <span>${escapeHtml(show.genre)}</span>
+                `;
+            }
+
+            /* Status */
+            html += `
+                <span>${show.is_completed ? "Selesai" : "Ongoing"}</span>
+            `;
+
+            /* Views */
+            if (show.total_plays !== null && show.total_plays !== undefined && show.total_plays !== "") {
+                html += `
+                    <span>
+                        <i class="ti ti-eye"></i>
+                        ${escapeHtml(String(show.total_plays))}
+                    </span>
+                `;
+            }
+
+            return html;
+        }
+
+        /* ===================================================== */
+        /* ESCAPE HTML */
+        /* ===================================================== */
+
+        function escapeHtml(value) {
+            const div = document.createElement("div");
+            div.textContent = value;
+            return div.innerHTML;
+        }
+
+        /* ===================================================== */
+        /* CHANGE SLIDE */
+        /* ===================================================== */
+
+        function showSlide(index) {
+
+            if (index < 0) {
+                index = slides.length - 1;
+            }
+
+            if (index >= slides.length) {
+                index = 0;
+            }
+
+            const show = slides[index];
+
+            if (!show) {
+                return;
+            }
+
+            currentIndex = index;
+
+            /* ------------------------------------------------- */
+            /* Fade Out */
+            /* ------------------------------------------------- */
+
+            heroBg.classList.add("is-changing");
+
+            setTimeout(function () {
+
+                /* --------------------------------------------- */
+                /* Background */
+                /* --------------------------------------------- */
+
+                const image = getHeroImage(show);
+
+                if (image) {
+                    heroBg.style.backgroundImage = `url("${image}")`;
+                }
+
+                /* --------------------------------------------- */
+                /* Title */
+                /* --------------------------------------------- */
+
+                heroTitle.textContent = show.title || "DracinShort";
+
+                /* --------------------------------------------- */
+                /* Meta */
+                /* --------------------------------------------- */
+
+                heroMeta.innerHTML = buildMeta(show);
+
+                /* --------------------------------------------- */
+                /* Description */
+                /* --------------------------------------------- */
+
+                heroDescription.textContent = getDescription(show);
+
+                /* --------------------------------------------- */
+                /* Links */
+                /* --------------------------------------------- */
+
+                if (show.id !== undefined) {
+                    const url = `/drama/${show.id}`;
+                    heroWatch.href = url;
+                    heroDetail.href = url;
+                }
+
+                /* --------------------------------------------- */
+                /* Indicators */
+                /* --------------------------------------------- */
+
+                indicators.forEach(function (indicator, i) {
+                    const active = i === currentIndex;
+                    indicator.classList.toggle("active", active);
+                    indicator.setAttribute("aria-current", active ? "true" : "false");
+                });
+
+                /* --------------------------------------------- */
+                /* Fade In */
+                /* --------------------------------------------- */
+
+                heroBg.classList.remove("is-changing");
+
+            }, TRANSITION_TIME);
+
+        }
+
+        /* ===================================================== */
+        /* NEXT SLIDE */
+        /* ===================================================== */
+
+        function nextSlide() {
+            showSlide(currentIndex + 1);
+        }
+
+        /* ===================================================== */
+        /* START AUTO PLAY */
+        /* ===================================================== */
+
+        function startAutoPlay() {
+            stopAutoPlay();
+            timer = setInterval(nextSlide, SLIDE_INTERVAL);
+        }
+
+        /* ===================================================== */
+        /* STOP AUTO PLAY */
+        /* ===================================================== */
+
+        function stopAutoPlay() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        /* ===================================================== */
+        /* INDICATOR CLICK */
+        /* ===================================================== */
+
+        indicators.forEach(function (indicator) {
+            indicator.addEventListener("click", function () {
+                const index = Number(this.dataset.heroIndex);
+                if (Number.isNaN(index)) {
+                    return;
+                }
+                showSlide(index);
+                startAutoPlay();
+            });
+        });
+
+        /* ===================================================== */
+        /* PAUSE WHEN TAB IS NOT ACTIVE */
+        /* ===================================================== */
+
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) {
+                stopAutoPlay();
+            } else {
+                startAutoPlay();
+            }
+        });
+
+        /* ===================================================== */
+        /* START */
+        /* ===================================================== */
+
+        startAutoPlay();
+
+    });
+</script>

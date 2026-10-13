@@ -1,0 +1,565 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+{{ show.title }} — DracinShort
+{% endblock %}
+
+{% block meta_description %}
+{{ show.sinopsis|truncate(160) if show.sinopsis else "Tonton drama {{ show.title }} di DracinShort." }}
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .show-header {
+        background: linear-gradient(135deg, var(--tblr-bg-surface) 0%, var(--tblr-primary-bg-subtle) 100%);
+        padding: 3rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .show-header::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--tblr-primary), var(--tblr-primary-dark));
+    }
+
+    .show-thumbnail {
+        border-radius: var(--tblr-border-radius);
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .show-thumbnail img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+    }
+
+    .episode-item {
+        transition: background-color 0.2s ease, transform 0.2s ease;
+        cursor: pointer;
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .episode-item:hover {
+        background: var(--tblr-bg-surface-secondary);
+        transform: translateX(4px);
+    }
+
+    .episode-item .episode-number {
+        font-weight: 700;
+        color: var(--tblr-primary);
+        min-width: 60px;
+    }
+
+    .episode-item .episode-title {
+        font-weight: 600;
+        flex: 1;
+    }
+
+    .episode-item .episode-meta {
+        font-size: 0.85rem;
+        color: var(--tblr-secondary);
+    }
+
+    .episode-item .episode-badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.75rem;
+    }
+
+    .episode-paid {
+        border-left: 4px solid var(--tblr-warning);
+    }
+
+    .episode-free {
+        border-left: 4px solid var(--tblr-success);
+    }
+
+    .vip-lock {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--tblr-warning);
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .show-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 1rem 0;
+    }
+
+    .show-meta .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--tblr-secondary);
+        font-size: 0.9rem;
+    }
+
+    .show-meta .meta-item i {
+        font-size: 1.1rem;
+    }
+
+    .episode-list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--tblr-border-color);
+    }
+
+    @media (max-width: 768px) {
+        .show-header {
+            padding: 1.5rem 0;
+        }
+
+        .show-thumbnail {
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .episode-item {
+            padding: 0.75rem;
+        }
+
+        .episode-item .episode-number {
+            min-width: 40px;
+            font-size: 0.85rem;
+        }
+
+        .show-meta {
+            gap: 0.5rem;
+        }
+
+        .show-meta .meta-item {
+            font-size: 0.8rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================= -->
+<!-- SHOW HEADER -->
+<!-- ========================================================= -->
+
+<section class="show-header">
+
+    <div class="container-xl">
+
+        <div class="row g-4 align-items-start">
+
+            <!-- Thumbnail -->
+            <div class="col-md-3 col-lg-3">
+
+                <div class="show-thumbnail">
+
+                    {% if show.thumbnail_display %}
+
+                    <img src="{{ show.thumbnail_display }}" alt="{{ show.title }}" loading="lazy"
+                        onerror="this.onerror=null; this.src='{{ url_for('static', path='images/placeholder.jpg') }}'">
+
+                    {% else %}
+
+                    <div class="bg-primary-lt d-flex align-items-center justify-content-center"
+                        style="aspect-ratio: 2/3; min-height: 300px;">
+                        <i class="ti ti-movie" style="font-size: 5rem; opacity: 0.3;"></i>
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- Info -->
+            <div class="col-md-9 col-lg-9">
+
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+
+                    <span class="badge {% if show.is_completed %}bg-success{% else %}bg-primary{% endif %}">
+                        {% if show.is_completed %}
+                        <i class="ti ti-check me-1"></i> Completed
+                        {% else %}
+                        <i class="ti ti-clock me-1"></i> Ongoing
+                        {% endif %}
+                    </span>
+
+                    {% if show.genre %}
+                    <span class="badge bg-secondary-lt">
+                        {{ show.genre }}
+                    </span>
+                    {% endif %}
+
+                    {% if show.is_adult %}
+                    <span class="badge bg-danger">
+                        <i class="ti ti-alert-triangle me-1"></i>
+                        18+
+                    </span>
+                    {% endif %}
+
+                </div>
+
+                <h1 class="display-5 fw-bold mb-3">
+                    {{ show.title }}
+                </h1>
+
+                {% if show.sinopsis %}
+                <p class="text-secondary mb-3" style="font-size: 1.05rem; line-height: 1.7;">
+                    {{ show.sinopsis }}
+                </p>
+                {% endif %}
+
+                <div class="show-meta">
+
+                    {% if show.series_no %}
+                    <span class="meta-item">
+                        <i class="ti ti-hash"></i>
+                        Season {{ show.series_no }}
+                    </span>
+                    {% endif %}
+
+                    <span class="meta-item">
+                        <i class="ti ti-device-tv"></i>
+                        {{ episode_count or 0 }} Episode
+                    </span>
+
+                    <span class="meta-item">
+                        <i class="ti ti-star"></i>
+                        {{ free_episode_count or 0 }} Free
+                    </span>
+
+                    <span class="meta-item">
+                        <i class="ti ti-crown"></i>
+                        {{ vip_episode_count or 0 }} VIP
+                    </span>
+
+                    {% if show.posted_at %}
+                    <span class="meta-item">
+                        <i class="ti ti-calendar"></i>
+                        {{ show.posted_at|format_date }}
+                    </span>
+                    {% endif %}
+
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="btn-list mt-3 flex-wrap">
+
+                    {% if free_episode_count > 0 %}
+                    <a href="#episodes" class="btn btn-primary btn-lg">
+                        <i class="ti ti-player-play me-2"></i>
+                        Tonton Gratis
+                    </a>
+                    {% endif %}
+
+                    {% if vip_episode_count > 0 %}
+                    <a href="/vip" class="btn btn-outline-warning btn-lg">
+                        <i class="ti ti-crown me-2"></i>
+                        Upgrade VIP
+                    </a>
+                    {% endif %}
+
+                    <button class="btn btn-outline-secondary btn-lg" onclick="shareShow()">
+                        <i class="ti ti-share me-2"></i>
+                        Bagikan
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- EPISODE LIST -->
+<!-- ========================================================= -->
+
+<section class="py-4" id="episodes">
+
+    <div class="container-xl">
+
+        <div class="episode-list-header">
+
+            <div>
+                <h2 class="mb-0">
+                    Daftar Episode
+                </h2>
+                <small class="text-secondary">
+                    {{ episode_count or 0 }} episode tersedia
+                </small>
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <div class="btn-group" role="group">
+                    <button class="btn btn-outline-secondary btn-sm active" data-filter="all">
+                        Semua
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" data-filter="free">
+                        Gratis
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" data-filter="vip">
+                        VIP
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% if episodes %}
+
+        <div class="episode-list">
+
+            {% for episode in episodes %}
+
+            <div class="episode-item {% if episode.is_paid %}episode-paid{% else %}episode-free{% endif %}"
+                data-type="{{ 'vip' if episode.is_paid else 'free' }}">
+
+                <div class="row align-items-center g-2">
+
+                    <div class="col-auto">
+                        <span class="episode-number">
+                            #{{ loop.index }}
+                        </span>
+                    </div>
+
+                    <div class="col">
+                        <div class="episode-title">
+                            {{ episode.alias_name or episode.file_name or 'Episode ' ~ loop.index }}
+                        </div>
+                        <div class="episode-meta">
+                            {% if episode.file_type %}
+                            {{ episode.file_type|upper }}
+                            {% endif %}
+
+                            {% if episode.file_size %}
+                            <span class="mx-1">•</span>
+                            {{ (episode.file_size / (1024 * 1024))|round(1) }} MB
+                            {% endif %}
+
+                            {% if episode.date_added %}
+                            <span class="mx-1">•</span>
+                            {{ episode.date_added|format_date }}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-auto">
+
+                        {% if episode.is_paid %}
+
+                        <span class="episode-badge badge bg-warning">
+                            <i class="ti ti-crown me-1"></i>
+                            VIP
+                        </span>
+
+                        <a href="/vip" class="btn btn-warning btn-sm ms-2">
+                            <i class="ti ti-crown"></i>
+                        </a>
+
+                        {% else %}
+
+                        <span class="episode-badge badge bg-success">
+                            <i class="ti ti-check me-1"></i>
+                            Gratis
+                        </span>
+
+                        <a href="/watch/{{ show.id }}/{{ episode.id }}" class="btn btn-primary btn-sm ms-2">
+                            <i class="ti ti-player-play"></i>
+                            Tonton
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                <i class="ti ti-video-off"></i>
+            </div>
+
+            <p class="empty-title">
+                Belum Ada Episode
+            </p>
+
+            <p class="empty-subtitle text-secondary">
+                Episode untuk drama ini akan segera tersedia.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- RECOMMENDATIONS (Optional) -->
+<!-- ========================================================= -->
+
+{% if recommendations %}
+
+<section class="py-4 bg-surface-secondary">
+
+    <div class="container-xl">
+
+        <h3 class="mb-4">
+            Drama Lainnya
+        </h3>
+
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
+
+            {% for show in recommendations|slice(5) %}
+
+            <div class="col">
+
+                <a href="/drama/{{ show.id }}" class="text-decoration-none">
+
+                    <div class="card show-card h-100">
+
+                        <div class="position-relative">
+
+                            {% if show.thumbnail_display %}
+
+                            <img src="{{ show.thumbnail_display }}" class="card-img-top" alt="{{ show.title }}"
+                                style="height: 200px; object-fit: cover;" loading="lazy">
+
+                            {% else %}
+
+                            <div class="card-img-top bg-primary-lt d-flex align-items-center justify-content-center"
+                                style="height: 200px;">
+                                <i class="ti ti-movie" style="font-size: 40px;"></i>
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <h4 class="card-title text-truncate" style="font-size: 0.9rem;">
+                                {{ show.title }}
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Episode filter
+    document.querySelectorAll('[data-filter]').forEach(button => {
+        button.addEventListener('click', function () {
+            const filter = this.dataset.filter;
+
+            // Update active state
+            document.querySelectorAll('[data-filter]').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            this.classList.add('active');
+
+            // Filter episodes
+            document.querySelectorAll('.episode-item').forEach(item => {
+                if (filter === 'all') {
+                    item.style.display = '';
+                } else {
+                    item.style.display = item.dataset.type === filter ? '' : 'none';
+                }
+            });
+        });
+    });
+
+    // Share function
+    function shareShow() {
+        if (navigator.share) {
+            navigator.share({
+                title: '{{ show.title }}',
+                text: 'Tonton {{ show.title }} di DracinShort!',
+                url: window.location.href
+            }).catch(() => { });
+        } else {
+            // Fallback: copy to clipboard
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('Link telah disalin ke clipboard!');
+            }).catch(() => {
+                // Manual fallback
+                const input = document.createElement('input');
+                input.value = window.location.href;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                alert('Link telah disalin ke clipboard!');
+            });
+        }
+    }
+
+    // Track episode clicks
+    document.querySelectorAll('.episode-item .btn-primary').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            const episode = this.closest('.episode-item');
+            const number = episode?.querySelector('.episode-number')?.textContent?.trim() || 'Unknown';
+
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'play_episode', {
+                    'show_id': {{ show.id }},
+            'show_title': '{{ show.title }}',
+                'episode_number': number,
+                    'episode_type': episode?.dataset?.type || 'unknown'
+        });
+    }
+        });
+    });
+</script>
+{% endblock %}

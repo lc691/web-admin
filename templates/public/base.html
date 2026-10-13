@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="{% block meta_description %}DracinShort — Platform Hiburan Digital{% endblock %}">
+
+    <title>{% block title %}DracinShort{% endblock %}</title>
+
+    <link rel="icon" href="{{ url_for('static', path='favicon.ico') }}">
+
+    <!-- Tabler -->
+    <link rel="stylesheet" href="{{ url_for('static', path='tabler/css/tabler.min.css') }}">
+
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="{{ url_for('static', path='tabler/icons/tabler-icons.min.css') }}">
+
+    <!-- Google Fonts (Optional - untuk modern look) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    {% block extra_styles %}
+
+    {% endblock %}
+</head>
+
+<body>
+
+    <!-- ============================================================
+    NAVBAR - TERPISAH (Include Component)
+    ============================================================ -->
+
+    {% include "public/partials/navbar.html" %}
+
+    <!-- ============================================================
+    CONTENT
+    ============================================================ -->
+
+    <div class="page-wrapper">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <!-- ============================================================
+    FOOTER - MODERN
+    ============================================================ -->
+
+    <footer class="footer d-print-none">
+
+        <div class="container-xl">
+
+            <div class="row text-center align-items-center">
+
+                <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                    <span class="text-secondary">
+                        © 2026 <strong>Iriana Creative Studio</strong> · DracinShort
+                    </span>
+                </div>
+
+                <div class="col-lg-auto ms-lg-auto">
+
+                    <a href="/about" class="me-3">
+                        Tentang
+                    </a>
+
+                    <a href="/privacy" class="me-3">
+                        Privacy
+                    </a>
+
+                    <a href="/terms">
+                        Terms
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+
+    <script src="{{ url_for('static', path='tabler/js/tabler.min.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

@@ -7,7 +7,10 @@ from app.core.database import get_db_cursor
 from app.templates import templates
 from app.base.routes import get_dashboard_stats
 
-router = APIRouter(tags=["dashboard"])
+router = APIRouter(
+    prefix="/admin",
+    tags=["dashboard"],
+)
 
 
 # =========================
@@ -67,7 +70,7 @@ async def dashboard_chart(period: int = 30):
         with get_db_cursor() as (cursor, _):
             cursor.execute(
                 """
-                SELECT 
+                SELECT
                     DATE(created_at) AS date,
                     COUNT(*) AS vip_count
                 FROM users

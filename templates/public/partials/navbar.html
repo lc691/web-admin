@@ -1,0 +1,302 @@
+<!-- ============================================================
+NAVBAR - MODERN GLASS (Terpisah)
+============================================================ -->
+
+<header class="navbar navbar-expand-md d-print-none">
+
+    <div class="container-xl">
+
+        <!-- Brand -->
+        <h1 class="navbar-brand navbar-brand-autodark">
+            <a href="/">
+                <strong>DRACINSHORT</strong>
+            </a>
+        </h1>
+
+        <!-- Toggle Button Mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Menu -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <div class="navbar-nav">
+
+                <div class="nav-item">
+                    <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                        <i class="ti ti-home"></i>
+                        Home
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="/drama" class="nav-link {% if '/drama' in request.path %}active{% endif %}">
+                        <i class="ti ti-movie"></i>
+                        Drama
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="/vip" class="nav-link {% if '/vip' in request.path %}active{% endif %}">
+                        <i class="ti ti-star"></i>
+                        VIP
+                    </a>
+                </div>
+
+                <div class="nav-item">
+                    <a href="/about" class="nav-link {% if '/about' in request.path %}active{% endif %}">
+                        Tentang
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Right side -->
+            <div class="navbar-nav ms-auto">
+
+                <div class="nav-item">
+                    <a href="/login" class="btn btn-primary">
+                        <i class="ti ti-login"></i>
+                        Login
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ============================================================
+NAVBAR STYLES
+============================================================ -->
+
+<style>
+    /* ============================================================
+       NAVBAR - MODERN GLASS
+       ============================================================ */
+    .navbar {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        padding: 0.5rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        min-height: var(--navbar-height, 64px);
+    }
+
+    .navbar .navbar-brand {
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+        color: var(--tblr-body-color);
+        padding: 0;
+        margin: 0;
+    }
+
+    .navbar .navbar-brand a {
+        color: var(--tblr-body-color);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+    }
+
+    .navbar .navbar-brand a:hover {
+        color: var(--tblr-primary);
+    }
+
+    .navbar .navbar-brand strong {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .navbar .navbar-nav {
+        gap: 0.25rem;
+    }
+
+    .navbar .nav-link {
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: var(--tblr-secondary);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .navbar .nav-link:hover {
+        color: var(--tblr-body-color);
+        background: var(--tblr-bg-surface-secondary);
+    }
+
+    .navbar .nav-link.active {
+        color: var(--tblr-primary);
+        background: var(--tblr-primary-bg-subtle);
+    }
+
+    .navbar .nav-link i {
+        font-size: 1.1rem;
+    }
+
+    .navbar .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #fff;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 16px rgba(102, 126, 234, 0.25);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+
+    .navbar .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+        color: #fff;
+    }
+
+    .navbar .btn-primary i {
+        font-size: 1.1rem;
+    }
+
+    .navbar-toggler {
+        border: none;
+        padding: 0.4rem 0.6rem;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.04);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .navbar-toggler:hover {
+        background: rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,0.6)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ============================================================
+       RESPONSIVE - NAVBAR
+       ============================================================ */
+    @media (max-width: 768px) {
+        .navbar {
+            padding: 0.5rem 0;
+        }
+
+        .navbar .navbar-collapse {
+            padding: 0.5rem 0;
+        }
+
+        .navbar .navbar-nav {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 0.5rem 0;
+            width: 100%;
+        }
+
+        .navbar .nav-link {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .navbar .nav-link i {
+            font-size: 0.9rem;
+        }
+
+        .navbar .btn-primary {
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .navbar .navbar-brand {
+            font-size: 1.1rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .navbar .navbar-brand {
+            font-size: 1rem;
+        }
+
+        .navbar .navbar-nav {
+            gap: 0.15rem;
+        }
+
+        .navbar .nav-link {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.75rem;
+        }
+
+        .navbar .nav-link i {
+            font-size: 0.8rem;
+            margin-right: 0.15rem;
+        }
+
+        .navbar .btn-primary {
+            padding: 0.3rem 0.75rem;
+            font-size: 0.75rem;
+        }
+    }
+
+    /* ============================================================
+       DARK MODE SUPPORT
+       ============================================================ */
+    @media (prefers-color-scheme: dark) {
+        .navbar {
+            background: rgba(15, 12, 41, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .navbar .navbar-brand a {
+            color: #fff;
+        }
+
+        .navbar .navbar-brand a:hover {
+            color: #667eea;
+        }
+
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .navbar .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar .nav-link.active {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        .navbar-toggler {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .navbar-toggler:hover {
+            background: rgba(255, 255, 255, 0.10);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.6)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+    }
+</style>

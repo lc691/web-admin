@@ -939,7 +939,7 @@ class ChannelService:
             if validate_existence:
                 missing = []
                 for channel_id in ids:
-                    if not ChannelRepository.exists(cursor, channel_id):
+                    if not ChannelRepository.exists(channel_id):
                         missing.append(channel_id)
 
                 if missing:

@@ -31,6 +31,7 @@ class SongSearchService:
         4: "c.name",
         5: "s.status",
         6: "s.release_date",
+        7: "s.youtube_url",
     }
 
     # ==========================================================

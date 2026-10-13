@@ -11,7 +11,7 @@ from app.portal_joki.services.dashboard.dashboard_service import (
 
 
 router = APIRouter(
-    prefix="/portal-joki",
+    prefix="",
     tags=["Portal Joki Dashboard"],
 )
 

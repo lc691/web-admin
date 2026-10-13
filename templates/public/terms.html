@@ -1,0 +1,1302 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+Syarat & Ketentuan — DracinShort
+{% endblock %}
+
+{% block meta_description %}
+Syarat dan ketentuan penggunaan DracinShort. Bacalah sebelum menggunakan layanan kami.
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* ============================================================
+       TERMS HERO - Match Homepage
+       ============================================================ */
+    .terms-hero {
+        background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .terms-hero::before {
+        content: '📋';
+        position: absolute;
+        font-size: 25rem;
+        opacity: 0.05;
+        top: -40%;
+        right: -5%;
+        transform: rotate(15deg);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .terms-hero::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #667eea, transparent);
+    }
+
+    .terms-hero .container-xl {
+        position: relative;
+        z-index: 2;
+    }
+
+    .terms-hero .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.35rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 1.5rem;
+    }
+
+    .terms-hero .hero-badge i {
+        color: #667eea;
+        font-size: 0.9rem;
+    }
+
+    .terms-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #fff;
+        margin-bottom: 1rem;
+    }
+
+    .terms-hero h1 .highlight {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .terms-hero p {
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 600px;
+        line-height: 1.8;
+        margin: 0 auto;
+    }
+
+    /* ============================================================
+       CONTENT
+       ============================================================ */
+    .terms-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .terms-content .section-block {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2.5rem;
+        border-bottom: 1px solid var(--tblr-border-color);
+    }
+
+    .terms-content .section-block:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .terms-content h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--tblr-body-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .terms-content h2 i {
+        color: var(--tblr-primary);
+    }
+
+    .terms-content h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--tblr-body-color);
+    }
+
+    .terms-content p {
+        color: var(--tblr-secondary);
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+
+    .terms-content ul,
+    .terms-content ol {
+        color: var(--tblr-secondary);
+        line-height: 1.8;
+        padding-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .terms-content ul li,
+    .terms-content ol li {
+        margin-bottom: 0.5rem;
+    }
+
+    .terms-content ul li strong,
+    .terms-content ol li strong {
+        color: var(--tblr-body-color);
+    }
+
+    /* ============================================================
+       HIGHLIGHT BOXES
+       ============================================================ */
+    .terms-content .highlight-box {
+        background: var(--tblr-warning-bg-subtle);
+        border-left: 4px solid var(--tblr-warning);
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--card-radius);
+        margin: 1.5rem 0;
+    }
+
+    .terms-content .highlight-box p {
+        margin-bottom: 0;
+        color: var(--tblr-body-color);
+    }
+
+    .terms-content .highlight-box strong {
+        color: var(--tblr-warning);
+    }
+
+    .terms-content .highlight-box-danger {
+        background: var(--tblr-danger-bg-subtle);
+        border-left: 4px solid var(--tblr-danger);
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--card-radius);
+        margin: 1.5rem 0;
+    }
+
+    .terms-content .highlight-box-danger p {
+        margin-bottom: 0;
+        color: var(--tblr-body-color);
+    }
+
+    .terms-content .highlight-box-danger strong {
+        color: var(--tblr-danger);
+    }
+
+    .terms-content .highlight-box-success {
+        background: var(--tblr-success-bg-subtle);
+        border-left: 4px solid var(--tblr-success);
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--card-radius);
+        margin: 1.5rem 0;
+    }
+
+    .terms-content .highlight-box-success p {
+        margin-bottom: 0;
+        color: var(--tblr-body-color);
+    }
+
+    .terms-content .highlight-box-success strong {
+        color: var(--tblr-success);
+    }
+
+    /* ============================================================
+       LAST UPDATED
+       ============================================================ */
+    .last-updated {
+        color: var(--tblr-secondary);
+        font-size: 0.85rem;
+        text-align: center;
+        padding: 1rem 0;
+        border-top: 1px solid var(--tblr-border-color);
+        margin-top: 2rem;
+    }
+
+    .last-updated strong {
+        color: var(--tblr-body-color);
+    }
+
+    /* ============================================================
+       TABLE OF CONTENTS - Modern
+       ============================================================ */
+    .toc {
+        background: var(--tblr-bg-surface-secondary);
+        padding: 1.5rem 2rem;
+        border-radius: var(--card-radius);
+        margin-bottom: 2rem;
+        border: 1px solid var(--tblr-border-color);
+    }
+
+    .toc h3 {
+        margin-top: 0;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--tblr-secondary);
+        margin-bottom: 0.75rem;
+    }
+
+    .toc ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.25rem 1.5rem;
+    }
+
+    .toc ul li a {
+        color: var(--tblr-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0;
+    }
+
+    .toc ul li a:hover {
+        color: var(--tblr-primary);
+    }
+
+    .toc ul li a i {
+        font-size: 0.9rem;
+        opacity: 0.6;
+    }
+
+    /* ============================================================
+       ACCEPTANCE BOX
+       ============================================================ */
+    .acceptance-box {
+        background: var(--tblr-success-bg-subtle);
+        border: 2px solid var(--tblr-success);
+        border-radius: var(--card-radius);
+        padding: 1.5rem 2rem;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .acceptance-box h3 {
+        margin-top: 0;
+        color: var(--tblr-success);
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .acceptance-box p {
+        margin-bottom: 0;
+        color: var(--tblr-body-color);
+    }
+
+    .acceptance-box i {
+        color: var(--tblr-success);
+        font-size: 1.2rem;
+    }
+
+    /* ============================================================
+       CONTACT INFO BOX
+       ============================================================ */
+    .contact-info-box {
+        background: var(--tblr-bg-surface-secondary);
+        padding: 1.5rem;
+        border-radius: var(--card-radius);
+        margin: 1rem 0;
+        border: 1px solid var(--tblr-border-color);
+    }
+
+    .contact-info-box p {
+        margin-bottom: 0.5rem;
+        color: var(--tblr-secondary);
+    }
+
+    .contact-info-box p:last-child {
+        margin-bottom: 0;
+    }
+
+    .contact-info-box strong {
+        color: var(--tblr-body-color);
+    }
+
+    .contact-info-box a {
+        color: var(--tblr-primary);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+    }
+
+    .contact-info-box a:hover {
+        color: var(--tblr-primary-dark);
+        text-decoration: underline;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 992px) {
+        .terms-hero {
+            padding: 3rem 0;
+        }
+
+        .terms-hero h1 {
+            font-size: 2.75rem;
+        }
+
+        .terms-hero p {
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .terms-hero {
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .terms-hero::before {
+            font-size: 15rem;
+            top: -20%;
+            right: -20%;
+        }
+
+        .terms-hero h1 {
+            font-size: 2.25rem;
+        }
+
+        .terms-hero p {
+            font-size: 1rem;
+            margin: 0 auto;
+        }
+
+        .terms-content h2 {
+            font-size: 1.25rem;
+        }
+
+        .terms-content .highlight-box,
+        .terms-content .highlight-box-danger,
+        .terms-content .highlight-box-success {
+            padding: 1rem;
+        }
+
+        .toc {
+            padding: 1rem;
+        }
+
+        .toc ul {
+            grid-template-columns: 1fr;
+            gap: 0.15rem;
+        }
+
+        .toc ul li a {
+            font-size: 0.85rem;
+        }
+
+        .acceptance-box {
+            padding: 1rem;
+        }
+
+        .contact-info-box {
+            padding: 1rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .terms-hero {
+            padding: 2rem 0;
+        }
+
+        .terms-hero h1 {
+            font-size: 1.75rem;
+        }
+
+        .terms-hero .hero-badge {
+            font-size: 0.65rem;
+            padding: 0.25rem 1rem;
+        }
+
+        .terms-content h2 {
+            font-size: 1.1rem;
+        }
+
+        .terms-content h3 {
+            font-size: 0.95rem;
+        }
+
+        .terms-content p,
+        .terms-content ul,
+        .terms-content ol {
+            font-size: 0.9rem;
+        }
+
+        .last-updated {
+            font-size: 0.75rem;
+        }
+
+        .acceptance-box h3 {
+            font-size: 0.95rem;
+        }
+    }
+
+    /* ============================================================
+       ANIMATIONS
+       ============================================================ */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-up {
+        animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .animate-delay-1 {
+        animation-delay: 0.1s;
+    }
+
+    .animate-delay-2 {
+        animation-delay: 0.2s;
+    }
+
+    .animate-delay-3 {
+        animation-delay: 0.3s;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================= -->
+<!-- HERO SECTION -->
+<!-- ========================================================= -->
+
+<section class="terms-hero">
+
+    <div class="container-xl text-center">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="hero-badge">
+                    <i class="ti ti-file-text"></i>
+                    SYARAT & KETENTUAN
+                </div>
+
+                <h1>
+                    Syarat & Ketentuan
+                    <br>
+                    <span class="highlight">Penggunaan</span>
+                </h1>
+
+                <p>
+                    Dengan menggunakan DracinShort, Anda menyetujui
+                    syarat dan ketentuan yang tercantum di bawah ini.
+                    Mohon baca dengan seksama.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CONTENT -->
+<!-- ========================================================= -->
+
+<section class="py-4">
+
+    <div class="container-xl">
+
+        <div class="terms-content">
+
+            <!-- Last Updated -->
+            <div class="last-updated animate-fade-up">
+                <i class="ti ti-calendar me-1"></i>
+                Terakhir diperbarui: <strong>1 Januari 2026</strong>
+            </div>
+
+            <!-- Acceptance Box -->
+            <div class="acceptance-box animate-fade-up animate-delay-1">
+
+                <h3>
+                    <i class="ti ti-check-circle me-2"></i>
+                    Persetujuan
+                </h3>
+
+                <p>
+                    Dengan mengakses atau menggunakan DracinShort,
+                    Anda menyatakan bahwa Anda telah membaca, memahami,
+                    dan menyetujui Syarat & Ketentuan ini.
+                    Jika Anda tidak setuju, jangan gunakan layanan kami.
+                </p>
+
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="toc animate-fade-up animate-delay-2">
+
+                <h3>
+                    <i class="ti ti-list me-1"></i>
+                    Daftar Isi
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="#pendahuluan">
+                            <i class="ti ti-info-circle"></i>
+                            Pendahuluan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#akun">
+                            <i class="ti ti-user"></i>
+                            Akun Pengguna
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#layanan">
+                            <i class="ti ti-device-tv"></i>
+                            Layanan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#pembayaran">
+                            <i class="ti ti-credit-card"></i>
+                            Pembayaran & VIP
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#konten">
+                            <i class="ti ti-file"></i>
+                            Konten Pengguna
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#hak-kekayaan">
+                            <i class="ti ti-copyright"></i>
+                            Hak Kekayaan Intelektual
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#larangan">
+                            <i class="ti ti-ban"></i>
+                            Larangan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#penghentian">
+                            <i class="ti ti-logout"></i>
+                            Penghentian Layanan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#ganti-rugi">
+                            <i class="ti ti-shield"></i>
+                            Ganti Rugi
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#perubahan">
+                            <i class="ti ti-refresh"></i>
+                            Perubahan Ketentuan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#hukum">
+                            <i class="ti ti-gavel"></i>
+                            Hukum yang Berlaku
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#kontak">
+                            <i class="ti ti-mail"></i>
+                            Kontak
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 1: PENDAHULUAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up animate-delay-3" id="pendahuluan">
+
+                <h2>
+                    <i class="ti ti-info-circle"></i>
+                    1. Pendahuluan
+                </h2>
+
+                <p>
+                    Selamat datang di DracinShort ("Kami", "Kami", atau "Platform").
+                    Syarat & Ketentuan ini mengatur penggunaan Anda terhadap
+                    platform, situs web, dan layanan kami.
+                </p>
+
+                <p>
+                    DracinShort adalah platform hiburan digital yang menyediakan
+                    akses ke berbagai drama dan konten video. Dengan menggunakan
+                    layanan kami, Anda setuju untuk mematuhi semua ketentuan
+                    yang tercantum di sini.
+                </p>
+
+                <div class="highlight-box">
+
+                    <p>
+                        <strong>📌 Penting:</strong>
+                        Syarat & Ketentuan ini adalah perjanjian yang mengikat
+                        secara hukum antara Anda dan DracinShort. Harap baca
+                        dengan seksama sebelum menggunakan layanan kami.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 2: AKUN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="akun">
+
+                <h2>
+                    <i class="ti ti-user"></i>
+                    2. Akun Pengguna
+                </h2>
+
+                <h3>2.1 Pendaftaran</h3>
+
+                <ul>
+                    <li>
+                        Anda harus berusia minimal <strong>13 tahun</strong>
+                        untuk mendaftar akun.
+                    </li>
+                    <li>
+                        Anda bertanggung jawab atas keakuratan informasi
+                        yang Anda berikan saat pendaftaran.
+                    </li>
+                    <li>
+                        Anda hanya diperbolehkan memiliki <strong>satu akun</strong>
+                        kecuali diizinkan secara tertulis oleh kami.
+                    </li>
+                </ul>
+
+                <h3>2.2 Keamanan Akun</h3>
+
+                <ul>
+                    <li>
+                        Anda bertanggung jawab menjaga kerahasiaan
+                        <strong>kata sandi</strong> Anda.
+                    </li>
+                    <li>
+                        Anda bertanggung jawab atas semua aktivitas yang
+                        terjadi di akun Anda.
+                    </li>
+                    <li>
+                        Beri tahu kami segera jika terjadi
+                        <strong>akses tidak sah</strong> ke akun Anda.
+                    </li>
+                </ul>
+
+                <div class="highlight-box-danger">
+
+                    <p>
+                        <strong>⚠️ Peringatan:</strong>
+                        Kami tidak bertanggung jawab atas kerugian yang
+                        timbul akibat kelalaian Anda dalam menjaga
+                        keamanan akun.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 3: LAYANAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="layanan">
+
+                <h2>
+                    <i class="ti ti-device-tv"></i>
+                    3. Layanan
+                </h2>
+
+                <h3>3.1 Akses Layanan</h3>
+
+                <ul>
+                    <li>
+                        Kami memberikan akses ke drama dan konten video
+                        melalui platform kami.
+                    </li>
+                    <li>
+                        Beberapa konten mungkin memerlukan
+                        <strong>langganan VIP</strong> untuk diakses.
+                    </li>
+                    <li>
+                        Kualitas streaming tergantung pada koneksi
+                        internet Anda.
+                    </li>
+                </ul>
+
+                <h3>3.2 Perubahan Layanan</h3>
+
+                <ul>
+                    <li>
+                        Kami berhak mengubah, menghentikan, atau
+                        memodifikasi layanan kapan saja.
+                    </li>
+                    <li>
+                        Kami akan memberi tahu Anda tentang perubahan
+                        signifikan melalui email atau notifikasi.
+                    </li>
+                </ul>
+
+                <h3>3.3 Ketersediaan</h3>
+
+                <ul>
+                    <li>
+                        Kami berusaha menjaga ketersediaan layanan
+                        <strong>24/7</strong>.
+                    </li>
+                    <li>
+                        Pemeliharaan terjadwal atau gangguan teknis
+                        dapat menyebabkan downtime.
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 4: PEMBAYARAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="pembayaran">
+
+                <h2>
+                    <i class="ti ti-credit-card"></i>
+                    4. Pembayaran & VIP
+                </h2>
+
+                <h3>4.1 Paket VIP</h3>
+
+                <ul>
+                    <li>
+                        Paket VIP adalah layanan <strong>berlangganan</strong>
+                        yang memberikan akses ke konten premium.
+                    </li>
+                    <li>
+                        Harga dan durasi paket tercantum di halaman
+                        <a href="/vip" class="text-decoration-none">VIP</a>.
+                    </li>
+                    <li>
+                        Kami berhak mengubah harga dengan pemberitahuan
+                        sebelumnya.
+                    </li>
+                </ul>
+
+                <h3>4.2 Pembayaran</h3>
+
+                <ul>
+                    <li>
+                        Pembayaran diproses melalui penyedia pembayaran
+                        pihak ketiga yang aman.
+                    </li>
+                    <li>
+                        Anda bertanggung jawab atas semua biaya yang
+                        terkait dengan akun Anda.
+                    </li>
+                    <li>
+                        Pembayaran bersifat <strong>tidak dapat dikembalikan</strong>
+                        kecuali diatur lain oleh hukum.
+                    </li>
+                </ul>
+
+                <h3>4.3 Perpanjangan Otomatis</h3>
+
+                <ul>
+                    <li>
+                        Langganan VIP akan <strong>diperpanjang otomatis</strong>
+                        kecuali dibatalkan sebelum masa berakhir.
+                    </li>
+                    <li>
+                        Anda dapat membatalkan perpanjangan otomatis
+                        melalui pengaturan akun.
+                    </li>
+                </ul>
+
+                <div class="highlight-box-success">
+
+                    <p>
+                        <strong>💳 Kebijakan Pembayaran:</strong>
+                        Kami menggunakan sistem pembayaran yang aman
+                        dan terenkripsi untuk melindungi data keuangan Anda.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 5: KONTEN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="konten">
+
+                <h2>
+                    <i class="ti ti-file"></i>
+                    5. Konten Pengguna
+                </h2>
+
+                <h3>5.1 Konten yang Anda Buat</h3>
+
+                <ul>
+                    <li>
+                        Anda tetap memiliki hak atas konten yang Anda
+                        buat dan kirimkan.
+                    </li>
+                    <li>
+                        Dengan mengirimkan konten, Anda memberikan kami
+                        <strong>lisensi</strong> untuk menampilkan,
+                        mendistribusikan, dan mempromosikannya.
+                    </li>
+                </ul>
+
+                <h3>5.2 Konten yang Dilarang</h3>
+
+                <ul>
+                    <li>Konten yang <strong>ilegal</strong> atau melanggar hukum</li>
+                    <li>Konten yang <strong>menghasut</strong> kebencian atau kekerasan</li>
+                    <li>Konten yang <strong>melanggar</strong> hak cipta atau hak kekayaan intelektual</li>
+                    <li>Konten yang <strong>pornografi</strong> atau eksplisit secara seksual</li>
+                    <li>Konten yang <strong>mengganggu</strong> pengguna lain</li>
+                </ul>
+
+                <div class="highlight-box-danger">
+
+                    <p>
+                        <strong>⚠️ Pelanggaran:</strong>
+                        Kami berhak menghapus konten yang melanggar
+                        dan dapat menghentikan akun Anda tanpa pemberitahuan.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 6: HAK KEKAYAAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="hak-kekayaan">
+
+                <h2>
+                    <i class="ti ti-copyright"></i>
+                    6. Hak Kekayaan Intelektual
+                </h2>
+
+                <ul>
+                    <li>
+                        <strong>Konten Platform:</strong>
+                        Semua konten di DracinShort (kecuali konten
+                        pengguna) adalah milik kami atau dilisensikan
+                        kepada kami.
+                    </li>
+                    <li>
+                        <strong>Merek Dagang:</strong>
+                        Nama dan logo DracinShort adalah merek dagang
+                        yang dilindungi.
+                    </li>
+                    <li>
+                        <strong>Penggunaan:</strong>
+                        Anda tidak boleh menyalin, memodifikasi, atau
+                        mendistribusikan konten platform tanpa izin.
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 7: LARANGAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="larangan">
+
+                <h2>
+                    <i class="ti ti-ban"></i>
+                    7. Larangan
+                </h2>
+
+                <p>
+                    Anda setuju untuk <strong>tidak</strong> melakukan hal-hal berikut:
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Menyalin atau Membajak:</strong>
+                        Mengunduh, menyalin, atau membagikan konten
+                        secara ilegal.
+                    </li>
+                    <li>
+                        <strong>Serangan Teknis:</strong>
+                        Melakukan serangan DDoS, hacking, atau
+                        mengganggu layanan.
+                    </li>
+                    <li>
+                        <strong>Spam:</strong>
+                        Mengirim spam atau konten berbahaya lainnya.
+                    </li>
+                    <li>
+                        <strong>Impersonasi:</strong>
+                        Menyamar sebagai orang atau entitas lain.
+                    </li>
+                    <li>
+                        <strong>Pengumpulan Data:</strong>
+                        Mengumpulkan data pengguna tanpa izin.
+                    </li>
+                    <li>
+                        <strong>Aktivitas Ilegal:</strong>
+                        Menggunakan layanan untuk aktivitas ilegal.
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 8: PENGHENTIAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="penghentian">
+
+                <h2>
+                    <i class="ti ti-logout"></i>
+                    8. Penghentian Layanan
+                </h2>
+
+                <h3>8.1 Oleh Anda</h3>
+
+                <ul>
+                    <li>
+                        Anda dapat menghentikan akun Anda kapan saja
+                        melalui pengaturan akun.
+                    </li>
+                    <li>
+                        Tidak ada pengembalian dana untuk sisa masa
+                        langganan VIP.
+                    </li>
+                </ul>
+
+                <h3>8.2 Oleh Kami</h3>
+
+                <ul>
+                    <li>
+                        Kami dapat menghentikan akun Anda jika
+                        melanggar Syarat & Ketentuan ini.
+                    </li>
+                    <li>
+                        Kami dapat menghentikan layanan secara
+                        keseluruhan dengan pemberitahuan.
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 9: GANTI RUGI -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="ganti-rugi">
+
+                <h2>
+                    <i class="ti ti-shield"></i>
+                    9. Ganti Rugi
+                </h2>
+
+                <p>
+                    Anda setuju untuk <strong>memberi ganti rugi</strong>
+                    dan membebaskan DracinShort dari klaim, kerugian,
+                    atau tuntutan yang timbul dari:
+                </p>
+
+                <ul>
+                    <li>Pelanggaran Syarat & Ketentuan ini</li>
+                    <li>Pelanggaran hak pihak ketiga</li>
+                    <li>Penggunaan layanan yang tidak sah</li>
+                </ul>
+
+                <div class="highlight-box-danger">
+
+                    <p>
+                        <strong>⚖️ Batasan Tanggung Jawab:</strong>
+                        Layanan diberikan "sebagaimana adanya".
+                        Kami tidak bertanggung jawab atas kerusakan
+                        tidak langsung atau konsekuensial.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 10: PERUBAHAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="perubahan">
+
+                <h2>
+                    <i class="ti ti-refresh"></i>
+                    10. Perubahan Ketentuan
+                </h2>
+
+                <p>
+                    Kami dapat memperbarui Syarat & Ketentuan ini
+                    dari waktu ke waktu. Perubahan akan diumumkan melalui:
+                </p>
+
+                <ul>
+                    <li>Notifikasi di situs web</li>
+                    <li>Email (jika Anda memiliki akun)</li>
+                    <li>Pembaruan di halaman ini</li>
+                </ul>
+
+                <p>
+                    Dengan terus menggunakan layanan setelah perubahan,
+                    Anda menyetujui ketentuan yang diperbarui.
+                </p>
+
+                <div class="highlight-box">
+
+                    <p>
+                        <strong>📅 Versi Terbaru:</strong>
+                        Syarat & Ketentuan ini terakhir diperbarui pada
+                        <strong>1 Januari 2026</strong>.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 11: HUKUM -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="hukum">
+
+                <h2>
+                    <i class="ti ti-gavel"></i>
+                    11. Hukum yang Berlaku
+                </h2>
+
+                <p>
+                    Syarat & Ketentuan ini diatur oleh dan ditafsirkan
+                    sesuai dengan <strong>hukum Republik Indonesia</strong>.
+                </p>
+
+                <p>
+                    Setiap sengketa yang timbul dari penggunaan layanan
+                    ini akan diselesaikan melalui pengadilan yang berwenang
+                    di <strong>Jakarta, Indonesia</strong>.
+                </p>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 12: KONTAK -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="kontak">
+
+                <h2>
+                    <i class="ti ti-mail"></i>
+                    12. Kontak Kami
+                </h2>
+
+                <p>
+                    Jika Anda memiliki pertanyaan tentang Syarat &
+                    Ketentuan ini, silakan hubungi kami:
+                </p>
+
+                <div class="contact-info-box">
+
+                    <p>
+                        <strong>
+                            <i class="ti ti-mail me-2"></i>
+                            Email:
+                        </strong>
+                        <a href="mailto:support@dracinshort.com">
+                            support@dracinshort.com
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>
+                            <i class="ti ti-brand-telegram me-2"></i>
+                            Telegram:
+                        </strong>
+                        <a href="https://t.me/dracinshort" target="_blank" rel="noopener">
+                            @dracinshort
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>
+                            <i class="ti ti-map-pin me-2"></i>
+                            Alamat:
+                        </strong>
+                        DracinShort, Jakarta, Indonesia
+                    </p>
+
+                </div>
+
+                <p>
+                    Kami akan merespons pertanyaan Anda dalam waktu
+                    maksimal 14 hari kerja.
+                </p>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- FOOTER -->
+            <!-- ========================================================= -->
+
+            <div class="last-updated">
+
+                <i class="ti ti-file-text me-1"></i>
+                DracinShort — Syarat & Ketentuan
+
+                <br>
+
+                <small>
+                    <a href="/privacy" class="text-decoration-none">Kebijakan Privasi</a>
+                    <span class="mx-1">•</span>
+                    <a href="/contact" class="text-decoration-none">Hubungi Kami</a>
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // =============================================================
+    // SMOOTH SCROLL UNTUK ANCHOR LINKS
+    // =============================================================
+
+    document.querySelectorAll('.toc a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute('href');
+            const target = document.querySelector(targetId);
+
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                // Update URL tanpa reload
+                history.pushState(null, '', targetId);
+            }
+        });
+    });
+
+
+    // =============================================================
+    // HIGHLIGHT TOC ITEM SAAT SCROLL
+    // =============================================================
+
+    const sections = document.querySelectorAll('.section-block');
+    const tocLinks = document.querySelectorAll('.toc a');
+
+    if (sections.length > 0 && tocLinks.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    tocLinks.forEach(link => {
+                        link.style.color = '';
+                        link.style.fontWeight = '';
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.style.color = 'var(--tblr-primary)';
+                            link.style.fontWeight = '600';
+                        }
+                    });
+                }
+            });
+        }, {
+            threshold: 0.3,
+            rootMargin: '-50px 0px'
+        });
+
+        sections.forEach(section => observer.observe(section));
+    }
+
+
+    // =============================================================
+    // TRACK PAGE VIEW
+    // =============================================================
+
+    if (typeof gtag !== 'undefined') {
+        gtag('event', 'page_view', {
+            'page_title': 'Terms of Service',
+            'page_location': window.location.href
+        });
+    }
+</script>
+{% endblock %}

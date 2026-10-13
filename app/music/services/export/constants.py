@@ -30,7 +30,7 @@ GROUP_LABEL_PREFIX: str = "NAMA ABSEN :"
 # ==========================================================
 
 #: Target default jumlah lagu unik.
-DEFAULT_TARGET: int = 140
+DEFAULT_TARGET: int = 240
 
 #: Jumlah duplikasi default.
 DEFAULT_DUPLICATE: int = 2

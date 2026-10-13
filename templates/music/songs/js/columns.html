@@ -17,6 +17,7 @@
                 this.channel(),
                 this.status(),
                 this.releaseDate(),
+                this.youtube(),
                 this.actions(),
 
             ];
@@ -174,6 +175,50 @@
                 render(date) {
 
                     return date ?? "-";
+
+                },
+
+            };
+
+        }
+
+        // ==========================================================
+        // YOUTUBE
+        // ==========================================================
+
+        static youtube() {
+
+            return {
+
+                data: "youtube_url",
+                orderable: false,
+                searchable: false,
+                className: "text-center",
+
+                render(url) {
+
+                    if (!url) {
+
+                        return `
+                        <span class="text-muted">
+                            -
+                        </span>
+                    `;
+
+                    }
+
+                    return `
+                    <a
+                        href="${url}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-sm btn-danger d-inline-flex align-items-center gap-1 text-white"
+                        title="Open YouTube"
+                    >
+                        <i class="ti ti-brand-youtube"></i>
+                        <span>Watch</span>
+                    </a>
+                `;
 
                 },
 

@@ -1,0 +1,740 @@
+<!-- ========================================================= -->
+<!-- FEATURED HERO -->
+<!-- Netflix / WeTV Style -->
+<!-- ========================================================= -->
+
+{% if trending %}
+
+{% set hero_show = trending[0] %}
+
+<!-- ========================================================= -->
+<!-- HERO SLIDES DATA -->
+<!-- ========================================================= -->
+
+<script type="application/json" id="hero-slides-data">
+[
+{% for show in trending[:5] %}
+{
+    "id": "{{ show.id }}",
+    "title": {{ (show.title or "")|tojson }},
+    "hero_image": {{ (show.hero_image or "")|tojson }},
+    "thumbnail_display": {{ (show.thumbnail_display or "")|tojson }},
+    "thumbnail": {{ (show.thumbnail or "")|tojson }},
+    "description": {{ (show.description or "")|tojson }},
+    "synopsis": {{ (show.synopsis or "")|tojson }},
+    "genre": {{ (show.genre or "")|tojson }},
+    "score": "{{ show.score if show.score is not none else "" }}",
+    "is_completed": {% if show.is_completed %}true{% else %}false{% endif %},
+    "total_plays": "{{ show.total_plays if show.total_plays is not none else "" }}"
+}{% if not loop.last %},{% endif %}
+{% endfor %}
+]
+</script>
+
+<section class="featured-hero">
+
+    <!-- ===================================================== -->
+    <!-- BACKGROUND -->
+    <!-- ===================================================== -->
+
+    <div id="featuredHeroBg" class="featured-hero-bg" style="
+        background-image: url('{{ hero_show.hero_image|default(hero_show.thumbnail_display) }}');
+        background-position: center 20%;
+    ">
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- OVERLAYS -->
+    <!-- ===================================================== -->
+
+    <div class="featured-hero-overlay"></div>
+    <div class="featured-hero-bottom"></div>
+
+    <!-- ===================================================== -->
+    <!-- HERO CONTAINER -->
+    <!-- ===================================================== -->
+
+    <div class="container-xl featured-hero-container">
+
+        <div class="featured-hero-content">
+
+            <!-- ================================================= -->
+            <!-- BADGE -->
+            <!-- ================================================= -->
+
+            <div class="hero-badge">
+                <i class="ti ti-sparkles"></i>
+                DIGITAL ENTERTAINMENT
+            </div>
+
+            <!-- ================================================= -->
+            <!-- TITLE -->
+            <!-- ================================================= -->
+
+            <h1 id="featuredHeroTitle" class="featured-hero-title">
+                {{ hero_show.title }}
+            </h1>
+
+            <!-- ================================================= -->
+            <!-- META -->
+            <!-- ================================================= -->
+
+            <div id="featuredHeroMeta" class="featured-hero-meta">
+
+                {% if hero_show.score is not none %}
+                <span class="hero-rating">
+                    <i class="ti ti-star-filled"></i>
+                    {{ "%.1f"|format(hero_show.score) }}
+                </span>
+                {% endif %}
+
+                {% if hero_show.genre %}
+                <span>{{ hero_show.genre }}</span>
+                {% endif %}
+
+                {% if hero_show.is_completed %}
+                <span>Selesai</span>
+                {% else %}
+                <span>Trending</span>
+                {% endif %}
+
+                {% if hero_show.total_plays is not none %}
+                <span>
+                    <i class="ti ti-eye"></i>
+                    {{ hero_show.total_plays }}
+                </span>
+                {% endif %}
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- DESCRIPTION -->
+            <!-- ================================================= -->
+
+            <p id="featuredHeroDescription" class="featured-hero-description">
+
+                {% if hero_show.description %}
+                {{ hero_show.description }}
+                {% elif hero_show.synopsis %}
+                {{ hero_show.synopsis }}
+                {% else %}
+                Temukan drama pilihan dan hiburan digital favoritmu hanya di DracinShort.
+                {% endif %}
+
+            </p>
+
+            <!-- ================================================= -->
+            <!-- ACTION BUTTONS -->
+            <!-- ================================================= -->
+
+            <div class="featured-hero-actions">
+
+                <a id="featuredHeroWatch" href="/drama/{{ hero_show.id }}" class="btn btn-light hero-watch-btn">
+                    <i class="ti ti-player-play-filled me-2"></i>
+                    Mulai Menonton
+                </a>
+
+                <a id="featuredHeroDetail" href="/drama/{{ hero_show.id }}" class="btn hero-detail-btn">
+                    <i class="ti ti-info-circle me-2"></i>
+                    Selengkapnya
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- SIDE INFO - PLATFORM APPS (Kanan) -->
+        <!-- ===================================================== -->
+
+        <div class="featured-hero-side">
+
+            <div class="hero-platform-label">
+                <i class="ti ti-device-tv"></i>
+                Tonton di
+            </div>
+
+            <div class="hero-platform-icons">
+                <span class="platform-icon" title="Android">
+                    <i class="ti ti-brand-android"></i>
+                </span>
+                <span class="platform-icon" title="iOS">
+                    <i class="ti ti-brand-apple"></i>
+                </span>
+                <span class="platform-icon" title="Web">
+                    <i class="ti ti-world"></i>
+                </span>
+                <span class="platform-icon" title="Smart TV">
+                    <i class="ti ti-device-tv"></i>
+                </span>
+            </div>
+
+            <div class="hero-platform-badge">
+                <i class="ti ti-shield-check"></i>
+                100% Aman & Legal
+            </div>
+
+            <div class="hero-platform-badge">
+                <i class="ti ti-device-tv"></i>
+                Semua Perangkat
+            </div>
+
+            <div class="hero-platform-badge">
+                <i class="ti ti-video"></i>
+                4K HDR
+            </div>
+
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- SLIDER INDICATORS -->
+        <!-- ===================================================== -->
+
+        {% if trending|length > 1 %}
+
+        <div class="featured-hero-indicators" aria-label="Hero navigation">
+
+            {% for show in trending[:5] %}
+
+            <button type="button" class="hero-indicator {% if loop.first %}active{% endif %}"
+                data-hero-index="{{ loop.index0 }}" aria-label="Tampilkan {{ show.title }}"
+                aria-current="{% if loop.first %}true{% else %}false{% endif %}">
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+
+{% else %}
+
+<!-- ========================================================= -->
+<!-- FALLBACK HERO -->
+<!-- ========================================================= -->
+
+<section class="featured-hero featured-hero-fallback">
+
+    <div class="featured-hero-overlay"></div>
+
+    <div class="container-xl featured-hero-container">
+
+        <div class="featured-hero-content">
+
+            <div class="hero-badge">
+                <i class="ti ti-sparkles"></i>
+                DIGITAL ENTERTAINMENT
+            </div>
+
+            <h1 class="featured-hero-title">
+                Nikmati Drama Favoritmu
+                <br>
+                <span class="highlight">di DracinShort</span>
+            </h1>
+
+            <p class="featured-hero-description">
+                Temukan berbagai drama dan hiburan digital dalam satu platform. Tonton kapan saja, di mana saja.
+            </p>
+
+            <div class="featured-hero-actions">
+
+                <a href="/drama" class="btn btn-light hero-watch-btn">
+                    <i class="ti ti-player-play-filled me-2"></i>
+                    Mulai Menonton
+                </a>
+
+                <a href="/vip" class="btn hero-detail-btn">
+                    <i class="ti ti-star me-2"></i>
+                    Lihat VIP
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Side Info tetap muncul di fallback -->
+        <div class="col-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title">Platform</h2>
+                    <span class="avatar avatar-2" style="background-image: url(./static/avatars/000m.jpg)"><span
+                            class="avatar-brand" style="background-image: url(./static/brands/netflix.svg)"></span>
+                    </span>
+                    <span class="avatar avatar-2" style="background-image: url(./static/avatars/052f.jpg)"><span
+                            class="avatar-brand" style="background-image: url(./static/brands/amazon.svg)"></span>
+                    </span>
+                    <span class="avatar avatar-2" style="background-image: url(./static/avatars/002m.jpg)"><span
+                            class="avatar-brand" style="background-image: url(./static/brands/messenger.svg)"></span>
+                    </span>
+                    <span class="avatar avatar-2" style="background-image: url(./static/avatars/003m.jpg)"><span
+                            class="avatar-brand" style="background-image: url(./static/brands/figma.svg)"></span>
+                    </span>
+                    <span class="avatar avatar-2" style="background-image: url(./static/avatars/000f.jpg)"><span
+                            class="avatar-brand" style="background-image: url(./static/brands/twitch.svg)"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+<style>
+    /* =========================================================
+   FEATURED HERO
+   ========================================================= */
+
+    .featured-hero {
+        position: relative;
+        min-height: 620px;
+        overflow: hidden;
+        background: #0d0b24;
+    }
+
+
+
+    /* =========================================================
+   BACKGROUND
+   ========================================================= */
+
+    .featured-hero-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center 35%;
+        background-repeat: no-repeat;
+        transform: scale(1.02);
+        transition: opacity 0.3s ease;
+    }
+
+    .featured-hero-bg.is-changing {
+        opacity: 0.6;
+    }
+
+    /* =========================================================
+   LEFT / GLOBAL OVERLAY
+   ========================================================= */
+
+    .featured-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(90deg,
+                rgba(8, 7, 25, 0.98) 0%,
+                rgba(8, 7, 25, 0.90) 22%,
+                rgba(8, 7, 25, 0.60) 45%,
+                rgba(8, 7, 25, 0.18) 75%,
+                rgba(8, 7, 25, 0.28) 100%);
+    }
+
+    /* =========================================================
+   BOTTOM FADE
+   ========================================================= */
+
+    .featured-hero-bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 260px;
+        background:
+            linear-gradient(to bottom,
+                transparent 0%,
+                rgba(13, 11, 36, 0.15) 20%,
+                rgba(13, 11, 36, 0.55) 50%,
+                rgba(13, 11, 36, 0.90) 82%,
+                #0d0b24 100%);
+        pointer-events: none;
+    }
+
+    /* =========================================================
+   CONTAINER
+   ========================================================= */
+
+    .featured-hero-container {
+        position: relative;
+        z-index: 2;
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* =========================================================
+   CONTENT - Kiri
+   ========================================================= */
+
+    .featured-hero-content {
+        width: 100%;
+        max-width: 570px;
+        padding-top: 20px;
+        padding-bottom: 80px;
+    }
+
+    /* =========================================================
+   SIDE INFO - PLATFORM APPS (Kanan)
+   ========================================================= */
+
+    .featured-hero-side {
+        position: absolute;
+        right: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 22px 18px;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-platform-label {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.40);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .hero-platform-label i {
+        font-size: 14px;
+    }
+
+    .hero-platform-icons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .platform-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 18px;
+        transition: all 0.3s ease;
+        cursor: default;
+    }
+
+    .platform-icon:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    .hero-platform-badge {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.50);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        white-space: nowrap;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-platform-badge i {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* =========================================================
+   BADGE
+   ========================================================= */
+
+    .featured-hero .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        margin-bottom: 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+    }
+
+    /* =========================================================
+   TITLE
+   ========================================================= */
+
+    .featured-hero-title {
+        margin: 0 0 16px;
+        max-width: 620px;
+        color: #fff;
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 1.02;
+        font-weight: 800;
+        letter-spacing: -2px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================================================
+   META
+   ========================================================= */
+
+    .featured-hero-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .featured-hero-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .featured-hero-meta .hero-rating {
+        color: #facc15;
+        font-weight: 700;
+    }
+
+    /* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+    .featured-hero-description {
+        max-width: 530px;
+        margin: 0 0 26px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 15px;
+        line-height: 1.7;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* =========================================================
+   BUTTONS
+   ========================================================= */
+
+    .featured-hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-watch-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 11px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.28);
+        transition: all 0.3s ease;
+    }
+
+    .hero-watch-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-detail-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 11px 20px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.20);
+        background: rgba(255, 255, 255, 0.10);
+        color: #fff;
+        backdrop-filter: blur(10px);
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .hero-detail-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    /* =========================================================
+   INDICATORS
+   ========================================================= */
+
+    .featured-hero-indicators {
+        position: absolute;
+        left: 12px;
+        bottom: 45px;
+        z-index: 5;
+        display: flex;
+        gap: 7px;
+    }
+
+    .hero-indicator {
+        width: 7px;
+        height: 7px;
+        display: block;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.35);
+        transition: all 0.25s ease;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .hero-indicator:hover {
+        background: rgba(255, 255, 255, 0.60);
+    }
+
+    .hero-indicator.active {
+        width: 24px;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    /* =========================================================
+   FALLBACK
+   ========================================================= */
+
+    .featured-hero-fallback {
+        background:
+            linear-gradient(135deg,
+                #17133b,
+                #322c68,
+                #17152f);
+    }
+
+    .featured-hero-fallback .highlight {
+        background: linear-gradient(135deg, #facc15, #f59e0b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+    @media (max-width: 1199.98px) {
+        .featured-hero-side {
+            right: 16px;
+            padding: 16px 12px;
+            gap: 10px;
+        }
+
+        .platform-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 15px;
+        }
+
+        .hero-platform-badge {
+            font-size: 10px;
+            padding: 3px 10px;
+        }
+
+        .hero-platform-label {
+            font-size: 9px;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .featured-hero {
+            min-height: 580px;
+        }
+
+        .featured-hero-container {
+            min-height: 580px;
+            align-items: flex-start;
+        }
+
+        .featured-hero-content {
+            padding-top: 90px;
+            max-width: 600px;
+        }
+
+        .featured-hero-overlay {
+            background:
+                linear-gradient(90deg,
+                    rgba(8, 7, 25, 0.96),
+                    rgba(8, 7, 25, 0.55));
+        }
+
+        /* Sembunyiin side info di tablet */
+        .featured-hero-side {
+            display: none;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .featured-hero {
+            min-height: 560px;
+        }
+
+        .featured-hero-container {
+            min-height: 560px;
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .featured-hero-content {
+            padding-top: 60px;
+            max-width: 100%;
+        }
+
+        .featured-hero-title {
+            font-size: 38px;
+            letter-spacing: -1.5px;
+        }
+
+        .featured-hero-description {
+            font-size: 14px;
+            -webkit-line-clamp: 2;
+        }
+
+        .featured-hero-meta {
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .hero-watch-btn,
+        .hero-detail-btn {
+            padding: 10px 14px;
+            font-size: 13px;
+        }
+
+        .featured-hero-indicators {
+            left: 18px;
+            bottom: 30px;
+        }
+    }
+</style>

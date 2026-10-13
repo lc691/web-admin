@@ -248,18 +248,38 @@
             mode,
             params = {},
         ) {
+            const query = new URLSearchParams();
 
-            const query = new URLSearchParams({
-                mode,
-                target: params.target || 160,
-                duplicate: params.duplicate || 2,
-                channel_limit: params.channel_limit || 2,
-                ...params,
-            }).toString();
+            query.set("mode", mode);
+            query.set(
+                "duplicate",
+                String(params.duplicate ?? 2)
+            );
+            query.set(
+                "channel_limit",
+                String(params.channel_limit ?? 2)
+            );
+            query.set(
+                "testing",
+                String(params.testing ?? false)
+            );
+
+            // Kirim setiap label sebagai parameter terpisah.
+            const selectedLabels = params.selected_labels ?? [];
+
+            selectedLabels.forEach((label) => {
+                query.append("selected_labels", label);
+            });
+
+            // Kirim setiap channel yang dikecualikan.
+            const excludedChannels = params.excluded_channels ?? [];
+
+            excludedChannels.forEach((channelId) => {
+                query.append("excluded_channels", String(channelId));
+            });
 
             window.location.href =
-                `${this.baseUrl}/export/day/${day}?${query}`;
-
+                `${this.baseUrl}/export/day/${day}?${query.toString()}`;
         },
 
         getExportStatus(

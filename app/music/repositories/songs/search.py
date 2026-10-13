@@ -96,7 +96,8 @@ class SongSearchRepository:
                 c.name AS channel_name,
 
                 s.status,
-                s.release_date
+                s.release_date,
+                s.youtube_url
 
             FROM songs s
 

@@ -106,9 +106,11 @@ def get_exported_songs(
             SELECT
                 s.id,
                 s.title,
+                s.status,
                 a.name AS artist,
                 c.id AS channel_id,
-                c.name AS channel
+                c.name AS channel,
+                bi.order_index
             FROM song_export_batch_items bi
             JOIN songs s
                 ON bi.song_id = s.id
@@ -116,10 +118,8 @@ def get_exported_songs(
                 ON s.artist_id = a.id
             JOIN channels c
                 ON a.channel_id = c.id
-            WHERE
-                bi.batch_id = %s
-            ORDER BY
-                bi.order_index
+            WHERE bi.batch_id = %s
+            ORDER BY bi.order_index
             """,
             (batch_id,),
         )

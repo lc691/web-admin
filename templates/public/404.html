@@ -1,0 +1,248 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+Halaman Tidak Ditemukan — DracinShort
+{% endblock %}
+
+{% block meta_description %}
+Halaman yang Anda cari tidak ditemukan di DracinShort.
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .error-page {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--tblr-bg-surface) 0%, var(--tblr-danger-bg-subtle) 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .error-page::before {
+        content: '404';
+        position: absolute;
+        font-size: 20rem;
+        font-weight: 900;
+        color: var(--tblr-danger-bg-subtle);
+        opacity: 0.15;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        font-family: var(--tblr-font-sans-serif);
+        letter-spacing: -0.1em;
+        line-height: 1;
+        user-select: none;
+    }
+
+    .error-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 600px;
+        padding: 2rem;
+    }
+
+    .error-icon {
+        font-size: 6rem;
+        color: var(--tblr-danger);
+        margin-bottom: 1.5rem;
+        display: block;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .error-code {
+        font-size: 8rem;
+        font-weight: 900;
+        line-height: 1;
+        color: var(--tblr-danger);
+        opacity: 0.5;
+        margin-bottom: 1rem;
+        font-family: var(--tblr-font-sans-serif);
+        letter-spacing: -0.05em;
+    }
+
+    .error-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .error-message {
+        font-size: 1.1rem;
+        color: var(--tblr-secondary);
+        margin-bottom: 2rem;
+    }
+
+    .error-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+    }
+
+    .error-actions .btn {
+        min-width: 140px;
+    }
+
+    /* Floating Shapes */
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.05;
+        pointer-events: none;
+    }
+
+    .shape-1 {
+        width: 300px;
+        height: 300px;
+        background: var(--tblr-danger);
+        top: -100px;
+        right: -100px;
+    }
+
+    .shape-2 {
+        width: 200px;
+        height: 200px;
+        background: var(--tblr-primary);
+        bottom: -50px;
+        left: -50px;
+    }
+
+    .shape-3 {
+        width: 150px;
+        height: 150px;
+        background: var(--tblr-warning);
+        top: 20%;
+        left: 10%;
+    }
+
+    @media (max-width: 576px) {
+        .error-code {
+            font-size: 5rem;
+        }
+
+        .error-icon {
+            font-size: 4rem;
+        }
+
+        .error-title {
+            font-size: 1.5rem;
+        }
+
+        .error-page::before {
+            font-size: 12rem;
+        }
+
+        .error-actions .btn {
+            min-width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================= -->
+<!-- ERROR 404 PAGE -->
+<!-- ========================================================= -->
+
+<section class="error-page">
+
+    <!-- Background Shapes -->
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+
+    <div class="error-content">
+
+        <!-- Icon -->
+        <span class="error-icon">
+            <i class="ti ti-poop"></i>
+        </span>
+
+        <!-- Error Code -->
+        <div class="error-code">404</div>
+
+        <!-- Title -->
+        <h1 class="error-title">
+            Halaman Tidak Ditemukan
+        </h1>
+
+        <!-- Message -->
+        <p class="error-message">
+            {% if message %}
+            {{ message }}
+            {% else %}
+            Maaf, halaman yang Anda cari tidak tersedia atau telah dipindahkan.
+            <br>
+            Silakan periksa kembali URL atau kembali ke beranda.
+            {% endif %}
+        </p>
+
+        <!-- Actions -->
+        <div class="error-actions">
+
+            <a href="/" class="btn btn-primary btn-lg">
+                <i class="ti ti-home me-2"></i>
+                Beranda
+            </a>
+
+            <a href="javascript:history.back()" class="btn btn-outline-secondary btn-lg">
+                <i class="ti ti-arrow-left me-2"></i>
+                Kembali
+            </a>
+
+            <a href="/drama" class="btn btn-outline-primary btn-lg">
+                <i class="ti ti-movie me-2"></i>
+                Lihat Drama
+            </a>
+
+        </div>
+
+        <!-- Quick Links -->
+        <div class="mt-4 pt-3 border-top">
+            <small class="text-secondary">
+                Atau coba:
+                <a href="/vip" class="text-decoration-none">VIP</a>
+                <span class="mx-1">•</span>
+                <a href="/about" class="text-decoration-none">Tentang</a>
+                <span class="mx-1">•</span>
+                <a href="/contact" class="text-decoration-none">Kontak</a>
+            </small>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Optional: Analytics event untuk 404
+    if (typeof gtag !== 'undefined') {
+        gtag('event', '404', {
+            'page_path': window.location.pathname,
+            'page_referrer': document.referrer
+        });
+    }
+
+    // Log 404 ke console untuk debugging
+    console.warn('404 Page Not Found:', window.location.pathname);
+</script>
+{% endblock %}

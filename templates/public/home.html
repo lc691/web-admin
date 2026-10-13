@@ -1,0 +1,93 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+DracinShort — Platform Hiburan Digital
+{% endblock %}
+
+{% block meta_description %}
+DracinShort adalah platform hiburan digital untuk menikmati berbagai drama dan konten video berkualitas.
+{% endblock %}
+
+
+{# ============================================================
+HOME PAGE STYLES
+============================================================ #}
+
+{% block extra_styles %}
+{% include "public/components/home/head.html" %}
+{% endblock %}
+
+
+{# ============================================================
+HOME PAGE CONTENT
+============================================================ #}
+
+{% block content %}
+
+{# --------------------------------------------------------
+HERO
+-------------------------------------------------------- #}
+
+{% include "public/components/home/hero.html" %}
+
+
+{# --------------------------------------------------------
+ERROR MESSAGE
+-------------------------------------------------------- #}
+
+{% if error_message %}
+{% include "public/components/home/error.html" %}
+{% endif %}
+
+
+{# --------------------------------------------------------
+TRENDING
+-------------------------------------------------------- #}
+
+{% include "public/components/home/trending.html" %}
+
+
+{# --------------------------------------------------------
+LATEST SHOWS
+-------------------------------------------------------- #}
+
+{% include "public/components/home/latest.html" %}
+
+
+{# --------------------------------------------------------
+POPULAR SHOWS
+-------------------------------------------------------- #}
+
+{% include "public/components/home/popular.html" %}
+
+
+{# --------------------------------------------------------
+VIP CTA
+-------------------------------------------------------- #}
+
+{% include "public/components/home/vip_cta.html" %}
+
+
+{# --------------------------------------------------------
+HOW TO USE
+-------------------------------------------------------- #}
+
+{% include "public/components/home/how_to.html" %}
+
+
+{# --------------------------------------------------------
+BOTTOM CTA
+-------------------------------------------------------- #}
+
+{% include "public/components/home/bottom_cta.html" %}
+
+{% endblock %}
+
+
+{# ============================================================
+HOME PAGE JAVASCRIPT
+============================================================ #}
+
+{% block scripts %}
+{% include "public/js/home.html" %}
+{% endblock %}

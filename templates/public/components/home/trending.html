@@ -1,0 +1,118 @@
+<!-- ========================================================= -->
+<!-- TRENDING SECTION -->
+<!-- ========================================================= -->
+
+{% if trending %}
+
+<section class="py-4">
+
+    <div class="container-xl">
+
+        <div class="section-header">
+
+            <div>
+                <div class="label">
+                    <i class="ti ti-flame me-1 text-danger"></i>
+                    Paling Banyak Ditonton
+                </div>
+                <h2>Trending</h2>
+            </div>
+
+            <a href="/drama?sort=trending" class="btn-view-all">
+                Lihat Semua
+                <i class="ti ti-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="show-grid">
+
+            {% for show in trending %}
+
+            <div class="show-card animate-fade-up animate-delay-{{ loop.index|default(1) }}">
+
+                <a href="/drama/{{ show.id }}" class="text-decoration-none text-reset">
+
+                    <!-- Thumbnail -->
+                    <div class="position-relative">
+
+                        {% if show.thumbnail_display %}
+
+                        <img src="{{ show.thumbnail_display }}" class="card-img-top w-100" alt="{{ show.title }}"
+                            style="aspect-ratio: 2/3; object-fit: cover;" loading="lazy"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'card-img-top bg-primary-lt d-flex align-items-center justify-content-center\' style=\'aspect-ratio:2/3;\'><i class=\'ti ti-movie\' style=\'font-size:3rem;opacity:0.3;\'></i></div>'">
+
+                        {% else %}
+
+                        <div class="card-img-top bg-primary-lt d-flex align-items-center justify-content-center"
+                            style="aspect-ratio: 2/3;">
+                            <i class="ti ti-movie" style="font-size: 3rem; opacity: 0.3;"></i>
+                        </div>
+
+                        {% endif %}
+
+                        <!-- Rank Badge -->
+                        {% if show.rank %}
+                        <span class="badge bg-danger badge-position">
+                            <i class="ti ti-crown"></i>
+                            #{{ show.rank }}
+                        </span>
+                        {% endif %}
+
+                        <!-- Status Badge -->
+                        <span
+                            class="badge {% if show.is_completed %}bg-success{% else %}bg-primary{% endif %} badge-position-left"
+                            style="color:#fff !important;">
+                            {% if show.is_completed %}
+                            <i class="ti ti-check"></i> Completed
+                            {% else %}
+                            <i class="ti ti-clock"></i> Ongoing
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body">
+
+                        <div class="card-title" title="{{ show.title }}">
+                            {{ show.title }}
+                        </div>
+
+                        <div class="card-meta">
+
+                            <span>{{ show.genre|default('Drama') }}</span>
+
+                            {% if show.total_plays %}
+                            <span class="dot"></span>
+                            <span>
+                                <i class="ti ti-eye me-1"></i>
+                                {{ show.total_plays|format_number }}
+                            </span>
+                            {% endif %}
+
+                            {% if show.score %}
+                            <span class="dot"></span>
+                            <span>
+                                <i class="ti ti-star-filled text-warning me-1"></i>
+                                {{ "%.1f"|format(show.score) }}
+                            </span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}

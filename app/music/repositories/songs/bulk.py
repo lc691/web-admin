@@ -167,3 +167,41 @@ class SongBulkRepository:
             conn.commit()
 
             return affected
+
+    # ==========================================================
+    # UPDATE YOUTUBE URL
+    # ==========================================================
+
+    @staticmethod
+    def update_youtube_url(
+        song_ids: list[int],
+        youtube_url: str | None,
+    ) -> int:
+        """
+        Update YouTube URL for multiple songs.
+        """
+
+        if not song_ids:
+            return 0
+
+        with get_dict_cursor() as (cursor, conn):
+            cursor.execute(
+                """
+                UPDATE songs
+                SET
+                    youtube_url = %s,
+                    updated_at = NOW()
+                WHERE
+                    id = ANY(%s)
+                """,
+                (
+                    youtube_url,
+                    song_ids,
+                ),
+            )
+
+            affected = cursor.rowcount
+
+            conn.commit()
+
+            return affected

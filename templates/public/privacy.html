@@ -1,0 +1,1126 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+Kebijakan Privasi — DracinShort
+{% endblock %}
+
+{% block meta_description %}
+Kebijakan privasi DracinShort. Pelajari bagaimana kami mengumpulkan, menggunakan, dan melindungi data pribadi Anda.
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* ============================================================
+       PRIVACY HERO - Match Homepage
+       ============================================================ */
+    .privacy-hero {
+        background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .privacy-hero::before {
+        content: '🔒';
+        position: absolute;
+        font-size: 25rem;
+        opacity: 0.05;
+        top: -40%;
+        right: -5%;
+        transform: rotate(15deg);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .privacy-hero::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #667eea, transparent);
+    }
+
+    .privacy-hero .container-xl {
+        position: relative;
+        z-index: 2;
+    }
+
+    .privacy-hero .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.35rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 1.5rem;
+    }
+
+    .privacy-hero .hero-badge i {
+        color: #667eea;
+        font-size: 0.9rem;
+    }
+
+    .privacy-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #fff;
+        margin-bottom: 1rem;
+    }
+
+    .privacy-hero h1 .highlight {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .privacy-hero p {
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 600px;
+        line-height: 1.8;
+        margin: 0 auto;
+    }
+
+    /* ============================================================
+       CONTENT
+       ============================================================ */
+    .privacy-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .privacy-content .section-block {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2.5rem;
+        border-bottom: 1px solid var(--tblr-border-color);
+    }
+
+    .privacy-content .section-block:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .privacy-content h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--tblr-body-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .privacy-content h2 i {
+        color: var(--tblr-primary);
+    }
+
+    .privacy-content h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--tblr-body-color);
+    }
+
+    .privacy-content p {
+        color: var(--tblr-secondary);
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+
+    .privacy-content ul,
+    .privacy-content ol {
+        color: var(--tblr-secondary);
+        line-height: 1.8;
+        padding-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .privacy-content ul li,
+    .privacy-content ol li {
+        margin-bottom: 0.5rem;
+    }
+
+    .privacy-content ul li strong,
+    .privacy-content ol li strong {
+        color: var(--tblr-body-color);
+    }
+
+    /* ============================================================
+       HIGHLIGHT BOXES
+       ============================================================ */
+    .privacy-content .highlight-box {
+        background: var(--tblr-primary-bg-subtle);
+        border-left: 4px solid var(--tblr-primary);
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--card-radius);
+        margin: 1.5rem 0;
+    }
+
+    .privacy-content .highlight-box p {
+        margin-bottom: 0;
+        color: var(--tblr-body-color);
+    }
+
+    .privacy-content .highlight-box strong {
+        color: var(--tblr-primary);
+    }
+
+    .privacy-content .highlight-box-warning {
+        background: var(--tblr-warning-bg-subtle);
+        border-left: 4px solid var(--tblr-warning);
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--card-radius);
+        margin: 1.5rem 0;
+    }
+
+    .privacy-content .highlight-box-warning p {
+        margin-bottom: 0;
+        color: var(--tblr-body-color);
+    }
+
+    .privacy-content .highlight-box-warning strong {
+        color: var(--tblr-warning);
+    }
+
+    /* ============================================================
+       LAST UPDATED
+       ============================================================ */
+    .last-updated {
+        color: var(--tblr-secondary);
+        font-size: 0.85rem;
+        text-align: center;
+        padding: 1rem 0;
+        border-top: 1px solid var(--tblr-border-color);
+        margin-top: 2rem;
+    }
+
+    .last-updated strong {
+        color: var(--tblr-body-color);
+    }
+
+    /* ============================================================
+       TABLE OF CONTENTS - Modern
+       ============================================================ */
+    .toc {
+        background: var(--tblr-bg-surface-secondary);
+        padding: 1.5rem 2rem;
+        border-radius: var(--card-radius);
+        margin-bottom: 2rem;
+        border: 1px solid var(--tblr-border-color);
+    }
+
+    .toc h3 {
+        margin-top: 0;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--tblr-secondary);
+        margin-bottom: 0.75rem;
+    }
+
+    .toc ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.25rem 1.5rem;
+    }
+
+    .toc ul li a {
+        color: var(--tblr-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0;
+    }
+
+    .toc ul li a:hover {
+        color: var(--tblr-primary);
+    }
+
+    .toc ul li a i {
+        font-size: 0.9rem;
+        opacity: 0.6;
+    }
+
+    /* ============================================================
+       CONTACT INFO BOX
+       ============================================================ */
+    .contact-info-box {
+        background: var(--tblr-bg-surface-secondary);
+        padding: 1.5rem;
+        border-radius: var(--card-radius);
+        margin: 1rem 0;
+        border: 1px solid var(--tblr-border-color);
+    }
+
+    .contact-info-box p {
+        margin-bottom: 0.5rem;
+        color: var(--tblr-secondary);
+    }
+
+    .contact-info-box p:last-child {
+        margin-bottom: 0;
+    }
+
+    .contact-info-box strong {
+        color: var(--tblr-body-color);
+    }
+
+    .contact-info-box a {
+        color: var(--tblr-primary);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+    }
+
+    .contact-info-box a:hover {
+        color: var(--tblr-primary-dark);
+        text-decoration: underline;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 992px) {
+        .privacy-hero {
+            padding: 3rem 0;
+        }
+
+        .privacy-hero h1 {
+            font-size: 2.75rem;
+        }
+
+        .privacy-hero p {
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .privacy-hero {
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .privacy-hero::before {
+            font-size: 15rem;
+            top: -20%;
+            right: -20%;
+        }
+
+        .privacy-hero h1 {
+            font-size: 2.25rem;
+        }
+
+        .privacy-hero p {
+            font-size: 1rem;
+            margin: 0 auto;
+        }
+
+        .privacy-content h2 {
+            font-size: 1.25rem;
+        }
+
+        .privacy-content .highlight-box,
+        .privacy-content .highlight-box-warning {
+            padding: 1rem;
+        }
+
+        .toc {
+            padding: 1rem;
+        }
+
+        .toc ul {
+            grid-template-columns: 1fr;
+            gap: 0.15rem;
+        }
+
+        .toc ul li a {
+            font-size: 0.85rem;
+        }
+
+        .contact-info-box {
+            padding: 1rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .privacy-hero {
+            padding: 2rem 0;
+        }
+
+        .privacy-hero h1 {
+            font-size: 1.75rem;
+        }
+
+        .privacy-hero .hero-badge {
+            font-size: 0.65rem;
+            padding: 0.25rem 1rem;
+        }
+
+        .privacy-content h2 {
+            font-size: 1.1rem;
+        }
+
+        .privacy-content h3 {
+            font-size: 0.95rem;
+        }
+
+        .privacy-content p,
+        .privacy-content ul,
+        .privacy-content ol {
+            font-size: 0.9rem;
+        }
+
+        .last-updated {
+            font-size: 0.75rem;
+        }
+    }
+
+    /* ============================================================
+       ANIMATIONS
+       ============================================================ */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-up {
+        animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .animate-delay-1 {
+        animation-delay: 0.1s;
+    }
+
+    .animate-delay-2 {
+        animation-delay: 0.2s;
+    }
+
+    .animate-delay-3 {
+        animation-delay: 0.3s;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================= -->
+<!-- HERO SECTION -->
+<!-- ========================================================= -->
+
+<section class="privacy-hero">
+
+    <div class="container-xl text-center">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="hero-badge">
+                    <i class="ti ti-shield-lock"></i>
+                    KEBIJAKAN PRIVASI
+                </div>
+
+                <h1>
+                    Privasi Anda adalah
+                    <br>
+                    <span class="highlight">Prioritas Kami</span>
+                </h1>
+
+                <p>
+                    Kami berkomitmen untuk melindungi data pribadi Anda.
+                    Pelajari bagaimana kami mengumpulkan, menggunakan,
+                    dan melindungi informasi Anda.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CONTENT -->
+<!-- ========================================================= -->
+
+<section class="py-4">
+
+    <div class="container-xl">
+
+        <div class="privacy-content">
+
+            <!-- Last Updated -->
+            <div class="last-updated animate-fade-up">
+                <i class="ti ti-calendar me-1"></i>
+                Terakhir diperbarui: <strong>1 Januari 2026</strong>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="toc animate-fade-up animate-delay-1">
+
+                <h3>
+                    <i class="ti ti-list me-1"></i>
+                    Daftar Isi
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="#pendahuluan">
+                            <i class="ti ti-info-circle"></i>
+                            Pendahuluan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#informasi">
+                            <i class="ti ti-database"></i>
+                            Informasi yang Kami Kumpulkan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#penggunaan">
+                            <i class="ti ti-tools"></i>
+                            Penggunaan Informasi
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#cookie">
+                            <i class="ti ti-cookie"></i>
+                            Cookie
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#pembagian">
+                            <i class="ti ti-share"></i>
+                            Pembagian Informasi
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#keamanan">
+                            <i class="ti ti-shield"></i>
+                            Keamanan Data
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#hak">
+                            <i class="ti ti-user"></i>
+                            Hak Anda
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#perubahan">
+                            <i class="ti ti-refresh"></i>
+                            Perubahan Kebijakan
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#kontak">
+                            <i class="ti ti-mail"></i>
+                            Kontak
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 1: PENDAHULUAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up animate-delay-2" id="pendahuluan">
+
+                <h2>
+                    <i class="ti ti-info-circle"></i>
+                    1. Pendahuluan
+                </h2>
+
+                <p>
+                    Selamat datang di DracinShort. Kami menghargai privasi Anda
+                    dan berkomitmen untuk melindungi data pribadi yang Anda
+                    berikan kepada kami. Kebijakan privasi ini menjelaskan
+                    bagaimana kami mengumpulkan, menggunakan, dan melindungi
+                    informasi Anda saat Anda menggunakan layanan kami.
+                </p>
+
+                <p>
+                    Dengan menggunakan DracinShort, Anda menyetujui pengumpulan
+                    dan penggunaan informasi sesuai dengan kebijakan ini.
+                </p>
+
+                <div class="highlight-box">
+
+                    <p>
+                        <strong>💡 Intinya:</strong>
+                        Kami hanya mengumpulkan data yang diperlukan untuk
+                        memberikan layanan terbaik kepada Anda. Kami tidak
+                        menjual data Anda kepada pihak ketiga.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 2: INFORMASI -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up animate-delay-3" id="informasi">
+
+                <h2>
+                    <i class="ti ti-database"></i>
+                    2. Informasi yang Kami Kumpulkan
+                </h2>
+
+                <p>
+                    Kami mengumpulkan beberapa jenis informasi untuk memberikan
+                    dan meningkatkan layanan kami:
+                </p>
+
+                <h3>2.1 Informasi yang Anda Berikan</h3>
+
+                <ul>
+                    <li>
+                        <strong>Data Akun:</strong>
+                        Nama, alamat email, nomor telepon, dan informasi
+                        profil lainnya saat Anda mendaftar.
+                    </li>
+                    <li>
+                        <strong>Data Transaksi:</strong>
+                        Informasi pembayaran dan riwayat transaksi VIP.
+                    </li>
+                    <li>
+                        <strong>Konten:</strong>
+                        Komentar, ulasan, dan konten lain yang Anda buat.
+                    </li>
+                </ul>
+
+                <h3>2.2 Informasi yang Kami Kumpulkan Secara Otomatis</h3>
+
+                <ul>
+                    <li>
+                        <strong>Data Penggunaan:</strong>
+                        Drama yang Anda tonton, durasi menonton, dan
+                        preferensi konten.
+                    </li>
+                    <li>
+                        <strong>Data Perangkat:</strong>
+                        Jenis perangkat, sistem operasi, browser, dan
+                        alamat IP.
+                    </li>
+                    <li>
+                        <strong>Data Lokasi:</strong>
+                        Lokasi geografis perkiraan berdasarkan alamat IP.
+                    </li>
+                </ul>
+
+                <h3>2.3 Informasi dari Pihak Ketiga</h3>
+
+                <ul>
+                    <li>
+                        <strong>Media Sosial:</strong>
+                        Informasi dari platform media sosial jika Anda
+                        terhubung melalui mereka.
+                    </li>
+                    <li>
+                        <strong>Pembayaran:</strong>
+                        Informasi dari penyedia layanan pembayaran untuk
+                        memproses transaksi.
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 3: PENGGUNAAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="penggunaan">
+
+                <h2>
+                    <i class="ti ti-tools"></i>
+                    3. Penggunaan Informasi
+                </h2>
+
+                <p>
+                    Kami menggunakan informasi yang kami kumpulkan untuk:
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Menyediakan Layanan:</strong>
+                        Memberikan akses ke drama, konten, dan fitur
+                        yang Anda gunakan.
+                    </li>
+                    <li>
+                        <strong>Meningkatkan Layanan:</strong>
+                        Menganalisis penggunaan untuk meningkatkan
+                        kualitas dan pengalaman pengguna.
+                    </li>
+                    <li>
+                        <strong>Komunikasi:</strong>
+                        Mengirim notifikasi, pembaruan, dan informasi
+                        penting terkait akun Anda.
+                    </li>
+                    <li>
+                        <strong>Personalisasi:</strong>
+                        Menyesuaikan rekomendasi konten berdasarkan
+                        preferensi Anda.
+                    </li>
+                    <li>
+                        <strong>Keamanan:</strong>
+                        Mendeteksi dan mencegah aktivitas mencurigakan
+                        atau penipuan.
+                    </li>
+                    <li>
+                        <strong>Kepatuhan Hukum:</strong>
+                        Memenuhi kewajiban hukum dan peraturan yang
+                        berlaku.
+                    </li>
+                </ul>
+
+                <div class="highlight-box">
+
+                    <p>
+                        <strong>📊 Dasar Hukum:</strong>
+                        Kami memproses data Anda berdasarkan:
+                        persetujuan Anda, pelaksanaan kontrak, kepatuhan
+                        hukum, dan kepentingan sah kami untuk meningkatkan
+                        layanan.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 4: COOKIE -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="cookie">
+
+                <h2>
+                    <i class="ti ti-cookie"></i>
+                    4. Cookie
+                </h2>
+
+                <p>
+                    Kami menggunakan cookie dan teknologi serupa untuk
+                    meningkatkan pengalaman Anda:
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Cookie Esensial:</strong>
+                        Diperlukan untuk fungsi dasar seperti login
+                        dan navigasi.
+                    </li>
+                    <li>
+                        <strong>Cookie Preferensi:</strong>
+                        Mengingat pengaturan dan preferensi Anda.
+                    </li>
+                    <li>
+                        <strong>Cookie Analitik:</strong>
+                        Membantu kami memahami bagaimana Anda menggunakan
+                        layanan kami.
+                    </li>
+                </ul>
+
+                <p>
+                    Anda dapat mengelola preferensi cookie melalui
+                    pengaturan browser Anda. Namun, menonaktifkan cookie
+                    tertentu dapat mempengaruhi fungsionalitas layanan.
+                </p>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 5: PEMBAGIAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="pembagian">
+
+                <h2>
+                    <i class="ti ti-share"></i>
+                    5. Pembagian Informasi
+                </h2>
+
+                <p>
+                    Kami tidak menjual data pribadi Anda. Kami hanya
+                    membagikan informasi Anda dalam situasi berikut:
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Penyedia Layanan:</strong>
+                        Dengan pihak ketiga yang membantu kami
+                        menyediakan layanan (misalnya, hosting,
+                        pembayaran, analitik).
+                    </li>
+                    <li>
+                        <strong>Kepatuhan Hukum:</strong>
+                        Jika diwajibkan oleh hukum atau untuk
+                        melindungi hak dan keamanan kami.
+                    </li>
+                    <li>
+                        <strong>Persetujuan Anda:</strong>
+                        Dengan persetujuan eksplisit Anda untuk
+                        tujuan tertentu.
+                    </li>
+                </ul>
+
+                <div class="highlight-box">
+
+                    <p>
+                        <strong>🤝 Komitmen Kami:</strong>
+                        Kami memastikan bahwa semua pihak ketiga yang
+                        bekerja dengan kami mematuhi standar keamanan
+                        dan privasi yang ketat.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 6: KEAMANAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="keamanan">
+
+                <h2>
+                    <i class="ti ti-shield"></i>
+                    6. Keamanan Data
+                </h2>
+
+                <p>
+                    Kami menerapkan langkah-langkah keamanan yang tepat
+                    untuk melindungi data Anda:
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Enkripsi:</strong>
+                        Data Anda dienkripsi selama transmisi dan
+                        penyimpanan.
+                    </li>
+                    <li>
+                        <strong>Kontrol Akses:</strong>
+                        Hanya personel yang berwenang yang memiliki
+                        akses ke data Anda.
+                    </li>
+                    <li>
+                        <strong>Monitoring:</strong>
+                        Kami memantau sistem kami secara teratur
+                        untuk mendeteksi potensi ancaman.
+                    </li>
+                    <li>
+                        <strong>Cadangan:</strong>
+                        Data dicadangkan secara teratur untuk
+                        mencegah kehilangan data.
+                    </li>
+                </ul>
+
+                <div class="highlight-box-warning">
+
+                    <p>
+                        <strong>⚠️ Penting:</strong>
+                        Meskipun kami berusaha melindungi data Anda, tidak
+                        ada metode transmisi internet yang 100% aman. Kami
+                        mendorong Anda untuk melindungi informasi akun Anda.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 7: HAK -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="hak">
+
+                <h2>
+                    <i class="ti ti-user"></i>
+                    7. Hak Anda
+                </h2>
+
+                <p>
+                    Anda memiliki hak-hak berikut terkait data pribadi Anda:
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Akses:</strong>
+                        Meminta salinan data pribadi yang kami miliki
+                        tentang Anda.
+                    </li>
+                    <li>
+                        <strong>Perbaikan:</strong>
+                        Meminta koreksi data yang tidak akurat.
+                    </li>
+                    <li>
+                        <strong>Penghapusan:</strong>
+                        Meminta penghapusan data Anda dalam kondisi
+                        tertentu.
+                    </li>
+                    <li>
+                        <strong>Pembatasan:</strong>
+                        Meminta pembatasan pemrosesan data Anda.
+                    </li>
+                    <li>
+                        <strong>Portabilitas:</strong>
+                        Meminta salinan data Anda dalam format yang
+                        dapat dibaca mesin.
+                    </li>
+                    <li>
+                        <strong>Menarik Persetujuan:</strong>
+                        Menarik persetujuan Anda kapan saja.
+                    </li>
+                </ul>
+
+                <p>
+                    Untuk menggunakan hak-hak ini, silakan hubungi kami
+                    melalui informasi kontak di bawah.
+                </p>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 8: PERUBAHAN -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="perubahan">
+
+                <h2>
+                    <i class="ti ti-refresh"></i>
+                    8. Perubahan Kebijakan
+                </h2>
+
+                <p>
+                    Kami dapat memperbarui kebijakan privasi ini dari
+                    waktu ke waktu. Kami akan memberi tahu Anda tentang
+                    perubahan signifikan melalui:
+                </p>
+
+                <ul>
+                    <li>Notifikasi di situs web kami</li>
+                    <li>Email (jika Anda memiliki akun)</li>
+                    <li>Pembaruan di halaman ini</li>
+                </ul>
+
+                <p>
+                    Kami mendorong Anda untuk meninjau kebijakan ini
+                    secara berkala. Perubahan berlaku segera setelah
+                    dipublikasikan.
+                </p>
+
+                <div class="highlight-box">
+
+                    <p>
+                        <strong>📅 Versi Terbaru:</strong>
+                        Kebijakan ini terakhir diperbarui pada
+                        <strong>1 Januari 2026</strong>.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- SECTION 9: KONTAK -->
+            <!-- ========================================================= -->
+
+            <div class="section-block animate-fade-up" id="kontak">
+
+                <h2>
+                    <i class="ti ti-mail"></i>
+                    9. Kontak Kami
+                </h2>
+
+                <p>
+                    Jika Anda memiliki pertanyaan, kekhawatiran, atau
+                    permintaan terkait kebijakan privasi ini, silakan
+                    hubungi kami:
+                </p>
+
+                <div class="contact-info-box">
+
+                    <p>
+                        <strong>
+                            <i class="ti ti-mail me-2"></i>
+                            Email:
+                        </strong>
+                        <a href="mailto:privacy@dracinshort.com">
+                            privacy@dracinshort.com
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>
+                            <i class="ti ti-brand-telegram me-2"></i>
+                            Telegram:
+                        </strong>
+                        <a href="https://t.me/dracinshort" target="_blank" rel="noopener">
+                            @dracinshort
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>
+                            <i class="ti ti-map-pin me-2"></i>
+                            Alamat:
+                        </strong>
+                        DracinShort, Jakarta, Indonesia
+                    </p>
+
+                </div>
+
+                <p>
+                    Kami akan merespons permintaan Anda dalam waktu
+                    maksimal 14 hari kerja.
+                </p>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- FOOTER -->
+            <!-- ========================================================= -->
+
+            <div class="last-updated">
+
+                <i class="ti ti-shield-lock me-1"></i>
+                DracinShort — Melindungi Privasi Anda
+
+                <br>
+
+                <small>
+                    <a href="/terms" class="text-decoration-none">Syarat & Ketentuan</a>
+                    <span class="mx-1">•</span>
+                    <a href="/contact" class="text-decoration-none">Hubungi Kami</a>
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // =============================================================
+    // SMOOTH SCROLL UNTUK ANCHOR LINKS
+    // =============================================================
+
+    document.querySelectorAll('.toc a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute('href');
+            const target = document.querySelector(targetId);
+
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                // Update URL tanpa reload
+                history.pushState(null, '', targetId);
+            }
+        });
+    });
+
+
+    // =============================================================
+    // HIGHLIGHT TOC ITEM SAAT SCROLL
+    // =============================================================
+
+    const sections = document.querySelectorAll('.section-block');
+    const tocLinks = document.querySelectorAll('.toc a');
+
+    if (sections.length > 0 && tocLinks.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    tocLinks.forEach(link => {
+                        link.style.color = '';
+                        link.style.fontWeight = '';
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.style.color = 'var(--tblr-primary)';
+                            link.style.fontWeight = '600';
+                        }
+                    });
+                }
+            });
+        }, {
+            threshold: 0.3,
+            rootMargin: '-50px 0px'
+        });
+
+        sections.forEach(section => observer.observe(section));
+    }
+
+
+    // =============================================================
+    // TRACK PAGE VIEW
+    // =============================================================
+
+    if (typeof gtag !== 'undefined') {
+        gtag('event', 'page_view', {
+            'page_title': 'Privacy Policy',
+            'page_location': window.location.href
+        });
+    }
+</script>
+{% endblock %}

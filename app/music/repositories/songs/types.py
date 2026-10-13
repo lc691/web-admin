@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from datetime import date
 from datetime import datetime
-from typing import Literal
-from typing_extensions import TypedDict
 from enum import Enum
+from typing import Literal
+
+from typing_extensions import TypedDict
+
 
 # ==========================================================
 # SONG STATUS
@@ -30,6 +32,7 @@ SongStatus = Literal[
     "no_ads",
 ]
 
+
 class ImportMode(str, Enum):
 
     NORMAL = "normal"
@@ -37,6 +40,7 @@ class ImportMode(str, Enum):
     FULL = "full"
 
     RELEASE_DATE = "release_date"
+
 
 # ==========================================================
 # BULK REQUESTS
@@ -76,6 +80,16 @@ class BulkDeleteRequest(TypedDict):
 
     song_ids: list[int]
 
+
+class BulkYouTubeUrlRequest(TypedDict):
+    """
+    Bulk update YouTube URL payload.
+    """
+
+    song_ids: list[int]
+    youtube_url: str | None
+
+
 # ==========================================================
 # SONG
 # ==========================================================
@@ -96,6 +110,8 @@ class SongRow(TypedDict):
 
     status: SongStatus
     release_date: date | None
+
+    youtube_url: str | None
 
 
 # ==========================================================
@@ -120,6 +136,8 @@ class SongDetail(TypedDict):
     status: SongStatus
     release_date: date | None
 
+    youtube_url: str | None
+
     created_at: datetime
     updated_at: datetime | None
 
@@ -137,6 +155,7 @@ class CreateSong(TypedDict):
     title: str
     status: SongStatus
     release_date: date | None
+    youtube_url: str | None
 
 
 # ==========================================================
@@ -152,6 +171,7 @@ class UpdateSong(TypedDict):
     title: str
     status: SongStatus
     release_date: date | None
+    youtube_url: str | None
 
 
 # ==========================================================
@@ -209,7 +229,6 @@ class SongStatistics(TypedDict):
     approved: int
 
 
-
 # ==========================================================
 # PUBLIC EXPORTS
 # ==========================================================
@@ -219,6 +238,7 @@ __all__ = [
     "BulkDeleteRequest",
     "BulkReleaseDateRequest",
     "BulkStatusRequest",
+    "BulkYouTubeUrlRequest",
     "CreateSong",
     "SongDetail",
     "SongFilters",

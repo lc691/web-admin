@@ -157,12 +157,12 @@ class Settings(BaseSettings):
 
 
     PUBLIC_PATHS: Tuple[str, ...] = (
+        "/",
         "/login",
         "/logout",
         "/register",
         "/forgot-password",
         "/health",
-
     )
 
     PUBLIC_PATH_PREFIXES: Tuple[str, ...] = (
@@ -172,10 +172,18 @@ class Settings(BaseSettings):
         "/css",
         "/js",
         "/images",
+
+        # Public Website
+        "/drama",
+        "/vip",
+        "/about",
+        "/contact",
+        "/privacy",
+        "/terms",
+
         "/docs",
         "/redoc",
         "/openapi.json",
-           
     )
 
     PUBLIC_STARTSWITH: Tuple[str, ...] = (
@@ -194,7 +202,7 @@ class Settings(BaseSettings):
         # Jika sudah tuple, return as-is
         if isinstance(v, tuple):
             return v
-        
+
         # Jika string, coba parse
         if isinstance(v, str):
             # Coba parse JSON
@@ -204,7 +212,7 @@ class Settings(BaseSettings):
                     return tuple(parsed)
             except json.JSONDecodeError:
                 pass
-            
+
             # Coba parse dengan ast.literal_eval
             try:
                 parsed = ast.literal_eval(v)
@@ -212,14 +220,14 @@ class Settings(BaseSettings):
                     return tuple(parsed)
             except (ValueError, SyntaxError):
                 pass
-            
+
             # Jika single string (bukan array)
             return (v,) if v else tuple()
-        
+
         # Jika list, convert ke tuple
         if isinstance(v, list):
             return tuple(v)
-        
+
         # Default empty tuple
         return tuple()
 
@@ -283,18 +291,18 @@ class Settings(BaseSettings):
         public_paths = self.get_public_paths()
         if path in public_paths:
             return True
-        
+
         # Check exact matches from PUBLIC_EXACT
         public_exact = self.get_public_exact()
         if path in public_exact:
             return True
-        
+
         # Check prefixes
         public_prefixes = self.get_public_prefixes()
         for prefix in public_prefixes:
             if path.startswith(prefix):
                 return True
-        
+
         return False
 
 

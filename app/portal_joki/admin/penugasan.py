@@ -42,7 +42,7 @@ from app.utils.logger import log
 # ROUTER & TEMPLATES
 # ==========================================================
 router = APIRouter(
-    prefix="/admin/portal-joki/penugasan",
+    prefix="/penugasan",
     tags=["Portal Joki Admin"],
 )
 
@@ -192,7 +192,7 @@ async def penugasan_create_page(
     except Exception as e:
         log.error(f"Failed to load create penugasan page: {e}")
         return RedirectResponse(
-            url="/admin/portal-joki/penugasan?error=" + str(e),
+            url="/admin/joki/penugasan?error=" + str(e),
             status_code=303,
         )
 
@@ -291,7 +291,7 @@ async def penugasan_edit_page(
 
         if not result.success:
             return RedirectResponse(
-                url="/admin/portal-joki/penugasan?error=" + result.message,
+                url="/admin/joki/penugasan?error=" + result.message,
                 status_code=303,
             )
 
@@ -316,7 +316,7 @@ async def penugasan_edit_page(
     except Exception as e:
         log.error(f"Failed to load edit penugasan page: {e}")
         return RedirectResponse(
-            url="/admin/portal-joki/penugasan?error=" + str(e),
+            url="/admin/joki/penugasan?error=" + str(e),
             status_code=303,
         )
 
@@ -352,7 +352,7 @@ async def penugasan_create(
             tanggal_date = datetime.strptime(tanggal, "%Y-%m-%d").date()
         except ValueError:
             return RedirectResponse(
-                url="/admin/portal-joki/penugasan/create?error=Format tanggal tidak valid",
+                url="/admin/joki/penugasan/create?error=Format tanggal tidak valid",
                 status_code=303,
             )
 
@@ -379,19 +379,19 @@ async def penugasan_create(
 
         if result.success:
             return RedirectResponse(
-                url=f"/admin/portal-joki/penugasan/{result.penugasan_id}?success=Penugasan berhasil dibuat",
+                url=f"/admin/joki/penugasan/{result.penugasan_id}?success=Penugasan berhasil dibuat",
                 status_code=303,
             )
         else:
             return RedirectResponse(
-                url=f"/admin/portal-joki/penugasan/create?error={result.message}",
+                url=f"/admin/joki/penugasan/create?error={result.message}",
                 status_code=303,
             )
 
     except Exception as e:
         log.error(f"Failed to create penugasan: {e}")
         return RedirectResponse(
-            url=f"/admin/portal-joki/penugasan/create?error={str(e)}",
+            url=f"/admin/joki/penugasan/create?error={str(e)}",
             status_code=303,
         )
 
@@ -428,7 +428,7 @@ async def penugasan_update(
             tanggal_date = datetime.strptime(tanggal, "%Y-%m-%d").date()
         except ValueError:
             return RedirectResponse(
-                url=f"/admin/portal-joki/penugasan/{penugasan_id}/edit?error=Format tanggal tidak valid",
+                url=f"/admin/joki/penugasan/{penugasan_id}/edit?error=Format tanggal tidak valid",
                 status_code=303,
             )
 
@@ -456,19 +456,19 @@ async def penugasan_update(
 
         if result.success:
             return RedirectResponse(
-                url=f"/admin/portal-joki/penugasan/{penugasan_id}?success=Penugasan berhasil diperbarui",
+                url=f"/admin/joki/penugasan/{penugasan_id}?success=Penugasan berhasil diperbarui",
                 status_code=303,
             )
         else:
             return RedirectResponse(
-                url=f"/admin/portal-joki/penugasan/{penugasan_id}/edit?error={result.message}",
+                url=f"/admin/joki/penugasan/{penugasan_id}/edit?error={result.message}",
                 status_code=303,
             )
 
     except Exception as e:
         log.error(f"Failed to update penugasan: {e}")
         return RedirectResponse(
-            url=f"/admin/portal-joki/penugasan/{penugasan_id}/edit?error={str(e)}",
+            url=f"/admin/joki/penugasan/{penugasan_id}/edit?error={str(e)}",
             status_code=303,
         )
 
@@ -500,19 +500,19 @@ async def penugasan_delete(
 
         if result.success:
             return RedirectResponse(
-                url="/admin/portal-joki/penugasan?success=Penugasan berhasil dihapus",
+                url="/admin/joki/penugasan?success=Penugasan berhasil dihapus",
                 status_code=303,
             )
         else:
             return RedirectResponse(
-                url=f"/admin/portal-joki/penugasan/{penugasan_id}?error={result.message}",
+                url=f"/admin/joki/penugasan/{penugasan_id}?error={result.message}",
                 status_code=303,
             )
 
     except Exception as e:
         log.error(f"Failed to delete penugasan: {e}")
         return RedirectResponse(
-            url=f"/admin/portal-joki/penugasan/{penugasan_id}?error={str(e)}",
+            url=f"/admin/joki/penugasan/{penugasan_id}?error={str(e)}",
             status_code=303,
         )
 

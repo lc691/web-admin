@@ -13,7 +13,12 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Query
 from fastapi.responses import Response, HTMLResponse
 from app.core.database import get_dict_cursor_dep
 from app.music.repositories.export.types import ExportMode
-from app.music.services.export.service import export, status
+from app.music.services.export.service import (
+    export,
+    status,
+    export_exists,
+)
+
 from fastapi.responses import StreamingResponse
 from app.music.repositories.export.channel_repository import (
     ChannelExportRepository,
@@ -92,29 +97,58 @@ def export_status(
     return status(mode=mode)
 
 
+@router.get("/export/exists")
+def check_export_exists(
+    day: int = Query(..., ge=1),
+    mode: ExportMode = Query("normal"),
+):
+    return {
+        "exists": export_exists(
+            day=day,
+            mode=mode,
+        )
+    }
+
+
 @router.get("/export/day/{day}")
 def export_playlist(
     day: int,
     mode: ExportMode = Query("normal"),
-    target: int = Query(160, ge=1, le=1000),
+    selected_labels: list[str] = Query([]),
     duplicate: int = Query(2, ge=1, le=20),
     channel_limit: int = Query(2, ge=1),
     excluded_channels: list[int] = Query([]),
+    testing: bool = Query(False),
 ) -> Response:
-    text = export(
-        day=day,
-        mode=mode,
-        target=target,
-        duplicate=duplicate,
-        channel_limit=channel_limit,
-        excluded_channels=excluded_channels,
-    )
-    filename = f"{mode}_day_{day}.txt"
+    try:
+        text = export(
+            day=day,
+            mode=mode,
+            selected_labels=selected_labels,
+            duplicate=duplicate,
+            channel_limit=channel_limit,
+            excluded_channels=excluded_channels,
+            testing=testing,
+        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=str(exc),
+        ) from exc
+
+    suffix = "_testing" if testing else ""
+    filename = f"{mode}_day_{day}{suffix}.txt"
+
     return Response(
         content=text,
         media_type="text/plain; charset=utf-8",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="{filename}"'
+            )
+        },
     )
+
 
 
 @router.get("/export/channel/{channel_id}")

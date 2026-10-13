@@ -2,12 +2,13 @@ from fastapi import Depends, HTTPException, Request, status
 
 
 # ==========================================================
-# CURRENT JOKI
+# CURRENT USER
 # ==========================================================
 
-def get_current_joki(
-    request: Request,
-):
+def get_current_user(request: Request) -> dict:
+    """
+    Mengambil user yang sudah diautentikasi oleh middleware.
+    """
 
     user = getattr(request.state, "user", None)
 
@@ -21,84 +22,101 @@ def get_current_joki(
 
 
 # ==========================================================
-# CURRENT JOKI ID
+# ADMIN
 # ==========================================================
 
-def get_current_joki_id(
-    user: dict = Depends(
-        get_current_joki
-    ),
-):
+def require_admin(
+    request: Request,
+) -> dict:
+    """
+    Hanya Admin yang boleh mengakses endpoint ini.
 
-    return user["id"]
+    Mendukung pemanggilan langsung:
+        require_admin(request)
 
+    maupun FastAPI dependency:
+        Depends(require_admin)
+    """
 
-# ==========================================================
-# CURRENT JOKI NAME
-# ==========================================================
+    user = getattr(request.state, "user", None)
 
-def get_current_joki_name(
-    user: dict = Depends(
-        get_current_joki
-    ),
-):
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Silakan login terlebih dahulu.",
+        )
 
-    return user["nama"]
-
-
-# ==========================================================
-# CURRENT JOKI CODE
-# ==========================================================
-
-def get_current_joki_code(
-    user: dict = Depends(
-        get_current_joki
-    ),
-):
-
-    return user["kode"]
-
-
-# ==========================================================
-# CURRENT JOKI SESSION
-# ==========================================================
-
-def get_current_joki_session(
-    user: dict = Depends(
-        get_current_joki
-    ),
-):
+    if user.get("role") != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Akses hanya untuk Admin.",
+        )
 
     return user
 
 
 # ==========================================================
-# OPTIONAL LOGIN
+# JOKI
+# ==========================================================
+
+def get_current_joki(
+    user: dict = Depends(get_current_user),
+) -> dict:
+    """
+    Hanya Joki yang boleh mengakses endpoint Portal Joki.
+    """
+
+    if user.get("role") != "joki":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Akses hanya untuk Joki.",
+        )
+
+    return user
+
+
+def get_current_joki_id(
+    user: dict = Depends(get_current_joki),
+) -> int:
+    return user["joki_id"]
+
+
+def get_current_joki_name(
+    user: dict = Depends(get_current_joki),
+) -> str:
+    return user["nama"]
+
+
+def get_current_joki_code(
+    user: dict = Depends(get_current_joki),
+) -> str:
+    return user["kode"]
+
+
+def get_current_joki_session(
+    user: dict = Depends(get_current_joki),
+) -> dict:
+    return user
+
+
+# ==========================================================
+# OPTIONAL JOKI
 # ==========================================================
 
 def get_optional_joki(
     request: Request,
 ):
+    """
+    Mengembalikan session Joki jika ada.
+    Tidak melempar error jika belum login.
+    """
 
-    return request.session.get(
-        "portal_joki"
-    )
+    user = getattr(request.state, "user", None)
 
+    if not user:
+        return None
 
-# ==========================================================
-# ADMIN ONLY
-# ==========================================================
+    if user.get("role") != "joki":
+        return None
 
-def require_admin(
-    request: Request,
-):
-
-    admin = getattr(request.state, "user", None)
-
-    if not admin:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Akses ditolak.",
-        )
-
-    return admin
+    return user

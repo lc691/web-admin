@@ -89,7 +89,8 @@ class SongDuplicateRepository:
                 artist_id,
                 title,
                 status,
-                release_date
+                release_date,
+                youtube_url
             FROM songs
             WHERE
                 artist_id = %s

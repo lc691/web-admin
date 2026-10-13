@@ -1,239 +1,36 @@
-<!-- ===================================================== -->
-<!-- SONG INFORMATION -->
-<!-- ===================================================== -->
+<!-- ================================================= -->
+<!-- YOUTUBE -->
+<!-- ================================================= -->
 
-<div class="card">
+<tr>
 
-    <div class="card-header">
+    <th>
 
-        <h3 class="card-title">
+        YouTube
 
-            Song Information
+    </th>
 
-        </h3>
+    <td>
 
-    </div>
+        {% if song.youtube_url %}
 
-    <div class="table-responsive">
+        <a href="{{ song.youtube_url }}" target="_blank" rel="noopener noreferrer"
+            class="btn btn-sm btn-outline-danger">
 
-        <table class="table table-vcenter table-striped mb-0">
+            <i class="ti ti-brand-youtube me-1"></i>
 
-            <tbody>
+            Open YouTube
 
-                <!-- ================================================= -->
-                <!-- ID -->
-                <!-- ================================================= -->
+        </a>
 
-                <tr>
+        {% else %}
 
-                    <th width="220">
+        <span class="text-muted">
+            -
+        </span>
 
-                        ID
+        {% endif %}
 
-                    </th>
+    </td>
 
-                    <td>
-
-                        <span class="badge bg-secondary text-white">
-
-                            #{{ song.id }}
-
-                        </span>
-
-                    </td>
-
-                </tr>
-
-                <!-- ================================================= -->
-                <!-- TITLE -->
-                <!-- ================================================= -->
-
-                <tr>
-
-                    <th>
-
-                        Title
-
-                    </th>
-
-                    <td>
-
-                        <strong>
-
-                            {{ song.title }}
-
-                        </strong>
-
-                    </td>
-
-                </tr>
-
-                <!-- ================================================= -->
-                <!-- ARTIST -->
-                <!-- ================================================= -->
-
-                <tr>
-
-                    <th>
-
-                        Artist
-
-                    </th>
-
-                    <td>
-
-                        <a href="/artists/{{ song.artist_id }}" class="text-decoration-none">
-
-                            <i class="ti ti-user me-1"></i>
-
-                            {{ song.artist }}
-
-                        </a>
-
-                    </td>
-
-                </tr>
-
-                <!-- ================================================= -->
-                <!-- CHANNEL -->
-                <!-- ================================================= -->
-
-                <tr>
-
-                    <th>
-
-                        Channel
-
-                    </th>
-
-                    <td>
-
-                        <a href="/channels/{{ song.channel_id }}" class="text-decoration-none">
-
-                            <i class="ti ti-building me-1"></i>
-
-                            {{ song.channel }}
-
-                        </a>
-
-                    </td>
-
-                </tr>
-
-                <!-- ================================================= -->
-                <!-- STATUS -->
-                <!-- ================================================= -->
-
-                <tr>
-
-                    <th>
-
-                        Status
-
-                    </th>
-
-                    <td>
-
-                        {% set status = song.status|lower %}
-
-                        {% if status == "live" %}
-                        <span class="badge bg-success text-white">Live</span>
-
-                        {% elif status == "review" %}
-                        <span class="badge bg-warning text-dark">Review</span>
-
-                        {% elif status == "approved" %}
-                        <span class="badge bg-primary text-white">Approved</span>
-
-                        {% elif status == "topic" %}
-                        <span class="badge bg-info text-white">Topic</span>
-
-                        {% elif status == "take_down" %}
-                        <span class="badge bg-danger text-white">Take Down</span>
-
-                        {% elif status == "draft" %}
-                        <span class="badge bg-secondary text-white">Draft</span>
-
-                        {% elif status == "no_ads" %}
-                        <span class="badge bg-dark text-white">No Ads</span>
-
-                        {% else %}
-                        <span class="badge bg-light text-dark">
-
-                            {{ song.status }}
-
-                        </span>
-
-                        {% endif %}
-
-                    </td>
-
-                </tr>
-
-                <!-- ================================================= -->
-                <!-- RELEASE DATE -->
-                <!-- ================================================= -->
-
-                <tr>
-
-                    <th>
-
-                        Release Date
-
-                    </th>
-
-                    <td>
-
-                        {{ song.release_date or "-" }}
-
-                    </td>
-
-                </tr>
-
-                <!-- ================================================= -->
-                <!-- CREATED -->
-                <!-- ================================================= -->
-
-                <tr>
-
-                    <th>
-
-                        Created At
-
-                    </th>
-
-                    <td>
-
-                        {{ song.created_at }}
-
-                    </td>
-
-                </tr>
-
-                <!-- ================================================= -->
-                <!-- UPDATED -->
-                <!-- ================================================= -->
-
-                <tr>
-
-                    <th>
-
-                        Updated At
-
-                    </th>
-
-                    <td>
-
-                        {{ song.updated_at or "-" }}
-
-                    </td>
-
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
+</tr>

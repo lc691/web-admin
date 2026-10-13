@@ -12,29 +12,39 @@ from __future__ import annotations
 # ==========================================================
 
 GROUP_LABELS: dict[int, str] = {
-    1: "AMR 1",
-    2: "AMR 2",
-    3: "AMR 3",
-    4: "AMR 4",
+    1: "MCL 1",
+    2: "MCL 2",
+    3: "MCL 3",
+    4: "MCL 4",
     # 40 LAGU
-    5: "MCL 1",
-    6: "MCL 2",
-    7: "MCL 3",
-    8: "MCL 4",
+    5: "FKR 1",
+    6: "FKR 2",
+    7: "FKR 3",
+    8: "FKR 4",
     # 80 LAGU
-    9: "FKR 1",
-    10: "FKR 2",
-    11: "FKR 3",
-    12: "FKR 4",
+    9: "RHN 1",
+    10: "RHN 2",
+    11: "RHN 3",
+    12: "RHN 4",
     # 120 LAGU
-    13: "ZAM 1",
-    14: "ZAM 2",
-    15: "ZAM 3",
-    16: "ZAM 4",
+    13: "SPX 1",
+    14: "SPX 2",
+    15: "ZAM 1",
+    16: "ZAM 2",
     # 160 LAGU
-    17: "SPX 1",
-    18: "SPX 2",
-    # 180 LAGU
+    17: "XYZ 1",
+    18: "XYZ 2",
+    19: "XYZ 3",
+    20: "XYZ 4",
+    # 200 LAGU
+    21: "IKY 1",
+    22: "IKY 2",
+    23: "IKY 3",
+    24: "IKY 4",
+    # 240
+    25: "BPA 1",
+    26: "BPA 2",
+    # 260
 }
 
 

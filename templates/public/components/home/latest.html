@@ -1,0 +1,116 @@
+<!-- ========================================================= -->
+<!-- LATEST SHOWS SECTION -->
+<!-- ========================================================= -->
+
+<section class="py-4 {% if not trending %}pt-0{% endif %}">
+
+    <div class="container-xl">
+
+        <div class="section-header">
+
+            <div>
+                <div class="label">
+                    <i class="ti ti-clock me-1"></i>
+                    Pilihan Terbaru
+                </div>
+                <h2>Drama Terbaru</h2>
+            </div>
+
+            <a href="/drama" class="btn-view-all">
+                Lihat Semua
+                <i class="ti ti-arrow-right"></i>
+            </a>
+
+        </div>
+
+        {% if latest_shows %}
+
+        <div class="show-grid">
+
+            {% for show in latest_shows %}
+
+            <div class="show-card animate-fade-up animate-delay-{{ loop.index|default(1) }}">
+
+                <a href="/drama/{{ show.id }}" class="text-decoration-none text-reset">
+
+                    <!-- Thumbnail -->
+                    <div class="position-relative">
+
+                        {% if show.thumbnail_display %}
+
+                        <img src="{{ show.thumbnail_display }}" class="card-img-top w-100" alt="{{ show.title }}"
+                            style="aspect-ratio: 2/3; object-fit: cover;" loading="lazy"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'card-img-top bg-primary-lt d-flex align-items-center justify-content-center\' style=\'aspect-ratio:2/3;\'><i class=\'ti ti-movie\' style=\'font-size:3rem;opacity:0.3;\'></i></div>'">
+
+                        {% else %}
+
+                        <div class="card-img-top bg-primary-lt d-flex align-items-center justify-content-center"
+                            style="aspect-ratio: 2/3;">
+                            <i class="ti ti-movie" style="font-size: 3rem; opacity: 0.3;"></i>
+                        </div>
+
+                        {% endif %}
+
+                        <!-- Status Badge -->
+                        <span
+                            class="badge {% if show.is_completed %}bg-success{% else %}bg-primary{% endif %} badge-position-left"
+                            style="color:#fff !important;">
+                            {% if show.is_completed %}
+                            <i class="ti ti-check"></i> Completed
+                            {% else %}
+                            <i class="ti ti-clock"></i> Trending
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body">
+
+                        <div class="card-title" title="{{ show.title }}">
+                            {{ show.title }}
+                        </div>
+
+                        <div class="card-meta">
+
+                            <span>{{ show.genre|default('Drama') }}</span>
+
+                            {% if show.posted_at %}
+                            <span class="dot"></span>
+                            <span>
+                                <i class="ti ti-calendar me-1"></i>
+                                {{ show.posted_at|format_date }}
+                            </span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="ti ti-movie-off"></i>
+            </div>
+
+            <h3>Belum Ada Drama</h3>
+
+            <p>Drama terbaru akan muncul di sini.</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>

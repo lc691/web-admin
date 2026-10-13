@@ -1,0 +1,188 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+Offline — DracinShort
+{% endblock %}
+
+{% block meta_description %}
+DracinShort sedang offline. Silakan coba lagi nanti.
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .offline-page {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--tblr-bg-surface) 0%, var(--tblr-secondary-bg-subtle) 100%);
+        text-align: center;
+    }
+
+    .offline-content {
+        max-width: 500px;
+        padding: 2rem;
+    }
+
+    .offline-icon {
+        font-size: 6rem;
+        color: var(--tblr-secondary);
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    .offline-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .offline-message {
+        color: var(--tblr-secondary);
+        margin-bottom: 2rem;
+    }
+
+    .offline-actions .btn {
+        min-width: 140px;
+    }
+
+    .signal-bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 30px;
+        margin-bottom: 1rem;
+    }
+
+    .signal-bar {
+        width: 6px;
+        background: var(--tblr-secondary);
+        border-radius: 2px;
+        transition: height 0.3s ease;
+    }
+
+    .signal-bar:nth-child(1) {
+        height: 6px;
+    }
+
+    .signal-bar:nth-child(2) {
+        height: 12px;
+    }
+
+    .signal-bar:nth-child(3) {
+        height: 18px;
+    }
+
+    .signal-bar:nth-child(4) {
+        height: 24px;
+    }
+
+    .signal-bar:nth-child(5) {
+        height: 30px;
+    }
+
+    .signal-bar.inactive {
+        opacity: 0.2;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="offline-page">
+
+    <div class="offline-content">
+
+        <!-- Signal Bars -->
+        <div class="signal-bars">
+            <div class="signal-bar inactive"></div>
+            <div class="signal-bar inactive"></div>
+            <div class="signal-bar inactive"></div>
+            <div class="signal-bar inactive"></div>
+            <div class="signal-bar inactive"></div>
+        </div>
+
+        <!-- Icon -->
+        <span class="offline-icon">
+            <i class="ti ti-wifi-off"></i>
+        </span>
+
+        <!-- Title -->
+        <h1 class="offline-title">
+            Koneksi Terputus
+        </h1>
+
+        <!-- Message -->
+        <p class="offline-message">
+            {% if message %}
+            {{ message }}
+            {% else %}
+            Maaf, Anda sedang offline. Periksa koneksi internet Anda
+            dan coba lagi.
+            {% endif %}
+        </p>
+
+        <!-- Actions -->
+        <div class="offline-actions">
+
+            <button onclick="location.reload()" class="btn btn-primary btn-lg">
+                <i class="ti ti-refresh me-2"></i>
+                Coba Lagi
+            </button>
+
+            <a href="/" class="btn btn-outline-secondary btn-lg">
+                <i class="ti ti-home me-2"></i>
+                Beranda
+            </a>
+
+        </div>
+
+        <!-- Offline Note -->
+        <div class="mt-4">
+            <small class="text-secondary">
+                <i class="ti ti-info-circle me-1"></i>
+                Beberapa konten mungkin tersedia secara offline jika sudah di-cache.
+            </small>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Check network status
+    function updateNetworkStatus() {
+        const bars = document.querySelectorAll('.signal-bar');
+        const icon = document.querySelector('.offline-icon i');
+
+        if (navigator.onLine) {
+            bars.forEach((bar, index) => {
+                setTimeout(() => bar.classList.remove('inactive'), index * 100);
+            });
+            icon.className = 'ti ti-wifi';
+        } else {
+            bars.forEach(bar => bar.classList.add('inactive'));
+            icon.className = 'ti ti-wifi-off';
+        }
+    }
+
+    // Initial check
+    updateNetworkStatus();
+
+    // Listen for network changes
+    window.addEventListener('online', updateNetworkStatus);
+    window.addEventListener('offline', updateNetworkStatus);
+
+    // Auto-retry when online
+    window.addEventListener('online', () => {
+        setTimeout(() => {
+            if (confirm('Koneksi Anda kembali. Ingin memuat ulang halaman?')) {
+                location.reload();
+            }
+        }, 1000);
+    });
+</script>
+{% endblock %}

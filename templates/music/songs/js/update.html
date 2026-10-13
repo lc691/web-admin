@@ -34,6 +34,10 @@
                     song.release_date || "",
                 );
 
+                $("#edit-youtube-url").val(
+                    song.youtube_url || "",
+                );
+
                 // ==================================================
                 // WAIT CHANNEL FILTER
                 // ==================================================
@@ -86,6 +90,9 @@
 
                 release_date:
                     $("#edit-release-date").val() || null,
+
+                youtube_url:
+                    $("#edit-youtube-url").val().trim() || null,
 
             };
 

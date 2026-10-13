@@ -1,0 +1,1310 @@
+{% extends "public/base.html" %}
+
+{% block title %}
+Tentang Kami — DracinShort
+{% endblock %}
+
+{% block meta_description %}
+DracinShort adalah platform hiburan digital yang menyediakan berbagai drama dan konten video berkualitas. Temukan lebih
+lanjut tentang kami.
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    /* ============================================================
+       ABOUT HERO - Match Homepage
+       ============================================================ */
+    .about-hero {
+        background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about-hero::before {
+        content: '🎬';
+        position: absolute;
+        font-size: 25rem;
+        opacity: 0.05;
+        top: -40%;
+        right: -5%;
+        transform: rotate(15deg);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .about-hero::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #667eea, transparent);
+    }
+
+    .about-hero .container-xl {
+        position: relative;
+        z-index: 2;
+    }
+
+    .about-hero .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.35rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 1.5rem;
+    }
+
+    .about-hero .hero-badge i {
+        color: #667eea;
+        font-size: 0.9rem;
+    }
+
+    .about-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #fff;
+        margin-bottom: 1rem;
+    }
+
+    .about-hero h1 .highlight {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .about-hero p {
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 550px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .about-hero .hero-stats {
+        display: flex;
+        gap: 2.5rem;
+        margin-top: 2rem;
+    }
+
+    .about-hero .hero-stats .stat-item {
+        text-align: left;
+    }
+
+    .about-hero .hero-stats .stat-number {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.2;
+    }
+
+    .about-hero .hero-stats .stat-label {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    /* Hero Card - Glassmorphism */
+    .about-hero .hero-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--card-radius);
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition: var(--transition-smooth);
+    }
+
+    .about-hero .hero-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .about-hero .hero-card .avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        border: 2px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .about-hero .hero-card .avatar i {
+        font-size: 2.5rem;
+        color: #667eea;
+    }
+
+    .about-hero .hero-card h3 {
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .about-hero .hero-card p {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.9rem;
+        margin: 0 auto;
+        max-width: 100%;
+    }
+
+    .about-hero .hero-card .badge-status {
+        display: inline-block;
+        background: rgba(102, 126, 234, 0.12);
+        color: #667eea;
+        padding: 0.25rem 1rem;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-top: 0.75rem;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    /* ============================================================
+       SECTION HEADERS - Match Homepage
+       ============================================================ */
+    .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .section-header .label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--tblr-secondary);
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-top: 0.25rem;
+        margin-bottom: 0.5rem;
+        color: var(--tblr-body-color);
+    }
+
+    .section-header p {
+        color: var(--tblr-secondary);
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* ============================================================
+       VALUE CARDS - Match Homepage How-To
+       ============================================================ */
+    .value-card {
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--card-radius);
+        background: var(--tblr-bg-surface);
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition: var(--transition-smooth);
+        height: 100%;
+    }
+
+    .value-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        border-color: var(--tblr-primary);
+    }
+
+    .value-card .icon-wrapper {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--tblr-primary-bg-subtle);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        font-size: 1.75rem;
+        color: var(--tblr-primary);
+    }
+
+    .value-card h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .value-card p {
+        font-size: 0.9rem;
+        color: var(--tblr-secondary);
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+    /* ============================================================
+       MILESTONE / TIMELINE
+       ============================================================ */
+    .milestone-item {
+        display: flex;
+        gap: 1.5rem;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--tblr-border-color);
+        transition: var(--transition-smooth);
+    }
+
+    .milestone-item:last-child {
+        border-bottom: none;
+    }
+
+    .milestone-item:hover {
+        padding-left: 0.5rem;
+    }
+
+    .milestone-year {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--tblr-primary);
+        min-width: 100px;
+        line-height: 1.2;
+        flex-shrink: 0;
+    }
+
+    .milestone-content h4 {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        color: var(--tblr-body-color);
+    }
+
+    .milestone-content p {
+        color: var(--tblr-secondary);
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+    /* ============================================================
+       TEAM CARDS
+       ============================================================ */
+    .team-card {
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--card-radius);
+        background: var(--tblr-bg-surface);
+        padding: 1.5rem;
+        text-align: center;
+        transition: var(--transition-smooth);
+        height: 100%;
+    }
+
+    .team-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        border-color: var(--tblr-primary);
+    }
+
+    .team-card .team-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        background: var(--tblr-primary-bg-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: var(--tblr-primary);
+        border: 2px solid var(--tblr-border-color);
+        transition: var(--transition-smooth);
+    }
+
+    .team-card:hover .team-avatar {
+        border-color: var(--tblr-primary);
+    }
+
+    .team-card .team-name {
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+        color: var(--tblr-body-color);
+    }
+
+    .team-card .team-role {
+        color: var(--tblr-secondary);
+        font-size: 0.85rem;
+    }
+
+    .team-card .team-social {
+        margin-top: 0.75rem;
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+
+    .team-card .team-social a {
+        color: var(--tblr-secondary);
+        transition: var(--transition-smooth);
+        font-size: 1.1rem;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--tblr-bg-surface-secondary);
+    }
+
+    .team-card .team-social a:hover {
+        color: #fff;
+        background: var(--tblr-primary);
+        transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       STATISTICS - Match Homepage
+       ============================================================ */
+    .stat-item {
+        text-align: center;
+        padding: 1.5rem;
+        border-radius: var(--card-radius);
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        transition: var(--transition-smooth);
+    }
+
+    .stat-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        border-color: var(--tblr-primary);
+    }
+
+    .stat-item .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--tblr-primary);
+        line-height: 1.2;
+    }
+
+    .stat-item .stat-label {
+        color: var(--tblr-secondary);
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+
+    /* ============================================================
+       CTA BOX - Match Homepage VIP CTA
+       ============================================================ */
+    .cta-box {
+        background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+        border-radius: var(--card-radius);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 3rem 2rem;
+        color: #fff;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-box::before {
+        content: '🎬';
+        position: absolute;
+        font-size: 15rem;
+        opacity: 0.03;
+        top: -30%;
+        right: -10%;
+        transform: rotate(15deg);
+        pointer-events: none;
+    }
+
+    .cta-box .container-xl {
+        position: relative;
+        z-index: 2;
+    }
+
+    .cta-box h2 {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .cta-box p {
+        opacity: 0.7;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto 1.5rem;
+        line-height: 1.7;
+    }
+
+    .cta-box .btn-light {
+        background: #fff;
+        color: #0f0c29;
+        border: none;
+        padding: 0.75rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: var(--transition-smooth);
+        box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .cta-box .btn-light:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2);
+    }
+
+    .cta-box .btn-outline-light {
+        background: transparent;
+        color: #fff;
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+        padding: 0.75rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .cta-box .btn-outline-light:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-3px);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 992px) {
+        .about-hero {
+            padding: 3rem 0;
+        }
+
+        .about-hero h1 {
+            font-size: 2.75rem;
+        }
+
+        .about-hero p {
+            font-size: 1rem;
+        }
+
+        .about-hero .hero-stats {
+            gap: 1.5rem;
+        }
+
+        .about-hero .hero-stats .stat-number {
+            font-size: 1.25rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+        }
+
+        .cta-box h2 {
+            font-size: 1.75rem;
+        }
+
+        .stat-item .stat-number {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .about-hero {
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .about-hero::before {
+            font-size: 15rem;
+            top: -20%;
+            right: -20%;
+        }
+
+        .about-hero h1 {
+            font-size: 2.25rem;
+        }
+
+        .about-hero p {
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        .about-hero .hero-stats {
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .about-hero .hero-stats .stat-item {
+            text-align: center;
+        }
+
+        .about-hero .hero-card {
+            padding: 1.5rem;
+        }
+
+        .about-hero .hero-card .avatar {
+            width: 60px;
+            height: 60px;
+        }
+
+        .about-hero .hero-card .avatar i {
+            font-size: 2rem;
+        }
+
+        .milestone-item {
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem 0;
+        }
+
+        .milestone-year {
+            font-size: 1.5rem;
+            min-width: auto;
+        }
+
+        .value-card {
+            padding: 1.5rem 1rem;
+        }
+
+        .team-card .team-avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+        }
+
+        .cta-box {
+            padding: 2rem 1rem;
+        }
+
+        .cta-box h2 {
+            font-size: 1.5rem;
+        }
+
+        .cta-box .btn-light,
+        .cta-box .btn-outline-light {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .stat-item .stat-number {
+            font-size: 1.75rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .about-hero {
+            padding: 2rem 0;
+        }
+
+        .about-hero h1 {
+            font-size: 1.75rem;
+        }
+
+        .about-hero .hero-badge {
+            font-size: 0.65rem;
+            padding: 0.25rem 1rem;
+        }
+
+        .about-hero .hero-stats .stat-number {
+            font-size: 1rem;
+        }
+
+        .about-hero .hero-stats .stat-label {
+            font-size: 0.65rem;
+        }
+
+        .value-card .icon-wrapper {
+            width: 50px;
+            height: 50px;
+            font-size: 1.25rem;
+        }
+
+        .stat-item .stat-number {
+            font-size: 1.5rem;
+        }
+
+        .cta-box h2 {
+            font-size: 1.25rem;
+        }
+
+        .cta-box p {
+            font-size: 0.95rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+        }
+
+        .milestone-content h4 {
+            font-size: 0.95rem;
+        }
+
+        .milestone-content p {
+            font-size: 0.9rem;
+        }
+    }
+
+    /* ============================================================
+       ANIMATIONS - Match Homepage
+       ============================================================ */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-up {
+        animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .animate-delay-1 {
+        animation-delay: 0.1s;
+    }
+
+    .animate-delay-2 {
+        animation-delay: 0.2s;
+    }
+
+    .animate-delay-3 {
+        animation-delay: 0.3s;
+    }
+
+    .animate-delay-4 {
+        animation-delay: 0.4s;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================= -->
+<!-- HERO SECTION -->
+<!-- ========================================================= -->
+
+<section class="about-hero">
+
+    <div class="container-xl">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <div class="hero-badge">
+                    <i class="ti ti-info-circle"></i>
+                    TENTANG KAMI
+                </div>
+
+                <h1>
+                    Platform Hiburan Digital
+                    <br>
+                    <span class="highlight">untuk Semua</span>
+                </h1>
+
+                <p>
+                    DracinShort adalah platform hiburan digital yang menghadirkan
+                    berbagai drama dan konten video berkualitas untuk dinikmati
+                    oleh semua kalangan.
+                </p>
+
+                <!-- Stats - Match Homepage -->
+                <div class="hero-stats">
+
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Drama</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Pengguna</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 d-none d-lg-block">
+
+                <div class="hero-card">
+
+                    <div class="avatar">
+                        <i class="ti ti-movie"></i>
+                    </div>
+
+                    <h3>DRACINSHORT</h3>
+
+                    <p>Digital Entertainment</p>
+
+                    <span class="badge-status">
+                        <i class="ti ti-check me-1"></i>
+                        Aktif Sejak 2024
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- VISI & MISI -->
+<!-- ========================================================= -->
+
+<section class="py-5">
+
+    <div class="container-xl">
+
+        <div class="row g-4">
+
+            <div class="col-md-6 animate-fade-up animate-delay-1">
+
+                <div class="value-card">
+
+                    <div class="icon-wrapper">
+                        <i class="ti ti-eye"></i>
+                    </div>
+
+                    <h3>Visi</h3>
+
+                    <p>
+                        Menjadi platform hiburan digital terdepan di Indonesia
+                        yang menghadirkan konten berkualitas dan pengalaman
+                        menonton yang tak terlupakan bagi semua orang.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 animate-fade-up animate-delay-2">
+
+                <div class="value-card">
+
+                    <div class="icon-wrapper">
+                        <i class="ti ti-target"></i>
+                    </div>
+
+                    <h3>Misi</h3>
+
+                    <p>
+                        Menyediakan akses mudah ke berbagai drama dan konten
+                        hiburan berkualitas, membangun komunitas penonton yang
+                        aktif, dan terus berinovasi dalam pengalaman digital.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- NILAI-NILAI -->
+<!-- ========================================================= -->
+
+<section class="py-5 bg-surface-secondary">
+
+    <div class="container-xl">
+
+        <div class="section-header">
+
+            <div class="label">
+                <i class="ti ti-heart me-1"></i>
+                NILAI-NILAI KAMI
+            </div>
+
+            <h2>Apa yang Kami Percaya</h2>
+
+            <p>
+                Nilai-nilai yang menjadi fondasi dalam setiap langkah kami.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 animate-fade-up animate-delay-1">
+
+                <div class="value-card">
+
+                    <div class="icon-wrapper"
+                        style="background: var(--tblr-success-bg-subtle); color: var(--tblr-success);">
+                        <i class="ti ti-quality"></i>
+                    </div>
+
+                    <h3>Kualitas</h3>
+
+                    <p>
+                        Kami berkomitmen untuk menghadirkan konten berkualitas
+                        tinggi dengan pengalaman menonton yang optimal.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 animate-fade-up animate-delay-2">
+
+                <div class="value-card">
+
+                    <div class="icon-wrapper"
+                        style="background: var(--tblr-warning-bg-subtle); color: var(--tblr-warning);">
+                        <i class="ti ti-users"></i>
+                    </div>
+
+                    <h3>Komunitas</h3>
+
+                    <p>
+                        Kami percaya pada kekuatan komunitas dan selalu
+                        mendengarkan masukan dari para pengguna setia kami.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 animate-fade-up animate-delay-3">
+
+                <div class="value-card">
+
+                    <div class="icon-wrapper" style="background: var(--tblr-info-bg-subtle); color: var(--tblr-info);">
+                        <i class="ti ti-rocket"></i>
+                    </div>
+
+                    <h3>Inovasi</h3>
+
+                    <p>
+                        Kami terus berinovasi untuk menghadirkan fitur-fitur
+                        baru yang meningkatkan pengalaman menonton.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- TIMELINE / MILESTONES -->
+<!-- ========================================================= -->
+
+<section class="py-5">
+
+    <div class="container-xl">
+
+        <div class="section-header">
+
+            <div class="label">
+                <i class="ti ti-clock me-1"></i>
+                PERJALANAN KAMI
+            </div>
+
+            <h2>Milestone Kami</h2>
+
+            <p>
+                Perjalanan DracinShort dari awal hingga sekarang.
+            </p>
+
+        </div>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <div class="milestone-item animate-fade-up animate-delay-1">
+
+                    <div class="milestone-year">
+                        2024
+                    </div>
+
+                    <div class="milestone-content">
+
+                        <h4>🚀 Peluncuran DracinShort</h4>
+
+                        <p>
+                            Platform hiburan digital resmi diluncurkan dengan
+                            koleksi drama awal dan fitur-fitur dasar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="milestone-item animate-fade-up animate-delay-2">
+
+                    <div class="milestone-year">
+                        2024
+                    </div>
+
+                    <div class="milestone-content">
+
+                        <h4>📱 Mobile-Friendly</h4>
+
+                        <p>
+                            Pengoptimalan untuk perangkat mobile dan peluncuran
+                            versi responsif untuk semua ukuran layar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="milestone-item animate-fade-up animate-delay-3">
+
+                    <div class="milestone-year">
+                        2025
+                    </div>
+
+                    <div class="milestone-content">
+
+                        <h4>⭐ Layanan VIP</h4>
+
+                        <p>
+                            Peluncuran layanan berlangganan VIP dengan berbagai
+                            keuntungan eksklusif untuk pengguna premium.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="milestone-item animate-fade-up animate-delay-4">
+
+                    <div class="milestone-year">
+                        2025
+                    </div>
+
+                    <div class="milestone-content">
+
+                        <h4>🎯 10.000+ Pengguna</h4>
+
+                        <p>
+                            Mencapai 10.000 pengguna aktif dan terus berkembang
+                            dengan koleksi drama yang semakin beragam.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="milestone-item animate-fade-up animate-delay-5">
+
+                    <div class="milestone-year">
+                        2026
+                    </div>
+
+                    <div class="milestone-content">
+
+                        <h4>🚀 Era Baru</h4>
+
+                        <p>
+                            Terus berinovasi dengan fitur-fitur baru dan
+                            pengalaman menonton yang lebih baik.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- TEAM (Optional) -->
+<!-- ========================================================= -->
+
+{% if team %}
+
+<section class="py-5 bg-surface-secondary">
+
+    <div class="container-xl">
+
+        <div class="section-header">
+
+            <div class="label">
+                <i class="ti ti-users me-1"></i>
+                TIM KAMI
+            </div>
+
+            <h2>Di Balik DracinShort</h2>
+
+            <p>
+                Tim yang berdedikasi untuk memberikan pengalaman terbaik.
+            </p>
+
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            {% for member in team %}
+
+            <div class="col-6 col-md-3 animate-fade-up animate-delay-{{ loop.index|default(1) }}">
+
+                <div class="team-card">
+
+                    <div class="team-avatar">
+                        <i class="ti ti-user"></i>
+                    </div>
+
+                    <div class="team-name">
+                        {{ member.name }}
+                    </div>
+
+                    <div class="team-role">
+                        {{ member.role }}
+                    </div>
+
+                    {% if member.social %}
+                    <div class="team-social">
+
+                        {% if member.social.twitter %}
+                        <a href="{{ member.social.twitter }}" target="_blank" rel="noopener" title="Twitter">
+                            <i class="ti ti-brand-twitter"></i>
+                        </a>
+                        {% endif %}
+
+                        {% if member.social.linkedin %}
+                        <a href="{{ member.social.linkedin }}" target="_blank" rel="noopener" title="LinkedIn">
+                            <i class="ti ti-brand-linkedin"></i>
+                        </a>
+                        {% endif %}
+
+                        {% if member.social.github %}
+                        <a href="{{ member.social.github }}" target="_blank" rel="noopener" title="GitHub">
+                            <i class="ti ti-brand-github"></i>
+                        </a>
+                        {% endif %}
+
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- ========================================================= -->
+<!-- STATISTICS -->
+<!-- ========================================================= -->
+
+<section class="py-5">
+
+    <div class="container-xl">
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3 animate-fade-up animate-delay-1">
+
+                <div class="stat-item">
+
+                    <div class="stat-number">100+</div>
+
+                    <div class="stat-label">Drama Tersedia</div>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-md-3 animate-fade-up animate-delay-2">
+
+                <div class="stat-item">
+
+                    <div class="stat-number">10K+</div>
+
+                    <div class="stat-label">Pengguna Aktif</div>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-md-3 animate-fade-up animate-delay-3">
+
+                <div class="stat-item">
+
+                    <div class="stat-number">4.8</div>
+
+                    <div class="stat-label">Rating Pengguna</div>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-md-3 animate-fade-up animate-delay-4">
+
+                <div class="stat-item">
+
+                    <div class="stat-number">24/7</div>
+
+                    <div class="stat-label">Dukungan</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CTA SECTION -->
+<!-- ========================================================= -->
+
+<section class="py-5">
+
+    <div class="container-xl">
+
+        <div class="cta-box">
+
+            <h2>
+                Siap Menikmati Hiburan Terbaik?
+            </h2>
+
+            <p>
+                Temukan drama favoritmu dan nikmati pengalaman
+                menonton yang tak terlupakan.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+
+                <a href="/drama" class="btn btn-light">
+                    <i class="ti ti-player-play me-2"></i>
+                    Jelajahi Drama
+                </a>
+
+                <a href="/contact" class="btn btn-outline-light">
+                    <i class="ti ti-mail me-2"></i>
+                    Hubungi Kami
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // =============================================================
+    // ANIMATE STATS ON SCROLL
+    // =============================================================
+
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const stat = entry.target;
+                const targetText = stat.querySelector('.stat-number')?.textContent || '';
+                const target = parseInt(targetText.replace(/[^0-9.]/g, '')) || 0;
+
+                if (target > 0) {
+                    let current = 0;
+                    const duration = 1500;
+                    const steps = 60;
+                    const increment = Math.ceil(target / steps);
+                    const interval = duration / steps;
+
+                    const numberEl = stat.querySelector('.stat-number');
+
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        // Handle decimal numbers (like 4.8)
+                        if (targetText.includes('.')) {
+                            numberEl.textContent = (current / 10).toFixed(1);
+                        } else {
+                            numberEl.textContent = current + (targetText.includes('+') ? '+' : '');
+                        }
+                    }, interval);
+                }
+
+                statsObserver.unobserve(stat);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-item').forEach(stat => {
+        statsObserver.observe(stat);
+    });
+
+
+    // =============================================================
+    // TRACK PAGE VIEW
+    // =============================================================
+
+    if (typeof gtag !== 'undefined') {
+        gtag('event', 'page_view', {
+            'page_title': 'About',
+            'page_location': window.location.href
+        });
+    }
+</script>
+{% endblock %}

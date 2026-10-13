@@ -63,34 +63,34 @@ async def detail(
 ):
     """
     Get channel detail by ID.
-    
+
     Args:
         channel_id: Channel ID
         include_stats: Include statistics
         include_activity: Include activity scoring
         db: Database cursor
-        
+
     Returns:
         Channel detail
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_by_id(
             cursor,
             channel_id,
             include_stats=include_stats,
             include_activity=include_activity
         )
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=result.get('error', 'Channel not found')
             )
-        
+
         return result
-        
+
     except ChannelNotFoundError as exc:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -120,17 +120,17 @@ async def create(
 ):
     """
     Create a new channel.
-    
+
     Args:
         data: Channel creation data
         db: Database cursor with commit
-        
+
     Returns:
         Created channel data
     """
     try:
         cursor, conn = db
-        
+
         result = ChannelService.create(
             cursor,
             name=data.name,
@@ -139,16 +139,16 @@ async def create(
             vermuk=data.vermuk,
             notes=data.notes,
         )
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to create channel')
             )
-        
+
         # Commit transaction
         conn.commit()
-        
+
         return result
 
     except (DuplicateChannelNameError, DuplicateChannelEmailError) as exc:
@@ -193,18 +193,18 @@ async def update(
 ):
     """
     Update an existing channel.
-    
+
     Args:
         channel_id: Channel ID
         data: Channel update data
         db: Database cursor with commit
-        
+
     Returns:
         Updated channel data
     """
     try:
         cursor, conn = db
-        
+
         # Build update data
         update_data = {
             'channel_id': channel_id,
@@ -214,17 +214,17 @@ async def update(
             'vermuk': data.vermuk if data.vermuk is not None else False,
             'notes': data.notes,
         }
-        
+
         result = ChannelService.update(cursor, **update_data)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to update channel')
             )
-        
+
         conn.commit()
-        
+
         return result
 
     except ChannelNotFoundError as exc:
@@ -273,28 +273,28 @@ async def delete(
 ):
     """
     Delete a channel.
-    
+
     Args:
         channel_id: Channel ID
         soft_delete: Soft delete flag (not implemented)
         db: Database cursor with commit
-        
+
     Returns:
         Deletion result
     """
     try:
         cursor, conn = db
-        
+
         result = ChannelService.delete(cursor, channel_id, soft_delete=soft_delete)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to delete channel')
             )
-        
+
         conn.commit()
-        
+
         return result
 
     except ChannelNotFoundError as exc:
@@ -338,32 +338,32 @@ async def update_notes(
 ):
     """
     Update only notes for a channel.
-    
+
     Args:
         channel_id: Channel ID
         data: Notes update data
         db: Database cursor with commit
-        
+
     Returns:
         Updated channel data
     """
     try:
         cursor, conn = db
-        
+
         result = ChannelService.update_notes(
             cursor,
             channel_id=channel_id,
             notes=data.notes,
         )
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to update notes')
             )
-        
+
         conn.commit()
-        
+
         return result
 
     except ChannelNotFoundError as exc:
@@ -402,25 +402,25 @@ async def partial_update(
 ):
     """
     Partially update a channel (only provided fields).
-    
+
     Args:
         channel_id: Channel ID
         data: Channel update data (partial)
         db: Database cursor with commit
-        
+
     Returns:
         Updated channel data
     """
     try:
         cursor, conn = db
-        
+
         # Get current channel data
         current_result = ChannelService.get_by_id(cursor, channel_id)
         if not current_result.get('success'):
             raise ChannelNotFoundError(channel_id=channel_id)
-        
+
         current = current_result.get('data', {})
-        
+
         # Merge with provided data
         update_data = {
             'channel_id': channel_id,
@@ -430,17 +430,17 @@ async def partial_update(
             'vermuk': data.vermuk if data.vermuk is not None else current.get('vermuk', False),
             'notes': data.notes if data.notes is not None else current.get('notes'),
         }
-        
+
         result = ChannelService.update(cursor, **update_data)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to update channel')
             )
-        
+
         conn.commit()
-        
+
         return result
 
     except ChannelNotFoundError as exc:
@@ -482,21 +482,21 @@ async def check_exists(
 ):
     """
     Check if a channel exists.
-    
+
     Args:
         channel_id: Channel ID
         db: Database cursor
-        
+
     Returns:
         Existence status
     """
     try:
         cursor, _ = db
-        
+
         from app.music.repositories.channels.repository import ChannelRepository
-        
-        exists = ChannelRepository.exists(cursor, channel_id)
-        
+
+        exists = ChannelRepository.exists(channel_id)
+
         return {
             "success": True,
             "data": {
@@ -504,7 +504,7 @@ async def check_exists(
                 "channel_id": channel_id,
             }
         }
-        
+
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -524,22 +524,22 @@ async def check_name_exists(
 ):
     """
     Check if a channel name exists.
-    
+
     Args:
         name: Channel name
         exclude_id: Exclude this ID (for updates)
         db: Database cursor
-        
+
     Returns:
         Existence status
     """
     try:
         cursor, _ = db
-        
+
         from app.music.repositories.channels.repository import ChannelRepository
-        
+
         exists = ChannelRepository.exists_name(cursor, name, exclude_id=exclude_id)
-        
+
         return {
             "success": True,
             "data": {
@@ -548,7 +548,7 @@ async def check_name_exists(
                 "exclude_id": exclude_id,
             }
         }
-        
+
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -568,22 +568,22 @@ async def check_email_exists(
 ):
     """
     Check if a channel email exists.
-    
+
     Args:
         email: Channel email
         exclude_id: Exclude this ID (for updates)
         db: Database cursor
-        
+
     Returns:
         Existence status
     """
     try:
         cursor, _ = db
-        
+
         from app.music.repositories.channels.repository import ChannelRepository
-        
+
         exists = ChannelRepository.exists_email(cursor, email, exclude_id=exclude_id)
-        
+
         return {
             "success": True,
             "data": {
@@ -592,7 +592,7 @@ async def check_email_exists(
                 "exclude_id": exclude_id,
             }
         }
-        
+
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -616,21 +616,21 @@ async def bulk_get(
 ):
     """
     Get multiple channels by IDs.
-    
+
     Args:
         channel_ids: List of channel IDs
         include_stats: Include statistics
         db: Database cursor
-        
+
     Returns:
         List of channels
     """
     try:
         cursor, _ = db
-        
+
         channels = []
         not_found = []
-        
+
         for channel_id in channel_ids:
             try:
                 result = ChannelService.get_by_id(
@@ -645,7 +645,7 @@ async def bulk_get(
                     not_found.append(channel_id)
             except Exception:
                 not_found.append(channel_id)
-        
+
         return {
             "success": True,
             "data": {
@@ -656,7 +656,7 @@ async def bulk_get(
             },
             "message": f"Retrieved {len(channels)} channels"
         }
-        
+
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

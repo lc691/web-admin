@@ -21,7 +21,7 @@ from app.utils.logger import log
 # ROUTER & TEMPLATES
 # ==========================================================
 router = APIRouter(
-    prefix="/admin/portal-joki/dashboard",
+    prefix="/dashboard",
     tags=["Portal Joki Admin"],
 )
 
@@ -62,7 +62,7 @@ async def dashboard(
 
     try:
         admin = require_admin(request)
-        
+
         # Get dashboard data
         result = PortalJokiDashboardService.execute_admin()
         data = _format_dashboard_result(result)
@@ -70,7 +70,7 @@ async def dashboard(
         # Calculate additional stats
         summary = data["summary"]
         progress = data["progress"]
-        
+
         stats = {
             "total_tasks": summary.get("total_penugasan", 0),
             "completed": summary.get("selesai", 0),
@@ -151,7 +151,7 @@ async def dashboard_data(
 
     try:
         require_admin(request)
-        
+
         result = PortalJokiDashboardService.execute_admin()
         data = _format_dashboard_result(result)
 
@@ -188,7 +188,7 @@ async def summary(
 
     try:
         require_admin(request)
-        
+
         result = PortalJokiDashboardService.execute_admin()
         summary = result.summary or {}
 
@@ -228,7 +228,7 @@ async def today(
 
     try:
         require_admin(request)
-        
+
         result = PortalJokiDashboardService.execute_admin()
         today_data = result.today or []
 
@@ -270,7 +270,7 @@ async def uploads(
 
     try:
         require_admin(request)
-        
+
         result = PortalJokiDashboardService.execute_admin()
         uploads_data = result.recent_uploads or []
 
@@ -312,7 +312,7 @@ async def top_joki(
 
     try:
         require_admin(request)
-        
+
         result = PortalJokiDashboardService.execute_admin()
         top_joki_data = result.top_joki or []
 
@@ -354,7 +354,7 @@ async def latest_review(
 
     try:
         require_admin(request)
-        
+
         result = PortalJokiDashboardService.execute_admin()
         reviews_data = result.latest_review or []
 
@@ -400,7 +400,7 @@ async def quick_stats(
 
     try:
         require_admin(request)
-        
+
         stats = PortalJokiDashboardService.get_admin_quick_stats()
 
         return JSONResponse({
@@ -435,7 +435,7 @@ async def chart_data(
 
     try:
         require_admin(request)
-        
+
         chart_data = PortalJokiDashboardService.get_chart_data(days=days)
 
         return JSONResponse({
@@ -470,7 +470,7 @@ async def refresh(
 
     try:
         require_admin(request)
-        
+
         # Force refresh by getting fresh data
         result = PortalJokiDashboardService.execute_admin()
         data = _format_dashboard_result(result)
