@@ -3,178 +3,199 @@
 <!-- ===================================================== -->
 
 <style>
-/* ============================================================
+    /* ============================================================
    FORM HEADER CUSTOM STYLES
    ============================================================ */
-   
-   .form-header .alert-form {
-       border: none;
-       border-radius: 12px;
-       padding: 1.25rem 1.5rem;
-       display: flex;
-       align-items: center;
-       flex-wrap: wrap;
-       gap: 0.5rem 0.75rem;
-       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-   }
-   
-   .form-header .alert-form.alert-info {
-       background: linear-gradient(135deg, #f0f7ff 0%, #e3f0ff 100%);
-       color: #1a2332;
-       border-left: 4px solid #206bc4;
-   }
-   
-   .form-header .alert-form.alert-warning {
-       background: linear-gradient(135deg, #fff8e6 0%, #fff3d0 100%);
-       color: #1a2332;
-       border-left: 4px solid #f59f00;
-   }
-   
-   .form-header .alert-form .alert-icon {
-       width: 36px;
-       height: 36px;
-       border-radius: 10px;
-       display: flex;
-       align-items: center;
-       justify-content: center;
-       font-size: 1.1rem;
-       flex-shrink: 0;
-   }
-   
-   .form-header .alert-form.alert-info .alert-icon {
-       background: #206bc4;
-       color: #ffffff;
-   }
-   
-   .form-header .alert-form.alert-warning .alert-icon {
-       background: #f59f00;
-       color: #ffffff;
-   }
-   
-   .form-header .alert-form .alert-content {
-       flex: 1;
-       min-width: 0;
-   }
-   
-   .form-header .alert-form .alert-title {
-       font-size: 1rem;
-       font-weight: 700;
-       color: #1a2332;
-   }
-   
-   .form-header .alert-form .alert-subtitle {
-       font-size: 0.85rem;
-       color: #6c7a91;
-       margin-top: 0.05rem;
-   }
-   
-   .form-header .alert-form .alert-subtitle strong {
-       color: #1a2332;
-       font-weight: 600;
-   }
-   
-   .form-header .channel-preview {
-       display: flex;
-       align-items: center;
-       padding: 1rem 1.25rem;
-       background: #f8f9fa;
-       border-radius: 12px;
-       border: 1px solid #f0f2f5;
-       transition: all 0.2s ease;
-   }
-   
-   .form-header .channel-preview:hover {
-       background: #f0f2f5;
-   }
-   
-   .form-header .channel-preview .preview-avatar {
-       width: 48px;
-       height: 48px;
-       border-radius: 12px;
-       display: flex;
-       align-items: center;
-       justify-content: center;
-       font-size: 1.25rem;
-       font-weight: 700;
-       color: #ffffff;
-       flex-shrink: 0;
-       margin-right: 0.75rem;
-   }
-   
-   .form-header .channel-preview .preview-info {
-       flex: 1;
-       min-width: 0;
-   }
-   
-   .form-header .channel-preview .preview-info .preview-name {
-       font-size: 1rem;
-       font-weight: 600;
-       color: #1a2332;
-   }
-   
-   .form-header .channel-preview .preview-info .preview-email {
-       font-size: 0.8rem;
-       color: #6c7a91;
-   }
-   
-   .form-header .channel-preview .preview-info .preview-email i {
-       margin-right: 0.25rem;
-   }
-   
-   .form-header .channel-preview .preview-badge {
-       flex-shrink: 0;
-       margin-left: 0.75rem;
-   }
-   
-   .form-header .channel-preview .preview-badge .badge {
-       font-size: 0.7rem;
-       padding: 0.35rem 0.75rem;
-       font-weight: 600;
-       border-radius: 6px;
-   }
-   
-   /* Responsive */
-   @media (max-width: 576px) {
-       .form-header .alert-form {
-           padding: 1rem;
-       }
-       
-       .form-header .alert-form .alert-icon {
-           width: 30px;
-           height: 30px;
-           font-size: 0.9rem;
-       }
-       
-       .form-header .alert-form .alert-title {
-           font-size: 0.9rem;
-       }
-       
-       .form-header .alert-form .alert-subtitle {
-           font-size: 0.75rem;
-       }
-       
-       .form-header .channel-preview {
-           padding: 0.75rem 1rem;
-           flex-wrap: wrap;
-       }
-       
-       .form-header .channel-preview .preview-avatar {
-           width: 40px;
-           height: 40px;
-           font-size: 1rem;
-           margin-right: 0.5rem;
-       }
-       
-       .form-header .channel-preview .preview-info .preview-name {
-           font-size: 0.9rem;
-       }
-       
-       .form-header .channel-preview .preview-badge {
-           margin-left: 0;
-           margin-top: 0.5rem;
-           width: 100%;
-       }
-   }
+
+    .form-header .alert-form {
+        border: none;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-header .alert-form.alert-info {
+        background: linear-gradient(135deg, #f0f7ff 0%, #e3f0ff 100%);
+        color: #1a2332;
+        border-left: 4px solid #206bc4;
+    }
+
+    .form-header .alert-form.alert-warning {
+        background: linear-gradient(135deg, #fff8e6 0%, #fff3d0 100%);
+        color: #1a2332;
+        border-left: 4px solid #f59f00;
+    }
+
+    .form-header .alert-form .alert-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .form-header .alert-form.alert-info .alert-icon {
+        background: #206bc4;
+        color: #ffffff;
+    }
+
+    .form-header .alert-form.alert-warning .alert-icon {
+        background: #f59f00;
+        color: #ffffff;
+    }
+
+    .form-header .alert-form .alert-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .form-header .alert-form .alert-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1a2332;
+    }
+
+    .form-header .alert-form .alert-subtitle {
+        font-size: 0.85rem;
+        color: #6c7a91;
+        margin-top: 0.05rem;
+    }
+
+    .form-header .alert-form .alert-subtitle strong {
+        color: #1a2332;
+        font-weight: 600;
+    }
+
+    .form-header .channel-preview {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 1rem 1.25rem;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 1px solid #f0f2f5;
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    .form-header .channel-preview:hover {
+        background: #f0f2f5;
+    }
+
+    .form-header .channel-preview .preview-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+        margin-right: 0.75rem;
+    }
+
+    .form-header .channel-preview .preview-info {
+        flex: 1 1 0%;
+        min-width: 0;
+        width: 0;
+        overflow: hidden;
+    }
+
+    .form-header .channel-preview .preview-info .preview-name,
+    .form-header .channel-preview .preview-info .preview-email {
+        display: block;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .form-header .channel-preview .preview-info .preview-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1a2332;
+    }
+
+    .form-header .channel-preview .preview-info .preview-email {
+        font-size: 0.8rem;
+        color: #6c7a91;
+    }
+
+    .form-header .channel-preview .preview-info .preview-email i {
+        margin-right: 0.25rem;
+    }
+
+    .form-header .channel-preview .preview-badge {
+        flex: 0 0 100%;
+        box-sizing: border-box;
+        margin-left: 0;
+        margin-top: 0.75rem;
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .form-header .channel-preview .preview-badge .badge {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.75rem;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .form-header .alert-form {
+            padding: 1rem;
+        }
+
+        .form-header .alert-form .alert-icon {
+            width: 30px;
+            height: 30px;
+            font-size: 0.9rem;
+        }
+
+        .form-header .alert-form .alert-title {
+            font-size: 0.9rem;
+        }
+
+        .form-header .alert-form .alert-subtitle {
+            font-size: 0.75rem;
+        }
+
+        .form-header .channel-preview {
+            padding: 0.75rem 1rem;
+            flex-wrap: wrap;
+        }
+
+        .form-header .channel-preview .preview-avatar {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .form-header .channel-preview .preview-info .preview-name {
+            font-size: 0.9rem;
+        }
+
+        .form-header .channel-preview .preview-badge {
+            margin-left: 0;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+    }
 </style>
 
 <!-- ============================================================
@@ -209,13 +230,13 @@
 
                 {% if mode == 'edit' %}
 
-                    Memperbarui informasi channel
+                Memperbarui informasi channel
 
-                    <strong>{{ channel.name }}</strong>
+                <strong>{{ channel.name }}</strong>
 
                 {% else %}
 
-                    Isi form di bawah untuk menambahkan channel baru ke sistem.
+                Isi form di bawah untuk menambahkan channel baru ke sistem.
 
                 {% endif %}
 
@@ -231,50 +252,61 @@
 
     {% if mode == 'edit' and channel %}
 
-        <div class="channel-preview">
+    <div class="channel-preview">
 
-            <!-- Avatar -->
-            <div
-                class="preview-avatar"
-                style="background-color: {{ channel.name|color_hash }};">
+        <!-- Avatar -->
+        <div class="preview-avatar" style="background-color: {{ channel.name|color_hash }};">
 
-                {{ channel.name[:1]|upper }}
+            {{ channel.name[:1]|upper }}
 
-            </div>
+        </div>
 
-            <!-- Info -->
-            <div class="preview-info">
+        <!-- Info -->
+        <div class="preview-info">
 
-                <div class="preview-name">
+            <div class="preview-name">
 
-                    {{ channel.name }}
-
-                </div>
-
-                <div class="preview-email">
-
-                    <i class="ti ti-mail"></i>
-
-                    {{ channel.email or 'Tidak ada email' }}
-
-                </div>
+                {{ channel.name }}
 
             </div>
 
-            <!-- Badge -->
-            <div class="preview-badge">
+            <div class="preview-email">
 
-                <span class="badge bg-{{ 'danger text-white' if channel.vermuk else 'secondary text-white' }}">
+                <i class="ti ti-mail"></i>
 
-                    <i class="ti ti-flag me-1" style="font-size:0.6rem;"></i>
-
-                    {{ 'Vermuk' if channel.vermuk else 'Normal' }}
-
-                </span>
+                {{ channel.email or 'Tidak ada email' }}
 
             </div>
 
         </div>
+
+        <!-- ============================================= -->
+        <!-- STATUS BADGES -->
+        <!-- ============================================= -->
+
+        <div class="preview-badge">
+
+            <!-- Vermuk Status -->
+            <span class="badge bg-{{ 'danger text-white' if channel.vermuk else 'secondary text-white' }}">
+
+                <i class="ti ti-flag me-1" style="font-size:0.7rem;"></i>
+
+                {{ 'Vermuk' if channel.vermuk else 'Normal' }}
+
+            </span>
+
+            <!-- Label Status -->
+            <span class="badge bg-{{ 'primary text-white' if channel.label else 'secondary text-white' }}">
+
+                <i class="ti ti-tag me-1" style="font-size:0.7rem;"></i>
+
+                {{ 'Label' if channel.label else 'Tanpa Label' }}
+
+            </span>
+
+        </div>
+
+    </div>
 
     {% endif %}
 

@@ -13,7 +13,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/bulk", response_class=HTMLResponse)
+@router.get("/admin/channels/bulk", response_class=HTMLResponse)
 async def bulk(
     request: Request,
 ):
@@ -23,7 +23,7 @@ async def bulk(
     try:
         context = ChannelPresenter.bulk()
         context["request"] = request
-        
+
         return templates.TemplateResponse(
             "music/channels/bulk.html",
             context,

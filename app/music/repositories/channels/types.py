@@ -39,6 +39,7 @@ class ChannelRow(TypedDict):
     name: str
     email: Optional[str]
     vermuk: bool
+    label: bool
     notes: Optional[str]
     created_at: datetime
     updated_at: Optional[datetime]
@@ -62,10 +63,11 @@ class ChannelDetail(TypedDict, total=False):
     email: Optional[str]
     password: Optional[str]
     vermuk: bool
+    label: bool
     notes: Optional[str]
     created_at: datetime
     updated_at: Optional[datetime]
-    
+
     # Statistics
     total_artists: int
     total_songs: int
@@ -76,17 +78,17 @@ class ChannelDetail(TypedDict, total=False):
     artists_without_songs: int
     avg_songs_per_artist: float
     avg_artists_per_channel: float
-    
+
     # Date ranges
     first_song_date: Optional[datetime]
     last_song_date: Optional[datetime]
     oldest_artist: Optional[datetime]
     newest_artist: Optional[datetime]
-    
+
     # Breakdown
     status_breakdown: Optional[Dict[str, int]]
     artist_status_breakdown: Optional[Dict[str, int]]
-    
+
     # Derived
     utilization_rate: float
     upload_rate: float
@@ -105,6 +107,7 @@ class CreateChannel(TypedDict, total=False):
     email: Optional[str]
     password: Optional[str]
     vermuk: bool
+    label: bool
     notes: Optional[str]
 
 
@@ -120,6 +123,7 @@ class UpdateChannel(TypedDict, total=False):
     email: Optional[str]
     password: Optional[str]
     vermuk: Optional[bool]
+    label: Optional[bool]
     notes: Optional[str]
 
 
@@ -133,6 +137,7 @@ class ChannelFilters(TypedDict, total=False):
     """
     keyword: Optional[str]
     vermuk: Optional[bool]
+    label: Optional[bool]
     email: Optional[str]
     has_artists: Optional[bool]
     has_songs: Optional[bool]
@@ -168,6 +173,7 @@ class ChannelStatistics(TypedDict):
     """
     total_channels: int
     total_vermuk: int
+    total_label: int
     total_normal: int
     total_artists: int
     total_songs: int
@@ -181,11 +187,11 @@ class ChannelStatistics(TypedDict):
     avg_songs_per_channel: float
     avg_songs_per_artist: float
     utilization_rate: float
-    
+
     # Aggregations
     by_status: Dict[str, int]
     by_vermuk: Dict[bool, int]
-    
+
     # Timestamps
     oldest_channel: Optional[datetime]
     newest_channel: Optional[datetime]
@@ -205,6 +211,7 @@ class ChannelWithArtists(TypedDict):
     name: str
     email: Optional[str]
     vermuk: bool
+    label: bool
     artists: List[Dict[str, Any]]
     artist_count: int
     total_songs: int
@@ -222,10 +229,11 @@ class ChannelWithStats(TypedDict):
     name: str
     email: Optional[str]
     vermuk: bool
+    label: bool
     notes: Optional[str]
     created_at: datetime
     updated_at: Optional[datetime]
-    
+
     # Stats
     total_artists: int
     total_songs: int
@@ -236,7 +244,7 @@ class ChannelWithStats(TypedDict):
     artists_without_songs: int
     avg_songs_per_artist: float
     utilization_rate: float
-    
+
     # Status breakdown
     status_breakdown: Dict[str, int]
 
@@ -259,6 +267,7 @@ class BulkChannelUpdate(TypedDict):
     """
     ids: List[int]
     vermuk: Optional[bool]
+    label: Optional[bool]
     notes: Optional[str]
 
 
@@ -302,6 +311,7 @@ class ChannelExportRow(TypedDict):
     name: str
     email: Optional[str]
     vermuk: bool
+    label: bool
     notes: Optional[str]
     total_artists: int
     total_songs: int
@@ -440,7 +450,7 @@ class ChannelSongStatistics(TypedDict):
 __all__ = [
     # Status
     'ChannelStatus',
-    
+
     # Core Types
     'ChannelRow',
     'ChannelDetail',
@@ -448,23 +458,23 @@ __all__ = [
     'UpdateChannel',
     'ChannelFilters',
     'ChannelListResult',
-    
+
     # Statistics
     'ChannelStatistics',
     'ChannelVermukStats',
     'ChannelSongStatistics',
     'ChannelActivity',
     'ChannelGrowthData',
-    
+
     # With Relations
     'ChannelWithArtists',
     'ChannelWithStats',
-    
+
     # Bulk Operations
     'BulkChannelDelete',
     'BulkChannelUpdate',
     'BulkChannelResult',
-    
+
     # Utilities
     'ChannelDuplicateCheck',
     'ChannelExportRow',

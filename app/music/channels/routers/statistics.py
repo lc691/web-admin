@@ -56,27 +56,27 @@ async def get_statistics(
 ) -> APIResponse:
     """
     Get dashboard statistics for channels.
-    
+
     Args:
         detailed: Get detailed statistics with breakdowns
         db: Database cursor
-        
+
     Returns:
         Dashboard statistics
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_statistics(cursor, detailed=detailed)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to get statistics')
             )
-        
+
         return result
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -99,25 +99,25 @@ async def get_summary_statistics(
 ) -> APIResponse:
     """
     Get simple summary statistics (faster, less detailed).
-    
+
     Args:
         db: Database cursor
-        
+
     Returns:
         Simple summary statistics
     """
     try:
         cursor, _ = db
-        
+
         stats = ChannelStatisticsRepository.summary_simple(cursor)
-        
+
         return {
             "success": True,
             "status_code": 200,
             "data": stats,
             "message": "Summary statistics retrieved successfully"
         }
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -141,27 +141,27 @@ async def get_channel_statistics(
 ) -> APIResponse:
     """
     Get detailed statistics for a specific channel.
-    
+
     Args:
         channel_id: Channel ID
         db: Database cursor
-        
+
     Returns:
         Channel statistics
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_channel_stats(cursor, channel_id)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=result.get('error', 'Channel not found')
             )
-        
+
         return result
-        
+
     except ChannelNotFoundError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -190,27 +190,27 @@ async def get_channel_activity(
 ) -> APIResponse:
     """
     Get activity score for a channel.
-    
+
     Args:
         channel_id: Channel ID
         db: Database cursor
-        
+
     Returns:
         Activity score data
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_activity_score(cursor, channel_id)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=result.get('error', 'Channel not found')
             )
-        
+
         return result
-        
+
     except ChannelNotFoundError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -239,27 +239,27 @@ async def get_status_breakdown(
 ) -> APIResponse:
     """
     Get status breakdown for all channels or a specific channel.
-    
+
     Args:
         channel_id: Optional channel ID filter
         db: Database cursor
-        
+
     Returns:
         Status breakdown data
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_status_breakdown(cursor, channel_id)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to get status breakdown')
             )
-        
+
         return result
-        
+
     except ChannelNotFoundError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -289,28 +289,28 @@ async def get_top_channels(
 ) -> APIResponse:
     """
     Get top channels by song count.
-    
+
     Args:
         limit: Number of channels to return
         min_songs: Minimum songs filter
         db: Database cursor
-        
+
     Returns:
         Top channels
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_top_channels(cursor, limit=limit, min_songs=min_songs)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to get top channels')
             )
-        
+
         return result
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -335,28 +335,28 @@ async def get_top_artists(
 ) -> APIResponse:
     """
     Get top artists by song count.
-    
+
     Args:
         channel_id: Optional channel ID filter
         limit: Number of artists to return
         db: Database cursor
-        
+
     Returns:
         Top artists
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_top_artists(cursor, channel_id=channel_id, limit=limit)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to get top artists')
             )
-        
+
         return result
-        
+
     except ChannelNotFoundError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -386,28 +386,28 @@ async def get_daily_statistics(
 ) -> APIResponse:
     """
     Get daily statistics for channels.
-    
+
     Args:
         days: Number of days to look back
         channel_id: Optional channel ID filter
         db: Database cursor
-        
+
     Returns:
         Daily statistics
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_daily_stats(cursor, days=days, channel_id=channel_id)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to get daily statistics')
             )
-        
+
         return result
-        
+
     except ChannelNotFoundError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -437,28 +437,28 @@ async def get_growth_data(
 ) -> APIResponse:
     """
     Get channel growth data.
-    
+
     Args:
         channel_id: Channel ID
         months: Number of months to look back
         db: Database cursor
-        
+
     Returns:
         Growth data
     """
     try:
         cursor, _ = db
-        
+
         result = ChannelService.get_growth_data(cursor, channel_id=channel_id, months=months)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail=result.get('error', 'Channel not found or no data')
             )
-        
+
         return result
-        
+
     except ChannelNotFoundError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -487,39 +487,39 @@ async def compare_channels(
 ) -> APIResponse:
     """
     Compare multiple channels.
-    
+
     Args:
         channel_ids: List of channel IDs to compare
         db: Database cursor
-        
+
     Returns:
         Comparison data
     """
     try:
         cursor, _ = db
-        
+
         if not channel_ids:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="No channel IDs provided"
             )
-        
+
         if len(channel_ids) < 2:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="At least 2 channels required for comparison"
             )
-        
+
         result = ChannelService.compare_channels(cursor, channel_ids)
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to compare channels')
             )
-        
+
         return result
-        
+
     except ChannelNotFoundError as e:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -546,23 +546,25 @@ async def get_channel_metrics(
 ) -> dict:
     """
     Get real-time channel metrics for dashboard.
-    
+
     Args:
         db: Database cursor
-        
+
     Returns:
         Channel metrics
     """
     try:
         cursor, _ = db
-        
+
         # Get basic counts
         total_channels = ChannelStatisticsRepository.total_channels(cursor)
         total_artists = ChannelStatisticsRepository.total_artists(cursor)
         total_songs = ChannelStatisticsRepository.total_songs(cursor)
         total_vermuk = ChannelStatisticsRepository.total_vermuk(cursor)
         total_normal = ChannelStatisticsRepository.total_normal(cursor)
-        
+        # Label is independent from vermuk; count it separately.
+        total_label = ChannelStatisticsRepository.total_label(cursor)
+
         # Get recent activity (last 7 days)
         cursor.execute("""
             SELECT COUNT(*) as count
@@ -571,7 +573,7 @@ async def get_channel_metrics(
         """, (datetime.now() - timedelta(days=7),))
         result = cursor.fetchone()
         new_channels_7d = result['count'] if result else 0
-        
+
         # Get active channels (with songs in last 30 days)
         cursor.execute("""
             SELECT COUNT(DISTINCT c.id) as count
@@ -582,7 +584,7 @@ async def get_channel_metrics(
         """, (datetime.now() - timedelta(days=30),))
         result = cursor.fetchone()
         active_channels = result['count'] if result else 0
-        
+
         return {
             "success": True,
             "status_code": 200,
@@ -592,6 +594,7 @@ async def get_channel_metrics(
                 "total_songs": total_songs,
                 "total_vermuk": total_vermuk,
                 "total_normal": total_normal,
+                "total_label": total_label,
                 "new_channels_7d": new_channels_7d,
                 "active_channels_30d": active_channels,
                 "utilization_rate": round(
@@ -602,7 +605,7 @@ async def get_channel_metrics(
             },
             "message": "Channel metrics retrieved successfully"
         }
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -625,23 +628,23 @@ async def get_bulk_status_breakdown(
 ) -> dict:
     """
     Get status breakdown for multiple channels.
-    
+
     Args:
         channel_ids: List of channel IDs
         db: Database cursor
-        
+
     Returns:
         Status breakdown for each channel
     """
     try:
         cursor, _ = db
-        
+
         if not channel_ids:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="No channel IDs provided"
             )
-        
+
         result = {}
         for channel_id in channel_ids:
             try:
@@ -650,14 +653,14 @@ async def get_bulk_status_breakdown(
                     result[channel_id] = stats.get('data', {})
             except Exception as e:
                 result[channel_id] = {'error': str(e)}
-        
+
         return {
             "success": True,
             "status_code": 200,
             "data": result,
             "message": f"Status breakdown for {len(result)} channels retrieved"
         }
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -681,49 +684,49 @@ async def export_statistics(
 ):
     """
     Export statistics data.
-    
+
     Args:
         format: Export format (json or csv)
         period: Period for data
         db: Database cursor
-        
+
     Returns:
         Exported statistics
     """
     try:
         cursor, _ = db
-        
+
         # Get statistics
         result = ChannelService.get_statistics(cursor, detailed=True)
         stats = result.get('data', {}) if result.get('success') else {}
-        
+
         # Get daily stats
         days = 30 if period == "daily" else 90 if period == "weekly" else 365
         daily_result = ChannelService.get_daily_stats(cursor, days=days)
         daily_stats = daily_result.get('data', []) if daily_result.get('success') else []
-        
+
         export_data = {
             "summary": stats,
             "daily": daily_stats,
             "period": period,
             "exported_at": datetime.now().isoformat(),
         }
-        
+
         if format.lower() == "csv":
             output = io.StringIO()
             writer = csv.writer(output)
-            
+
             # Summary headers
             writer.writerow(["Metric", "Value"])
             for key, value in stats.items():
                 if isinstance(value, (int, float, str)):
                     writer.writerow([key, value])
-            
+
             writer.writerow([])
             writer.writerow(["Daily Statistics"])
-            writer.writerow(["Date", "Songs Created", "Songs Uploaded", "Songs Pending", 
+            writer.writerow(["Date", "Songs Created", "Songs Uploaded", "Songs Pending",
                            "Artists Created", "Channels Created"])
-            
+
             for day in daily_stats:
                 writer.writerow([
                     day.get('day', ''),
@@ -733,9 +736,9 @@ async def export_statistics(
                     day.get('artists_created', 0),
                     day.get('channels_created', 0),
                 ])
-            
+
             output.seek(0)
-            
+
             return StreamingResponse(
                 output,
                 media_type="text/csv",
@@ -743,14 +746,14 @@ async def export_statistics(
                     "Content-Disposition": f"attachment; filename=statistics_export_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
                 }
             )
-        
+
         return {
             "success": True,
             "status_code": 200,
             "data": export_data,
             "message": "Statistics exported successfully"
         }
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

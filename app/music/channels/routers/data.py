@@ -45,32 +45,32 @@ async def data(
 ) -> dict:
     """
     DataTable endpoint untuk server-side pagination.
-    
+
     Args:
         request: FastAPI Request object
         db: Database cursor
-        
+
     Returns:
         DataTable response format
     """
     try:
         cursor, _ = db
-        
+
         # Parse DataTable request
         dt = DataTable(request)
-        
+
         # Get data
         rows = ChannelService.datatable(
             cursor,
             dt,
         )
-        
+
         # Get filtered count
         filtered = ChannelService.count_filtered(
             cursor,
             dt,
         )
-        
+
         # Get total count
         result = ChannelService.get_statistics(
             cursor,
@@ -82,14 +82,14 @@ async def data(
             if result.get("success")
             else 0
         )
-        
+
         # Return DataTable response
         return dt.response(
             data=rows,
             total=total,
             filtered=filtered,
         )
-        
+
     except Exception as e:
         # Return error response
         return {
@@ -110,6 +110,7 @@ async def list_channels(
     request: Request,
     keyword: Optional[str] = Query(None, description="Search keyword"),
     vermuk: Optional[bool] = Query(None, description="Filter by vermuk"),
+    label: Optional[bool] = Query(None, description="Filter by label"),
     email: Optional[str] = Query(None, description="Filter by email"),
     date_from: Optional[str] = Query(None, description="Date from"),
     date_to: Optional[str] = Query(None, description="Date to"),
@@ -128,11 +129,12 @@ async def list_channels(
 ) -> dict:
     """
     List channels with filters and pagination.
-    
+
     Args:
         request: FastAPI Request object
         keyword: Search keyword
         vermuk: Filter by vermuk
+        label: Filter by label
         email: Filter by email
         date_from: Date from
         date_to: Date to
@@ -148,18 +150,19 @@ async def list_channels(
         length: Limit
         format: Response format (json or csv)
         db: Database cursor
-        
+
     Returns:
         List of channels or CSV export
     """
     try:
         cursor, _ = db
-        
+
         # Get channels
         result = ChannelService.list_channels(
             cursor,
             keyword=keyword,
             vermuk=vermuk,
+            label=label,
             email=email,
             date_from=date_from,
             date_to=date_to,
@@ -174,14 +177,14 @@ async def list_channels(
             start=start,
             length=length,
         )
-        
+
         # Return as CSV if requested
         if format.lower() == "csv":
             data = result.get('data', {}).get('data', [])
             return _export_channels_csv_data(data)
-        
+
         return result
-        
+
     except (InvalidFilterError, InvalidSortError, InvalidPaginationError) as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -206,34 +209,34 @@ async def simple_list(
 ) -> dict:
     """
     Get simple list of channels (id, name) for dropdowns/select.
-    
+
     Args:
         request: FastAPI Request object
         search: Search by name
         db: Database cursor
-        
+
     Returns:
         Simple list of channels
     """
     try:
         cursor, _ = db
-        
+
         channels = ChannelRepository.get_simple_list(cursor)
-        
+
         # Filter by search if provided
         if search:
             search_lower = search.lower()
             channels = [
-                c for c in channels 
+                c for c in channels
                 if search_lower in c.get('name', '').lower()
             ]
-        
+
         return {
             "success": True,
             "data": channels,
             "count": len(channels),
         }
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -252,24 +255,24 @@ async def get_filter_options(
 ) -> dict:
     """
     Get available filter options for UI.
-    
+
     Args:
         request: FastAPI Request object
         db: Database cursor
-        
+
     Returns:
         Filter options
     """
     try:
         cursor, _ = db
-        
+
         options = ChannelFilterRepository.get_filter_options(cursor)
-        
+
         return {
             "success": True,
             "data": options,
         }
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -287,48 +290,51 @@ async def export_channels(
     format: str = Query("csv", description="Export format: csv, json"),
     keyword: Optional[str] = Query(None, description="Search keyword"),
     vermuk: Optional[bool] = Query(None, description="Filter by vermuk"),
+    label: Optional[bool] = Query(None, description="Filter by label"),
     db=Depends(get_dict_cursor_dep),
 ):
     """
     Export channels to CSV or JSON.
-    
+
     Args:
         request: FastAPI Request object
         format: Export format (csv or json)
         keyword: Search keyword
         vermuk: Filter by vermuk
+        label: Filter by label
         db: Database cursor
-        
+
     Returns:
         Exported file
     """
     try:
         cursor, _ = db
-        
+
         # Get all channels (limit to 10000 for export)
         result = ChannelService.list_channels(
             cursor,
             keyword=keyword,
             vermuk=vermuk,
+            label=label,
             order_by="created_at",
             order_dir="desc",
             start=0,
             length=10000,  # Max 10000 rows for export
         )
-        
+
         if not result.get('success'):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=result.get('error', 'Failed to export channels')
             )
-        
+
         data = result.get('data', {}).get('data', [])
-        
+
         if format.lower() == "json":
             return _export_channels_json(data)
         else:
             return _export_channels_csv_data(data)
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -349,37 +355,37 @@ async def bulk_export(
 ):
     """
     Export specific channels by IDs.
-    
+
     Args:
         request: FastAPI Request object
         ids: List of channel IDs
         format: Export format (csv or json)
         db: Database cursor
-        
+
     Returns:
         Exported file
     """
     try:
         cursor, _ = db
-        
+
         if not ids:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="No channel IDs provided"
             )
-        
+
         # Get channels by IDs
         channels = []
         for channel_id in ids:
             result = ChannelService.get_by_id(cursor, channel_id, include_stats=True)
             if result.get('success'):
                 channels.append(result.get('data'))
-        
+
         if format.lower() == "json":
             return _export_channels_json(channels)
         else:
             return _export_channels_csv_data(channels)
-        
+
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -397,7 +403,7 @@ async def get_enums(
 ) -> dict:
     """
     Get enum values for channel fields.
-    
+
     Returns:
         Enum values for dropdowns
     """
@@ -413,6 +419,7 @@ async def get_enums(
                 {"value": "artists", "label": "Artists"},
                 {"value": "songs", "label": "Songs"},
                 {"value": "vermuk", "label": "Vermuk"},
+                {"value": "label", "label": "Label"},
             ],
             "sort_directions": [
                 {"value": "asc", "label": "Ascending"},
@@ -439,10 +446,10 @@ async def get_enums(
 def _export_channels_csv_data(data: List[Dict[str, Any]]) -> StreamingResponse:
     """
     Export channels as CSV from data list.
-    
+
     Args:
         data: List of channel data
-        
+
     Returns:
         CSV StreamingResponse
     """
@@ -454,18 +461,18 @@ def _export_channels_csv_data(data: List[Dict[str, Any]]) -> StreamingResponse:
                 "Content-Disposition": f"attachment; filename=channels_empty_{datetime.now().strftime('%Y%m%d')}.csv"
             }
         )
-    
+
     output = io.StringIO()
     writer = csv.writer(output)
-    
+
     # Headers
     headers = [
-        "ID", "Name", "Email", "Vermuk", "Notes",
+        "ID", "Name", "Email", "Vermuk", "Label", "Notes",
         "Total Artists", "Total Songs", "Uploaded Songs", "Pending Songs", "Takedown Songs",
         "Created At", "Updated At"
     ]
     writer.writerow(headers)
-    
+
     # Data rows
     for item in data:
         row = [
@@ -473,6 +480,7 @@ def _export_channels_csv_data(data: List[Dict[str, Any]]) -> StreamingResponse:
             item.get('name', ''),
             item.get('email', ''),
             "Yes" if item.get('vermuk') else "No",
+            "Yes" if item.get('label') else "No",
             item.get('notes', ''),
             item.get('total_artists', 0),
             item.get('total_songs', 0),
@@ -483,9 +491,9 @@ def _export_channels_csv_data(data: List[Dict[str, Any]]) -> StreamingResponse:
             item.get('updated_at', ''),
         ]
         writer.writerow(row)
-    
+
     output.seek(0)
-    
+
     return StreamingResponse(
         output,
         media_type="text/csv",
@@ -498,10 +506,10 @@ def _export_channels_csv_data(data: List[Dict[str, Any]]) -> StreamingResponse:
 def _export_channels_json(data: List[Dict[str, Any]]) -> JSONResponse:
     """
     Export channels as JSON.
-    
+
     Args:
         data: List of channel data
-        
+
     Returns:
         JSONResponse
     """

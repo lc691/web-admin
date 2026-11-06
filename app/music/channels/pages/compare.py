@@ -14,7 +14,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/compare", response_class=HTMLResponse)
+@router.get("/admin/channels/compare", response_class=HTMLResponse)
 async def compare(
     request: Request,
     ids: str = "",
@@ -25,11 +25,11 @@ async def compare(
     """
     try:
         channel_ids = [int(id.strip()) for id in ids.split(",") if id.strip()]
-        
+
         cursor, _ = db
         context = ChannelPresenter.compare(cursor, channel_ids)
         context["request"] = request
-        
+
         return templates.TemplateResponse(
             "music/channels/compare.html",
             context,

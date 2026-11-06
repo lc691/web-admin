@@ -3,7 +3,7 @@
 {% block content %}
 
 <div class="container-fluid px-4">
-    
+
     <!-- ========================================================== -->
     <!-- HEADER                                                      -->
     <!-- ========================================================== -->
@@ -117,11 +117,8 @@
                         <span class="input-group-text bg-white border-end-0">
                             <i class="fas fa-search text-muted"></i>
                         </span>
-                        <input type="text" 
-                               name="search" 
-                               class="form-control border-start-0" 
-                               placeholder="Cari show berdasarkan judul atau genre..."
-                               value="{{ search or '' }}">
+                        <input type="text" name="search" class="form-control border-start-0"
+                            placeholder="Cari show berdasarkan judul atau genre..." value="{{ search or '' }}">
                         <button class="btn btn-primary" type="submit">
                             <i class="fas fa-search me-1"></i>
                             Cari
@@ -181,12 +178,16 @@
                         <td class="fw-bold">{{ show.id }}</td>
                         <td>
                             {% if show.thumbnail_url %}
-                            <img src="{{ show.thumbnail_url }}" alt="{{ show.title }}" 
-                                 class="rounded" style="width: 50px; height: 35px; object-fit: cover;"
-                                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'bg-light rounded d-flex align-items-center justify-content-center\' style=\'width:50px;height:35px;\'><i class=\'fas fa-image text-muted\'></i></div>'">
+                            <img src="{{ show.thumbnail_url }}" alt="{{ show.title }}" class="rounded" loading="lazy"
+                                style="width: 50px; height: 35px; object-fit: cover;"
+                                onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="bg-light rounded align-items-center justify-content-center"
+                                style="display:none; width:50px; height:35px;">
+                                <i class="fas fa-image text-muted"></i>
+                            </div>
                             {% else %}
-                            <div class="bg-light rounded d-flex align-items-center justify-content-center" 
-                                 style="width: 50px; height: 35px;">
+                            <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                style="width: 50px; height: 35px;">
                                 <i class="fas fa-image text-muted"></i>
                             </div>
                             {% endif %}
@@ -239,15 +240,11 @@
                         </td>
                         <td>
                             <div class="d-flex gap-1 justify-content-center">
-                                <a href="/shows/edit/{{ show.id }}" 
-                                   class="btn btn-outline-primary btn-sm" 
-                                   title="Edit">
+                                <a href="/shows/edit/{{ show.id }}" class="btn btn-outline-primary btn-sm" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <button class="btn btn-outline-danger btn-sm delete-show" 
-                                        data-id="{{ show.id }}" 
-                                        data-title="{{ show.title }}"
-                                        title="Hapus">
+                                <button class="btn btn-outline-danger btn-sm delete-show" data-id="{{ show.id }}"
+                                    data-title="{{ show.title }}" title="Hapus">
                                     <i class="fas fa-trash"></i>
                                 </button>
                             </div>
@@ -276,7 +273,8 @@
             <div class="d-flex justify-content-between align-items-center flex-wrap">
                 <span class="text-muted small">
                     <i class="fas fa-info-circle me-1"></i>
-                    Menampilkan <strong>{{ shows|length }}</strong> dari <strong>{{ total|default(shows|length) }}</strong> show
+                    Menampilkan <strong>{{ shows|length }}</strong> dari <strong>{{ total|default(shows|length)
+                        }}</strong> show
                     {% if search %}
                     <span class="text-muted small ms-2">
                         <a href="/shows" class="text-decoration-none">← Reset filter</a>
@@ -310,56 +308,62 @@
         <nav>
             <ul class="pagination pagination-sm mb-0">
                 <li class="page-item {% if page <= 1 %}disabled{% endif %}">
-                    <a class="page-link" href="?page={{ page - 1 }}&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">
+                    <a class="page-link"
+                        href="?page={{ page - 1 }}&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">
                         <i class="fas fa-chevron-left"></i>
                     </a>
                 </li>
-                
+
                 {% if page > 3 %}
                 <li class="page-item">
-                    <a class="page-link" href="?page=1&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">1</a>
+                    <a class="page-link"
+                        href="?page=1&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">1</a>
                 </li>
                 {% if page > 4 %}
                 <li class="page-item disabled"><span class="page-link">…</span></li>
                 {% endif %}
                 {% endif %}
-                
+
                 {% set start = [1, page - 2]|max %}
                 {% set end = [total_pages, page + 2]|min %}
-                
+
                 {% for p in range(start, end + 1) %}
-                    {% if p == page %}
-                    <li class="page-item active"><span class="page-link">{{ p }}</span></li>
-                    {% else %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ p }}&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">{{ p }}</a>
-                    </li>
-                    {% endif %}
-                {% endfor %}
-                
-                {% if page < total_pages - 2 %}
-                    {% if page < total_pages - 3 %}
-                    <li class="page-item disabled"><span class="page-link">…</span></li>
-                    {% endif %}
-                    <li class="page-item">
-                        <a class="page-link" href="?page={{ total_pages }}&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">{{ total_pages }}</a>
-                    </li>
-                {% endif %}
-                
-                <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
-                    <a class="page-link" href="?page={{ page + 1 }}&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">
-                        <i class="fas fa-chevron-right"></i>
-                    </a>
+                {% if p == page %}
+                <li class="page-item active"><span class="page-link">{{ p }}</span></li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link"
+                        href="?page={{ p }}&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">{{
+                        p }}</a>
                 </li>
+                {% endif %}
+                {% endfor %}
+
+                {% if page < total_pages - 2 %} {% if page < total_pages - 3 %} <li class="page-item disabled"><span
+                        class="page-link">…</span></li>
+                    {% endif %}
+                    <li class="page-item">
+                        <a class="page-link"
+                            href="?page={{ total_pages }}&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">{{
+                            total_pages }}</a>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+                        <a class="page-link"
+                            href="?page={{ page + 1 }}&per_page={{ per_page|default(20) }}{% if search %}&search={{ search }}{% endif %}">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
             </ul>
         </nav>
-        
+
         <div>
             <select class="form-select form-select-sm" id="perPageSelect" style="width:80px;">
-                <option value="10" {% if per_page|default(20) == 10 %}selected{% endif %}>10</option>
-                <option value="20" {% if per_page|default(20) == 20 %}selected{% endif %}>20</option>
-                <option value="50" {% if per_page|default(20) == 50 %}selected{% endif %}>50</option>
-                <option value="100" {% if per_page|default(20) == 100 %}selected{% endif %}>100</option>
+                <option value="10" {% if per_page|default(20)==10 %}selected{% endif %}>10</option>
+                <option value="20" {% if per_page|default(20)==20 %}selected{% endif %}>20</option>
+                <option value="50" {% if per_page|default(20)==50 %}selected{% endif %}>50</option>
+                <option value="100" {% if per_page|default(20)==100 %}selected{% endif %}>100</option>
             </select>
         </div>
     </div>
@@ -371,21 +375,51 @@
 <!-- STYLES                                                     -->
 <!-- ========================================================== -->
 <style>
-    .border-left-primary { border-left: 4px solid #6366f1; }
-    .border-left-success { border-left: 4px solid #22c55e; }
-    .border-left-warning { border-left: 4px solid #f59e0b; }
-    .border-left-info { border-left: 4px solid #3b82f6; }
-    .opacity-50 { opacity: 0.5; }
-    .table td { vertical-align: middle; }
-    .table tr:hover { cursor: default; }
-    .gap-1 { gap: 0.25rem; }
-    .gap-2 { gap: 0.5rem; }
-    .gap-3 { gap: 1rem; }
-    
+    .border-left-primary {
+        border-left: 4px solid #6366f1;
+    }
+
+    .border-left-success {
+        border-left: 4px solid #22c55e;
+    }
+
+    .border-left-warning {
+        border-left: 4px solid #f59e0b;
+    }
+
+    .border-left-info {
+        border-left: 4px solid #3b82f6;
+    }
+
+    .opacity-50 {
+        opacity: 0.5;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .table tr:hover {
+        cursor: default;
+    }
+
+    .gap-1 {
+        gap: 0.25rem;
+    }
+
+    .gap-2 {
+        gap: 0.5rem;
+    }
+
+    .gap-3 {
+        gap: 1rem;
+    }
+
     .input-group .form-control:focus {
         border-color: #ced4da;
         box-shadow: none;
     }
+
     .input-group .form-control.border-start-0:focus {
         border-left-color: #ced4da;
     }
@@ -395,125 +429,125 @@
 
 {% block scripts %}
 <script>
-$(document).ready(function() {
-    
-    // ==========================================================
-    // CHECK ALL
-    // ==========================================================
-    $('#checkAll').on('change', function() {
-        $('.row-checkbox').prop('checked', $(this).prop('checked'));
-        updateButtons();
-    });
-    
-    $('.row-checkbox').on('change', updateButtons);
-    
-    function updateButtons() {
-        const checked = $('.row-checkbox:checked').length;
-        $('#btnDeleteSelected').prop('disabled', checked === 0);
-        $('#btnBulkEdit').prop('disabled', checked === 0);
-    }
-    
-    // ==========================================================
-    // DELETE SELECTED
-    // ==========================================================
-    $('#btnDeleteSelected').on('click', function() {
-        const ids = $('.row-checkbox:checked').map(function() { return $(this).val(); }).get();
-        if (ids.length === 0) return;
-        
-        Swal.fire({
-            title: 'Hapus Show Terpilih?',
-            text: `${ids.length} show akan dihapus secara permanen.`,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#dc3545',
-            cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Ya, Hapus!',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = '/shows/bulk-delete';
-                const input = document.createElement('input');
-                input.type = 'hidden';
-                input.name = 'ids';
-                input.value = ids.join(',');
-                form.appendChild(input);
-                document.body.appendChild(form);
-                form.submit();
-            }
-        });
-    });
-    
-    // ==========================================================
-    // BULK EDIT
-    // ==========================================================
-    $('#btnBulkEdit').on('click', function() {
-        const ids = $('.row-checkbox:checked').map(function() { return $(this).val(); }).get();
-        if (ids.length === 0) return;
-        window.location.href = `/shows/bulk-edit?ids=${ids.join(',')}`;
-    });
-    
-    // ==========================================================
-    // DELETE SINGLE
-    // ==========================================================
-    $('.delete-show').on('click', function() {
-        const id = $(this).data('id');
-        const title = $(this).data('title');
-        
-        Swal.fire({
-            title: 'Hapus Show?',
-            text: `Apakah Anda yakin ingin menghapus "${title}"?`,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#dc3545',
-            cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Ya, Hapus!',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: `/shows/delete/${id}`,
-                    method: 'POST',
-                    success: function() { location.reload(); },
-                    error: function(xhr) {
-                        alert(xhr.responseJSON?.detail || 'Gagal menghapus show');
-                    }
-                });
-            }
-        });
-    });
-    
-    // ==========================================================
-    // IMPORT
-    // ==========================================================
-    $('#btnImport').on('click', function() {
-        window.location.href = '/shows/import';
-    });
-    
-    // ==========================================================
-    // SEARCH - Enter key
-    // ==========================================================
-    $('input[name="search"]').on('keypress', function(e) {
-        if (e.which === 13) $(this).closest('form').submit();
-    });
+    $(document).ready(function () {
 
-    // ==========================================================
-    // PER PAGE SELECTOR
-    // ==========================================================
-    $('#perPageSelect').on('change', function() {
-        const perPage = $(this).val();
-        const search = '{{ search or "" }}';
-        let url = `?page=1&per_page=${perPage}`;
-        if (search) url += `&search=${encodeURIComponent(search)}`;
-        window.location.href = url;
+        // ==========================================================
+        // CHECK ALL
+        // ==========================================================
+        $('#checkAll').on('change', function () {
+            $('.row-checkbox').prop('checked', $(this).prop('checked'));
+            updateButtons();
+        });
+
+        $('.row-checkbox').on('change', updateButtons);
+
+        function updateButtons() {
+            const checked = $('.row-checkbox:checked').length;
+            $('#btnDeleteSelected').prop('disabled', checked === 0);
+            $('#btnBulkEdit').prop('disabled', checked === 0);
+        }
+
+        // ==========================================================
+        // DELETE SELECTED
+        // ==========================================================
+        $('#btnDeleteSelected').on('click', function () {
+            const ids = $('.row-checkbox:checked').map(function () { return $(this).val(); }).get();
+            if (ids.length === 0) return;
+
+            Swal.fire({
+                title: 'Hapus Show Terpilih?',
+                text: `${ids.length} show akan dihapus secara permanen.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = '/shows/bulk-delete';
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'ids';
+                    input.value = ids.join(',');
+                    form.appendChild(input);
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        });
+
+        // ==========================================================
+        // BULK EDIT
+        // ==========================================================
+        $('#btnBulkEdit').on('click', function () {
+            const ids = $('.row-checkbox:checked').map(function () { return $(this).val(); }).get();
+            if (ids.length === 0) return;
+            window.location.href = `/shows/bulk-edit?ids=${ids.join(',')}`;
+        });
+
+        // ==========================================================
+        // DELETE SINGLE
+        // ==========================================================
+        $('.delete-show').on('click', function () {
+            const id = $(this).data('id');
+            const title = $(this).data('title');
+
+            Swal.fire({
+                title: 'Hapus Show?',
+                text: `Apakah Anda yakin ingin menghapus "${title}"?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: `/shows/delete/${id}`,
+                        method: 'POST',
+                        success: function () { location.reload(); },
+                        error: function (xhr) {
+                            alert(xhr.responseJSON?.detail || 'Gagal menghapus show');
+                        }
+                    });
+                }
+            });
+        });
+
+        // ==========================================================
+        // IMPORT
+        // ==========================================================
+        $('#btnImport').on('click', function () {
+            window.location.href = '/shows/import';
+        });
+
+        // ==========================================================
+        // SEARCH - Enter key
+        // ==========================================================
+        $('input[name="search"]').on('keypress', function (e) {
+            if (e.which === 13) $(this).closest('form').submit();
+        });
+
+        // ==========================================================
+        // PER PAGE SELECTOR
+        // ==========================================================
+        $('#perPageSelect').on('change', function () {
+            const perPage = $(this).val();
+            const search = '{{ search or "" }}';
+            let url = `?page=1&per_page=${perPage}`;
+            if (search) url += `&search=${encodeURIComponent(search)}`;
+            window.location.href = url;
+        });
+
+        // ==========================================================
+        // INIT
+        // ==========================================================
+        updateButtons();
+
     });
-    
-    // ==========================================================
-    // INIT
-    // ==========================================================
-    updateButtons();
-    
-});
 </script>
 {% endblock %}

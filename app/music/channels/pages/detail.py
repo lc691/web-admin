@@ -15,7 +15,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/{channel_id}", response_class=HTMLResponse)
+@router.get("/admin/channels/{channel_id}", response_class=HTMLResponse)
 async def detail(
     request: Request,
     channel_id: int,
@@ -28,7 +28,7 @@ async def detail(
         cursor, _ = db
         context = ChannelPresenter.detail(cursor, channel_id)
         context["request"] = request
-        
+
         return templates.TemplateResponse(
             "music/channels/detail.html",
             context,

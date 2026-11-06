@@ -19,6 +19,7 @@ from .types import (
     SongRow,
 )
 
+
 # ==========================================================
 # AVAILABLE SONGS
 # ==========================================================
@@ -66,6 +67,7 @@ def get_available_songs(
         SELECT
             s.id,
             s.title,
+            s.youtube_url,
             a.name AS artist,
             c.id AS channel_id,
             c.name AS channel
@@ -107,6 +109,7 @@ def get_exported_songs(
                 s.id,
                 s.title,
                 s.status,
+                s.youtube_url,
                 a.name AS artist,
                 c.id AS channel_id,
                 c.name AS channel,

@@ -14,7 +14,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/statistics", response_class=HTMLResponse)
+@router.get("/admin/channels/statistics", response_class=HTMLResponse)
 async def statistics(
     request: Request,
     detailed: bool = False,
@@ -28,7 +28,7 @@ async def statistics(
         cursor, _ = db
         context = ChannelPresenter.statistics(cursor, detailed, period)
         context["request"] = request
-        
+
         return templates.TemplateResponse(
             "music/channels/statistics.html",
             context,

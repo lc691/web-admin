@@ -13,7 +13,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/create", response_class=HTMLResponse)
+@router.get("/admin/channels/create", response_class=HTMLResponse)
 async def create(
     request: Request,
 ):
@@ -23,7 +23,7 @@ async def create(
     try:
         context = ChannelPresenter.create()
         context["request"] = request
-        
+
         return templates.TemplateResponse(
             "music/channels/form.html",
             context,

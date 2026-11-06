@@ -31,16 +31,17 @@ class ChannelSearchService:
     """
     Service untuk search Channel.
     """
-    
+
     # ==========================================================
     # MAIN SEARCH
     # ==========================================================
-    
+
     @staticmethod
     def search_channels(
         cursor,
         keyword: Optional[str] = None,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         email: Optional[str] = None,
         has_artists: Optional[bool] = None,
         has_songs: Optional[bool] = None,
@@ -55,7 +56,7 @@ class ChannelSearchService:
     ) -> Dict[str, Any]:
         """
         Search channels with filters.
-        
+
         Args:
             cursor: Database cursor
             keyword: Search keyword
@@ -71,19 +72,21 @@ class ChannelSearchService:
             length: Pagination limit
             order_by: Sort column
             order_dir: Sort direction
-            
+
         Returns:
             Search results with metadata
         """
         try:
             logger.debug(f"Searching channels with keyword: {keyword}")
-            
+
             # Build filters
             filters = {}
             if keyword:
                 filters['keyword'] = keyword
             if vermuk is not None:
                 filters['vermuk'] = vermuk
+            if label is not None:
+                filters['label'] = label
             if email:
                 filters['email'] = email
             if has_artists is not None:
@@ -98,20 +101,20 @@ class ChannelSearchService:
                 filters['min_songs'] = min_songs
             if max_songs is not None:
                 filters['max_songs'] = max_songs
-            
+
             # Validate filters
             validated_filters = ChannelValidator.validate_filter_params(filters)
-            
+
             # Validate sort
             order_by, order_dir = ChannelValidator.validate_sort_params(
                 order_by, order_dir
             )
-            
+
             # Validate pagination
             start, length = ChannelValidator.validate_pagination_params(
                 start, length, max_length=1000
             )
-            
+
             # Search
             result = ChannelSearchRepository.search_channels(
                 filters=validated_filters,
@@ -121,13 +124,13 @@ class ChannelSearchService:
                 descending=order_dir.lower() == "desc",
                 include_stats=True,
             )
-            
+
             # Format results
             channels = [
                 ChannelMapper.from_db_to_dto(item)
                 for item in result.get('channels', [])
             ]
-            
+
             return ChannelMapper.to_response(
                 data={
                     'channels': [c.to_dict() for c in channels],
@@ -141,7 +144,7 @@ class ChannelSearchService:
                 status_code=200,
                 message=f"Found {len(channels)} channels"
             )
-            
+
         except (InvalidFilterError, InvalidSortError, InvalidPaginationError) as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -151,49 +154,51 @@ class ChannelSearchService:
         except Exception as e:
             logger.error(f"Error searching channels: {e}")
             raise ChannelError(f"Failed to search channels: {str(e)}")
-    
+
     # ==========================================================
     # SIMPLE SEARCH
     # ==========================================================
-    
+
     @staticmethod
     def search_by_keyword(
         cursor,
         keyword: str,
         limit: int = 20,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """
         Simple search by keyword.
-        
+
         Args:
             cursor: Database cursor
             keyword: Search keyword
             limit: Max results
             vermuk: Optional vermuk filter
-            
+
         Returns:
             Search results
         """
         try:
             logger.debug(f"Searching channels by keyword: {keyword}")
-            
+
             results = ChannelSearchRepository.search_by_keyword(
                 keyword=keyword,
                 limit=limit,
                 vermuk=vermuk,
+                label=label,
             )
-            
+
             return ChannelMapper.to_response(
                 data=results,
                 status_code=200,
                 message=f"Found {len(results)} channels matching '{keyword}'"
             )
-            
+
         except Exception as e:
             logger.error(f"Error searching by keyword: {e}")
             raise ChannelError(f"Failed to search by keyword: {str(e)}")
-    
+
     @staticmethod
     def search_by_name(
         cursor,
@@ -202,33 +207,33 @@ class ChannelSearchService:
     ) -> Dict[str, Any]:
         """
         Search channels by name.
-        
+
         Args:
             cursor: Database cursor
             name: Channel name
             limit: Max results
-            
+
         Returns:
             Search results
         """
         try:
             logger.debug(f"Searching channels by name: {name}")
-            
+
             results = ChannelSearchRepository.search_by_name(
                 name=name,
                 limit=limit,
             )
-            
+
             return ChannelMapper.to_response(
                 data=results,
                 status_code=200,
                 message=f"Found {len(results)} channels matching '{name}'"
             )
-            
+
         except Exception as e:
             logger.error(f"Error searching by name: {e}")
             raise ChannelError(f"Failed to search by name: {str(e)}")
-    
+
     @staticmethod
     def search_by_email(
         cursor,
@@ -236,19 +241,19 @@ class ChannelSearchService:
     ) -> Dict[str, Any]:
         """
         Search channel by exact email.
-        
+
         Args:
             cursor: Database cursor
             email: Channel email
-            
+
         Returns:
             Channel data or None
         """
         try:
             logger.debug(f"Searching channel by email: {email}")
-            
+
             result = ChannelSearchRepository.search_by_email(email=email)
-            
+
             if result:
                 channel = ChannelMapper.from_db_to_dto(result)
                 return ChannelMapper.to_response(
@@ -262,15 +267,15 @@ class ChannelSearchService:
                     status_code=404,
                     message=f"Channel with email '{email}' not found"
                 )
-            
+
         except Exception as e:
             logger.error(f"Error searching by email: {e}")
             raise ChannelError(f"Failed to search by email: {str(e)}")
-    
+
     # ==========================================================
     # FILTERED SEARCH
     # ==========================================================
-    
+
     @staticmethod
     def search_by_vermuk(
         cursor,
@@ -280,30 +285,30 @@ class ChannelSearchService:
     ) -> Dict[str, Any]:
         """
         Search channels by vermuk status.
-        
+
         Args:
             cursor: Database cursor
             vermuk: Vermuk status
             start: Pagination offset
             length: Pagination limit
-            
+
         Returns:
             Search results
         """
         try:
             logger.debug(f"Searching channels by vermuk: {vermuk}")
-            
+
             result = ChannelSearchRepository.search_channels_by_vermuk(
                 vermuk=vermuk,
                 start=start,
                 length=length,
             )
-            
+
             channels = [
                 ChannelMapper.from_db_to_dto(item)
                 for item in result.get('channels', [])
             ]
-            
+
             return ChannelMapper.to_response(
                 data={
                     'channels': [c.to_dict() for c in channels],
@@ -313,11 +318,46 @@ class ChannelSearchService:
                 status_code=200,
                 message=f"Found {len(channels)} channels with vermuk={vermuk}"
             )
-            
+
         except Exception as e:
             logger.error(f"Error searching by vermuk: {e}")
             raise ChannelError(f"Failed to search by vermuk: {str(e)}")
-    
+
+    @staticmethod
+    def search_by_label(
+        cursor,
+        label: bool,
+        start: int = 0,
+        length: int = 20,
+    ) -> Dict[str, Any]:
+        """Search channels by label status."""
+        try:
+            logger.debug(f"Searching channels by label: {label}")
+
+            result = ChannelSearchRepository.search_channels_by_label(
+                label=label,
+                start=start,
+                length=length,
+            )
+
+            channels = [
+                ChannelMapper.from_db_to_dto(item)
+                for item in result.get('channels', [])
+            ]
+
+            return ChannelMapper.to_response(
+                data={
+                    'channels': [c.to_dict() for c in channels],
+                    'total': result.get('total', 0),
+                    'filtered': result.get('filtered', 0),
+                },
+                status_code=200,
+                message=f"Found {len(channels)} channels with label={label}"
+            )
+        except Exception as e:
+            logger.error(f"Error searching by label: {e}")
+            raise ChannelError(f"Failed to search by label: {str(e)}")
+
     @staticmethod
     def search_with_songs(
         cursor,
@@ -327,30 +367,30 @@ class ChannelSearchService:
     ) -> Dict[str, Any]:
         """
         Search channels that have songs.
-        
+
         Args:
             cursor: Database cursor
             min_songs: Minimum songs
             start: Pagination offset
             length: Pagination limit
-            
+
         Returns:
             Search results
         """
         try:
             logger.debug(f"Searching channels with songs (min: {min_songs})")
-            
+
             result = ChannelSearchRepository.search_channels_with_songs(
                 min_songs=min_songs,
                 start=start,
                 length=length,
             )
-            
+
             channels = [
                 ChannelMapper.from_db_to_dto(item)
                 for item in result.get('channels', [])
             ]
-            
+
             return ChannelMapper.to_response(
                 data={
                     'channels': [c.to_dict() for c in channels],
@@ -360,15 +400,15 @@ class ChannelSearchService:
                 status_code=200,
                 message=f"Found {len(channels)} channels with songs"
             )
-            
+
         except Exception as e:
             logger.error(f"Error searching with songs: {e}")
             raise ChannelError(f"Failed to search with songs: {str(e)}")
-    
+
     # ==========================================================
     # DATATABLE
     # ==========================================================
-    
+
     @staticmethod
     def datatable(
         cursor,
@@ -377,6 +417,7 @@ class ChannelSearchService:
         length: int = 10,
         search: str = "",
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         email: Optional[str] = None,
         has_artists: Optional[bool] = None,
         has_songs: Optional[bool] = None,
@@ -389,7 +430,7 @@ class ChannelSearchService:
     ) -> Dict[str, Any]:
         """
         DataTable endpoint for channels.
-        
+
         Args:
             cursor: Database cursor
             draw: DataTable draw counter
@@ -406,31 +447,33 @@ class ChannelSearchService:
             max_songs: Maximum songs
             order_column: Sort column index
             order_dir: Sort direction
-            
+
         Returns:
             DataTable response
         """
         try:
             logger.debug(f"DataTable request: draw={draw}")
-            
+
             # Map order column
             columns = {
                 0: "c.id",
                 1: "c.name",
                 2: "c.email",
                 3: "c.vermuk",
-                4: "total_artists",
-                5: "total_songs",
-                6: "uploaded_songs",
-                7: "c.created_at",
-                8: "c.updated_at",
+                4: "c.label",
+                5: "total_artists",
+                6: "total_songs",
+                7: "uploaded_songs",
+                8: "c.created_at",
+                9: "c.updated_at",
             }
             order_by = columns.get(order_column, "c.name")
-            
+
             # Validate filters
             filters = {
                 'keyword': search,
                 'vermuk': vermuk,
+                'label': label,
                 'email': email,
                 'has_artists': has_artists,
                 'has_songs': has_songs,
@@ -440,10 +483,10 @@ class ChannelSearchService:
                 'max_songs': max_songs,
             }
             validated_filters = ChannelValidator.validate_filter_params(filters)
-            
+
             # Validate sort
             _, order_dir = ChannelValidator.validate_sort_params(order_by, order_dir)
-            
+
             # Get data
             result = ChannelSearchRepository.datatable(
                 draw=draw,
@@ -451,6 +494,7 @@ class ChannelSearchService:
                 length=length,
                 search=search,
                 vermuk=vermuk,
+                label=label,
                 email=email,
                 has_artists=has_artists,
                 has_songs=has_songs,
@@ -461,20 +505,20 @@ class ChannelSearchService:
                 order_column=order_column,
                 order_dir=order_dir,
             )
-            
+
             # Format data rows
             data = [
                 ChannelMapper.from_db_to_dto(item).to_json()
                 for item in result.get('data', [])
             ]
-            
+
             return {
                 "draw": draw,
                 "recordsTotal": ChannelSearchRepository.count_total(),
                 "recordsFiltered": result.get('recordsFiltered', 0),
                 "data": data,
             }
-            
+
         except (InvalidFilterError, InvalidSortError, InvalidPaginationError) as e:
             return {
                 "draw": draw,
@@ -492,59 +536,62 @@ class ChannelSearchService:
                 "data": [],
                 "error": str(e),
             }
-    
+
     # ==========================================================
     # AUTOCOMPLETE
     # ==========================================================
-    
+
     @staticmethod
     def autocomplete(
         cursor,
         keyword: str,
         limit: int = 10,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """
         Autocomplete suggestions for channels.
-        
+
         Args:
             cursor: Database cursor
             keyword: Search keyword
             limit: Max results
             vermuk: Optional vermuk filter
-            
+
         Returns:
             Autocomplete suggestions
         """
         try:
             logger.debug(f"Autocomplete channels with keyword: {keyword}")
-            
+
             suggestions = ChannelSearchRepository.suggest_channels(
                 keyword=keyword,
                 limit=limit,
                 vermuk=vermuk,
+                label=label,
             )
-            
+
             return ChannelMapper.to_response(
                 data=suggestions,
                 status_code=200,
                 message=f"Found {len(suggestions)} suggestions"
             )
-            
+
         except Exception as e:
             logger.error(f"Error in autocomplete: {e}")
             raise ChannelError(f"Failed to get autocomplete suggestions: {str(e)}")
-    
+
     # ==========================================================
     # ADVANCED SEARCH
     # ==========================================================
-    
+
     @staticmethod
     def advanced_search(
         cursor,
         name: Optional[str] = None,
         email: Optional[str] = None,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         has_artists: Optional[bool] = None,
         has_songs: Optional[bool] = None,
         min_artists: Optional[int] = None,
@@ -558,7 +605,7 @@ class ChannelSearchService:
     ) -> Dict[str, Any]:
         """
         Advanced search with multiple fields.
-        
+
         Args:
             cursor: Database cursor
             name: Channel name
@@ -574,13 +621,13 @@ class ChannelSearchService:
             date_to: Date to
             start: Pagination offset
             length: Pagination limit
-            
+
         Returns:
             Search results
         """
         try:
             logger.debug("Performing advanced search")
-            
+
             # Build filters
             filters = {}
             if name:
@@ -589,6 +636,8 @@ class ChannelSearchService:
                 filters['email'] = email
             if vermuk is not None:
                 filters['vermuk'] = vermuk
+            if label is not None:
+                filters['label'] = label
             if has_artists is not None:
                 filters['has_artists'] = has_artists
             if has_songs is not None:
@@ -605,23 +654,23 @@ class ChannelSearchService:
                 filters['date_from'] = date_from
             if date_to:
                 filters['date_to'] = date_to
-            
+
             # Validate filters
             validated_filters = ChannelValidator.validate_filter_params(filters)
-            
+
             # Search
             result = ChannelSearchRepository.advanced_search(
                 **validated_filters,
                 start=start,
                 length=length,
             )
-            
+
             # Format results
             channels = [
                 ChannelMapper.from_db_to_dto(item)
                 for item in result.get('channels', [])
             ]
-            
+
             return ChannelMapper.to_response(
                 data={
                     'channels': [c.to_dict() for c in channels],
@@ -633,7 +682,7 @@ class ChannelSearchService:
                 status_code=200,
                 message=f"Found {len(channels)} channels"
             )
-            
+
         except (InvalidFilterError, InvalidSortError, InvalidPaginationError) as e:
             return ChannelMapper.to_error_response(
                 error=str(e),
@@ -643,21 +692,21 @@ class ChannelSearchService:
         except Exception as e:
             logger.error(f"Error in advanced search: {e}")
             raise ChannelError(f"Failed to perform advanced search: {str(e)}")
-    
+
     # ==========================================================
     # COUNT FUNCTIONS
     # ==========================================================
-    
+
     @staticmethod
     def count_total(
         cursor,
     ) -> int:
         """
         Get total number of channels.
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             Total count
         """
@@ -666,12 +715,13 @@ class ChannelSearchService:
         except Exception as e:
             logger.error(f"Error counting total channels: {e}")
             raise ChannelError(f"Failed to count total channels: {str(e)}")
-    
+
     @staticmethod
     def count_filtered(
         cursor,
         keyword: Optional[str] = None,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         email: Optional[str] = None,
         has_artists: Optional[bool] = None,
         has_songs: Optional[bool] = None,
@@ -682,7 +732,7 @@ class ChannelSearchService:
     ) -> int:
         """
         Count filtered channels.
-        
+
         Args:
             cursor: Database cursor
             keyword: Search keyword
@@ -694,7 +744,7 @@ class ChannelSearchService:
             max_artists: Maximum artists
             min_songs: Minimum songs
             max_songs: Maximum songs
-            
+
         Returns:
             Filtered count
         """
@@ -705,6 +755,8 @@ class ChannelSearchService:
                 filters['keyword'] = keyword
             if vermuk is not None:
                 filters['vermuk'] = vermuk
+            if label is not None:
+                filters['label'] = label
             if email:
                 filters['email'] = email
             if has_artists is not None:
@@ -719,16 +771,16 @@ class ChannelSearchService:
                 filters['min_songs'] = min_songs
             if max_songs is not None:
                 filters['max_songs'] = max_songs
-            
+
             # Validate filters
             validated_filters = ChannelValidator.validate_filter_params(filters)
-            
+
             return ChannelSearchRepository.count_filtered(validated_filters)
-            
+
         except Exception as e:
             logger.error(f"Error counting filtered channels: {e}")
             raise ChannelError(f"Failed to count filtered channels: {str(e)}")
-    
+
     @staticmethod
     def count_by_vermuk(
         cursor,
@@ -736,11 +788,11 @@ class ChannelSearchService:
     ) -> int:
         """
         Count channels by vermuk status.
-        
+
         Args:
             cursor: Database cursor
             vermuk: Vermuk status
-            
+
         Returns:
             Count
         """
@@ -749,17 +801,17 @@ class ChannelSearchService:
         except Exception as e:
             logger.error(f"Error counting by vermuk: {e}")
             raise ChannelError(f"Failed to count by vermuk: {str(e)}")
-    
+
     @staticmethod
     def count_with_artists(
         cursor,
     ) -> int:
         """
         Count channels that have artists.
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             Count
         """
@@ -768,17 +820,17 @@ class ChannelSearchService:
         except Exception as e:
             logger.error(f"Error counting with artists: {e}")
             raise ChannelError(f"Failed to count with artists: {str(e)}")
-    
+
     @staticmethod
     def count_without_artists(
         cursor,
     ) -> int:
         """
         Count channels that have no artists.
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             Count
         """
@@ -787,17 +839,17 @@ class ChannelSearchService:
         except Exception as e:
             logger.error(f"Error counting without artists: {e}")
             raise ChannelError(f"Failed to count without artists: {str(e)}")
-    
+
     @staticmethod
     def count_with_songs(
         cursor,
     ) -> int:
         """
         Count channels that have songs.
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             Count
         """
@@ -806,17 +858,17 @@ class ChannelSearchService:
         except Exception as e:
             logger.error(f"Error counting with songs: {e}")
             raise ChannelError(f"Failed to count with songs: {str(e)}")
-    
+
     @staticmethod
     def count_without_songs(
         cursor,
     ) -> int:
         """
         Count channels that have no songs.
-        
+
         Args:
             cursor: Database cursor
-            
+
         Returns:
             Count
         """
@@ -834,25 +886,25 @@ class ChannelSearchService:
 __all__ = [
     # Main Search
     'search_channels',
-    
+
     # Simple Search
     'search_by_keyword',
     'search_by_name',
     'search_by_email',
-    
+
     # Filtered Search
     'search_by_vermuk',
     'search_with_songs',
-    
+
     # DataTable
     'datatable',
-    
+
     # Autocomplete
     'autocomplete',
-    
+
     # Advanced Search
     'advanced_search',
-    
+
     # Count Functions
     'count_total',
     'count_filtered',

@@ -1,6 +1,6 @@
 {# ===================================================== #}
-{# SIDEBAR - Adapted from CodingNepal                   #}
-{# All menus from original Tabler sidebar preserved     #}
+{# SIDEBAR - Adapted from CodingNepal #}
+{# All menus from original Tabler sidebar preserved #}
 {# ===================================================== #}
 
 {% set path = request.url.path %}
@@ -9,11 +9,7 @@
 <aside class="sidebar {% if sidebar_collapsed %}collapsed{% endif %}" id="mainSidebar">
     <!-- Sidebar Header -->
     <div class="sidebar-header">
-        <img 
-            src="{{ url_for('static', path='img/logo.png') }}" 
-            alt="DramaStream" 
-            class="header-logo"
-        />
+        <img src="{{ url_for('static', path='img/logo.png') }}" alt="DramaStream" class="header-logo" />
         <button class="sidebar-toggle" aria-label="Toggle Sidebar">
             <span class="material-symbols-rounded">chevron_left</span>
         </button>
@@ -24,12 +20,7 @@
         <!-- Search Form -->
         <form class="search-form" action="#" method="get">
             <span class="material-symbols-rounded">search</span>
-            <input 
-                type="search" 
-                placeholder="Search..." 
-                aria-label="Search"
-                required
-            />
+            <input type="search" placeholder="Search..." aria-label="Search" required />
         </form>
 
         <!-- Menu List -->
@@ -39,7 +30,7 @@
             <!-- DASHBOARD                                             -->
             <!-- ====================================================== -->
             <li class="menu-item">
-                <a href="/" class="menu-link {% if path == '/' %}active{% endif %}">
+                <a href="/admin" class="menu-link {% if path == '/' %}active{% endif %}">
                     <span class="material-symbols-rounded">dashboard</span>
                     <span class="menu-label">Dashboard</span>
                 </a>
@@ -48,149 +39,170 @@
             <!-- ====================================================== -->
             <!-- MUSIC MANAGEMENT                                      -->
             <!-- ====================================================== -->
-            {% set soundon_active = path.startswith(('/channels', '/artists', '/songs', '/channel-blacklists')) %}
+            {% set soundon_active = path.startswith(('/admin/channels', '/admin/artists', '/admin/songs',
+            '/admin/channel-blacklists')) %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if soundon_active %}active{% endif %}" data-target="#menuSoundOn">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if soundon_active %}active{% endif %}"
+                    data-target="#menuSoundOn">
                     <span class="material-symbols-rounded">library_music</span>
                     <span class="menu-label">Music Management</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                 </a>
                 <ul class="sub-menu {% if soundon_active %}open{% endif %}" id="menuSoundOn">
                     <li class="menu-item">
-                        <a href="/channels" class="menu-link sub-menu-link {% if path == '/channels' %}active{% endif %}">
+                        <a href="/admin/channels"
+                            class="menu-link sub-menu-link {% if path == '/admin/channels' %}active{% endif %}">
                             <span class="material-symbols-rounded">view_list</span>
                             <span class="menu-label">List Channel</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/artists" class="menu-link sub-menu-link {% if path == '/artists' %}active{% endif %}">
+                        <a href="/admin/artists"
+                            class="menu-link sub-menu-link {% if path == '/admin/artists' %}active{% endif %}">
                             <span class="material-symbols-rounded">person</span>
                             <span class="menu-label">List Artist</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/songs" class="menu-link sub-menu-link {% if path == '/songs' %}active{% endif %}">
+                        <a href="/admin/songs"
+                            class="menu-link sub-menu-link {% if path == '/admin/songs' %}active{% endif %}">
                             <span class="material-symbols-rounded">queue_music</span>
                             <span class="menu-label">List Songs</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/channel-blacklists" class="menu-link sub-menu-link {% if path == '/channel-blacklists' %}active{% endif %}">
+                        <a href="/admin/channel-blacklists"
+                            class="menu-link sub-menu-link {% if path == '/admin/channel-blacklists' %}active{% endif %}">
                             <span class="material-symbols-rounded">music_off</span>
                             <span class="menu-label">Channel Blacklists</span>
                         </a>
                     </li>
                 </ul>
             </li>
-            
+
             <!-- ====================================================== -->
             <!-- PORTAL JOKI - MENU                                    -->
             <!-- ====================================================== -->
             {% set portal_joki_active = path.startswith('/admin/portal-joki') %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if portal_joki_active %}active{% endif %}" data-target="#menuPortalJoki">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if portal_joki_active %}active{% endif %}"
+                    data-target="#menuPortalJoki">
                     <span class="material-symbols-rounded">dashboard</span>
                     <span class="menu-label">Portal Joki</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                 </a>
                 <ul class="sub-menu {% if portal_joki_active %}open{% endif %}" id="menuPortalJoki">
-                    
+
                     <!-- Dashboard -->
                     <li class="menu-item">
-                        <a href="/admin/portal-joki/dashboard" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/dashboard') %}active{% endif %}">
+                        <a href="/admin/portal-joki/dashboard"
+                            class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/dashboard') %}active{% endif %}">
                             <span class="material-symbols-rounded">speed</span>
                             <span class="menu-label">Dashboard</span>
                         </a>
                     </li>
-                    
+
                     <!-- Kalender -->
                     <li class="menu-item">
-                        <a href="/admin/portal-joki/calendar" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/calendar') %}active{% endif %}">
+                        <a href="/admin/portal-joki/calendar"
+                            class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/calendar') %}active{% endif %}">
                             <span class="material-symbols-rounded">calendar_month</span>
                             <span class="menu-label">Kalender</span>
                         </a>
                     </li>
-                    
+
                     <!-- Hari Libur -->
                     <li class="menu-item">
 
-                        <a href="/admin/portal-joki/holiday" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/holiday') %}active{% endif %}">
+                        <a href="/admin/portal-joki/holiday"
+                            class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/holiday') %}active{% endif %}">
                             <span class="material-symbols-rounded">celebration</span>
                             <span class="menu-label">Hari Libur</span>
                         </a>
                     </li>
-                    
+
                     <!-- Penugasan -->
                     <li class="menu-item">
-                        <a href="/admin/portal-joki/penugasan" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/penugasan') %}active{% endif %}">
+                        <a href="/admin/portal-joki/penugasan"
+                            class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/penugasan') %}active{% endif %}">
                             <span class="material-symbols-rounded">assignment</span>
                             <span class="menu-label">Penugasan</span>
                         </a>
                     </li>
-                    
+
                     <!-- Review -->
                     <li class="menu-item">
-                        <a href="/admin/portal-joki/review" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/review') %}active{% endif %}">
+                        <a href="/admin/portal-joki/review"
+                            class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/review') %}active{% endif %}">
                             <span class="material-symbols-rounded">rate_review</span>
                             <span class="menu-label">Review</span>
                         </a>
                     </li>
-                    
+
                     <!-- Laporan -->
                     <li class="menu-item">
-                        <a href="/admin/portal-joki/laporan" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/laporan') %}active{% endif %}">
+                        <a href="/admin/portal-joki/laporan"
+                            class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/laporan') %}active{% endif %}">
                             <span class="material-symbols-rounded">description</span>
                             <span class="menu-label">Laporan</span>
                         </a>
                     </li>
-                    
+
                     <!-- ====================================================== -->
                     <!-- REKAP CATATAN (Sub Menu)                              -->
                     <!-- ====================================================== -->
-                    {% set catatan_active = path.startswith(('/admin/portal-joki/joki', '/admin/portal-joki/kloter', '/admin/portal-joki/catatan', '/admin/portal-joki/rekap', '/admin/portal-joki/laporan/dashboard')) %}
-                    
+                    {% set catatan_active = path.startswith(('/admin/portal-joki/joki', '/admin/portal-joki/kloter',
+                    '/admin/portal-joki/catatan', '/admin/portal-joki/rekap', '/admin/portal-joki/laporan/dashboard'))
+                    %}
+
                     <li class="menu-item menu-item-has-children">
-                        <a href="#" class="menu-link menu-dropdown-toggle {% if catatan_active %}active{% endif %}" data-target="#menuCatatan">
+                        <a href="#" class="menu-link menu-dropdown-toggle {% if catatan_active %}active{% endif %}"
+                            data-target="#menuCatatan">
                             <span class="material-symbols-rounded">edit_note</span>
                             <span class="menu-label">Rekap Catatan</span>
                             <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                         </a>
                         <ul class="sub-menu {% if catatan_active %}open{% endif %}" id="menuCatatan">
                             <li class="menu-item">
-                                <a href="/admin/portal-joki/joki" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/joki') %}active{% endif %}">
+                                <a href="/admin/portal-joki/joki"
+                                    class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/joki') %}active{% endif %}">
                                     <span class="material-symbols-rounded">assignment_ind</span>
                                     <span class="menu-label">Master Joki</span>
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="/admin/portal-joki/kloter" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/kloter') %}active{% endif %}">
+                                <a href="/admin/portal-joki/kloter"
+                                    class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/kloter') %}active{% endif %}">
                                     <span class="material-symbols-rounded">layers</span>
                                     <span class="menu-label">Master Kloter</span>
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="/admin/portal-joki/catatan" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/catatan') %}active{% endif %}">
+                                <a href="/admin/portal-joki/catatan"
+                                    class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/catatan') %}active{% endif %}">
                                     <span class="material-symbols-rounded">edit_note</span>
                                     <span class="menu-label">Catatan Harian</span>
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="/admin/portal-joki/rekap" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/rekap') %}active{% endif %}">
+                                <a href="/admin/portal-joki/rekap"
+                                    class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/rekap') %}active{% endif %}">
                                     <span class="material-symbols-rounded">bar_chart</span>
                                     <span class="menu-label">Rekap Harian</span>
                                 </a>
                             </li>
                             <li class="menu-item">
-                                <a href="/admin/portal-joki/laporan/dashboard" class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/laporan/dashboard') %}active{% endif %}">
+                                <a href="/admin/portal-joki/laporan/dashboard"
+                                    class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/laporan/dashboard') %}active{% endif %}">
                                     <span class="material-symbols-rounded">speed</span>
                                     <span class="menu-label">Dashboard Laporan</span>
                                 </a>
                             </li>
                         </ul>
                     </li>
-                    
+
                 </ul>
             </li>
 
@@ -200,32 +212,37 @@
             {% set files_active = path.startswith(('/files', '/show_files', '/shows', '/platform')) %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if files_active %}active{% endif %}" data-target="#menuFiles">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if files_active %}active{% endif %}"
+                    data-target="#menuFiles">
                     <span class="material-symbols-rounded">folder</span>
                     <span class="menu-label">Files & Shows</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                 </a>
                 <ul class="sub-menu {% if files_active %}open{% endif %}" id="menuFiles">
                     <li class="menu-item">
-                        <a href="/files" class="menu-link sub-menu-link {% if path.startswith('/files') %}active{% endif %}">
+                        <a href="/files"
+                            class="menu-link sub-menu-link {% if path.startswith('/files') %}active{% endif %}">
                             <span class="material-symbols-rounded">insert_drive_file</span>
                             <span class="menu-label">Daftar Files</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/show_files" class="menu-link sub-menu-link {% if path.startswith('/show_files') %}active{% endif %}">
+                        <a href="/show_files"
+                            class="menu-link sub-menu-link {% if path.startswith('/show_files') %}active{% endif %}">
                             <span class="material-symbols-rounded">video_library</span>
                             <span class="menu-label">Show Files</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/shows" class="menu-link sub-menu-link {% if path.startswith('/shows') %}active{% endif %}">
+                        <a href="/shows"
+                            class="menu-link sub-menu-link {% if path.startswith('/shows') %}active{% endif %}">
                             <span class="material-symbols-rounded">tv</span>
                             <span class="menu-label">Daftar Shows</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/platform" class="menu-link sub-menu-link {% if path.startswith('/platform') %}active{% endif %}">
+                        <a href="/platform"
+                            class="menu-link sub-menu-link {% if path.startswith('/platform') %}active{% endif %}">
                             <span class="material-symbols-rounded">settings_ethernet</span>
                             <span class="menu-label">Daftar Platform</span>
                         </a>
@@ -239,20 +256,23 @@
             {% set security_active = path.startswith('/trusted_ips') %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if security_active %}active{% endif %}" data-target="#menuSecurity">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if security_active %}active{% endif %}"
+                    data-target="#menuSecurity">
                     <span class="material-symbols-rounded">lock</span>
                     <span class="menu-label">Security</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                 </a>
                 <ul class="sub-menu {% if security_active %}open{% endif %}" id="menuSecurity">
                     <li class="menu-item">
-                        <a href="/trusted_ips" class="menu-link sub-menu-link {% if path == '/trusted_ips' %}active{% endif %}">
+                        <a href="/trusted_ips"
+                            class="menu-link sub-menu-link {% if path == '/trusted_ips' %}active{% endif %}">
                             <span class="material-symbols-rounded">public</span>
                             <span class="menu-label">Trusted IPs</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/trusted_ips/new" class="menu-link sub-menu-link {% if path == '/trusted_ips/new' %}active{% endif %}">
+                        <a href="/trusted_ips/new"
+                            class="menu-link sub-menu-link {% if path == '/trusted_ips/new' %}active{% endif %}">
                             <span class="material-symbols-rounded">add_circle</span>
                             <span class="menu-label">Add Trusted IP</span>
                         </a>
@@ -266,7 +286,8 @@
             {% set admin_active = path.startswith('/admins') %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if admin_active %}active{% endif %}" data-target="#menuAdmin">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if admin_active %}active{% endif %}"
+                    data-target="#menuAdmin">
                     <span class="material-symbols-rounded">admin_panel_settings</span>
                     <span class="menu-label">Admin Management</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
@@ -279,13 +300,15 @@
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/admins/add" class="menu-link sub-menu-link {% if path == '/admins/add' %}active{% endif %}">
+                        <a href="/admins/add"
+                            class="menu-link sub-menu-link {% if path == '/admins/add' %}active{% endif %}">
                             <span class="material-symbols-rounded">person_add</span>
                             <span class="menu-label">Tambah Admin</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/admins/retention" class="menu-link sub-menu-link {% if path.startswith('/admins/retention') %}active{% endif %}">
+                        <a href="/admins/retention"
+                            class="menu-link sub-menu-link {% if path.startswith('/admins/retention') %}active{% endif %}">
                             <span class="material-symbols-rounded">trending_up</span>
                             <span class="menu-label">Retention</span>
                         </a>
@@ -300,7 +323,8 @@
             {% set filter = query.get('filter') %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if user_active %}active{% endif %}" data-target="#menuUsers">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if user_active %}active{% endif %}"
+                    data-target="#menuUsers">
                     <span class="material-symbols-rounded">group</span>
                     <span class="menu-label">User Management</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
@@ -313,26 +337,30 @@
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/users?filter=vip" class="menu-link sub-menu-link {% if filter == 'vip' %}active{% endif %}">
+                        <a href="/users?filter=vip"
+                            class="menu-link sub-menu-link {% if filter == 'vip' %}active{% endif %}">
                             <span class="material-symbols-rounded">star</span>
                             <span class="menu-label">Pengguna VIP</span>
                             <span class="badge vip-badge">VIP</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/users?filter=nonvip" class="menu-link sub-menu-link {% if filter == 'nonvip' %}active{% endif %}">
+                        <a href="/users?filter=nonvip"
+                            class="menu-link sub-menu-link {% if filter == 'nonvip' %}active{% endif %}">
                             <span class="material-symbols-rounded">person</span>
                             <span class="menu-label">Non-VIP</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/users?filter=trial" class="menu-link sub-menu-link {% if filter == 'trial' %}active{% endif %}">
+                        <a href="/users?filter=trial"
+                            class="menu-link sub-menu-link {% if filter == 'trial' %}active{% endif %}">
                             <span class="material-symbols-rounded">science</span>
                             <span class="menu-label">Trial</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/users?filter=affiliate" class="menu-link sub-menu-link {% if filter == 'affiliate' %}active{% endif %}">
+                        <a href="/users?filter=affiliate"
+                            class="menu-link sub-menu-link {% if filter == 'affiliate' %}active{% endif %}">
                             <span class="material-symbols-rounded">handshake</span>
                             <span class="menu-label">Referral</span>
                         </a>
@@ -346,32 +374,37 @@
             {% set vip_active = path.startswith(('/vip_packages', '/vip_vouchers', '/vip_logs', '/donation_logs')) %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if vip_active %}active{% endif %}" data-target="#menuVip">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if vip_active %}active{% endif %}"
+                    data-target="#menuVip">
                     <span class="material-symbols-rounded">crown</span>
                     <span class="menu-label">VIP System</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                 </a>
                 <ul class="sub-menu {% if vip_active %}open{% endif %}" id="menuVip">
                     <li class="menu-item">
-                        <a href="/vip_logs" class="menu-link sub-menu-link {% if path.startswith('/vip_logs') %}active{% endif %}">
+                        <a href="/vip_logs"
+                            class="menu-link sub-menu-link {% if path.startswith('/vip_logs') %}active{% endif %}">
                             <span class="material-symbols-rounded">history</span>
                             <span class="menu-label">Aktivasi Logs</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/donation_logs" class="menu-link sub-menu-link {% if path.startswith('/donation_logs') %}active{% endif %}">
+                        <a href="/donation_logs"
+                            class="menu-link sub-menu-link {% if path.startswith('/donation_logs') %}active{% endif %}">
                             <span class="material-symbols-rounded">volunteer_activism</span>
                             <span class="menu-label">Donation Logs</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/vip_packages" class="menu-link sub-menu-link {% if path.startswith('/vip_packages') %}active{% endif %}">
+                        <a href="/vip_packages"
+                            class="menu-link sub-menu-link {% if path.startswith('/vip_packages') %}active{% endif %}">
                             <span class="material-symbols-rounded">inventory</span>
                             <span class="menu-label">VIP Packages</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/vip_vouchers" class="menu-link sub-menu-link {% if path.startswith('/vip_vouchers') %}active{% endif %}">
+                        <a href="/vip_vouchers"
+                            class="menu-link sub-menu-link {% if path.startswith('/vip_vouchers') %}active{% endif %}">
                             <span class="material-symbols-rounded">confirmation_number</span>
                             <span class="menu-label">VIP Vouchers</span>
                         </a>
@@ -385,80 +418,93 @@
             {% set affiliate_active = path.startswith(('/referrals', '/affiliate')) %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if affiliate_active %}active{% endif %}" data-target="#menuAffiliate">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if affiliate_active %}active{% endif %}"
+                    data-target="#menuAffiliate">
                     <span class="material-symbols-rounded">handshake</span>
                     <span class="menu-label">Affiliate System</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                 </a>
                 <ul class="sub-menu {% if affiliate_active %}open{% endif %}" id="menuAffiliate">
                     <li class="menu-item">
-                        <a href="/referrals" class="menu-link sub-menu-link {% if request.url.path == '/referrals' %}active{% endif %}">
+                        <a href="/referrals"
+                            class="menu-link sub-menu-link {% if request.url.path == '/referrals' %}active{% endif %}">
                             <span class="material-symbols-rounded">link</span>
                             <span class="menu-label">Semua Referral</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/referrals/users" class="menu-link sub-menu-link {% if request.url.path.startswith('/referrals/users') or request.url.path.startswith('/referrals/user/') %}active{% endif %}">
+                        <a href="/referrals/users"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/referrals/users') or request.url.path.startswith('/referrals/user/') %}active{% endif %}">
                             <span class="material-symbols-rounded">person_search</span>
                             <span class="menu-label">Referral by User</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/referrals/referrers" class="menu-link sub-menu-link {% if request.url.path.startswith('/referrals/referrers') or request.url.path.startswith('/referrals/referrer/') %}active{% endif %}">
+                        <a href="/referrals/referrers"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/referrals/referrers') or request.url.path.startswith('/referrals/referrer/') %}active{% endif %}">
                             <span class="material-symbols-rounded">assignment_ind</span>
                             <span class="menu-label">Referral by Referrer</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/referrals/logs" class="menu-link sub-menu-link {% if request.url.path.startswith('/referrals/logs') %}active{% endif %}">
+                        <a href="/referrals/logs"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/referrals/logs') %}active{% endif %}">
                             <span class="material-symbols-rounded">receipt_long</span>
                             <span class="menu-label">Referral Logs</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/affiliate/leaderboard" class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/leaderboard') %}active{% endif %}">
+                        <a href="/affiliate/leaderboard"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/leaderboard') %}active{% endif %}">
                             <span class="material-symbols-rounded">emoji_events</span>
                             <span class="menu-label">Leaderboard</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/affiliate/payouts" class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/payouts') %}active{% endif %}">
+                        <a href="/affiliate/payouts"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/payouts') %}active{% endif %}">
                             <span class="material-symbols-rounded">payments</span>
                             <span class="menu-label">Payout Batch</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/affiliate/transactions" class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/transactions') %}active{% endif %}">
+                        <a href="/affiliate/transactions"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/transactions') %}active{% endif %}">
                             <span class="material-symbols-rounded">currency_exchange</span>
                             <span class="menu-label">Transactions</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/affiliate/commission-logs" class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/commission-logs') %}active{% endif %}">
+                        <a href="/affiliate/commission-logs"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/commission-logs') %}active{% endif %}">
                             <span class="material-symbols-rounded">pie_chart</span>
                             <span class="menu-label">Commission Logs</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/affiliate/withdraw-requests" class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/withdraw-requests') %}active{% endif %}">
+                        <a href="/affiliate/withdraw-requests"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/withdraw-requests') %}active{% endif %}">
                             <span class="material-symbols-rounded">request_quote</span>
                             <span class="menu-label">Withdraw Requests</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/affiliate/abuse-logs" class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/abuse-logs') %}active{% endif %}">
+                        <a href="/affiliate/abuse-logs"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/abuse-logs') %}active{% endif %}">
                             <span class="material-symbols-rounded">warning</span>
                             <span class="menu-label">Abuse Logs</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/affiliate/admin-actions" class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/admin-actions') %}active{% endif %}">
+                        <a href="/affiliate/admin-actions"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/admin-actions') %}active{% endif %}">
                             <span class="material-symbols-rounded">assignment</span>
                             <span class="menu-label">Admin Actions</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/affiliate/admin-audit-logs" class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/admin-audit-logs') %}active{% endif %}">
+                        <a href="/affiliate/admin-audit-logs"
+                            class="menu-link sub-menu-link {% if request.url.path.startswith('/affiliate/admin-audit-logs') %}active{% endif %}">
                             <span class="material-symbols-rounded">audit</span>
                             <span class="menu-label">Admin Audit Logs</span>
                         </a>
@@ -472,20 +518,23 @@
             {% set channel_active = path.startswith(('/channel', '/required-channels')) %}
 
             <li class="menu-item menu-item-has-children">
-                <a href="#" class="menu-link menu-dropdown-toggle {% if channel_active %}active{% endif %}" data-target="#menuChannel">
+                <a href="#" class="menu-link menu-dropdown-toggle {% if channel_active %}active{% endif %}"
+                    data-target="#menuChannel">
                     <span class="material-symbols-rounded">satellite</span>
                     <span class="menu-label">Channel Management</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                 </a>
                 <ul class="sub-menu {% if channel_active %}open{% endif %}" id="menuChannel">
                     <li class="menu-item">
-                        <a href="/channel" class="menu-link sub-menu-link {% if path.startswith('/channel') %}active{% endif %}">
+                        <a href="/channel"
+                            class="menu-link sub-menu-link {% if path.startswith('/channel') %}active{% endif %}">
                             <span class="material-symbols-rounded">list_alt</span>
                             <span class="menu-label">Daftar Channel</span>
                         </a>
                     </li>
                     <li class="menu-item">
-                        <a href="/required-channels" class="menu-link sub-menu-link {% if path.startswith('/required-channels') %}active{% endif %}">
+                        <a href="/required-channels"
+                            class="menu-link sub-menu-link {% if path.startswith('/required-channels') %}active{% endif %}">
                             <span class="material-symbols-rounded">error_outline</span>
                             <span class="menu-label">Required Channels</span>
                         </a>
@@ -496,7 +545,8 @@
             <!-- ====================================================== -->
             <!-- LOGOUT (Bottom)                                       -->
             <!-- ====================================================== -->
-            <li class="menu-item" style="margin-top: auto; border-top: 1px solid var(--color-border-hr); padding-top: 10px;">
+            <li class="menu-item"
+                style="margin-top: auto; border-top: 1px solid var(--color-border-hr); padding-top: 10px;">
                 <a href="/logout" class="menu-link menu-link-logout">
                     <span class="material-symbols-rounded">logout</span>
                     <span class="menu-label">Logout</span>

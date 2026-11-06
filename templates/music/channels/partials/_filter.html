@@ -5,7 +5,7 @@
                 <div class="row g-3">
 
                     <!-- Search -->
-                    <div class="col-md-4">
+                    <div class="col-xl-3 col-md-6">
                         <div class="input-group">
                             <span class="input-group-text">
                                 <i class="ti ti-search"></i>
@@ -16,35 +16,45 @@
                     </div>
 
                     <!-- Filter Vermuk -->
-                    <div class="col-md-2">
+                    <div class="col-xl-2 col-md-3">
                         <select id="filter-vermuk" class="form-select" onchange="applyFilters()">
-                            <option value="">Semua Status</option>
+                            <option value="">Semua Vermuk</option>
                             <option value="true">Vermuk</option>
                             <option value="false">Normal</option>
                         </select>
                     </div>
 
+                    <!-- Filter Label -->
+                    <div class="col-xl-2 col-md-3">
+                        <select id="filter-label" class="form-select" onchange="applyFilters()">
+                            <option value="">Semua Label</option>
+                            <option value="true">Ada Label</option>
+                            <option value="false">Tanpa Label</option>
+                        </select>
+                    </div>
+
                     <!-- Filter Has Songs -->
-                    <div class="col-md-2">
+                    <div class="col-xl-2 col-md-3">
                         <select id="filter-has-songs" class="form-select" onchange="applyFilters()">
-                            <option value="">Semua</option>
+                            <option value="">Semua Lagu</option>
                             <option value="true">Ada Lagu</option>
                             <option value="false">Tidak Ada Lagu</option>
                         </select>
                     </div>
 
                     <!-- Filter Has Artists -->
-                    <div class="col-md-2">
+                    <div class="col-xl-2 col-md-3">
                         <select id="filter-has-artists" class="form-select" onchange="applyFilters()">
-                            <option value="">Semua</option>
+                            <option value="">Semua Artist</option>
                             <option value="true">Ada Artist</option>
                             <option value="false">Tidak Ada Artist</option>
                         </select>
                     </div>
 
                     <!-- Reset Button -->
-                    <div class="col-md-2">
-                        <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                    <div class="col-xl-1 col-md-3">
+                        <button class="btn btn-outline-secondary w-100" onclick="resetFilters()"
+                            title="Reset semua filter">
                             <i class="ti ti-rotate me-1"></i>Reset
                         </button>
                     </div>

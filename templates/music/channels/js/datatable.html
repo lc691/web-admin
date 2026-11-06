@@ -39,6 +39,7 @@
         params.set('order[0][column]', channelsTable.orderColumn);
         params.set('order[0][dir]', channelsTable.orderDir);
         params.set('vermuk', $('#filter-vermuk').val() || '');
+        params.set('label', $('#filter-label').val() || '');
         params.set('has_songs', $('#filter-has-songs').val() || '');
         params.set('has_artists', $('#filter-has-artists').val() || '');
 
@@ -166,6 +167,7 @@
         }
 
         $('#filter-vermuk').val('');
+        $('#filter-label').val('');
         $('#filter-has-songs').val('');
         $('#filter-has-artists').val('');
 
@@ -200,6 +202,10 @@
             ? `<span class="badge bg-danger-lt"><span class="status-dot bg-danger"></span>Vermuk</span>`
             : `<span class="badge bg-success-lt"><span class="status-dot bg-success"></span>Normal</span>`;
 
+        const labelHtml = row.label
+            ? `<span class="badge bg-primary-lt"><i class="ti ti-tag me-1"></i>Label</span>`
+            : `<span class="badge bg-secondary-lt"><i class="ti ti-tag-off me-1"></i>Tanpa Label</span>`;
+
         return `
             <div class="channel-card" data-channel-id="${id}">
 
@@ -227,13 +233,13 @@
                             </button>
 
                             <div class="dropdown-menu dropdown-menu-end">
-                                <a class="dropdown-item" href="/channels/${id}">
+                                <a class="dropdown-item" href="/admin/channels/${id}">
                                     <i class="ti ti-eye me-2"></i>Detail
                                 </a>
-                                <a class="dropdown-item" href="/channels/${id}/artists">
+                                <a class="dropdown-item" href="/admin/channels/${id}/artists">
                                     <i class="ti ti-users me-2"></i>Artists
                                 </a>
-                                <a class="dropdown-item" href="/channels/${id}/edit">
+                                <a class="dropdown-item" href="/admin/channels/${id}/edit">
                                     <i class="ti ti-edit me-2"></i>Edit
                                 </a>
                                 <div class="dropdown-divider"></div>
@@ -250,9 +256,12 @@
 
                 <!-- BODY -->
                 <div class="channel-card-body">
-                    <a href="/channels/${id}" class="channel-card-title">${name}</a>
+                    <a href="/admin/channels/${id}" class="channel-card-title">${name}</a>
                     <div class="channel-card-email">${email}</div>
-                    <div class="channel-card-status">${statusHtml}</div>
+                    <div class="channel-card-status d-flex flex-wrap gap-1">
+                        ${statusHtml}
+                        ${labelHtml}
+                    </div>
 
                     <!-- STATS -->
                     <div class="channel-card-stats">

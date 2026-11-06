@@ -12,7 +12,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/error", response_class=HTMLResponse)
+@router.get("/admin/channels/error", response_class=HTMLResponse)
 async def error_page(
     request: Request,
     message: str = "Terjadi kesalahan",
@@ -32,7 +32,7 @@ async def error_page(
     )
 
 
-@router.get("/channels/not-found", response_class=HTMLResponse)
+@router.get("/admin/channels/not-found", response_class=HTMLResponse)
 async def not_found_page(
     request: Request,
     message: str = "Channel tidak ditemukan",
@@ -51,7 +51,7 @@ async def not_found_page(
     )
 
 
-@router.get("/channels/forbidden", response_class=HTMLResponse)
+@router.get("/admin/channels/forbidden", response_class=HTMLResponse)
 async def forbidden_page(
     request: Request,
     message: str = "Anda tidak memiliki akses ke halaman ini",

@@ -49,7 +49,7 @@ def render(
 # ==========================================================
 
 @router.get(
-    "/songs",
+    "/admin/songs",
     response_class=HTMLResponse,
 )
 def index(
@@ -72,7 +72,7 @@ def index(
 # ==========================================================
 
 @router.get(
-    "/songs/youtube-generator",
+    "/admin/songs/youtube-generator",
     response_class=HTMLResponse,
 )
 def youtube_generator(
@@ -89,7 +89,7 @@ def youtube_generator(
 # ==========================================================
 
 @router.get(
-    "/songs/{song_id}",
+    "/admin/songs/{song_id}",
     response_class=HTMLResponse,
 )
 def detail(

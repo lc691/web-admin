@@ -24,7 +24,9 @@ SET
     artist_id = source.artist_id,
     title = source.title,
     status = source.status,
-    release_date = source.release_date
+    release_date = source.release_date,
+    youtube_url = COALESCE(source.youtube_url, s.youtube_url),
+    updated_at = NOW()
 FROM (
     VALUES %s
 ) AS source (
@@ -32,7 +34,8 @@ FROM (
     artist_id,
     title,
     status,
-    release_date
+    release_date,
+    youtube_url
 )
 WHERE s.id = source.id
 """
@@ -44,6 +47,8 @@ def bulk_update(
 ) -> int:
     """
     Bulk update songs.
+
+    Jika youtube_url dari import kosong/None, URL lama tidak dihapus.
 
     Returns
     -------
@@ -70,6 +75,7 @@ def bulk_update(
                 item.title,
                 item.status,
                 item.release_date,
+                item.youtube_url,
             )
         )
 

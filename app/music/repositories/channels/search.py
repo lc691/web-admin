@@ -31,11 +31,11 @@ class ChannelSearchRepository:
     """
     Repository class untuk pencarian pada tabel channels.
     """
-    
+
     def __init__(self, cursor=None):
         """
         Initialize repository with optional database cursor.
-        
+
         Args:
             cursor: Optional database cursor. If not provided, will create new connections.
         """
@@ -44,7 +44,7 @@ class ChannelSearchRepository:
     def _get_cursor(self):
         """
         Get cursor context manager.
-        
+
         Returns:
             Cursor context manager
         """
@@ -63,10 +63,10 @@ class ChannelSearchRepository:
     ) -> Tuple[str, List[Any]]:
         """
         Build WHERE clause from filters.
-        
+
         Args:
             filters: ChannelFilters dictionary
-            
+
         Returns:
             Tuple of (where_sql, params)
         """
@@ -90,6 +90,11 @@ class ChannelSearchRepository:
         if filters.get("vermuk") is not None:
             where.append("c.vermuk = %s")
             params.append(filters["vermuk"])
+
+        # Label filter (independent from vermuk; both may be true)
+        if filters.get("label") is not None:
+            where.append("c.label = %s")
+            params.append(filters["label"])
 
         # Email filter
         if filters.get("email"):
@@ -150,10 +155,10 @@ class ChannelSearchRepository:
     ) -> Tuple[str, List[Any]]:
         """
         Build HAVING clause for aggregations.
-        
+
         Args:
             filters: ChannelFilters dictionary
-            
+
         Returns:
             Tuple of (having_sql, params)
         """
@@ -201,7 +206,7 @@ class ChannelSearchRepository:
     ) -> ChannelListResult:
         """
         Search channels with filters and pagination.
-        
+
         Args:
             filters: ChannelFilters dictionary
             start: Pagination offset
@@ -210,13 +215,13 @@ class ChannelSearchRepository:
             descending: Sort direction
             include_stats: Include statistics
             cursor: Database cursor (optional)
-            
+
         Returns:
             ChannelListResult with total, filtered, and channels
         """
         cursor = cursor or self.cursor
         filters = filters or {}
-        
+
         try:
             if cursor:
                 return self._search_channels_cursor(
@@ -246,7 +251,7 @@ class ChannelSearchRepository:
         """Internal method to search channels with cursor."""
         where_sql, where_params = self.build_where_clause(filters)
         having_sql, having_params = self.build_having_clause(filters)
-        
+
         direction = "DESC" if descending else "ASC"
 
         # Build SELECT fields
@@ -255,11 +260,12 @@ class ChannelSearchRepository:
             c.name,
             c.email,
             c.vermuk,
+            c.label,
             c.notes,
             c.created_at,
             c.updated_at
         """
-        
+
         if include_stats:
             select_fields += """
                 ,
@@ -285,7 +291,7 @@ class ChannelSearchRepository:
             LEFT JOIN artists a ON a.channel_id = c.id
             LEFT JOIN songs s ON s.artist_id = a.id
             {where_sql}
-            GROUP BY c.id, c.name, c.email, c.vermuk, c.notes, c.created_at, c.updated_at
+            GROUP BY c.id, c.name, c.email, c.vermuk, c.label, c.notes, c.created_at, c.updated_at
             {having_sql}
             ORDER BY {order_by} {direction}
             LIMIT %s OFFSET %s
@@ -313,21 +319,22 @@ class ChannelSearchRepository:
         length: int = 20,
         vermuk: Optional[bool] = None,
         cursor=None,
+        label: Optional[bool] = None,
     ) -> ChannelListResult:
         """
         Search channels by keyword.
-        
+
         Args:
             keyword: Search keyword
             start: Pagination offset
             length: Pagination limit
             vermuk: Optional vermuk filter
             cursor: Database cursor (optional)
-            
+
         Returns:
             ChannelListResult
         """
-        filters = ChannelFilters(keyword=keyword, vermuk=vermuk)
+        filters = ChannelFilters(keyword=keyword, vermuk=vermuk, label=label)
         return self.search_channels(
             filters=filters,
             start=start,
@@ -344,17 +351,33 @@ class ChannelSearchRepository:
     ) -> ChannelListResult:
         """
         Search channels by vermuk status.
-        
+
         Args:
             vermuk: Vermuk status
             start: Pagination offset
             length: Pagination limit
             cursor: Database cursor (optional)
-            
+
         Returns:
             ChannelListResult
         """
         filters = ChannelFilters(vermuk=vermuk)
+        return self.search_channels(
+            filters=filters,
+            start=start,
+            length=length,
+            cursor=cursor,
+        )
+
+    def search_channels_by_label(
+        self,
+        label: bool,
+        start: int = 0,
+        length: int = 20,
+        cursor=None,
+    ) -> ChannelListResult:
+        """Search channels by label status."""
+        filters = ChannelFilters(label=label)
         return self.search_channels(
             filters=filters,
             start=start,
@@ -371,13 +394,13 @@ class ChannelSearchRepository:
     ) -> ChannelListResult:
         """
         Search channels that have songs.
-        
+
         Args:
             start: Pagination offset
             length: Pagination limit
             min_songs: Minimum songs
             cursor: Database cursor (optional)
-            
+
         Returns:
             ChannelListResult
         """
@@ -404,30 +427,32 @@ class ChannelSearchRepository:
         limit: int = 20,
         vermuk: Optional[bool] = None,
         cursor=None,
+        label: Optional[bool] = None,
     ) -> List[Dict[str, Any]]:
         """
         Simple search by keyword.
-        
+
         Args:
             keyword: Search keyword
             limit: Max results
             vermuk: Optional vermuk filter
             cursor: Database cursor (optional)
-            
+
         Returns:
             List of channels
         """
         cursor = cursor or self.cursor
-        filters = ChannelFilters(keyword=keyword, vermuk=vermuk)
-        
+        filters = ChannelFilters(keyword=keyword, vermuk=vermuk, label=label)
+
         where_sql, params = self.build_where_clause(filters)
-        
+
         sql = f"""
             SELECT
                 c.id,
                 c.name,
                 c.email,
                 c.vermuk,
+                c.label,
                 c.notes,
                 c.created_at,
                 c.updated_at,
@@ -437,7 +462,7 @@ class ChannelSearchRepository:
             LEFT JOIN artists a ON a.channel_id = c.id
             LEFT JOIN songs s ON s.artist_id = a.id
             {where_sql}
-            GROUP BY c.id, c.name, c.email, c.vermuk, c.notes, c.created_at, c.updated_at
+            GROUP BY c.id, c.name, c.email, c.vermuk, c.label, c.notes, c.created_at, c.updated_at
             ORDER BY c.name ASC
             LIMIT %s
         """
@@ -473,26 +498,27 @@ class ChannelSearchRepository:
     ) -> List[Dict[str, Any]]:
         """
         Search channels by name.
-        
+
         Args:
             name: Channel name
             limit: Max results
             cursor: Database cursor (optional)
-            
+
         Returns:
             List of channels
         """
         cursor = cursor or self.cursor
         filters = ChannelFilters(keyword=name)
-        
+
         where_sql, params = self.build_where_clause(filters)
-        
+
         sql = f"""
             SELECT
                 c.id,
                 c.name,
                 c.email,
                 c.vermuk,
+                c.label,
                 c.created_at,
                 c.updated_at
             FROM channels c
@@ -531,11 +557,11 @@ class ChannelSearchRepository:
     ) -> Optional[Dict[str, Any]]:
         """
         Search channel by exact email.
-        
+
         Args:
             email: Channel email
             cursor: Database cursor (optional)
-            
+
         Returns:
             Channel dict or None
         """
@@ -565,13 +591,14 @@ class ChannelSearchRepository:
                 name,
                 email,
                 vermuk,
+                label,
                 notes,
                 created_at,
                 updated_at
             FROM channels
             WHERE email = %s
         """, (email,))
-        
+
         row = cursor.fetchone()
         return dict(row) if row else None
 
@@ -596,10 +623,11 @@ class ChannelSearchRepository:
         order_column: int = 0,
         order_dir: str = "desc",
         cursor=None,
+        label: Optional[bool] = None,
     ) -> DataTableResponse:
         """
         DataTable endpoint for channels.
-        
+
         Args:
             draw: DataTable draw counter
             start: Pagination offset
@@ -616,23 +644,24 @@ class ChannelSearchRepository:
             order_column: Sort column index
             order_dir: Sort direction
             cursor: Database cursor (optional)
-            
+
         Returns:
             DataTableResponse
         """
         cursor = cursor or self.cursor
-        
+
         # Map order column
         columns = {
             0: "c.id",
             1: "c.name",
             2: "c.email",
             3: "c.vermuk",
-            4: "total_artists",
-            5: "total_songs",
-            6: "uploaded_songs",
-            7: "c.created_at",
-            8: "c.updated_at",
+            4: "c.label",
+            5: "total_artists",
+            6: "total_songs",
+            7: "uploaded_songs",
+            8: "c.created_at",
+            9: "c.updated_at",
         }
         order_by = columns.get(order_column, "c.name")
         descending = order_dir.lower() == "desc"
@@ -641,6 +670,7 @@ class ChannelSearchRepository:
         filters = ChannelFilters(
             keyword=search,
             vermuk=vermuk,
+            label=label,
             email=email,
             has_artists=has_artists,
             has_songs=has_songs,
@@ -674,10 +704,10 @@ class ChannelSearchRepository:
     def count_total(self, cursor=None) -> int:
         """
         Count all channels.
-        
+
         Args:
             cursor: Database cursor (optional)
-            
+
         Returns:
             Total count
         """
@@ -703,11 +733,11 @@ class ChannelSearchRepository:
     def count_filtered(self, filters: ChannelFilters, cursor=None) -> int:
         """
         Count filtered channels.
-        
+
         Args:
             filters: ChannelFilters dictionary
             cursor: Database cursor (optional)
-            
+
         Returns:
             Total count
         """
@@ -754,11 +784,11 @@ class ChannelSearchRepository:
     def count_by_vermuk(self, vermuk: bool, cursor=None) -> int:
         """
         Count channels by vermuk status.
-        
+
         Args:
             vermuk: Vermuk status
             cursor: Database cursor (optional)
-            
+
         Returns:
             Total count
         """
@@ -768,10 +798,10 @@ class ChannelSearchRepository:
     def count_with_artists(self, cursor=None) -> int:
         """
         Count channels that have artists.
-        
+
         Args:
             cursor: Database cursor (optional)
-            
+
         Returns:
             Total count
         """
@@ -781,10 +811,10 @@ class ChannelSearchRepository:
     def count_without_artists(self, cursor=None) -> int:
         """
         Count channels that have no artists.
-        
+
         Args:
             cursor: Database cursor (optional)
-            
+
         Returns:
             Total count
         """
@@ -794,10 +824,10 @@ class ChannelSearchRepository:
     def count_with_songs(self, cursor=None) -> int:
         """
         Count channels that have songs.
-        
+
         Args:
             cursor: Database cursor (optional)
-            
+
         Returns:
             Total count
         """
@@ -807,10 +837,10 @@ class ChannelSearchRepository:
     def count_without_songs(self, cursor=None) -> int:
         """
         Count channels that have no songs.
-        
+
         Args:
             cursor: Database cursor (optional)
-            
+
         Returns:
             Total count
         """
@@ -827,30 +857,32 @@ class ChannelSearchRepository:
         limit: int = 10,
         vermuk: Optional[bool] = None,
         cursor=None,
+        label: Optional[bool] = None,
     ) -> List[Dict[str, Any]]:
         """
         Autocomplete suggestions for channels.
-        
+
         Args:
             keyword: Search keyword
             limit: Max results
             vermuk: Optional vermuk filter
             cursor: Database cursor (optional)
-            
+
         Returns:
             List of channel suggestions
         """
         cursor = cursor or self.cursor
-        filters = ChannelFilters(keyword=keyword, vermuk=vermuk)
-        
+        filters = ChannelFilters(keyword=keyword, vermuk=vermuk, label=label)
+
         where_sql, params = self.build_where_clause(filters)
-        
+
         sql = f"""
             SELECT
                 c.id,
                 c.name,
                 c.email,
                 c.vermuk,
+                c.label,
                 COUNT(DISTINCT a.id) AS artist_count,
                 COUNT(DISTINCT s.id) AS song_count
             FROM channels c
@@ -905,10 +937,11 @@ class ChannelSearchRepository:
         start: int = 0,
         length: int = 20,
         cursor=None,
+        label: Optional[bool] = None,
     ) -> ChannelListResult:
         """
         Advanced search with multiple fields.
-        
+
         Args:
             name: Channel name filter
             email: Channel email filter
@@ -924,12 +957,12 @@ class ChannelSearchRepository:
             start: Pagination offset
             length: Pagination limit
             cursor: Database cursor (optional)
-            
+
         Returns:
             ChannelListResult
         """
         cursor = cursor or self.cursor
-        
+
         where = []
         params = []
 
@@ -944,6 +977,10 @@ class ChannelSearchRepository:
         if vermuk is not None:
             where.append("c.vermuk = %s")
             params.append(vermuk)
+
+        if label is not None:
+            where.append("c.label = %s")
+            params.append(label)
 
         if has_artists is True:
             where.append("EXISTS (SELECT 1 FROM artists a WHERE a.channel_id = c.id)")
@@ -1002,6 +1039,7 @@ class ChannelSearchRepository:
                 c.name,
                 c.email,
                 c.vermuk,
+                c.label,
                 c.notes,
                 COUNT(DISTINCT a.id) AS artist_count,
                 COUNT(DISTINCT s.id) AS song_count,
@@ -1014,7 +1052,7 @@ class ChannelSearchRepository:
             LEFT JOIN artists a ON a.channel_id = c.id
             LEFT JOIN songs s ON s.artist_id = a.id
             {where_sql}
-            GROUP BY c.id, c.name, c.email, c.vermuk, c.notes, c.created_at, c.updated_at
+            GROUP BY c.id, c.name, c.email, c.vermuk, c.label, c.notes, c.created_at, c.updated_at
             {having_sql}
             ORDER BY c.name ASC
             LIMIT %s OFFSET %s

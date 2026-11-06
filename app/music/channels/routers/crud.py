@@ -112,7 +112,7 @@ async def detail(
     response_model=APIResponse,
     status_code=status.HTTP_201_CREATED,
     summary="Create channel",
-    description="Create a new channel with validation"
+    description="Create a new channel with validation (including vermuk and label flags)"
 )
 async def create(
     data: ChannelCreate,
@@ -137,6 +137,7 @@ async def create(
             email=data.email,
             password=data.password,
             vermuk=data.vermuk,
+            label=data.label,
             notes=data.notes,
         )
 
@@ -184,7 +185,7 @@ async def create(
     "/{channel_id}",
     response_model=APIResponse,
     summary="Update channel",
-    description="Update an existing channel with validation"
+    description="Update an existing channel with validation (including vermuk and label flags)"
 )
 async def update(
     channel_id: int,
@@ -208,10 +209,11 @@ async def update(
         # Build update data
         update_data = {
             'channel_id': channel_id,
-            'name': data.name if data.name is not None else "",
+            'name': data.name,
             'email': data.email,
             'password': data.password,
-            'vermuk': data.vermuk if data.vermuk is not None else False,
+            'vermuk': data.vermuk,
+            'label': data.label,
             'notes': data.notes,
         }
 
@@ -414,21 +416,44 @@ async def partial_update(
     try:
         cursor, conn = db
 
-        # Get current channel data
+        # Ambil data channel saat ini
         current_result = ChannelService.get_by_id(cursor, channel_id)
+
         if not current_result.get('success'):
             raise ChannelNotFoundError(channel_id=channel_id)
 
         current = current_result.get('data', {})
 
-        # Merge with provided data
+        # Gabungkan hanya field yang tidak dikirim dengan data lama.
+        # Jangan mengambil password lama dari database.
         update_data = {
             'channel_id': channel_id,
-            'name': data.name if data.name is not None else current.get('name', ''),
-            'email': data.email if data.email is not None else current.get('email'),
-            'password': data.password if data.password is not None else current.get('password'),
-            'vermuk': data.vermuk if data.vermuk is not None else current.get('vermuk', False),
-            'notes': data.notes if data.notes is not None else current.get('notes'),
+            'name': (
+                data.name
+                if data.name is not None
+                else current.get('name', '')
+            ),
+            'email': (
+                data.email
+                if data.email is not None
+                else current.get('email')
+            ),
+            'password': data.password,
+            'vermuk': (
+                data.vermuk
+                if data.vermuk is not None
+                else current.get('vermuk', False)
+            ),
+            'label': (
+                data.label
+                if data.label is not None
+                else current.get('label', False)
+            ),
+            'notes': (
+                data.notes
+                if data.notes is not None
+                else current.get('notes')
+            ),
         }
 
         result = ChannelService.update(cursor, **update_data)

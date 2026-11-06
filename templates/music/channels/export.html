@@ -11,320 +11,320 @@ Export data channel SoundOn ke berbagai format
 {% block content %}
 
 <style>
-/* ============================================================
+    /* ============================================================
    EXPORT CHANNELS PAGE CUSTOM STYLES
    ============================================================ */
-   
-   .export-page .page-title {
-       font-size: 1.5rem;
-       font-weight: 700;
-       color: #1a2332;
-   }
-   
-   .export-page .page-pretitle {
-       font-size: 0.75rem;
-       font-weight: 500;
-       text-transform: uppercase;
-       letter-spacing: 0.04em;
-       color: #6c7a91;
-   }
-   
-   .export-page .card {
-       border: none;
-       border-radius: 12px;
-       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-       overflow: hidden;
-       transition: all 0.3s ease;
-   }
-   
-   .export-page .card:hover {
-       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-   }
-   
-   .export-page .card .card-header {
-       border-bottom: 1px solid #f0f2f5;
-       padding: 0.85rem 1.25rem;
-       background: #fafbfc;
-   }
-   
-   .export-page .card .card-header .card-title {
-       font-size: 0.9rem;
-       font-weight: 600;
-       color: #1a2332;
-   }
-   
-   .export-page .card .card-header .card-title i {
-       font-size: 1.1rem;
-   }
-   
-   .export-page .card .card-body {
-       padding: 1.25rem;
-   }
-   
-   /* Export Options Grid */
-   .export-page .export-grid {
-       display: grid;
-       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-       gap: 1rem;
-   }
-   
-   .export-page .export-grid .export-option {
-       border: 2px solid #e9ecef;
-       border-radius: 12px;
-       padding: 1.25rem 1rem;
-       text-align: center;
-       transition: all 0.3s ease;
-       cursor: pointer;
-       background: #ffffff;
-       text-decoration: none;
-       color: #1a2332;
-   }
-   
-   .export-page .export-grid .export-option:hover {
-       border-color: #206bc4;
-       transform: translateY(-4px);
-       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-   }
-   
-   .export-page .export-grid .export-option:active {
-       transform: scale(0.96);
-   }
-   
-   .export-page .export-grid .export-option .option-icon {
-       font-size: 2.5rem;
-       display: block;
-       margin-bottom: 0.75rem;
-   }
-   
-   .export-page .export-grid .export-option .option-icon.csv {
-       color: #2fb344;
-   }
-   
-   .export-page .export-grid .export-option .option-icon.json {
-       color: #f59f00;
-   }
-   
-   .export-page .export-grid .export-option .option-icon.excel {
-       color: #17a2b8;
-   }
-   
-   .export-page .export-grid .export-option .option-icon.pdf {
-       color: #d63939;
-   }
-   
-   .export-page .export-grid .export-option .option-icon.xml {
-       color: #206bc4;
-   }
-   
-   .export-page .export-grid .export-option .option-label {
-       font-size: 1rem;
-       font-weight: 600;
-   }
-   
-   .export-page .export-grid .export-option .option-desc {
-       font-size: 0.75rem;
-       color: #6c7a91;
-       margin-top: 0.25rem;
-   }
-   
-   .export-page .export-grid .export-option .option-badge {
-       display: inline-block;
-       margin-top: 0.5rem;
-       padding: 0.15rem 0.5rem;
-       border-radius: 4px;
-       font-size: 0.6rem;
-       font-weight: 600;
-       background: #f0f2f5;
-       color: #6c7a91;
-   }
-   
-   .export-page .export-grid .export-option .option-badge.recommended {
-       background: #f0fdf4;
-       color: #2fb344;
-   }
-   
-   /* Filter Section */
-   .export-page .filter-section {
-       background: #f8f9fa;
-       border-radius: 8px;
-       padding: 1rem 1.25rem;
-       margin-top: 1rem;
-   }
-   
-   .export-page .filter-section .filter-label {
-       font-size: 0.75rem;
-       font-weight: 600;
-       text-transform: uppercase;
-       letter-spacing: 0.04em;
-       color: #6c7a91;
-       margin-bottom: 0.5rem;
-   }
-   
-   .export-page .filter-section .form-select,
-   .export-page .filter-section .form-control {
-       border-radius: 8px;
-       border: 1.5px solid #e9ecef;
-       padding: 0.45rem 0.75rem;
-       font-size: 0.85rem;
-       transition: all 0.2s ease;
-   }
-   
-   .export-page .filter-section .form-select:focus,
-   .export-page .filter-section .form-control:focus {
-       border-color: #206bc4;
-       box-shadow: 0 0 0 4px rgba(32, 107, 196, 0.10);
-   }
-   
-   .export-page .filter-section .form-check-input {
-       border-radius: 4px;
-       border: 1.5px solid #d0d5dd;
-       cursor: pointer;
-   }
-   
-   .export-page .filter-section .form-check-input:checked {
-       background-color: #206bc4;
-       border-color: #206bc4;
-   }
-   
-   .export-page .filter-section .form-check-label {
-       font-size: 0.85rem;
-       font-weight: 500;
-       color: #1a2332;
-       cursor: pointer;
-   }
-   
-   /* Export Progress */
-   .export-page .export-progress {
-       margin-top: 1.5rem;
-       padding: 1.25rem;
-       background: #f8f9fa;
-       border-radius: 10px;
-       display: none;
-   }
-   
-   .export-page .export-progress.active {
-       display: block;
-   }
-   
-   .export-page .export-progress .progress-header {
-       display: flex;
-       justify-content: space-between;
-       font-size: 0.85rem;
-       color: #1a2332;
-       margin-bottom: 0.5rem;
-   }
-   
-   .export-page .export-progress .progress {
-       height: 8px;
-       border-radius: 4px;
-       background: #e9ecef;
-       overflow: hidden;
-   }
-   
-   .export-page .export-progress .progress .progress-bar {
-       height: 100%;
-       border-radius: 4px;
-       transition: width 0.6s ease;
-   }
-   
-   .export-page .export-progress .progress-status {
-       margin-top: 0.5rem;
-       font-size: 0.8rem;
-       color: #6c7a91;
-   }
-   
-   /* History */
-   .export-page .history-list {
-       max-height: 300px;
-       overflow-y: auto;
-   }
-   
-   .export-page .history-list::-webkit-scrollbar {
-       width: 4px;
-   }
-   
-   .export-page .history-list::-webkit-scrollbar-track {
-       background: #f0f2f5;
-       border-radius: 4px;
-   }
-   
-   .export-page .history-list::-webkit-scrollbar-thumb {
-       background: #d0d5dd;
-       border-radius: 4px;
-   }
-   
-   .export-page .history-item {
-       display: flex;
-       align-items: center;
-       justify-content: space-between;
-       padding: 0.6rem 0;
-       border-bottom: 1px solid #f0f2f5;
-   }
-   
-   .export-page .history-item:last-child {
-       border-bottom: none;
-   }
-   
-   .export-page .history-item .history-info {
-       display: flex;
-       align-items: center;
-       gap: 0.75rem;
-   }
-   
-   .export-page .history-item .history-info .history-icon {
-       width: 32px;
-       height: 32px;
-       border-radius: 6px;
-       display: flex;
-       align-items: center;
-       justify-content: center;
-       font-size: 0.9rem;
-       background: #f0f2f5;
-   }
-   
-   .export-page .history-item .history-info .history-name {
-       font-weight: 500;
-       color: #1a2332;
-       font-size: 0.85rem;
-   }
-   
-   .export-page .history-item .history-info .history-meta {
-       font-size: 0.7rem;
-       color: #6c7a91;
-   }
-   
-   .export-page .history-item .history-action .btn {
-       padding: 0.2rem 0.6rem;
-       font-size: 0.75rem;
-       border-radius: 6px;
-   }
-   
-   /* Responsive */
-   @media (max-width: 576px) {
-       .export-page .export-grid {
-           grid-template-columns: 1fr 1fr;
-       }
-       
-       .export-page .export-grid .export-option {
-           padding: 0.85rem 0.5rem;
-       }
-       
-       .export-page .export-grid .export-option .option-icon {
-           font-size: 1.75rem;
-       }
-       
-       .export-page .export-grid .export-option .option-label {
-           font-size: 0.85rem;
-       }
-       
-       .export-page .filter-section .row > div {
-           margin-bottom: 0.5rem;
-       }
-       
-       .export-page .filter-section .row > div:last-child {
-           margin-bottom: 0;
-       }
-   }
+
+    .export-page .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a2332;
+    }
+
+    .export-page .page-pretitle {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6c7a91;
+    }
+
+    .export-page .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .export-page .card:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .export-page .card .card-header {
+        border-bottom: 1px solid #f0f2f5;
+        padding: 0.85rem 1.25rem;
+        background: #fafbfc;
+    }
+
+    .export-page .card .card-header .card-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #1a2332;
+    }
+
+    .export-page .card .card-header .card-title i {
+        font-size: 1.1rem;
+    }
+
+    .export-page .card .card-body {
+        padding: 1.25rem;
+    }
+
+    /* Export Options Grid */
+    .export-page .export-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+    }
+
+    .export-page .export-grid .export-option {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 1.25rem 1rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background: #ffffff;
+        text-decoration: none;
+        color: #1a2332;
+    }
+
+    .export-page .export-grid .export-option:hover {
+        border-color: #206bc4;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .export-page .export-grid .export-option:active {
+        transform: scale(0.96);
+    }
+
+    .export-page .export-grid .export-option .option-icon {
+        font-size: 2.5rem;
+        display: block;
+        margin-bottom: 0.75rem;
+    }
+
+    .export-page .export-grid .export-option .option-icon.csv {
+        color: #2fb344;
+    }
+
+    .export-page .export-grid .export-option .option-icon.json {
+        color: #f59f00;
+    }
+
+    .export-page .export-grid .export-option .option-icon.excel {
+        color: #17a2b8;
+    }
+
+    .export-page .export-grid .export-option .option-icon.pdf {
+        color: #d63939;
+    }
+
+    .export-page .export-grid .export-option .option-icon.xml {
+        color: #206bc4;
+    }
+
+    .export-page .export-grid .export-option .option-label {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .export-page .export-grid .export-option .option-desc {
+        font-size: 0.75rem;
+        color: #6c7a91;
+        margin-top: 0.25rem;
+    }
+
+    .export-page .export-grid .export-option .option-badge {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.6rem;
+        font-weight: 600;
+        background: #f0f2f5;
+        color: #6c7a91;
+    }
+
+    .export-page .export-grid .export-option .option-badge.recommended {
+        background: #f0fdf4;
+        color: #2fb344;
+    }
+
+    /* Filter Section */
+    .export-page .filter-section {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        margin-top: 1rem;
+    }
+
+    .export-page .filter-section .filter-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6c7a91;
+        margin-bottom: 0.5rem;
+    }
+
+    .export-page .filter-section .form-select,
+    .export-page .filter-section .form-control {
+        border-radius: 8px;
+        border: 1.5px solid #e9ecef;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.85rem;
+        transition: all 0.2s ease;
+    }
+
+    .export-page .filter-section .form-select:focus,
+    .export-page .filter-section .form-control:focus {
+        border-color: #206bc4;
+        box-shadow: 0 0 0 4px rgba(32, 107, 196, 0.10);
+    }
+
+    .export-page .filter-section .form-check-input {
+        border-radius: 4px;
+        border: 1.5px solid #d0d5dd;
+        cursor: pointer;
+    }
+
+    .export-page .filter-section .form-check-input:checked {
+        background-color: #206bc4;
+        border-color: #206bc4;
+    }
+
+    .export-page .filter-section .form-check-label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #1a2332;
+        cursor: pointer;
+    }
+
+    /* Export Progress */
+    .export-page .export-progress {
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+        display: none;
+    }
+
+    .export-page .export-progress.active {
+        display: block;
+    }
+
+    .export-page .export-progress .progress-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: #1a2332;
+        margin-bottom: 0.5rem;
+    }
+
+    .export-page .export-progress .progress {
+        height: 8px;
+        border-radius: 4px;
+        background: #e9ecef;
+        overflow: hidden;
+    }
+
+    .export-page .export-progress .progress .progress-bar {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.6s ease;
+    }
+
+    .export-page .export-progress .progress-status {
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        color: #6c7a91;
+    }
+
+    /* History */
+    .export-page .history-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .export-page .history-list::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .export-page .history-list::-webkit-scrollbar-track {
+        background: #f0f2f5;
+        border-radius: 4px;
+    }
+
+    .export-page .history-list::-webkit-scrollbar-thumb {
+        background: #d0d5dd;
+        border-radius: 4px;
+    }
+
+    .export-page .history-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid #f0f2f5;
+    }
+
+    .export-page .history-item:last-child {
+        border-bottom: none;
+    }
+
+    .export-page .history-item .history-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .export-page .history-item .history-info .history-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        background: #f0f2f5;
+    }
+
+    .export-page .history-item .history-info .history-name {
+        font-weight: 500;
+        color: #1a2332;
+        font-size: 0.85rem;
+    }
+
+    .export-page .history-item .history-info .history-meta {
+        font-size: 0.7rem;
+        color: #6c7a91;
+    }
+
+    .export-page .history-item .history-action .btn {
+        padding: 0.2rem 0.6rem;
+        font-size: 0.75rem;
+        border-radius: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .export-page .export-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .export-page .export-grid .export-option {
+            padding: 0.85rem 0.5rem;
+        }
+
+        .export-page .export-grid .export-option .option-icon {
+            font-size: 1.75rem;
+        }
+
+        .export-page .export-grid .export-option .option-label {
+            font-size: 0.85rem;
+        }
+
+        .export-page .filter-section .row>div {
+            margin-bottom: 0.5rem;
+        }
+
+        .export-page .filter-section .row>div:last-child {
+            margin-bottom: 0;
+        }
+    }
 </style>
 
 <!-- ============================================================
@@ -375,9 +375,7 @@ Export data channel SoundOn ke berbagai format
 
                     <div class="btn-list">
 
-                        <a
-                            href="/channels"
-                            class="btn btn-outline-secondary">
+                        <a href="/admin/channels" class="btn btn-outline-secondary">
 
                             <i class="ti ti-arrow-left me-1"></i>
 
@@ -422,10 +420,7 @@ Export data channel SoundOn ke berbagai format
                     <div class="export-grid">
 
                         <!-- CSV -->
-                        <a
-                            href="#"
-                            class="export-option"
-                            onclick="exportData('csv')">
+                        <a href="#" class="export-option" onclick="exportData('csv')">
 
                             <i class="ti ti-file-spreadsheet option-icon csv"></i>
 
@@ -452,10 +447,7 @@ Export data channel SoundOn ke berbagai format
                         </a>
 
                         <!-- JSON -->
-                        <a
-                            href="#"
-                            class="export-option"
-                            onclick="exportData('json')">
+                        <a href="#" class="export-option" onclick="exportData('json')">
 
                             <i class="ti ti-file-code option-icon json"></i>
 
@@ -480,10 +472,7 @@ Export data channel SoundOn ke berbagai format
                         </a>
 
                         <!-- Excel -->
-                        <a
-                            href="#"
-                            class="export-option"
-                            onclick="exportData('excel')">
+                        <a href="#" class="export-option" onclick="exportData('excel')">
 
                             <i class="ti ti-file-spreadsheet option-icon excel"></i>
 
@@ -508,10 +497,7 @@ Export data channel SoundOn ke berbagai format
                         </a>
 
                         <!-- PDF -->
-                        <a
-                            href="#"
-                            class="export-option"
-                            onclick="exportData('pdf')">
+                        <a href="#" class="export-option" onclick="exportData('pdf')">
 
                             <i class="ti ti-file-pdf option-icon pdf"></i>
 
@@ -536,10 +522,7 @@ Export data channel SoundOn ke berbagai format
                         </a>
 
                         <!-- XML -->
-                        <a
-                            href="#"
-                            class="export-option"
-                            onclick="exportData('xml')">
+                        <a href="#" class="export-option" onclick="exportData('xml')">
 
                             <i class="ti ti-file-code option-icon xml"></i>
 
@@ -611,9 +594,7 @@ Export data channel SoundOn ke berbagai format
 
                                 </div>
 
-                                <select
-                                    id="export-filter-vermuk"
-                                    class="form-select">
+                                <select id="export-filter-vermuk" class="form-select">
 
                                     <option value="">Semua Status</option>
 
@@ -635,9 +616,7 @@ Export data channel SoundOn ke berbagai format
 
                                 </div>
 
-                                <select
-                                    id="export-filter-period"
-                                    class="form-select">
+                                <select id="export-filter-period" class="form-select">
 
                                     <option value="all">Semua Waktu</option>
 
@@ -663,9 +642,7 @@ Export data channel SoundOn ke berbagai format
 
                                 </div>
 
-                                <select
-                                    id="export-filter-order"
-                                    class="form-select">
+                                <select id="export-filter-order" class="form-select">
 
                                     <option value="created_at_desc">Terbaru</option>
 
@@ -693,15 +670,9 @@ Export data channel SoundOn ke berbagai format
 
                                 <div class="form-check">
 
-                                    <input
-                                        class="form-check-input"
-                                        type="checkbox"
-                                        id="export-include-stats"
-                                        checked>
+                                    <input class="form-check-input" type="checkbox" id="export-include-stats" checked>
 
-                                    <label
-                                        class="form-check-label"
-                                        for="export-include-stats">
+                                    <label class="form-check-label" for="export-include-stats">
 
                                         Include Statistics
 
@@ -711,15 +682,10 @@ Export data channel SoundOn ke berbagai format
 
                                 <div class="form-check">
 
-                                    <input
-                                        class="form-check-input"
-                                        type="checkbox"
-                                        id="export-include-activity"
+                                    <input class="form-check-input" type="checkbox" id="export-include-activity"
                                         checked>
 
-                                    <label
-                                        class="form-check-label"
-                                        for="export-include-activity">
+                                    <label class="form-check-label" for="export-include-activity">
 
                                         Include Activity
 
@@ -761,10 +727,7 @@ Export data channel SoundOn ke berbagai format
 
                 <div class="progress">
 
-                    <div
-                        class="progress-bar bg-primary"
-                        id="export-progress-bar"
-                        style="width: 0%;">
+                    <div class="progress-bar bg-primary" id="export-progress-bar" style="width: 0%;">
 
                     </div>
 
@@ -806,9 +769,7 @@ Export data channel SoundOn ke berbagai format
 
                     <div class="card-actions">
 
-                        <button
-                            class="btn btn-sm btn-outline-secondary"
-                            onclick="clearHistory()">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="clearHistory()">
 
                             <i class="ti ti-trash me-1"></i>
 
@@ -854,226 +815,226 @@ Export data channel SoundOn ke berbagai format
 {{ super() }}
 
 <script>
-/* ============================================================
-   EXPORT CHANNELS - JAVASCRIPT
-   ============================================================ */
+    /* ============================================================
+       EXPORT CHANNELS - JAVASCRIPT
+       ============================================================ */
 
-document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
 
-    // ==========================================================
-    // STATE
-    // ==========================================================
+        // ==========================================================
+        // STATE
+        // ==========================================================
 
-    let isExporting = false;
+        let isExporting = false;
 
-    // ==========================================================
-    // LOAD HISTORY
-    // ==========================================================
+        // ==========================================================
+        // LOAD HISTORY
+        // ==========================================================
 
-    loadHistory();
+        loadHistory();
 
-    // ==========================================================
-    // EXPORT DATA
-    // ==========================================================
+        // ==========================================================
+        // EXPORT DATA
+        // ==========================================================
 
-    window.exportData = async function(format) {
-        if (isExporting) {
-            showToast('Export sedang berjalan, harap tunggu...', 'warning');
-            return;
-        }
-
-        // Get filters
-        const vermuk = document.getElementById('export-filter-vermuk').value;
-        const period = document.getElementById('export-filter-period').value;
-        const order = document.getElementById('export-filter-order').value;
-        const includeStats = document.getElementById('export-include-stats').checked;
-        const includeActivity = document.getElementById('export-include-activity').checked;
-
-        // Build query params
-        const params = new URLSearchParams();
-        params.append('format', format);
-        if (vermuk) params.append('vermuk', vermuk);
-        if (period !== 'all') params.append('days', period);
-        params.append('include_stats', includeStats);
-        params.append('include_activity', includeActivity);
-
-        // Order mapping
-        const orderMap = {
-            'created_at_desc': 'created_at_desc',
-            'created_at_asc': 'created_at_asc',
-            'name_asc': 'name_asc',
-            'name_desc': 'name_desc',
-            'songs_desc': 'songs_desc'
-        };
-        params.append('order', orderMap[order] || 'created_at_desc');
-
-        // Show progress
-        showProgress('Menyiapkan data...', '0%');
-
-        try {
-            isExporting = true;
-
-            // Get data from API
-            const response = await fetch(`/api/channels/export?${params.toString()}`);
-
-            if (!response.ok) {
-                const error = await response.json();
-                throw new Error(error.detail || 'Gagal mengexport data');
+        window.exportData = async function (format) {
+            if (isExporting) {
+                showToast('Export sedang berjalan, harap tunggu...', 'warning');
+                return;
             }
 
-            // Update progress
-            updateProgress('Mengunduh file...', '75%');
+            // Get filters
+            const vermuk = document.getElementById('export-filter-vermuk').value;
+            const period = document.getElementById('export-filter-period').value;
+            const order = document.getElementById('export-filter-order').value;
+            const includeStats = document.getElementById('export-include-stats').checked;
+            const includeActivity = document.getElementById('export-include-activity').checked;
 
-            // Get blob from response
-            const blob = await response.blob();
+            // Build query params
+            const params = new URLSearchParams();
+            params.append('format', format);
+            if (vermuk) params.append('vermuk', vermuk);
+            if (period !== 'all') params.append('days', period);
+            params.append('include_stats', includeStats);
+            params.append('include_activity', includeActivity);
 
-            // Create download
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
+            // Order mapping
+            const orderMap = {
+                'created_at_desc': 'created_at_desc',
+                'created_at_asc': 'created_at_asc',
+                'name_asc': 'name_asc',
+                'name_desc': 'name_desc',
+                'songs_desc': 'songs_desc'
+            };
+            params.append('order', orderMap[order] || 'created_at_desc');
 
-            // Get filename from content-disposition header or generate
-            const contentDisposition = response.headers.get('content-disposition');
-            let filename = `channels_export_${format}_${new Date().toISOString().slice(0,10)}`;
+            // Show progress
+            showProgress('Menyiapkan data...', '0%');
 
-            if (contentDisposition) {
-                const match = contentDisposition.match(/filename="?([^"]+)"?/);
-                if (match) {
-                    filename = match[1];
+            try {
+                isExporting = true;
+
+                // Get data from API
+                const response = await fetch(`/api/channels/export?${params.toString()}`);
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Gagal mengexport data');
+                }
+
+                // Update progress
+                updateProgress('Mengunduh file...', '75%');
+
+                // Get blob from response
+                const blob = await response.blob();
+
+                // Create download
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+
+                // Get filename from content-disposition header or generate
+                const contentDisposition = response.headers.get('content-disposition');
+                let filename = `channels_export_${format}_${new Date().toISOString().slice(0, 10)}`;
+
+                if (contentDisposition) {
+                    const match = contentDisposition.match(/filename="?([^"]+)"?/);
+                    if (match) {
+                        filename = match[1];
+                    } else {
+                        filename += getExtension(format);
+                    }
                 } else {
                     filename += getExtension(format);
                 }
-            } else {
-                filename += getExtension(format);
-            }
 
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
 
-            // Complete
-            updateProgress('Selesai!', '100%');
-            showToast('Export berhasil: ' + filename, 'success');
+                // Complete
+                updateProgress('Selesai!', '100%');
+                showToast('Export berhasil: ' + filename, 'success');
 
-            // Add to history
-            addHistory({
-                filename: filename,
-                format: format,
-                date: new Date().toISOString(),
-                filters: {
-                    vermuk: vermuk || 'all',
-                    period: period || 'all'
-                }
-            });
+                // Add to history
+                addHistory({
+                    filename: filename,
+                    format: format,
+                    date: new Date().toISOString(),
+                    filters: {
+                        vermuk: vermuk || 'all',
+                        period: period || 'all'
+                    }
+                });
 
-            // Hide progress after delay
-            setTimeout(() => {
+                // Hide progress after delay
+                setTimeout(() => {
+                    hideProgress();
+                }, 2000);
+
+            } catch (error) {
+                console.error(error);
+                showToast(error.message || 'Gagal mengexport data', 'error');
                 hideProgress();
-            }, 2000);
-
-        } catch (error) {
-            console.error(error);
-            showToast(error.message || 'Gagal mengexport data', 'error');
-            hideProgress();
-        } finally {
-            isExporting = false;
-        }
-    };
-
-    // ==========================================================
-    // PROGRESS HELPERS
-    // ==========================================================
-
-    function showProgress(label, percent) {
-        const container = document.getElementById('export-progress');
-        container.classList.add('active');
-
-        document.getElementById('export-progress-label').textContent = label;
-        document.getElementById('export-progress-percent').textContent = percent;
-        document.getElementById('export-progress-bar').style.width = percent;
-        document.getElementById('export-progress-status').innerHTML =
-            '<i class="ti ti-loader-2 ti-spin me-1"></i> ' + label;
-    }
-
-    function updateProgress(label, percent) {
-        document.getElementById('export-progress-label').textContent = label;
-        document.getElementById('export-progress-percent').textContent = percent;
-        document.getElementById('export-progress-bar').style.width = percent;
-        document.getElementById('export-progress-status').textContent = label;
-    }
-
-    function hideProgress() {
-        const container = document.getElementById('export-progress');
-        container.classList.remove('active');
-    }
-
-    function getExtension(format) {
-        const ext = {
-            'csv': '.csv',
-            'json': '.json',
-            'excel': '.xlsx',
-            'pdf': '.pdf',
-            'xml': '.xml'
+            } finally {
+                isExporting = false;
+            }
         };
-        return ext[format] || '.csv';
-    }
 
-    // ==========================================================
-    // HISTORY
-    // ==========================================================
+        // ==========================================================
+        // PROGRESS HELPERS
+        // ==========================================================
 
-    function loadHistory() {
-        try {
-            const history = JSON.parse(localStorage.getItem('export_history') || '[]');
-            renderHistory(history);
-        } catch {
-            renderHistory([]);
+        function showProgress(label, percent) {
+            const container = document.getElementById('export-progress');
+            container.classList.add('active');
+
+            document.getElementById('export-progress-label').textContent = label;
+            document.getElementById('export-progress-percent').textContent = percent;
+            document.getElementById('export-progress-bar').style.width = percent;
+            document.getElementById('export-progress-status').innerHTML =
+                '<i class="ti ti-loader-2 ti-spin me-1"></i> ' + label;
         }
-    }
 
-    function renderHistory(history) {
-        const container = document.getElementById('history-list');
-        const empty = document.getElementById('history-empty');
+        function updateProgress(label, percent) {
+            document.getElementById('export-progress-label').textContent = label;
+            document.getElementById('export-progress-percent').textContent = percent;
+            document.getElementById('export-progress-bar').style.width = percent;
+            document.getElementById('export-progress-status').textContent = label;
+        }
 
-        if (!history || history.length === 0) {
-            container.innerHTML = `
+        function hideProgress() {
+            const container = document.getElementById('export-progress');
+            container.classList.remove('active');
+        }
+
+        function getExtension(format) {
+            const ext = {
+                'csv': '.csv',
+                'json': '.json',
+                'excel': '.xlsx',
+                'pdf': '.pdf',
+                'xml': '.xml'
+            };
+            return ext[format] || '.csv';
+        }
+
+        // ==========================================================
+        // HISTORY
+        // ==========================================================
+
+        function loadHistory() {
+            try {
+                const history = JSON.parse(localStorage.getItem('export_history') || '[]');
+                renderHistory(history);
+            } catch {
+                renderHistory([]);
+            }
+        }
+
+        function renderHistory(history) {
+            const container = document.getElementById('history-list');
+            const empty = document.getElementById('history-empty');
+
+            if (!history || history.length === 0) {
+                container.innerHTML = `
                 <div class="text-center text-muted py-4" id="history-empty">
                     <i class="ti ti-history-off fs-1 d-block mb-2"></i>
                     Belum ada riwayat export
                 </div>
             `;
-            return;
-        }
+                return;
+            }
 
-        let html = '';
-        history.slice().reverse().forEach(item => {
-            const date = new Date(item.date);
-            const formattedDate = date.toLocaleDateString('id-ID', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
+            let html = '';
+            history.slice().reverse().forEach(item => {
+                const date = new Date(item.date);
+                const formattedDate = date.toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
 
-            const icons = {
-                'csv': 'ti ti-file-spreadsheet',
-                'json': 'ti ti-file-code',
-                'excel': 'ti ti-file-spreadsheet',
-                'pdf': 'ti ti-file-pdf',
-                'xml': 'ti ti-file-code'
-            };
+                const icons = {
+                    'csv': 'ti ti-file-spreadsheet',
+                    'json': 'ti ti-file-code',
+                    'excel': 'ti ti-file-spreadsheet',
+                    'pdf': 'ti ti-file-pdf',
+                    'xml': 'ti ti-file-code'
+                };
 
-            const colors = {
-                'csv': '#2fb344',
-                'json': '#f59f00',
-                'excel': '#17a2b8',
-                'pdf': '#d63939',
-                'xml': '#206bc4'
-            };
+                const colors = {
+                    'csv': '#2fb344',
+                    'json': '#f59f00',
+                    'excel': '#17a2b8',
+                    'pdf': '#d63939',
+                    'xml': '#206bc4'
+                };
 
-            html += `
+                html += `
                 <div class="history-item">
                     <div class="history-info">
                         <div class="history-icon" style="color:${colors[item.format] || '#6c7a91'};">
@@ -1097,72 +1058,72 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 </div>
             `;
-        });
+            });
 
-        container.innerHTML = html;
-    }
+            container.innerHTML = html;
+        }
 
-    function addHistory(item) {
-        try {
-            const history = JSON.parse(localStorage.getItem('export_history') || '[]');
-            history.push(item);
+        function addHistory(item) {
+            try {
+                const history = JSON.parse(localStorage.getItem('export_history') || '[]');
+                history.push(item);
 
-            // Keep only last 50
-            if (history.length > 50) {
-                history.splice(0, history.length - 50);
+                // Keep only last 50
+                if (history.length > 50) {
+                    history.splice(0, history.length - 50);
+                }
+
+                localStorage.setItem('export_history', JSON.stringify(history));
+                renderHistory(history);
+            } catch {
+                // Ignore
             }
-
-            localStorage.setItem('export_history', JSON.stringify(history));
-            renderHistory(history);
-        } catch {
-            // Ignore
         }
-    }
 
-    window.removeHistory = function(filename) {
-        try {
-            let history = JSON.parse(localStorage.getItem('export_history') || '[]');
-            history = history.filter(item => item.filename !== filename);
-            localStorage.setItem('export_history', JSON.stringify(history));
-            renderHistory(history);
-            showToast('Riwayat dihapus', 'info');
-        } catch {
-            // Ignore
-        }
-    };
-
-    window.clearHistory = function() {
-        if (confirm('Hapus semua riwayat export?')) {
-            localStorage.removeItem('export_history');
-            renderHistory([]);
-            showToast('Semua riwayat dihapus', 'info');
-        }
-    };
-
-    window.downloadHistory = function(filename) {
-        showToast('Mengunduh: ' + filename, 'info');
-        // In real implementation, this would download the file
-    };
-
-    // ==========================================================
-    // TOAST NOTIFICATION
-    // ==========================================================
-
-    function showToast(message, type) {
-        const existing = document.querySelector('.toast-draft');
-        if (existing) existing.remove();
-
-        const toast = document.createElement('div');
-        toast.className = `toast-draft toast-${type}`;
-
-        const icons = {
-            'info': 'ti ti-info-circle',
-            'success': 'ti ti-check-circle',
-            'error': 'ti ti-alert-circle',
-            'warning': 'ti ti-alert-triangle'
+        window.removeHistory = function (filename) {
+            try {
+                let history = JSON.parse(localStorage.getItem('export_history') || '[]');
+                history = history.filter(item => item.filename !== filename);
+                localStorage.setItem('export_history', JSON.stringify(history));
+                renderHistory(history);
+                showToast('Riwayat dihapus', 'info');
+            } catch {
+                // Ignore
+            }
         };
 
-        toast.innerHTML = `
+        window.clearHistory = function () {
+            if (confirm('Hapus semua riwayat export?')) {
+                localStorage.removeItem('export_history');
+                renderHistory([]);
+                showToast('Semua riwayat dihapus', 'info');
+            }
+        };
+
+        window.downloadHistory = function (filename) {
+            showToast('Mengunduh: ' + filename, 'info');
+            // In real implementation, this would download the file
+        };
+
+        // ==========================================================
+        // TOAST NOTIFICATION
+        // ==========================================================
+
+        function showToast(message, type) {
+            const existing = document.querySelector('.toast-draft');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `toast-draft toast-${type}`;
+
+            const icons = {
+                'info': 'ti ti-info-circle',
+                'success': 'ti ti-check-circle',
+                'error': 'ti ti-alert-circle',
+                'warning': 'ti ti-alert-triangle'
+            };
+
+            toast.innerHTML = `
             <i class="${icons[type] || icons.info}"></i>
             <span>${message}</span>
             <button class="toast-close" onclick="this.closest('.toast-draft').remove()">
@@ -1170,29 +1131,29 @@ document.addEventListener('DOMContentLoaded', function() {
             </button>
         `;
 
-        document.body.appendChild(toast);
+            document.body.appendChild(toast);
 
-        setTimeout(() => {
-            toast.classList.add('show');
-        }, 10);
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
 
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 300);
-        }, 4000);
-    }
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
 
-    window.showToast = showToast;
+        window.showToast = showToast;
 
-});
+    });
 
-// ============================================================
-// TOAST STYLES (injected)
-// ============================================================
+    // ============================================================
+    // TOAST STYLES (injected)
+    // ============================================================
 
-(function injectToastStyles() {
-    const style = document.createElement('style');
-    style.textContent = `
+    (function injectToastStyles() {
+        const style = document.createElement('style');
+        style.textContent = `
         .toast-draft {
             position: fixed;
             bottom: 1.5rem;
@@ -1245,8 +1206,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     `;
-    document.head.appendChild(style);
-})();
+        document.head.appendChild(style);
+    })();
 </script>
 
 {% endblock %}

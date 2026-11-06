@@ -7,188 +7,188 @@
 {% block content %}
 
 <style>
-/* ============================================================
+    /* ============================================================
    FORM PAGE CUSTOM STYLES
    ============================================================ */
-   
-   .form-page .page-title {
-       font-size: 1.5rem;
-       font-weight: 700;
-       color: #1a2332;
-   }
-   
-   .form-page .page-pretitle {
-       font-size: 0.75rem;
-       font-weight: 500;
-       text-transform: uppercase;
-       letter-spacing: 0.04em;
-       color: #6c7a91;
-   }
-   
-   .form-page .btn-list .btn {
-       border-radius: 8px;
-       font-weight: 500;
-       padding: 0.45rem 1.25rem;
-       transition: all 0.2s ease;
-   }
-   
-   .form-page .btn-list .btn i {
-       font-size: 1rem;
-   }
-   
-   .form-page .btn-list .btn-outline-secondary {
-       border-color: #d0d5dd;
-       color: #1a2332;
-   }
-   
-   .form-page .btn-list .btn-outline-secondary:hover {
-       background: #f0f2f5;
-       border-color: #b0b5bd;
-   }
-   
-   .form-page .btn-list .btn-primary {
-       background: #206bc4;
-       border: none;
-       color: #ffffff;
-   }
-   
-   .form-page .btn-list .btn-primary:hover {
-       background: #0d4a8a;
-       transform: translateY(-1px);
-       box-shadow: 0 4px 12px rgba(32, 107, 196, 0.3);
-   }
-   
-   .form-page .btn-list .btn-primary:disabled {
-       opacity: 0.7;
-       transform: none;
-   }
-   
-   /* ============================================================
+
+    .form-page .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a2332;
+    }
+
+    .form-page .page-pretitle {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6c7a91;
+    }
+
+    .form-page .btn-list .btn {
+        border-radius: 8px;
+        font-weight: 500;
+        padding: 0.45rem 1.25rem;
+        transition: all 0.2s ease;
+    }
+
+    .form-page .btn-list .btn i {
+        font-size: 1rem;
+    }
+
+    .form-page .btn-list .btn-outline-secondary {
+        border-color: #d0d5dd;
+        color: #1a2332;
+    }
+
+    .form-page .btn-list .btn-outline-secondary:hover {
+        background: #f0f2f5;
+        border-color: #b0b5bd;
+    }
+
+    .form-page .btn-list .btn-primary {
+        background: #206bc4;
+        border: none;
+        color: #ffffff;
+    }
+
+    .form-page .btn-list .btn-primary:hover {
+        background: #0d4a8a;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(32, 107, 196, 0.3);
+    }
+
+    .form-page .btn-list .btn-primary:disabled {
+        opacity: 0.7;
+        transform: none;
+    }
+
+    /* ============================================================
       SIDEBAR CARD
       ============================================================ */
-   
-   .form-page .info-sidebar .card {
-       border: none;
-       border-radius: 12px;
-       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-       overflow: hidden;
-   }
-   
-   .form-page .info-sidebar .card-header {
-       border-bottom: none;
-       padding: 1rem 1.25rem 0.5rem 1.25rem;
-   }
-   
-   .form-page .info-sidebar .card-header .card-title {
-       font-size: 0.9rem;
-       font-weight: 600;
-       color: #1a2332;
-   }
-   
-   .form-page .info-sidebar .card-body {
-       padding: 0.5rem 1.25rem 1.25rem 1.25rem;
-   }
-   
-   .form-page .info-sidebar .info-item {
-       padding: 0.5rem 0;
-       border-bottom: 1px solid #f0f2f5;
-   }
-   
-   .form-page .info-sidebar .info-item:last-child {
-       border-bottom: none;
-       padding-bottom: 0;
-   }
-   
-   .form-page .info-sidebar .info-label {
-       font-size: 0.65rem;
-       font-weight: 600;
-       text-transform: uppercase;
-       letter-spacing: 0.04em;
-       color: #6c7a91;
-   }
-   
-   .form-page .info-sidebar .info-value {
-       font-size: 0.95rem;
-       font-weight: 500;
-       color: #1a2332;
-       margin-top: 0.05rem;
-   }
-   
-   .form-page .info-sidebar .info-value .badge {
-       font-size: 0.7rem;
-       padding: 0.3rem 0.65rem;
-       font-weight: 500;
-   }
-   
-   .form-page .info-sidebar .info-value .h4 {
-       font-weight: 700;
-       color: #1a2332;
-   }
-   
-   .form-page .info-sidebar .btn-group .btn {
-       border-radius: 6px;
-       font-size: 0.85rem;
-       padding: 0.4rem 0.75rem;
-       transition: all 0.2s ease;
-   }
-   
-   .form-page .info-sidebar .btn-group .btn-outline-secondary:hover {
-       background: #f0f2f5;
-       border-color: #b0b5bd;
-   }
-   
-   .form-page .info-sidebar .btn-group .btn-outline-primary:hover {
-       background: #f0f7ff;
-       border-color: #206bc4;
-   }
-   
-   /* ============================================================
+
+    .form-page .info-sidebar .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .form-page .info-sidebar .card-header {
+        border-bottom: none;
+        padding: 1rem 1.25rem 0.5rem 1.25rem;
+    }
+
+    .form-page .info-sidebar .card-header .card-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #1a2332;
+    }
+
+    .form-page .info-sidebar .card-body {
+        padding: 0.5rem 1.25rem 1.25rem 1.25rem;
+    }
+
+    .form-page .info-sidebar .info-item {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f0f2f5;
+    }
+
+    .form-page .info-sidebar .info-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .form-page .info-sidebar .info-label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6c7a91;
+    }
+
+    .form-page .info-sidebar .info-value {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #1a2332;
+        margin-top: 0.05rem;
+    }
+
+    .form-page .info-sidebar .info-value .badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.65rem;
+        font-weight: 500;
+    }
+
+    .form-page .info-sidebar .info-value .h4 {
+        font-weight: 700;
+        color: #1a2332;
+    }
+
+    .form-page .info-sidebar .btn-group .btn {
+        border-radius: 6px;
+        font-size: 0.85rem;
+        padding: 0.4rem 0.75rem;
+        transition: all 0.2s ease;
+    }
+
+    .form-page .info-sidebar .btn-group .btn-outline-secondary:hover {
+        background: #f0f2f5;
+        border-color: #b0b5bd;
+    }
+
+    .form-page .info-sidebar .btn-group .btn-outline-primary:hover {
+        background: #f0f7ff;
+        border-color: #206bc4;
+    }
+
+    /* ============================================================
       MAIN CARD
       ============================================================ */
-   
-   .form-page .main-card .card {
-       border: none;
-       border-radius: 12px;
-       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-       overflow: hidden;
-   }
-   
-   .form-page .main-card .card-body {
-       padding: 1.5rem;
-   }
-   
-   /* ============================================================
+
+    .form-page .main-card .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .form-page .main-card .card-body {
+        padding: 1.5rem;
+    }
+
+    /* ============================================================
       RESPONSIVE
       ============================================================ */
-   
-   @media (max-width: 768px) {
-       .form-page .col-md-4 {
-           margin-top: 1.5rem;
-       }
-       
-       .form-page .info-sidebar .info-value .h4 {
-           font-size: 1.25rem;
-       }
-   }
-   
-   @media (max-width: 576px) {
-       .form-page .btn-list .btn {
-           padding: 0.35rem 0.85rem;
-           font-size: 0.8rem;
-       }
-       
-       .form-page .btn-list .btn i {
-           font-size: 0.85rem;
-       }
-       
-       .form-page .main-card .card-body {
-           padding: 1rem;
-       }
-       
-       .form-page .info-sidebar .card-body {
-           padding: 0.5rem 1rem 1rem 1rem;
-       }
-   }
+
+    @media (max-width: 768px) {
+        .form-page .col-md-4 {
+            margin-top: 1.5rem;
+        }
+
+        .form-page .info-sidebar .info-value .h4 {
+            font-size: 1.25rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .form-page .btn-list .btn {
+            padding: 0.35rem 0.85rem;
+            font-size: 0.8rem;
+        }
+
+        .form-page .btn-list .btn i {
+            font-size: 0.85rem;
+        }
+
+        .form-page .main-card .card-body {
+            padding: 1rem;
+        }
+
+        .form-page .info-sidebar .card-body {
+            padding: 0.5rem 1rem 1rem 1rem;
+        }
+    }
 </style>
 
 <!-- ============================================================
@@ -219,7 +219,8 @@
 
                     <h2 class="page-title">
 
-                        <i class="ti ti-{{ 'edit' if mode == 'edit' else 'plus' }} me-2" style="font-size:1.3rem;color:#206bc4;"></i>
+                        <i class="ti ti-{{ 'edit' if mode == 'edit' else 'plus' }} me-2"
+                            style="font-size:1.3rem;color:#206bc4;"></i>
 
                         {{ title }}
 
@@ -231,9 +232,7 @@
 
                     <div class="btn-list">
 
-                        <a
-                            href="/channels"
-                            class="btn btn-outline-secondary">
+                        <a href="/admin/channels" class="btn btn-outline-secondary">
 
                             <i class="ti ti-arrow-left me-1"></i>
 
@@ -241,10 +240,7 @@
 
                         </a>
 
-                        <button
-                            type="submit"
-                            form="channel-form"
-                            class="btn btn-primary">
+                        <button type="submit" form="channel-form" class="btn btn-primary">
 
                             <i class="ti ti-{{ 'device-floppy' if mode == 'edit' else 'plus' }} me-1"></i>
 
@@ -275,17 +271,12 @@
 
                 <div class="card-body">
 
-                    <form
-                        id="channel-form"
-                        method="POST"
-                        action="{{ form_action|default('/channels' if mode == 'create' else '/channels/' ~ channel.id ~ '/edit') }}"
+                    <form id="channel-form" method="POST"
+                        action="{{ form_action|default('/admin/channels' if mode == 'create' else '/admin/channels/' ~ channel.id ~ '/edit') }}"
                         novalidate>
 
                         {% if mode == 'edit' %}
-                            <input
-                                type="hidden"
-                                name="_method"
-                                value="PUT">
+                        <input type="hidden" name="_method" value="PUT">
                         {% endif %}
 
                         <!-- Form Header -->
@@ -336,31 +327,41 @@
 
                             {% if mode == 'edit' %}
 
-                                <span class="badge bg-{{ 'danger text-white' if channel.vermuk else 'secondary text-white' }}">
+                            <span
+                                class="badge bg-{{ 'danger text-white' if channel.vermuk else 'success text-white' }}">
 
-                                    <i class="ti ti-flag me-1" style="font-size:0.6rem;"></i>
+                                <i class="ti ti-flag me-1" style="font-size:0.6rem;"></i>
 
-                                    {{ 'Vermuk' if channel.vermuk else 'Normal' }}
+                                {{ 'Vermuk' if channel.vermuk else 'Normal' }}
 
-                                </span>
+                            </span>
 
-                                <span class="badge bg-secondary text-white ms-1">
+                            <span
+                                class="badge bg-{{ 'primary text-white' if channel.label else 'secondary text-white' }} ms-1">
 
-                                    <i class="ti ti-hash me-1" style="font-size:0.6rem;"></i>
+                                <i class="ti ti-tag me-1" style="font-size:0.6rem;"></i>
 
-                                    ID: {{ channel.id }}
+                                {{ 'Label' if channel.label else 'Tanpa Label' }}
 
-                                </span>
+                            </span>
+
+                            <span class="badge bg-secondary text-white ms-1">
+
+                                <i class="ti ti-hash me-1" style="font-size:0.6rem;"></i>
+
+                                ID: {{ channel.id }}
+
+                            </span>
 
                             {% else %}
 
-                                <span class="badge bg-success text-white">
+                            <span class="badge bg-success text-white">
 
-                                    <i class="ti ti-plus me-1" style="font-size:0.6rem;"></i>
+                                <i class="ti ti-plus me-1" style="font-size:0.6rem;"></i>
 
-                                    Baru
+                                Baru
 
-                                </span>
+                            </span>
 
                             {% endif %}
 
@@ -370,142 +371,138 @@
 
                     {% if mode == 'edit' %}
 
-                        <!-- Created At -->
-                        <div class="info-item">
+                    <!-- Created At -->
+                    <div class="info-item">
 
-                            <div class="info-label">
+                        <div class="info-label">
 
-                                <i class="ti ti-calendar-plus me-1" style="font-size:0.65rem;"></i>
+                            <i class="ti ti-calendar-plus me-1" style="font-size:0.65rem;"></i>
 
-                                Dibuat
-
-                            </div>
-
-                            <div class="info-value">
-
-                                {% if channel.created_at %}
-
-                                    <i class="ti ti-calendar me-1" style="font-size:0.7rem;color:#6c7a91;"></i>
-
-                                    {{ channel.created_at|format_datetime }}
-
-                                {% else %}
-
-                                    <span class="text-muted">-</span>
-
-                                {% endif %}
-
-                            </div>
+                            Dibuat
 
                         </div>
 
-                        <!-- Updated At -->
-                        <div class="info-item">
+                        <div class="info-value">
 
-                            <div class="info-label">
+                            {% if channel.created_at %}
 
-                                <i class="ti ti-calendar-time me-1" style="font-size:0.65rem;"></i>
+                            <i class="ti ti-calendar me-1" style="font-size:0.7rem;color:#6c7a91;"></i>
 
-                                Terakhir Update
+                            {{ channel.created_at|format_datetime }}
 
-                            </div>
+                            {% else %}
 
-                            <div class="info-value">
-
-                                {% if channel.updated_at %}
-
-                                    <i class="ti ti-clock me-1" style="font-size:0.7rem;color:#6c7a91;"></i>
-
-                                    {{ channel.updated_at|format_datetime }}
-
-                                {% else %}
-
-                                    <span class="text-muted">-</span>
-
-                                {% endif %}
-
-                            </div>
-
-                        </div>
-
-                        <hr>
-
-                        <!-- Total Artists -->
-                        <div class="info-item">
-
-                            <div class="info-label">
-
-                                <i class="ti ti-microphone me-1" style="font-size:0.65rem;"></i>
-
-                                Total Artists
-
-                            </div>
-
-                            <div class="info-value">
-
-                                <div class="h4 mb-0">
-
-                                    {{ channel.total_artists|default(0)|number_format }}
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <!-- Total Songs -->
-                        <div class="info-item">
-
-                            <div class="info-label">
-
-                                <i class="ti ti-music me-1" style="font-size:0.65rem;"></i>
-
-                                Total Songs
-
-                            </div>
-
-                            <div class="info-value">
-
-                                <div class="h4 mb-0">
-
-                                    {{ channel.total_songs|default(0)|number_format }}
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <hr>
-
-                        <!-- Action Buttons -->
-                        <div class="btn-group w-100" role="group">
-
-                            <a
-                                href="/channels/{{ channel.id }}"
-                                class="btn btn-outline-secondary">
-
-                                <i class="ti ti-eye me-1"></i>
-
-                                Detail
-
-                            </a>
-
-                            {% if channel.total_songs|default(0) > 0 %}
-
-                                <a
-                                    href="/channels/{{ channel.id }}/songs"
-                                    class="btn btn-outline-primary">
-
-                                    <i class="ti ti-music me-1"></i>
-
-                                    Lagu
-
-                                </a>
+                            <span class="text-muted">-</span>
 
                             {% endif %}
 
                         </div>
+
+                    </div>
+
+                    <!-- Updated At -->
+                    <div class="info-item">
+
+                        <div class="info-label">
+
+                            <i class="ti ti-calendar-time me-1" style="font-size:0.65rem;"></i>
+
+                            Terakhir Update
+
+                        </div>
+
+                        <div class="info-value">
+
+                            {% if channel.updated_at %}
+
+                            <i class="ti ti-clock me-1" style="font-size:0.7rem;color:#6c7a91;"></i>
+
+                            {{ channel.updated_at|format_datetime }}
+
+                            {% else %}
+
+                            <span class="text-muted">-</span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Total Artists -->
+                    <div class="info-item">
+
+                        <div class="info-label">
+
+                            <i class="ti ti-microphone me-1" style="font-size:0.65rem;"></i>
+
+                            Total Artists
+
+                        </div>
+
+                        <div class="info-value">
+
+                            <div class="h4 mb-0">
+
+                                {{ channel.total_artists|default(0)|number_format }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Total Songs -->
+                    <div class="info-item">
+
+                        <div class="info-label">
+
+                            <i class="ti ti-music me-1" style="font-size:0.65rem;"></i>
+
+                            Total Songs
+
+                        </div>
+
+                        <div class="info-value">
+
+                            <div class="h4 mb-0">
+
+                                {{ channel.total_songs|default(0)|number_format }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- Action Buttons -->
+                    <div class="btn-group w-100" role="group">
+
+                        <a href="/admin/channels/{{ channel.id }}" class="btn btn-outline-secondary">
+
+                            <i class="ti ti-eye me-1"></i>
+
+                            Detail
+
+                        </a>
+
+                        {% if channel.total_songs|default(0) > 0 %}
+
+                        <a href="/admin/channels/{{ channel.id }}/songs" class="btn btn-outline-primary">
+
+                            <i class="ti ti-music me-1"></i>
+
+                            Lagu
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
 
                     {% endif %}
 

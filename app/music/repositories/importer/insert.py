@@ -23,7 +23,8 @@ INSERT INTO songs (
     artist_id,
     title,
     status,
-    release_date
+    release_date,
+    youtube_url
 )
 VALUES %s
 """
@@ -35,6 +36,8 @@ def bulk_insert(
 ) -> int:
     """
     Bulk insert songs.
+
+    URL YouTube kosong disimpan sebagai NULL.
 
     Returns
     -------
@@ -51,6 +54,7 @@ def bulk_insert(
             item.title,
             item.status,
             item.release_date,
+            item.youtube_url,
         )
         for item in items
     ]

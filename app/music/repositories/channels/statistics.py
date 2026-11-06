@@ -74,7 +74,10 @@ class ChannelStatisticsRepository:
                 (SELECT COUNT(*) FROM channels WHERE vermuk)
                     AS total_vermuk,
 
-                (SELECT COUNT(*) FROM channels WHERE NOT vermuk)
+                (SELECT COUNT(*) FROM channels WHERE label)
+                    AS total_label,
+
+                (SELECT COUNT(*) FROM channels WHERE NOT vermuk AND NOT label)
                     AS total_normal,
 
                 (SELECT COUNT(DISTINCT channel_id)
@@ -193,7 +196,11 @@ class ChannelStatisticsRepository:
                 )::INTEGER AS total_vermuk,
 
                 COUNT(*) FILTER (
-                    WHERE vermuk = FALSE
+                    WHERE label = TRUE
+                )::INTEGER AS total_label,
+
+                COUNT(*) FILTER (
+                    WHERE vermuk = FALSE AND label = FALSE
                 )::INTEGER AS total_normal,
 
                 (
@@ -282,6 +289,7 @@ class ChannelStatisticsRepository:
                         c.id,
                         c.name,
                         c.vermuk,
+                        c.label,
                         c.created_at,
                         c.updated_at,
 
@@ -329,7 +337,7 @@ class ChannelStatisticsRepository:
                     LEFT JOIN artists a ON a.channel_id = c.id
                     LEFT JOIN songs s ON s.artist_id = a.id
                     WHERE c.id = %s
-                    GROUP BY c.id, c.name, c.vermuk, c.created_at, c.updated_at
+                    GROUP BY c.id, c.name, c.vermuk, c.label, c.created_at, c.updated_at
                 )
                 SELECT * FROM channel_stats
             """, (
@@ -669,6 +677,7 @@ class ChannelStatisticsRepository:
                     c.id,
                     c.name,
                     c.vermuk,
+                    c.label,
                     c.created_at,
                     COUNT(DISTINCT a.id) AS artist_count,
                     COUNT(DISTINCT s.id) AS song_count,
@@ -679,7 +688,7 @@ class ChannelStatisticsRepository:
                 FROM channels c
                 JOIN artists a ON a.channel_id = c.id
                 JOIN songs s ON s.artist_id = a.id
-                GROUP BY c.id, c.name, c.vermuk, c.created_at
+                GROUP BY c.id, c.name, c.vermuk, c.label, c.created_at
                 HAVING COUNT(DISTINCT s.id) >= %s
                 ORDER BY song_count DESC
                 LIMIT %s
@@ -781,6 +790,7 @@ class ChannelStatisticsRepository:
                         c.id,
                         c.name,
                         c.vermuk,
+                        c.label,
                         COUNT(DISTINCT a.id) AS artists,
                         COUNT(DISTINCT s.id) AS songs,
                         COUNT(DISTINCT s.id) FILTER (WHERE s.status = ANY(%s::release_status[])) AS uploaded,
@@ -793,7 +803,7 @@ class ChannelStatisticsRepository:
                     LEFT JOIN artists a ON a.channel_id = c.id
                     LEFT JOIN songs s ON s.artist_id = a.id
                     WHERE c.id = ANY(%s)
-                    GROUP BY c.id, c.name, c.vermuk
+                    GROUP BY c.id, c.name, c.vermuk, c.label
                 )
                 SELECT *
                 FROM channel_stats
@@ -868,6 +878,16 @@ class ChannelStatisticsRepository:
             return cursor.fetchone()[0]
         except Exception as e:
             logger.error(f"Error counting vermuk channels: {e}")
+            raise
+
+    @staticmethod
+    def total_label(cursor) -> int:
+        """Get total number of label channels."""
+        try:
+            cursor.execute("SELECT COUNT(*) FROM channels WHERE label = TRUE")
+            return cursor.fetchone()[0]
+        except Exception as e:
+            logger.error(f"Error counting label channels: {e}")
             raise
 
     @staticmethod
@@ -1051,6 +1071,7 @@ class ChannelStatisticsRepository:
                     name,
                     email,
                     vermuk,
+                    label,
                     notes,
                     created_at,
                     updated_at

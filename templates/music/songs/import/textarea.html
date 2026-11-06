@@ -7,11 +7,8 @@
     <div class="card-header">
 
         <h3 class="card-title">
-
             <i class="ti ti-file-text me-2"></i>
-
             Songs Data
-
         </h3>
 
     </div>
@@ -19,19 +16,23 @@
     <div class="card-body">
 
         <label class="form-label" for="import-content">
-
             Paste Songs
-
         </label>
 
         <textarea id="import-content" class="form-control font-monospace" rows="20" spellcheck="false"
-            autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Normal Import
+            autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="NORMAL IMPORT
 Believer<TAB>Imagine Dragons<TAB>review
 
-Full Import
+NORMAL IMPORT + YOUTUBE URL
+Believer<TAB>Imagine Dragons<TAB>review<TAB>https://youtu.be/xxxxxxxxxxx
+
+FULL IMPORT
 Believer<TAB>Imagine Dragons<TAB>review<TAB>2026-08-07
 
-Release Date Update
+FULL IMPORT + YOUTUBE URL
+Believer<TAB>Imagine Dragons<TAB>review<TAB>2026-08-07<TAB>https://www.youtube.com/watch?v=xxxxxxxxxxx
+
+RELEASE DATE UPDATE
 Believer<TAB>2026-08-07"></textarea>
 
         <div class="form-hint mt-3">
@@ -42,11 +43,30 @@ Believer<TAB>2026-08-07"></textarea>
             <strong>Excel</strong>,
             <strong>Google Sheets</strong>,
             atau editor teks.
+
             Gunakan
-            <span class="badge bg-blue-lt">
-                TAB
-            </span>
+            <span class="badge bg-blue-lt">TAB</span>
             sebagai pemisah kolom.
+
+        </div>
+
+        <div class="alert alert-info mt-3 mb-0">
+
+            <div class="d-flex">
+
+                <i class="ti ti-brand-youtube fs-2 me-2"></i>
+
+                <div>
+                    <strong>YouTube URL (Opsional)</strong>
+
+                    <div class="text-secondary small">
+                        Mendukung youtube.com/watch, youtu.be,
+                        youtube.com/shorts, youtube.com/embed,
+                        dan youtube.com/live.
+                    </div>
+                </div>
+
+            </div>
 
         </div>
 

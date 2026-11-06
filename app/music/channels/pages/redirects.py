@@ -11,7 +11,7 @@ from starlette.status import HTTP_302_FOUND
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/{channel_id}/view")
+@router.get("/admin/channels/{channel_id}/view")
 async def redirect_to_detail(
     channel_id: int,
 ):
@@ -24,7 +24,7 @@ async def redirect_to_detail(
     )
 
 
-@router.get("/channels/{channel_id}/edit")
+@router.get("/admin/channels/{channel_id}/edit")
 async def redirect_to_edit(
     channel_id: int,
 ):

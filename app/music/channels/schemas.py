@@ -30,6 +30,7 @@ class ChannelSortField(str, Enum):
     CREATED_AT = "created_at"
     UPDATED_AT = "updated_at"
     VERMUK = "vermuk"
+    LABEL = "label"
     ARTISTS = "artists"
     SONGS = "songs"
 
@@ -77,6 +78,10 @@ class ChannelBase(BaseModel):
     vermuk: bool = Field(
         False,
         description="Vermuk status flag"
+    )
+    label: bool = Field(
+        False,
+        description="Label status flag"
     )
     notes: Optional[str] = Field(
         None,
@@ -158,7 +163,7 @@ class ChannelBase(BaseModel):
 
 class ChannelCreate(ChannelBase):
     """Schema untuk membuat channel."""
-    
+
     model_config = ConfigDict(
         json_schema_extra={
             "example": {
@@ -197,6 +202,10 @@ class ChannelUpdate(BaseModel):
     vermuk: Optional[bool] = Field(
         None,
         description="Vermuk status flag"
+    )
+    label: Optional[bool] = Field(
+        None,
+        description="Label status flag"
     )
     notes: Optional[str] = Field(
         None,
@@ -383,6 +392,7 @@ class ChannelResponse(BaseModel):
     name: str = Field(..., description="Channel name")
     email: Optional[str] = Field(None, description="Channel email")
     vermuk: bool = Field(..., description="Vermuk status")
+    label: bool = Field(False, description="Label status")
     notes: Optional[str] = Field(None, description="Additional notes")
     created_at: datetime = Field(..., description="Creation timestamp")
     updated_at: datetime = Field(..., description="Last update timestamp")
@@ -472,7 +482,7 @@ class ChannelFilter(BaseModel):
     draw: int = Field(1, ge=1, description="DataTable draw counter")
     start: int = Field(0, ge=0, description="Pagination start offset")
     length: int = Field(25, ge=1, le=1000, description="Pagination length")
-    
+
     search: Optional[str] = Field(
         None,
         max_length=255,
@@ -486,7 +496,7 @@ class ChannelFilter(BaseModel):
         SortDirection.DESC,
         description="Sort direction"
     )
-    
+
     vermuk: Optional[bool] = Field(
         None,
         description="Filter by vermuk status"
@@ -688,18 +698,18 @@ class ChannelBulkNotes(BaseModel):
             raise ValueError('Updates dictionary cannot be empty')
         if len(v) > 1000:
             raise ValueError('Maximum 1000 updates allowed')
-        
+
         validated = {}
         for channel_id, notes in v.items():
             if not isinstance(channel_id, int) or channel_id < 1:
                 raise ValueError(f'Invalid channel ID: {channel_id}')
-            
+
             if notes is not None:
                 notes = notes.strip()
                 if len(notes) > 10000:
                     raise ValueError(f'Notes for channel {channel_id} exceeds 10000 characters')
             validated[channel_id] = notes or ''
-        
+
         return validated
 
 
@@ -842,38 +852,38 @@ __all__ = [
     'ChannelSortField',
     'SortDirection',
     'ChannelLevel',
-    
+
     # Base
     'ChannelBase',
-    
+
     # Create/Update
     'ChannelCreate',
     'ChannelUpdate',
     'ChannelNotesUpdate',
-    
+
     # Response
     'ChannelResponse',
     'ChannelListResponse',
     'ChannelStats',
     'ChannelStatusBreakdown',
     'ChannelActivity',
-    
+
     # Filter
     'ChannelFilter',
     'ChannelFilterRequest',
-    
+
     # Bulk
     'ChannelBulkDelete',
     'ChannelBulkVermuk',
     'ChannelBulkNotes',
     'ChannelBulkResponse',
-    
+
     # Statistics
     'ChannelDashboardStats',
     'ChannelGrowthData',
     'ChannelDailyStats',
     'ChannelComparison',
-    
+
     # Wrappers
     'APIResponse',
     'APIErrorResponse',

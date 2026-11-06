@@ -18,7 +18,7 @@ router = APIRouter()
 # =====================================================
 
 @router.get(
-    "/channels/create",
+    "/admin/channels/create",
     response_class=HTMLResponse,
 )
 async def create(
@@ -56,7 +56,7 @@ async def create(
 # =====================================================
 
 @router.get(
-    "/channels/{channel_id}/edit",
+    "/admin/channels/{channel_id}/edit",
     response_class=HTMLResponse,
 )
 async def edit(

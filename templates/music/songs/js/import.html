@@ -38,6 +38,23 @@
                 () => this.submit(),
             );
 
+            $("#btn-import-excel-start").on(
+                "click",
+                () => this.submitExcel(),
+            );
+
+            $(document).on("click", "[data-import-mode]", (event) => {
+                const mode = $(event.currentTarget).data("import-mode");
+                this.setMode(mode);
+            });
+
+            $("#import-excel-file").on("change", () => {
+                const file = $("#import-excel-file")[0].files[0];
+                $("#import-excel-file-info").text(
+                    file ? `${file.name} (${this.formatBytes(file.size)})` : "Belum ada file dipilih."
+                );
+            });
+
             $("#import-content").on(
                 "input",
                 () => this.updateCounter(),
@@ -90,6 +107,11 @@
             $("#import-channel").val("");
 
             $("#import-content").val("");
+
+            $("#import-excel-channel").val("");
+            $("#import-excel-file").val("");
+            $("#import-excel-file-info").text("Belum ada file dipilih.");
+            this.setMode("text");
 
             this.updateCounter();
 
@@ -291,6 +313,100 @@
         }
 
         // ==========================================================
+        // IMPORT MODE + EXCEL
+        // ==========================================================
+
+        setMode(mode) {
+            const isExcel = mode === "excel";
+
+            $("#import-text-panel").toggleClass("d-none", isExcel);
+            $("#import-excel-panel").toggleClass("d-none", !isExcel);
+
+            $("[data-import-mode]")
+                .removeClass("active")
+                .attr("aria-selected", "false");
+
+            $(`[data-import-mode="${isExcel ? "excel" : "text"}"]`)
+                .addClass("active")
+                .attr("aria-selected", "true");
+
+            // Tombol footer untuk import teks hanya ditampilkan pada mode teks.
+            $("#btn-import-start").toggleClass("d-none", isExcel);
+        }
+
+        formatBytes(bytes) {
+            if (!bytes) return "0 B";
+            const units = ["B", "KB", "MB", "GB"];
+            const index = Math.min(
+                Math.floor(Math.log(bytes) / Math.log(1024)),
+                units.length - 1
+            );
+            return `${(bytes / (1024 ** index)).toFixed(index ? 1 : 0)} ${units[index]}`;
+        }
+
+        async submitExcel() {
+            const channelId = $("#import-excel-channel").val();
+            const fileInput = $("#import-excel-file")[0];
+            const file = fileInput?.files?.[0];
+
+            if (!channelId) {
+                showToast("Pilih target channel terlebih dahulu.", "warning");
+                return;
+            }
+
+            if (!file) {
+                showToast("Pilih file Excel .xlsx terlebih dahulu.", "warning");
+                return;
+            }
+
+            if (!file.name.toLowerCase().endsWith(".xlsx")) {
+                showToast("File harus berformat .xlsx.", "warning");
+                return;
+            }
+
+            const $button = $("#btn-import-excel-start");
+            const originalHtml = $button.html();
+
+            try {
+                $button
+                    .prop("disabled", true)
+                    .html('<span class="spinner-border spinner-border-sm me-1"></span> Importing Excel...');
+
+                const result = await SongsAPI.importChannelExcel(channelId, file);
+
+                const normalized = {
+                    total: Number(result.total ?? result.processed ?? result.rows_total ?? 0),
+                    inserted: Number(result.inserted ?? result.success ?? result.created ?? 0),
+                    updated: Number(result.updated ?? 0),
+                    failed: Number(result.failed ?? result.skipped ?? result.errors?.length ?? 0),
+                    errors: Array.isArray(result.errors) ? result.errors : []
+                };
+
+                this.modal.hide();
+                this.showResult(normalized);
+
+                if (window.songTable?.reload) {
+                    await window.songTable.reload();
+                }
+                if (window.SongSelection?.clear) {
+                    window.SongSelection.clear();
+                }
+
+                showToast(
+                    normalized.failed
+                        ? `Import Excel selesai dengan ${normalized.failed} baris bermasalah.`
+                        : `Import Excel berhasil: ${normalized.inserted} inserted, ${normalized.updated} updated.`,
+                    normalized.failed ? "warning" : "success"
+                );
+            } catch (error) {
+                console.error("Import Excel gagal:", error);
+                showToast(error.message || "Gagal mengimpor file Excel.", "error");
+            } finally {
+                $button.prop("disabled", false).html(originalHtml);
+            }
+        }
+
+        // ==========================================================
         // SHOW RESULT
         // ==========================================================
 
@@ -323,16 +439,15 @@
                 result.errors.forEach(
                     error => {
 
-                        tbody.append(`
-                        <tr>
-                            <td class="text-danger fw-bold">
-                                ${error.row}
-                            </td>
-                            <td>
-                                ${error.message}
-                            </td>
-                        </tr>
-                    `);
+                        const $row = $("<tr>");
+                        $("<td>")
+                            .addClass("text-danger fw-bold")
+                            .text(error.row ?? "-")
+                            .appendTo($row);
+                        $("<td>")
+                            .text(error.message ?? String(error))
+                            .appendTo($row);
+                        tbody.append($row);
 
                     },
                 );

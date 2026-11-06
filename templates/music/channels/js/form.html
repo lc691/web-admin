@@ -7,40 +7,28 @@
 
     class ChannelForm {
 
-        /**
-         * =========================================================
-         * Constructor
-         * =========================================================
-         *
-         * Menginisialisasi konfigurasi, elemen form,
-         * kemudian menjalankan proses inisialisasi.
-         *
-         * @param {Object} config
-         */
         constructor(config) {
 
             this.config = config;
 
             this.form = $("#channel-form");
-
             this.btnSave = $("#btn-save");
 
             this.name = $("#name");
             this.email = $("#email");
             this.password = $("#password");
+
+            // Status channel
             this.vermuk = $("#vermuk");
+            this.label = $("#label");
+
             this.notes = $("#notes");
 
             this.init();
-
         }
 
         /**
-         * =========================================================
          * Initialize
-         * =========================================================
-         *
-         * Mendaftarkan seluruh event pada halaman form.
          */
         init() {
 
@@ -50,11 +38,7 @@
         }
 
         /**
-         * =========================================================
          * Bind Submit Event
-         * =========================================================
-         *
-         * Menangani proses submit form.
          */
         bindSubmit() {
 
@@ -69,11 +53,7 @@
         }
 
         /**
-         * =========================================================
          * Bind Password Toggle
-         * =========================================================
-         *
-         * Menampilkan atau menyembunyikan password.
          */
         bindPasswordToggle() {
 
@@ -84,16 +64,12 @@
 
                 this.password.attr(
                     "type",
-                    visible
-                        ? "password"
-                        : "text"
+                    visible ? "password" : "text"
                 );
 
                 $("#toggle-password i").attr(
                     "class",
-                    visible
-                        ? "ti ti-eye"
-                        : "ti ti-eye-off"
+                    visible ? "ti ti-eye" : "ti ti-eye-off"
                 );
 
             });
@@ -101,14 +77,7 @@
         }
 
         /**
-         * =========================================================
          * Get Payload
-         * =========================================================
-         *
-         * Mengambil seluruh nilai form kemudian
-         * mengubahnya menjadi object JSON.
-         *
-         * @returns {Object}
          */
         getPayload() {
 
@@ -120,7 +89,11 @@
 
                 password: this.password.val() || null,
 
+                // Status Vermuk
                 vermuk: this.vermuk.is(":checked"),
+
+                // Status Label (independen dari Vermuk)
+                label: this.label.is(":checked"),
 
                 notes: this.notes.val().trim() || null,
 
@@ -129,14 +102,7 @@
         }
 
         /**
-         * =========================================================
          * Get Submit URL
-         * =========================================================
-         *
-         * Menentukan endpoint API berdasarkan mode
-         * create atau edit.
-         *
-         * @returns {string}
          */
         getSubmitUrl() {
 
@@ -147,19 +113,11 @@
         }
 
         /**
-         * =========================================================
          * Submit Form
-         * =========================================================
-         *
-         * Mengirim data ke server kemudian
-         * menampilkan notifikasi hasil proses.
          */
         async submit() {
 
-            this.btnSave.prop(
-                "disabled",
-                true
-            );
+            this.btnSave.prop("disabled", true);
 
             try {
 
@@ -183,8 +141,7 @@
 
                 );
 
-                const result =
-                    await response.json();
+                const result = await response.json();
 
                 if (!response.ok) {
 
@@ -202,8 +159,7 @@
 
                     showToast(
 
-                        result.message ||
-                        "Berhasil disimpan.",
+                        result.message || "Berhasil disimpan.",
 
                         "success",
 
@@ -215,8 +171,7 @@
 
                 setTimeout(() => {
 
-                    location.href =
-                        this.config.urls.back;
+                    location.href = this.config.urls.back;
 
                 }, 500);
 
@@ -236,9 +191,7 @@
 
                     );
 
-                }
-
-                else {
+                } else {
 
                     alert(err.message);
 
@@ -248,10 +201,7 @@
 
             finally {
 
-                this.btnSave.prop(
-                    "disabled",
-                    false
-                );
+                this.btnSave.prop("disabled", false);
 
             }
 
@@ -260,12 +210,7 @@
     }
 
     /**
-     * ============================================================
      * Initialize Form
-     * ============================================================
-     *
-     * Membuat instance ChannelForm setelah
-     * halaman selesai dimuat.
      */
     document.addEventListener(
 

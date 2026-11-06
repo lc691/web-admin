@@ -19,6 +19,9 @@ class ParsedSong:
 
     release_date: date | None = None
 
+    # URL YouTube opsional dari data importer.
+    youtube_url: str | None = None
+
 
 @dataclass(slots=True)
 class ImportItem:
@@ -35,6 +38,9 @@ class ImportItem:
     release_date: date | None = None
 
     song_id: int | None = None
+
+    # None berarti URL tidak diberikan; saat update URL lama dipertahankan.
+    youtube_url: str | None = None
 
 
 @dataclass(slots=True)

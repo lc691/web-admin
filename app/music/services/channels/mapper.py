@@ -26,7 +26,7 @@ class ChannelDTO:
     Data Transfer Object untuk Channel.
     Digunakan untuk transfer data antar layer.
     """
-    
+
     def __init__(
         self,
         id: int,
@@ -34,6 +34,7 @@ class ChannelDTO:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
         created_at: Optional[datetime] = None,
         updated_at: Optional[datetime] = None,
@@ -51,6 +52,7 @@ class ChannelDTO:
         self.email = email
         self.password = password
         self.vermuk = vermuk
+        self.label = label
         self.notes = notes
         self.created_at = created_at
         self.updated_at = updated_at
@@ -62,7 +64,7 @@ class ChannelDTO:
         self.first_song_date = first_song_date
         self.last_song_date = last_song_date
         self.status_breakdown = status_breakdown or {}
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert DTO to dictionary."""
         return {
@@ -71,6 +73,7 @@ class ChannelDTO:
             'email': self.email,
             'password': self.password,
             'vermuk': self.vermuk,
+            'label': self.label,
             'notes': self.notes,
             'created_at': self.created_at.isoformat() if self.created_at else None,
             'updated_at': self.updated_at.isoformat() if self.updated_at else None,
@@ -83,13 +86,13 @@ class ChannelDTO:
             'last_song_date': self.last_song_date.isoformat() if self.last_song_date else None,
             'status_breakdown': self.status_breakdown,
         }
-    
+
     def to_json(self) -> Dict[str, Any]:
         """Convert to JSON-serializable dictionary (hides password)."""
         data = self.to_dict()
         data.pop('password', None)  # Hide password
         return data
-    
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'ChannelDTO':
         """Create DTO from dictionary."""
@@ -99,6 +102,7 @@ class ChannelDTO:
             email=data.get('email'),
             password=data.get('password'),
             vermuk=data.get('vermuk', False),
+            label=data.get('label', False),
             notes=data.get('notes'),
             created_at=data.get('created_at'),
             updated_at=data.get('updated_at'),
@@ -111,37 +115,40 @@ class ChannelDTO:
             last_song_date=data.get('last_song_date'),
             status_breakdown=data.get('status_breakdown'),
         )
-    
+
     def __repr__(self) -> str:
         return f"<ChannelDTO id={self.id} name='{self.name}'>"
 
 
 class ChannelCreateDTO:
     """DTO untuk create channel."""
-    
+
     def __init__(
         self,
         name: str,
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
     ):
         self.name = name
         self.email = email
         self.password = password
         self.vermuk = vermuk
+        self.label = label
         self.notes = notes
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             'name': self.name,
             'email': self.email,
             'password': self.password,
             'vermuk': self.vermuk,
+            'label': self.label,
             'notes': self.notes,
         }
-    
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'ChannelCreateDTO':
         return cls(
@@ -149,13 +156,14 @@ class ChannelCreateDTO:
             email=data.get('email'),
             password=data.get('password'),
             vermuk=data.get('vermuk', False),
+            label=data.get('label', False),
             notes=data.get('notes'),
         )
 
 
 class ChannelUpdateDTO:
     """DTO untuk update channel."""
-    
+
     def __init__(
         self,
         id: int,
@@ -163,6 +171,7 @@ class ChannelUpdateDTO:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         notes: Optional[str] = None,
     ):
         self.id = id
@@ -170,8 +179,9 @@ class ChannelUpdateDTO:
         self.email = email
         self.password = password
         self.vermuk = vermuk
+        self.label = label
         self.notes = notes
-    
+
     def to_dict(self) -> Dict[str, Any]:
         data = {}
         if self.name is not None:
@@ -182,10 +192,12 @@ class ChannelUpdateDTO:
             data['password'] = self.password
         if self.vermuk is not None:
             data['vermuk'] = self.vermuk
+        if self.label is not None:
+            data['label'] = self.label
         if self.notes is not None:
             data['notes'] = self.notes
         return data
-    
+
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'ChannelUpdateDTO':
         return cls(
@@ -194,17 +206,19 @@ class ChannelUpdateDTO:
             email=data.get('email'),
             password=data.get('password'),
             vermuk=data.get('vermuk'),
+            label=data.get('label'),
             notes=data.get('notes'),
         )
 
 
 class ChannelFilterDTO:
     """DTO untuk filter channel."""
-    
+
     def __init__(
         self,
         keyword: Optional[str] = None,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         email: Optional[str] = None,
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
@@ -221,6 +235,7 @@ class ChannelFilterDTO:
     ):
         self.keyword = keyword
         self.vermuk = vermuk
+        self.label = label
         self.email = email
         self.date_from = date_from
         self.date_to = date_to
@@ -234,11 +249,12 @@ class ChannelFilterDTO:
         self.order_dir = order_dir
         self.start = start
         self.length = min(length, 1000)  # Max limit
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             'keyword': self.keyword,
             'vermuk': self.vermuk,
+            'label': self.label,
             'email': self.email,
             'date_from': self.date_from.isoformat() if self.date_from else None,
             'date_to': self.date_to.isoformat() if self.date_to else None,
@@ -257,11 +273,12 @@ class ChannelFilterDTO:
 
 class ChannelStatsDTO:
     """DTO untuk statistics channel."""
-    
+
     def __init__(
         self,
         total_channels: int = 0,
         total_vermuk: int = 0,
+        total_label: int = 0,
         total_normal: int = 0,
         total_artists: int = 0,
         total_songs: int = 0,
@@ -283,6 +300,7 @@ class ChannelStatsDTO:
     ):
         self.total_channels = total_channels
         self.total_vermuk = total_vermuk
+        self.total_label = total_label
         self.total_normal = total_normal
         self.total_artists = total_artists
         self.total_songs = total_songs
@@ -301,11 +319,12 @@ class ChannelStatsDTO:
         self.newest_channel = newest_channel
         self.oldest_song = oldest_song
         self.newest_song = newest_song
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             'total_channels': self.total_channels,
             'total_vermuk': self.total_vermuk,
+            'total_label': self.total_label,
             'total_normal': self.total_normal,
             'total_artists': self.total_artists,
             'total_songs': self.total_songs,
@@ -329,7 +348,7 @@ class ChannelStatsDTO:
 
 class ChannelActivityDTO:
     """DTO untuk activity score."""
-    
+
     def __init__(
         self,
         channel_id: int,
@@ -361,7 +380,7 @@ class ChannelActivityDTO:
         self.last_activity = last_activity
         self.avg_songs_per_month = avg_songs_per_month
         self.upload_rate = upload_rate
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             'channel_id': self.channel_id,
@@ -379,7 +398,7 @@ class ChannelActivityDTO:
             'avg_songs_per_month': self.avg_songs_per_month,
             'upload_rate': self.upload_rate,
         }
-    
+
     def to_json(self) -> Dict[str, Any]:
         """Convert to JSON format."""
         return self.to_dict()
@@ -387,7 +406,7 @@ class ChannelActivityDTO:
 
 class ChannelListDTO:
     """DTO untuk list channel dengan pagination."""
-    
+
     def __init__(
         self,
         data: List[ChannelDTO],
@@ -401,7 +420,7 @@ class ChannelListDTO:
         self.start = start
         self.length = length
         self.filters = filters or {}
-    
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             'data': [item.to_json() for item in self.data],
@@ -424,19 +443,19 @@ class ChannelMapper:
     """
     Mapper untuk konversi antara berbagai representasi Channel.
     """
-    
+
     # =====================================================
     # DATABASE TO DTO
     # =====================================================
-    
+
     @staticmethod
     def from_db_to_dto(db_data: Dict[str, Any]) -> ChannelDTO:
         """
         Convert database result to ChannelDTO.
-        
+
         Args:
             db_data: Dictionary from database (repository result)
-            
+
         Returns:
             ChannelDTO object
         """
@@ -446,6 +465,7 @@ class ChannelMapper:
             email=db_data.get('email'),
             password=db_data.get('password'),
             vermuk=db_data.get('vermuk', False),
+            label=db_data.get('label', False),
             notes=db_data.get('notes'),
             created_at=db_data.get('created_at'),
             updated_at=db_data.get('updated_at'),
@@ -458,17 +478,17 @@ class ChannelMapper:
             last_song_date=db_data.get('last_song_date'),
             status_breakdown=db_data.get('status_breakdown'),
         )
-    
+
     @staticmethod
     def from_db_list_to_dto_list(
         db_data_list: List[Dict[str, Any]]
     ) -> List[ChannelDTO]:
         """
         Convert list of database results to list of ChannelDTO.
-        
+
         Args:
             db_data_list: List of dictionaries from database
-            
+
         Returns:
             List of ChannelDTO objects
         """
@@ -476,25 +496,26 @@ class ChannelMapper:
             ChannelMapper.from_db_to_dto(item)
             for item in db_data_list
         ]
-    
+
     # =====================================================
     # STATS TO DTO
     # =====================================================
-    
+
     @staticmethod
     def from_stats_to_dto(stats_data: Dict[str, Any]) -> ChannelStatsDTO:
         """
         Convert statistics data to ChannelStatsDTO.
-        
+
         Args:
             stats_data: Dictionary from statistics repository
-            
+
         Returns:
             ChannelStatsDTO object
         """
         return ChannelStatsDTO(
             total_channels=stats_data.get('total_channels', 0),
             total_vermuk=stats_data.get('total_vermuk', 0),
+            total_label=stats_data.get('total_label', 0),
             total_normal=stats_data.get('total_normal', 0),
             total_artists=stats_data.get('total_artists', 0),
             total_songs=stats_data.get('total_songs', 0),
@@ -514,11 +535,11 @@ class ChannelMapper:
             oldest_song=stats_data.get('oldest_song'),
             newest_song=stats_data.get('newest_song'),
         )
-    
+
     # =====================================================
     # ACTIVITY TO DTO
     # =====================================================
-    
+
     @staticmethod
     def from_activity_to_dto(
         activity_data: Dict[str, Any],
@@ -526,11 +547,11 @@ class ChannelMapper:
     ) -> ChannelActivityDTO:
         """
         Convert activity data to ChannelActivityDTO.
-        
+
         Args:
             activity_data: Dictionary from activity calculation
             channel_name: Channel name (optional)
-            
+
         Returns:
             ChannelActivityDTO object
         """
@@ -560,19 +581,19 @@ class ChannelMapper:
         if value is None:
             return 0.0
         return float(value)
-    
+
     # =====================================================
     # REQUEST TO DTO
     # =====================================================
-    
+
     @staticmethod
     def from_create_request(data: Dict[str, Any]) -> ChannelCreateDTO:
         """
         Convert API request to ChannelCreateDTO.
-        
+
         Args:
             data: Dictionary from API request
-            
+
         Returns:
             ChannelCreateDTO object
         """
@@ -581,17 +602,18 @@ class ChannelMapper:
             email=data.get('email'),
             password=data.get('password'),
             vermuk=data.get('vermuk', False),
+            label=data.get('label', False),
             notes=data.get('notes'),
         )
-    
+
     @staticmethod
     def from_update_request(data: Dict[str, Any]) -> ChannelUpdateDTO:
         """
         Convert API request to ChannelUpdateDTO.
-        
+
         Args:
             data: Dictionary from API request
-            
+
         Returns:
             ChannelUpdateDTO object
         """
@@ -601,23 +623,25 @@ class ChannelMapper:
             email=data.get('email'),
             password=data.get('password'),
             vermuk=data.get('vermuk'),
+            label=data.get('label'),
             notes=data.get('notes'),
         )
-    
+
     @staticmethod
     def from_filter_request(data: Dict[str, Any]) -> ChannelFilterDTO:
         """
         Convert API request to ChannelFilterDTO.
-        
+
         Args:
             data: Dictionary from API request
-            
+
         Returns:
             ChannelFilterDTO object
         """
         return ChannelFilterDTO(
             keyword=data.get('keyword'),
             vermuk=data.get('vermuk'),
+            label=data.get('label'),
             email=data.get('email'),
             date_from=data.get('date_from'),
             date_to=data.get('date_to'),
@@ -632,54 +656,54 @@ class ChannelMapper:
             start=data.get('start', 0),
             length=data.get('length', 20),
         )
-    
+
     # =====================================================
     # DTO TO DATABASE
     # =====================================================
-    
+
     @staticmethod
     def dto_to_create_dict(dto: ChannelCreateDTO) -> Dict[str, Any]:
         """
         Convert ChannelCreateDTO to dictionary for repository.
-        
+
         Args:
             dto: ChannelCreateDTO object
-            
+
         Returns:
             Dictionary for repository create method
         """
         return dto.to_dict()
-    
+
     @staticmethod
     def dto_to_update_dict(dto: ChannelUpdateDTO) -> Dict[str, Any]:
         """
         Convert ChannelUpdateDTO to dictionary for repository.
-        
+
         Args:
             dto: ChannelUpdateDTO object
-            
+
         Returns:
             Dictionary for repository update method
         """
         return dto.to_dict()
-    
+
     @staticmethod
     def dto_to_filter_dict(dto: ChannelFilterDTO) -> Dict[str, Any]:
         """
         Convert ChannelFilterDTO to dictionary for repository.
-        
+
         Args:
             dto: ChannelFilterDTO object
-            
+
         Returns:
             Dictionary for repository filter method
         """
         return dto.to_dict()
-    
+
     # =====================================================
     # TRANSFORM / ENRICH
     # =====================================================
-    
+
     @staticmethod
     def enrich_with_stats(
         channel_dto: ChannelDTO,
@@ -687,11 +711,11 @@ class ChannelMapper:
     ) -> ChannelDTO:
         """
         Enrich channel DTO with additional statistics.
-        
+
         Args:
             channel_dto: ChannelDTO object
             stats_data: Statistics data
-            
+
         Returns:
             Enriched ChannelDTO object
         """
@@ -704,9 +728,9 @@ class ChannelMapper:
             channel_dto.first_song_date = stats_data.get('first_song_date')
             channel_dto.last_song_date = stats_data.get('last_song_date')
             channel_dto.status_breakdown = stats_data.get('status_breakdown', {})
-        
+
         return channel_dto
-    
+
     @staticmethod
     def enrich_with_activity(
         channel_dto: ChannelDTO,
@@ -714,11 +738,11 @@ class ChannelMapper:
     ) -> ChannelDTO:
         """
         Enrich channel DTO with activity data.
-        
+
         Args:
             channel_dto: ChannelDTO object
             activity_data: Activity data
-            
+
         Returns:
             Enriched ChannelDTO object
         """
@@ -726,13 +750,13 @@ class ChannelMapper:
             channel_dto.activity_level = activity_data.get('level')
             channel_dto.activity_score = activity_data.get('overall_score')
             channel_dto.recent_songs = activity_data.get('recent_songs', 0)
-        
+
         return channel_dto
-    
+
     # =====================================================
     # BULK RESULTS
     # =====================================================
-    
+
     @staticmethod
     def format_bulk_result(
         result: Dict[str, Any],
@@ -740,11 +764,11 @@ class ChannelMapper:
     ) -> Dict[str, Any]:
         """
         Format bulk operation result.
-        
+
         Args:
             result: Raw bulk result from repository
             action: Action name (deleted, updated, inserted)
-            
+
         Returns:
             Formatted result
         """
@@ -765,11 +789,11 @@ class ChannelMapper:
             'total_requested': result.get('total_requested', 0),
             'timestamp': datetime.now().isoformat(),
         }
-    
+
     # =====================================================
     # RESPONSE FORMATS
     # =====================================================
-    
+
     @staticmethod
     def to_response(
         data: Union[ChannelDTO, List[ChannelDTO], Dict[str, Any]],
@@ -800,7 +824,7 @@ class ChannelMapper:
             response["data"] = data
 
         return response
-    
+
     @staticmethod
     def to_error_response(
         error: str,
@@ -809,12 +833,12 @@ class ChannelMapper:
     ) -> Dict[str, Any]:
         """
         Format error response.
-        
+
         Args:
             error: Error message
             status_code: HTTP status code
             details: Additional error details
-            
+
         Returns:
             Formatted error response
         """
@@ -824,10 +848,10 @@ class ChannelMapper:
             'error': error,
             'timestamp': datetime.now().isoformat(),
         }
-        
+
         if details:
             response['details'] = details
-        
+
         return response
 
 

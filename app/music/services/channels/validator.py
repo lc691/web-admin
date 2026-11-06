@@ -25,6 +25,7 @@ from app.music.services.channels.exceptions import (
     InvalidChannelPasswordError,
     InvalidChannelNotesError,
     InvalidChannelVermukError,
+    InvalidChannelLabelError,
     InvalidChannelDataError,
     InvalidFilterError,
     InvalidSortError,
@@ -53,7 +54,7 @@ class ChannelValidator:
     EMAIL_PATTERN = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
     NAME_PATTERN = r'^[a-zA-Z0-9\s\-_.]+$'
 
-    SORTABLE_COLUMNS = {'id', 'name', 'email', 'created_at', 'updated_at', 'vermuk'}
+    SORTABLE_COLUMNS = {'id', 'name', 'email', 'created_at', 'updated_at', 'vermuk', 'label'}
     ORDER_DIRECTIONS = {'asc', 'desc'}
 
     # =====================================================
@@ -249,6 +250,27 @@ class ChannelValidator:
             reason="Must be a boolean value (True/False, 0/1, yes/no)"
         )
 
+    @staticmethod
+    def validate_label(label: Any) -> bool:
+        """Validate the independent label status flag."""
+        if isinstance(label, bool):
+            return label
+
+        if isinstance(label, str):
+            value = label.strip().lower()
+            if value in ('true', '1', 'yes', 'on'):
+                return True
+            if value in ('false', '0', 'no', 'off'):
+                return False
+
+        if isinstance(label, (int, float)) and label in (0, 1):
+            return bool(label)
+
+        raise InvalidChannelLabelError(
+            label=label,
+            reason="Must be a boolean value (True/False, 0/1, yes/no)"
+        )
+
     # =====================================================
     # UNIQUENESS VALIDATORS
     # =====================================================
@@ -421,6 +443,17 @@ class ChannelValidator:
                     reason=str(e)
                 )
 
+        # Label
+        if 'label' in filters and filters['label'] is not None:
+            try:
+                validated['label'] = ChannelValidator.validate_label(filters['label'])
+            except InvalidChannelLabelError as e:
+                raise InvalidFilterError(
+                    filter_param='label',
+                    filter_value=filters['label'],
+                    reason=str(e)
+                )
+
         # Email
         if filters.get('email'):
             try:
@@ -586,6 +619,7 @@ class ChannelValidator:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
@@ -597,6 +631,7 @@ class ChannelValidator:
             email: Channel email
             password: Channel password
             vermuk: Vermuk status
+            label: Label status, independent of vermuk
             notes: Channel notes
 
         Returns:
@@ -627,6 +662,11 @@ class ChannelValidator:
             validated_data['vermuk'] = cls.validate_vermuk(vermuk)
         except InvalidChannelVermukError as e:
             errors['vermuk'] = str(e)
+
+        try:
+            validated_data['label'] = cls.validate_label(label)
+        except InvalidChannelLabelError as e:
+            errors['label'] = str(e)
 
         try:
             validated_data['notes'] = cls.validate_notes(notes)
@@ -671,6 +711,7 @@ class ChannelValidator:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
@@ -683,6 +724,7 @@ class ChannelValidator:
             email: Channel email
             password: Channel password
             vermuk: Vermuk status
+            label: Label status, independent of vermuk
             notes: Channel notes
 
         Returns:
@@ -720,6 +762,11 @@ class ChannelValidator:
             validated_data['vermuk'] = cls.validate_vermuk(vermuk)
         except InvalidChannelVermukError as e:
             errors['vermuk'] = str(e)
+
+        try:
+            validated_data['label'] = cls.validate_label(label)
+        except InvalidChannelLabelError as e:
+            errors['label'] = str(e)
 
         try:
             validated_data['notes'] = cls.validate_notes(notes)
@@ -871,6 +918,12 @@ class ChannelValidator:
                     cls.validate_vermuk(update['vermuk'])
                 except InvalidChannelVermukError as e:
                     update_errors['vermuk'] = str(e)
+
+            if update.get('label') is not None:
+                try:
+                    cls.validate_label(update['label'])
+                except InvalidChannelLabelError as e:
+                    update_errors['label'] = str(e)
 
             if update.get('notes') is not None:
                 try:

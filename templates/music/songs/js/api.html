@@ -239,6 +239,37 @@
 
         },
 
+        // Tambahkan method ini di object SongsAPI, setelah importSongs() dan sebelum bagian EXPORT.
+        async importChannelExcel(channelId, file) {
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const response = await fetch(
+                `${this.baseUrl}/import/channel/${encodeURIComponent(channelId)}`,
+                {
+                    method: "POST",
+                    body: formData,
+                    // Jangan set Content-Type secara manual; browser akan menambahkan multipart boundary.
+                }
+            );
+
+            if (response.status === 401) {
+                window.location.href = "/login";
+                throw new Error("Unauthorized");
+            }
+
+            const payload = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(
+                    payload.detail || payload.message || "Gagal mengimpor workbook Excel."
+                );
+            }
+
+            return payload;
+        },
+
+
         // ==========================================================
         // EXPORT
         // ==========================================================

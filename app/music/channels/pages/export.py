@@ -14,7 +14,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/export", response_class=HTMLResponse)
+@router.get("/admin/channels/export", response_class=HTMLResponse)
 async def export(
     request: Request,
     format: str = "csv",
@@ -27,7 +27,7 @@ async def export(
         cursor, _ = db
         context = ChannelPresenter.export(cursor, format)
         context["request"] = request
-        
+
         return templates.TemplateResponse(
             "music/channels/export.html",
             context,

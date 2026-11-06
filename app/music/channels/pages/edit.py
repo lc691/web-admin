@@ -15,7 +15,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/{channel_id}/edit", response_class=HTMLResponse)
+@router.get("/admin/channels/{channel_id}/edit", response_class=HTMLResponse)
 async def edit(
     request: Request,
     channel_id: int,
@@ -28,7 +28,7 @@ async def edit(
         cursor, _ = db
         context = ChannelPresenter.edit(cursor, channel_id)
         context["request"] = request
-        
+
         return templates.TemplateResponse(
             "music/channels/form.html",
             context,

@@ -1,4 +1,12 @@
+import hashlib
 import logging
+import mimetypes
+import os
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import urlparse
+
 from fastapi import APIRouter, Form, HTTPException, Request, status, Query
 from fastapi.responses import HTMLResponse, RedirectResponse
 
@@ -30,22 +38,213 @@ def validate_show_data(data: dict) -> bool:
     title = data.get("title", "").strip()
     if not title:
         raise HTTPException(400, "Judul wajib diisi")
-    
+
     if len(title) < 3:
         raise HTTPException(400, "Judul minimal 3 karakter")
-    
+
     if len(title) > 255:
         raise HTTPException(400, "Judul maksimal 255 karakter")
-    
+
     if data.get("source_id") and not isinstance(data["source_id"], int):
         raise HTTPException(400, "Source ID tidak valid")
-    
+
     return True
 
 
+# Thumbnail lokal disimpan di app/static/uploads/posters dan diakses melalui /static/uploads/posters.
+MAX_THUMBNAIL_BYTES = 8 * 1024 * 1024
+
+THUMBNAIL_EXTENSIONS = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+    "image/gif": ".gif",
+}
+
+THUMBNAIL_ALLOWED_HOSTS = {
+    host.strip().lower()
+    for host in os.getenv(
+        "THUMBNAIL_ALLOWED_HOSTS",
+        "cdn.temandrama.web.id,hwztchapter.dramaboxdb.com,awscover.netshort.com",
+    ).split(",")
+    if host.strip()
+}
+
+ALLOWED_THUMBNAIL_PATHS = {
+    "cdn.temandrama.web.id": (
+        "/posters/series_5635/",
+        "/posters/series_5620/",
+        "/posters/series_5704/",
+    ),
+
+    "hwztchapter.dramaboxdb.com": (
+        "/data/cppartner/",
+    ),
+    "awscover.netshort.com": (
+        "/tos-vod-mya-v-da59d5a2040f5f77/ai_poster/",
+        "/tos-vod-mya-v-da59d5a2040f5f77/imageG/production/",
+    ),
+}
+
+def _thumbnail_storage_dir() -> Path:
+    """Lokasi penyimpanan thumbnail mengikuti konfigurasi static aplikasi."""
+    from app.core.config import settings
+
+    target = Path(settings.STATIC_DIR) / "uploads" / "posters"
+    target.mkdir(parents=True, exist_ok=True)
+    return target
+
+
+def _is_local_thumbnail(value: str) -> bool:
+    return value.startswith("/static/uploads/posters/") and ".." not in value
+
+
+def _download_thumbnail(thumbnail_url: str) -> str:
+    """
+    Unduh thumbnail HTTPS dari host yang diizinkan dan simpan secara lokal.
+    Redirect dinonaktifkan agar URL tidak dapat dialihkan ke host lain.
+    """
+    parsed = urlparse(thumbnail_url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise HTTPException(400, "Thumbnail harus menggunakan URL HTTPS")
+
+    host = parsed.hostname.lower()
+    if host not in THUMBNAIL_ALLOWED_HOSTS:
+        raise HTTPException(
+            400,
+            "Host thumbnail belum diizinkan. Atur THUMBNAIL_ALLOWED_HOSTS pada server.",
+        )
+
+    allowed_prefixes = ALLOWED_THUMBNAIL_PATHS.get(host, ())
+
+    if not any(parsed.path.startswith(prefix) for prefix in allowed_prefixes):
+        raise HTTPException(400, "Path thumbnail tidak diizinkan")
+
+    request = urllib.request.Request(
+        thumbnail_url,
+        headers={"User-Agent": "DramaStream-Thumbnail/1.0", "Accept": "image/*"},
+        method="GET",
+    )
+
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        with opener.open(request, timeout=10) as response:
+            content_type = response.headers.get_content_type().lower()
+            if content_type not in THUMBNAIL_EXTENSIONS:
+                raise HTTPException(400, "Sumber tidak mengembalikan format gambar yang didukung")
+
+            content_length = response.headers.get("Content-Length")
+            if content_length and int(content_length) > MAX_THUMBNAIL_BYTES:
+                raise HTTPException(413, "Ukuran thumbnail maksimal 8 MB")
+
+            image_bytes = response.read(MAX_THUMBNAIL_BYTES + 1)
+    except HTTPException:
+        raise
+    except urllib.error.HTTPError as exc:
+        logger.warning("Thumbnail source rejected request: host=%s status=%s", host, exc.code)
+        raise HTTPException(
+            400,
+            "Gambar tidak dapat diunduh dari sumber. Pastikan sumber mengizinkan pengunduhan atau unggah gambar yang Anda miliki.",
+        ) from exc
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        logger.warning("Failed to download thumbnail from host=%s: %s", host, exc)
+        raise HTTPException(400, "Gagal mengambil thumbnail dari sumber") from exc
+
+    if not image_bytes or len(image_bytes) > MAX_THUMBNAIL_BYTES:
+        raise HTTPException(413, "Ukuran thumbnail kosong atau melebihi 8 MB")
+
+    # Validasi signature file; jangan hanya mempercayai Content-Type dari server.
+    signatures = {
+        "image/jpeg": image_bytes.startswith(b"\xff\xd8\xff"),
+        "image/png": image_bytes.startswith(b"\x89PNG\r\n\x1a\n"),
+        "image/webp": (
+            len(image_bytes) >= 12
+            and image_bytes[:4] == b"RIFF"
+            and image_bytes[8:12] == b"WEBP"
+        ),
+        "image/gif": image_bytes.startswith((b"GIF87a", b"GIF89a")),
+    }
+
+    # Deteksi format gambar berdasarkan signature aktual.
+    actual_content_type = next(
+        (
+            mime
+            for mime, is_valid in signatures.items()
+            if is_valid
+        ),
+        None,
+    )
+
+    if actual_content_type is None:
+        raise HTTPException(
+            400,
+            "Isi file tidak cocok dengan format gambar",
+        )
+
+    # Gunakan ekstensi berdasarkan format gambar sebenarnya,
+    # bukan Content-Type dari server CDN.
+    extension = THUMBNAIL_EXTENSIONS[actual_content_type]
+
+    digest = hashlib.sha256(thumbnail_url.encode("utf-8")).hexdigest()
+    filename = f"{digest}{extension}"
+    target = _thumbnail_storage_dir() / filename
+
+    if not target.exists():
+        target.write_bytes(image_bytes)
+
+    return f"/static/uploads/posters/{filename}"
+
+
 async def resolve_thumbnail_for_web(thumbnail_url: str | None):
-    """Pass-through thumbnail URL for web."""
-    return thumbnail_url
+    """Untuk form edit: gunakan thumbnail lokal bila berhasil; jangan gagalkan halaman jika sumber lama menolak."""
+    if not thumbnail_url:
+        return None
+    if _is_local_thumbnail(thumbnail_url):
+        return thumbnail_url
+    try:
+        return _download_thumbnail(thumbnail_url)
+    except HTTPException as exc:
+        logger.warning("Thumbnail preview remains external: %s", exc.detail)
+        return thumbnail_url
+
+def normalize_thumbnail_for_storage(
+    thumbnail_url: str | None,
+) -> str | None:
+    """Simpan img.mebilu.com sebagai URL eksternal.
+    Unduh thumbnail dari host CDN lain yang diizinkan ke penyimpanan lokal.
+    """
+    if not thumbnail_url or not thumbnail_url.strip():
+        return None
+
+    clean_url = thumbnail_url.strip()
+
+    # Thumbnail yang sudah tersimpan secara lokal
+    if _is_local_thumbnail(clean_url):
+        return clean_url
+
+    # Validasi format URL
+    if not is_valid_url(clean_url):
+        raise HTTPException(400, "Thumbnail URL tidak valid")
+
+    parsed = urlparse(clean_url)
+    host = (parsed.hostname or "").lower()
+
+    # img.mebilu.com: gunakan URL eksternal, jangan unduh
+    if host == "img.mebilu.com":
+        if parsed.scheme != "https":
+            raise HTTPException(
+                400,
+                "Thumbnail img.mebilu.com harus menggunakan HTTPS",
+            )
+
+        return clean_url
+
+    # Host lainnya mengikuti mekanisme unduh lokal
+    return _download_thumbnail(clean_url)
 
 
 def get_sources() -> list[dict]:
@@ -71,7 +270,7 @@ async def show_list(
         search=search,
         include_stats=True,  # Set False untuk lebih cepat
     )
-    
+
     return templates.TemplateResponse(
         "shows/list.html",
         {
@@ -139,12 +338,7 @@ async def create_show_post(
         "is_adult": bool(is_adult),
     }
 
-    if thumbnail_url.strip():
-        if not is_valid_url(thumbnail_url.strip()):
-            raise HTTPException(400, "Thumbnail URL tidak valid")
-        data["thumbnail_url"] = thumbnail_url.strip()
-    else:
-        data["thumbnail_url"] = None
+    data["thumbnail_url"] = normalize_thumbnail_for_storage(thumbnail_url)
 
     # Validate
     validate_show_data(data)
@@ -206,12 +400,7 @@ async def update_show_post(
     data["source_id"] = source_id
     data["hashtags"] = hashtags.strip()
 
-    if thumbnail_url.strip() == "":
-        data["thumbnail_url"] = None
-    else:
-        if not is_valid_url(thumbnail_url.strip()):
-            raise HTTPException(400, "Thumbnail URL tidak valid")
-        data["thumbnail_url"] = thumbnail_url.strip()
+    data["thumbnail_url"] = normalize_thumbnail_for_storage(thumbnail_url)
 
     data["is_adult"] = bool(int(is_adult))
 
@@ -309,10 +498,7 @@ async def bulk_edit_shows(
         data["hashtags"] = (hashtags or "").strip() or None
 
     if apply_thumbnail_url:
-        clean_thumb = (thumbnail_url or "").strip()
-        if clean_thumb and not is_valid_url(clean_thumb):
-            raise HTTPException(400, "Thumbnail URL tidak valid")
-        data["thumbnail_url"] = clean_thumb or None
+        data["thumbnail_url"] = normalize_thumbnail_for_storage(thumbnail_url)
 
     if apply_is_adult:
         if is_adult not in (0, 1):
@@ -368,7 +554,7 @@ async def bulk_delete_shows(
 
     if errors and not deleted:
         raise HTTPException(
-            status_code=400, 
+            status_code=400,
             detail=f"Gagal menghapus semua show: {', '.join(errors[:3])}"
         )
 

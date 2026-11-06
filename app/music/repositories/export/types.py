@@ -46,6 +46,7 @@ class SongRow(TypedDict):
     artist: str
     channel_id: int
     channel: str
+    youtube_url: str | None
 
 
 # ==========================================================

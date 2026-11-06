@@ -14,7 +14,7 @@ from app.templates import templates
 router = APIRouter(tags=["Channels Pages"])
 
 
-@router.get("/channels/{channel_id}/artists", response_class=HTMLResponse)
+@router.get("/admin/channels/{channel_id}/artists", response_class=HTMLResponse)
 async def artists(
     request: Request,
     channel_id: int,

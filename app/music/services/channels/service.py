@@ -73,6 +73,7 @@ class ChannelService:
         "name",
         "email",
         "vermuk",
+        "label",
         "artists",
         "songs",
         "uploaded_songs",
@@ -96,6 +97,7 @@ class ChannelService:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
@@ -107,6 +109,7 @@ class ChannelService:
             email: Channel email (optional)
             password: Channel password (optional)
             vermuk: Vermuk status (default: False)
+            label: Label status (default: False)
             notes: Additional notes (optional)
 
         Returns:
@@ -128,6 +131,7 @@ class ChannelService:
                 email=email,
                 password=password,
                 vermuk=vermuk,
+                label=label,
                 notes=notes,
             )
 
@@ -138,6 +142,7 @@ class ChannelService:
                 email=validated.get('email'),
                 password=validated.get('password'),
                 vermuk=validated['vermuk'],
+                label=validated.get('label', False),
                 notes=validated.get('notes'),
             )
 
@@ -188,6 +193,7 @@ class ChannelService:
             email=dto.email,
             password=dto.password,
             vermuk=dto.vermuk,
+            label=dto.label,
             notes=dto.notes,
         )
 
@@ -204,6 +210,7 @@ class ChannelService:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
@@ -216,6 +223,7 @@ class ChannelService:
             email: Channel email (optional)
             password: Channel password (optional)
             vermuk: Vermuk status
+            label: Label status
             notes: Additional notes (optional)
 
         Returns:
@@ -239,6 +247,7 @@ class ChannelService:
                 email=email,
                 password=password,
                 vermuk=vermuk,
+                label=label,
                 notes=notes,
             )
 
@@ -250,6 +259,7 @@ class ChannelService:
                 email=validated.get('email'),
                 password=validated.get('password'),
                 vermuk=validated['vermuk'],
+                label=validated.get('label', False),
                 notes=validated.get('notes'),
             )
 
@@ -304,6 +314,7 @@ class ChannelService:
             email=dto.email,
             password=dto.password,
             vermuk=dto.vermuk,
+            label=dto.label,
             notes=dto.notes,
         )
 
@@ -646,6 +657,7 @@ class ChannelService:
         cursor,
         keyword: Optional[str] = None,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         email: Optional[str] = None,
         date_from: Optional[str] = None,
         date_to: Optional[str] = None,
@@ -671,6 +683,7 @@ class ChannelService:
             filters = {
                 'keyword': keyword,
                 'vermuk': vermuk,
+                'label': label,
                 'email': email,
                 'date_from': date_from,
                 'date_to': date_to,
@@ -777,6 +790,7 @@ class ChannelService:
                 cursor,
                 keyword=dt.search,
                 vermuk=dt.get_bool("vermuk"),
+                label=dt.get_bool("label"),
                 order_by=order_by,
                 order_dir=dt.sort_direction,
                 start=dt.offset,
@@ -822,6 +836,7 @@ class ChannelService:
                 cursor,
                 keyword=dt.search,
                 vermuk=dt.get_bool("vermuk"),
+                label=dt.get_bool("label"),
             )
         except Exception as e:
             logger.error(f"Error counting filtered channels: {e}")
@@ -957,6 +972,53 @@ class ChannelService:
         except Exception as e:
             logger.error(f"Error in bulk update vermuk: {e}")
             raise BulkChannelError(f"Bulk update failed: {str(e)}")
+
+    @staticmethod
+    def bulk_update_label(
+        cursor,
+        ids: List[int],
+        label: bool,
+        validate_existence: bool = True,
+    ) -> Dict[str, Any]:
+        """Bulk update label status for multiple channels."""
+        try:
+            if not ids:
+                return ChannelMapper.to_response(
+                    data={'updated_count': 0, 'message': 'No IDs provided'},
+                    status_code=200,
+                    message='No channels to update'
+                )
+
+            if len(ids) > ChannelService.MAX_BULK_SIZE:
+                return ChannelMapper.to_error_response(
+                    error=f"Too many IDs. Maximum: {ChannelService.MAX_BULK_SIZE}",
+                    status_code=400,
+                    details={'provided': len(ids), 'max': ChannelService.MAX_BULK_SIZE}
+                )
+
+            result = ChannelBulkRepository.bulk_update_label(cursor, ids, label)
+
+            if validate_existence:
+                missing = [
+                    channel_id for channel_id in ids
+                    if not ChannelRepository.exists(channel_id)
+                ]
+                if missing:
+                    result['not_found'] = missing
+                    result['not_found_count'] = len(missing)
+
+            logger.info(
+                "Bulk updated label to %s for %s channels",
+                label, result['updated_count']
+            )
+            return ChannelMapper.to_response(
+                data=ChannelMapper.format_bulk_result(result, 'updated'),
+                status_code=200,
+                message=f"Updated label for {result['updated_count']} channels"
+            )
+        except Exception as e:
+            logger.error("Error in bulk update label: %s", e)
+            raise BulkChannelError(f"Bulk update label failed: {str(e)}")
 
     @staticmethod
     def bulk_update_notes(

@@ -36,11 +36,11 @@ def find_duplicate_name(
 ) -> bool:
     """
     Return True if duplicate name exists.
-    
+
     Args:
         name: Channel name to check
         exclude_channel_id: Exclude this ID for updates
-        
+
     Returns:
         True if duplicate exists
     """
@@ -88,11 +88,11 @@ def find_duplicate_email(
 ) -> bool:
     """
     Return True if duplicate email exists.
-    
+
     Args:
         email: Channel email to check
         exclude_channel_id: Exclude this ID for updates
-        
+
     Returns:
         True if duplicate exists
     """
@@ -130,12 +130,12 @@ def find_duplicate_channel(
 ) -> Optional[Dict[str, Any]]:
     """
     Return duplicate channel if exists.
-    
+
     Args:
         name: Channel name
         email: Optional channel email
         exclude_channel_id: Exclude this ID
-        
+
     Returns:
         Channel dict or None
     """
@@ -145,6 +145,7 @@ def find_duplicate_channel(
             c.name,
             c.email,
             c.vermuk,
+            c.label,
             c.notes,
             COUNT(DISTINCT a.id) AS artist_count,
             COUNT(DISTINCT s.id) AS song_count,
@@ -166,7 +167,7 @@ def find_duplicate_channel(
         params.append(exclude_channel_id)
 
     sql += """
-        GROUP BY c.id, c.name, c.email, c.vermuk, c.notes, c.created_at, c.updated_at
+        GROUP BY c.id, c.name, c.email, c.vermuk, c.label, c.notes, c.created_at, c.updated_at
         LIMIT 1
     """
 
@@ -181,10 +182,10 @@ def find_duplicate_channel_by_id(
 ) -> Optional[Dict[str, Any]]:
     """
     Find duplicate channels for a specific channel.
-    
+
     Args:
         channel_id: Channel ID
-        
+
     Returns:
         Duplicate channel or None
     """
@@ -196,10 +197,10 @@ def find_duplicate_channel_by_id(
             WHERE id = %s
         """, (channel_id,))
         channel = cursor.fetchone()
-        
+
         if not channel:
             return None
-        
+
         # Find duplicate by name
         return find_duplicate_channel(
             name=channel['name'],
@@ -218,11 +219,11 @@ def find_duplicates(
 ) -> List[Dict[str, Any]]:
     """
     Return all duplicate channels grouped by name.
-    
+
     Args:
         min_count: Minimum count to include
         include_details: Include duplicate details
-        
+
     Returns:
         List of duplicate groups
     """
@@ -236,7 +237,8 @@ def find_duplicates(
             SUM(song_counts.song_count) AS total_songs,
             MIN(c.created_at) AS oldest,
             MAX(c.created_at) AS newest,
-            BOOL_OR(c.vermuk) AS has_vermuk
+            BOOL_OR(c.vermuk) AS has_vermuk,
+            BOOL_OR(c.label) AS has_label
         FROM channels c
         LEFT JOIN (
             SELECT channel_id, COUNT(*) AS artist_count
@@ -258,12 +260,12 @@ def find_duplicates(
     with get_dict_cursor() as (cursor, _):
         cursor.execute(sql, params)
         duplicates = [dict(row) for row in cursor.fetchall()]
-        
+
         if include_details and duplicates:
             for dup in duplicates:
                 channel_ids = [int(id) for id in dup['channel_ids'].split(', ')]
                 dup['channels'] = get_channels_by_ids(channel_ids)
-        
+
         return duplicates
 
 
@@ -272,10 +274,10 @@ def find_duplicates_by_name(
 ) -> List[Dict[str, Any]]:
     """
     Find duplicates for a specific name.
-    
+
     Args:
         name: Channel name
-        
+
     Returns:
         List of duplicate channels
     """
@@ -286,6 +288,7 @@ def find_duplicates_by_name(
                 c.name,
                 c.email,
                 c.vermuk,
+                c.label,
                 c.notes,
                 COUNT(DISTINCT a.id) AS artist_count,
                 COUNT(DISTINCT s.id) AS song_count,
@@ -295,7 +298,7 @@ def find_duplicates_by_name(
             LEFT JOIN artists a ON a.channel_id = c.id
             LEFT JOIN songs s ON s.artist_id = a.id
             WHERE LOWER(TRIM(c.name)) = LOWER(TRIM(%s))
-            GROUP BY c.id, c.name, c.email, c.vermuk, c.notes, c.created_at, c.updated_at
+            GROUP BY c.id, c.name, c.email, c.vermuk, c.label, c.notes, c.created_at, c.updated_at
             ORDER BY c.id
         """, (name,))
         return [dict(row) for row in cursor.fetchall()]
@@ -306,10 +309,10 @@ def find_duplicates_by_email(
 ) -> List[Dict[str, Any]]:
     """
     Find duplicates for a specific email.
-    
+
     Args:
         email: Channel email
-        
+
     Returns:
         List of duplicate channels
     """
@@ -320,6 +323,7 @@ def find_duplicates_by_email(
                 c.name,
                 c.email,
                 c.vermuk,
+                c.label,
                 c.notes,
                 COUNT(DISTINCT a.id) AS artist_count,
                 COUNT(DISTINCT s.id) AS song_count,
@@ -329,7 +333,7 @@ def find_duplicates_by_email(
             LEFT JOIN artists a ON a.channel_id = c.id
             LEFT JOIN songs s ON s.artist_id = a.id
             WHERE c.email = %s
-            GROUP BY c.id, c.name, c.email, c.vermuk, c.notes, c.created_at, c.updated_at
+            GROUP BY c.id, c.name, c.email, c.vermuk, c.label, c.notes, c.created_at, c.updated_at
             ORDER BY c.id
         """, (email,))
         return [dict(row) for row in cursor.fetchall()]
@@ -344,10 +348,10 @@ def get_channels_by_ids(
 ) -> List[Dict[str, Any]]:
     """
     Get channels by list of IDs with stats.
-    
+
     Args:
         channel_ids: List of channel IDs
-        
+
     Returns:
         List of channels
     """
@@ -361,6 +365,7 @@ def get_channels_by_ids(
                 c.name,
                 c.email,
                 c.vermuk,
+                c.label,
                 c.notes,
                 COUNT(DISTINCT a.id) AS artist_count,
                 COUNT(DISTINCT s.id) AS song_count,
@@ -370,7 +375,7 @@ def get_channels_by_ids(
             LEFT JOIN artists a ON a.channel_id = c.id
             LEFT JOIN songs s ON s.artist_id = a.id
             WHERE c.id = ANY(%s)
-            GROUP BY c.id, c.name, c.email, c.vermuk, c.notes, c.created_at, c.updated_at
+            GROUP BY c.id, c.name, c.email, c.vermuk, c.label, c.notes, c.created_at, c.updated_at
             ORDER BY c.id
         """, (channel_ids,))
         return [dict(row) for row in cursor.fetchall()]
@@ -383,7 +388,7 @@ def get_channels_by_ids(
 def get_duplicate_statistics() -> Dict[str, Any]:
     """
     Get statistics about duplicates.
-    
+
     Returns:
         Dict with duplicate statistics
     """
@@ -403,7 +408,7 @@ def get_duplicate_statistics() -> Dict[str, Any]:
             ) duplicates
         """)
         stats = dict(cursor.fetchone())
-        
+
         # Duplicate groups by email
         cursor.execute("""
             SELECT
@@ -422,7 +427,7 @@ def get_duplicate_statistics() -> Dict[str, Any]:
         email_stats = cursor.fetchone()
         stats['email_duplicate_groups'] = email_stats['email_duplicate_groups'] or 0
         stats['email_duplicate_channels'] = email_stats['email_duplicate_channels'] or 0
-        
+
         # Duplicates with artists/songs
         cursor.execute("""
             SELECT
@@ -438,7 +443,7 @@ def get_duplicate_statistics() -> Dict[str, Any]:
             ) duplicates
         """)
         stats['duplicates_with_artists'] = cursor.fetchone()['duplicates_with_artists'] or 0
-        
+
         # Duplicates with songs
         cursor.execute("""
             SELECT
@@ -458,7 +463,7 @@ def get_duplicate_statistics() -> Dict[str, Any]:
             ) duplicates
         """)
         stats['duplicates_with_songs'] = cursor.fetchone()['duplicates_with_songs'] or 0
-        
+
         return stats
 
 
@@ -474,13 +479,13 @@ def resolve_duplicate(
 ) -> Dict[str, Any]:
     """
     Resolve duplicates by keeping one and deleting others.
-    
+
     Args:
         keep_channel_id: ID to keep
         delete_channel_ids: IDs to delete
         merge_artists: Move artists from deleted channels to kept channel
         merge_songs: Move songs from deleted channels to kept channel
-        
+
     Returns:
         Resolution result
     """
@@ -493,7 +498,7 @@ def resolve_duplicate(
             'merged_songs': 0,
             'message': 'No duplicates to delete',
         }
-    
+
     with get_dict_cursor_with_commit() as (cursor, conn):
         # Check keep channel exists
         cursor.execute("SELECT EXISTS(SELECT 1 FROM channels WHERE id = %s)", (keep_channel_id,))
@@ -502,10 +507,10 @@ def resolve_duplicate(
                 'success': False,
                 'error': f'Channel {keep_channel_id} not found',
             }
-        
+
         merged_artists = 0
         merged_songs = 0
-        
+
         # Merge artists if requested
         if merge_artists:
             cursor.execute("""
@@ -515,7 +520,7 @@ def resolve_duplicate(
                 RETURNING id
             """, (keep_channel_id, delete_channel_ids))
             merged_artists = cursor.rowcount
-        
+
         # Merge songs if requested (indirectly through artists)
         if merge_songs and merge_artists:
             # Songs are already moved with artists
@@ -532,16 +537,16 @@ def resolve_duplicate(
                 )
             """, (keep_channel_id, delete_channel_ids))
             merged_songs = cursor.rowcount
-        
+
         # Delete duplicates
         cursor.execute("""
             DELETE FROM channels
             WHERE id = ANY(%s) AND id != %s
             RETURNING id, name
         """, (delete_channel_ids, keep_channel_id))
-        
+
         deleted = [dict(row) for row in cursor.fetchall()]
-        
+
         return {
             'success': True,
             'kept': keep_channel_id,
@@ -559,12 +564,12 @@ def merge_channels(
 ) -> Dict[str, Any]:
     """
     Merge duplicate channels into one.
-    
+
     Args:
         keep_channel_id: ID to keep
         delete_channel_ids: IDs to delete
-        merge_data: Additional data to merge (name, email, notes, vermuk)
-        
+        merge_data: Additional data to merge (name, email, notes, vermuk, label)
+
     Returns:
         Merge result
     """
@@ -574,16 +579,16 @@ def merge_channels(
         keep_channel = cursor.fetchone()
         if not keep_channel:
             return {'success': False, 'error': f'Channel {keep_channel_id} not found'}
-        
+
         # Update keep channel with merge data if provided
         if merge_data:
             set_clauses = []
             params = []
             for key, value in merge_data.items():
-                if key in ['name', 'email', 'notes', 'vermuk']:
+                if key in ['name', 'email', 'notes', 'vermuk', 'label']:
                     set_clauses.append(f"{key} = %s")
                     params.append(value)
-            
+
             if set_clauses:
                 set_clauses.append("updated_at = NOW()")
                 params.append(keep_channel_id)
@@ -592,7 +597,7 @@ def merge_channels(
                     SET {', '.join(set_clauses)}
                     WHERE id = %s
                 """, params)
-        
+
         # Move artists from deleted channels to keep channel
         cursor.execute("""
             UPDATE artists
@@ -601,16 +606,16 @@ def merge_channels(
             RETURNING id
         """, (keep_channel_id, delete_channel_ids))
         merged_artists = cursor.rowcount
-        
+
         # Delete duplicates
         cursor.execute("""
             DELETE FROM channels
             WHERE id = ANY(%s) AND id != %s
             RETURNING id, name
         """, (delete_channel_ids, keep_channel_id))
-        
+
         deleted = [dict(row) for row in cursor.fetchall()]
-        
+
         return {
             'success': True,
             'kept': keep_channel_id,
@@ -629,20 +634,20 @@ def check_duplicates_bulk(
 ) -> List[ChannelDuplicateCheck]:
     """
     Check duplicates for multiple channels.
-    
+
     Args:
         channels: List of channel dicts with name and email
-        
+
     Returns:
         List of duplicate check results
     """
     results = []
-    
+
     with get_dict_cursor() as (cursor, _):
         for channel in channels:
             name = channel.get('name')
             email = channel.get('email')
-            
+
             if not name:
                 results.append({
                     'is_duplicate': False,
@@ -653,7 +658,7 @@ def check_duplicates_bulk(
                     'error': 'Missing name',
                 })
                 continue
-            
+
             # Check by name
             cursor.execute("""
                 SELECT
@@ -664,9 +669,9 @@ def check_duplicates_bulk(
                 WHERE LOWER(TRIM(name)) = LOWER(TRIM(%s))
                 LIMIT 1
             """, (name,))
-            
+
             existing = cursor.fetchone()
-            
+
             # If not found by name and email provided, check by email
             if not existing and email:
                 cursor.execute("""
@@ -679,7 +684,7 @@ def check_duplicates_bulk(
                     LIMIT 1
                 """, (email,))
                 existing = cursor.fetchone()
-            
+
             results.append({
                 'is_duplicate': existing is not None,
                 'existing_id': existing['id'] if existing else None,
@@ -687,7 +692,7 @@ def check_duplicates_bulk(
                 'name': name,
                 'email': email,
             })
-    
+
     return results
 
 
@@ -698,18 +703,18 @@ def check_duplicates_bulk(
 def get_duplicate_summary() -> Dict[str, Any]:
     """
     Get summary of duplicate issues.
-    
+
     Returns:
         Dict with duplicate summary
     """
     name_duplicates = find_duplicates(min_count=2)
     email_duplicates = find_duplicates_by_email_duplicates()
-    
+
     total_name_groups = len(name_duplicates)
     total_name_channels = sum(d.get('total', 0) for d in name_duplicates)
     total_email_groups = len(email_duplicates)
     total_email_channels = sum(d.get('total', 0) for d in email_duplicates)
-    
+
     return {
         'name_duplicates': {
             'total_groups': total_name_groups,
@@ -728,7 +733,7 @@ def get_duplicate_summary() -> Dict[str, Any]:
 def find_duplicates_by_email_duplicates() -> List[Dict[str, Any]]:
     """
     Find channels with duplicate emails.
-    
+
     Returns:
         List of email duplicate groups
     """
@@ -759,10 +764,10 @@ def find_potential_duplicates(
 ) -> List[Dict[str, Any]]:
     """
     Find potential duplicates using similarity matching.
-    
+
     Args:
         similarity_threshold: Similarity threshold (0-1)
-        
+
     Returns:
         List of potential duplicate pairs
     """
@@ -806,27 +811,27 @@ __all__ = [
     'find_duplicate_email',
     'find_duplicate_channel',
     'find_duplicate_channel_by_id',
-    
+
     # List
     'find_duplicates',
     'find_duplicates_by_name',
     'find_duplicates_by_email',
     'get_channels_by_ids',
-    
+
     # Statistics
     'get_duplicate_statistics',
     'get_duplicate_summary',
-    
+
     # Resolution
     'resolve_duplicate',
     'merge_channels',
-    
+
     # Bulk
     'check_duplicates_bulk',
-    
+
     # Potential
     'find_potential_duplicates',
-    
+
     # Internal
     'find_duplicates_by_email_duplicates',
 ]

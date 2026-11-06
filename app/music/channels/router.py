@@ -12,7 +12,6 @@ Main router untuk Channel dengan:
 
 from fastapi import APIRouter
 
-from .page import router as page_router
 from .routers.bulk import router as bulk_router
 from .routers.crud import router as crud_router
 from .routers.data import router as data_router
@@ -23,14 +22,10 @@ router = APIRouter(
     tags=["Channels"],
 )
 
-# Page routes (Jinja2 templates)
-router.include_router(page_router)
-
-# API routes (JSON responses)
+# API routes
 router.include_router(data_router)
 router.include_router(statistics_router)
 router.include_router(crud_router)
 router.include_router(bulk_router)
 
-# Export router
-__all__ = ['router']
+__all__ = ["router"]

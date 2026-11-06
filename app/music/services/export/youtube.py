@@ -102,14 +102,20 @@ def build_youtube_url(
 # ==========================================================
 
 
-def build_song_youtube_url(
-    song: SongRow,
-) -> str:
-    """
-    Build YouTube search URL from SongRow.
-    """
+# def build_song_youtube_url(
+#     song: SongRow,
+# ) -> str:
+#     """
+#     Build YouTube search URL from SongRow.
+#     """
 
-    return build_youtube_url(
-        song["title"],
-        song["artist"],
-    )
+#     return build_youtube_url(
+#         song["title"],
+#         song["artist"],
+#     )
+
+def build_song_youtube_url(song: SongRow) -> str:
+    """
+    Ambil URL YouTube dari data lagu di database.
+    """
+    return (song.get("youtube_url") or "").strip()

@@ -21,11 +21,11 @@ class ChannelFilterRepository:
     """
     Repository untuk operasi filter, sort, dan pagination pada channels.
     """
-    
+
     # =====================================================
     # CONSTANTS
     # =====================================================
-    
+
     # Columns that can be sorted
     SORTABLE_COLUMNS = {
         "id": "c.id",
@@ -36,15 +36,16 @@ class ChannelFilterRepository:
         "artists": "total_artists",
         "songs": "total_songs",
         "vermuk": "c.vermuk",
+        "label": "c.label",
         "uploaded_songs": "uploaded_songs",
     }
-    
+
     # Default values
     DEFAULT_SORT = "created_at"
     DEFAULT_DIRECTION = "DESC"
     DEFAULT_LIMIT = 20
     MAX_LIMIT = 1000
-    
+
     # Filter presets
     PRESETS = {
         "recent": {"order_by": "created_at", "order_dir": "desc"},
@@ -55,11 +56,11 @@ class ChannelFilterRepository:
         "by_name_asc": {"order_by": "name", "order_dir": "asc"},
         "by_name_desc": {"order_by": "name", "order_dir": "desc"},
     }
-    
+
     # =====================================================
     # MAIN FILTER METHOD
     # =====================================================
-    
+
     @classmethod
     def apply(
         cls,
@@ -67,6 +68,7 @@ class ChannelFilterRepository:
         *,
         keyword: Optional[str] = None,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         email: Optional[str] = None,
         date_from: Optional[date] = None,
         date_to: Optional[date] = None,
@@ -84,11 +86,12 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Apply filters and pagination to channels query.
-        
+
         Args:
             cursor: Database cursor
             keyword: Search keyword (name, email, notes)
             vermuk: Filter by vermuk status
+            label: Filter by label status
             email: Filter by exact email
             date_from: Filter channels created after this date
             date_to: Filter channels created before this date
@@ -103,7 +106,7 @@ class ChannelFilterRepository:
             start: Pagination offset
             length: Pagination limit
             include_stats: Include statistics (artists/songs count)
-            
+
         Returns:
             Dict with 'data' (list of channels) and 'meta' (pagination info)
         """
@@ -111,7 +114,7 @@ class ChannelFilterRepository:
             # Build WHERE clause
             where = []
             params = {}
-            
+
             # Keyword search
             if keyword:
                 where.append("""
@@ -122,50 +125,56 @@ class ChannelFilterRepository:
                     )
                 """)
                 params["keyword"] = f"%{keyword}%"
-            
+
             # Vermuk filter
             if vermuk is not None:
                 where.append("c.vermuk = %(vermuk)s")
                 params["vermuk"] = vermuk
-            
+
+            # Label filter (independent from vermuk)
+            if label is not None:
+                where.append("c.label = %(label)s")
+                params["label"] = label
+
             # Email exact match
             if email:
                 where.append("c.email = %(email)s")
                 params["email"] = email
-            
+
             # Date range
             if date_from:
                 where.append("c.created_at >= %(date_from)s")
                 params["date_from"] = date_from
-            
+
             if date_to:
                 where.append("c.created_at <= %(date_to)s")
                 params["date_to"] = date_to
-            
+
             where_sql = " AND ".join(where) if where else "1=1"
-            
+
             # Build ORDER BY
             order_column = cls.SORTABLE_COLUMNS.get(
                 order_by,
                 cls.SORTABLE_COLUMNS[cls.DEFAULT_SORT]
             )
-            
+
             order_direction = "ASC" if str(order_dir).lower() == "asc" else "DESC"
-            
+
             # Validate limit
             length = min(length, cls.MAX_LIMIT)
-            
+
             # Build SELECT fields
             select_fields = """
                 c.id,
                 c.name,
                 c.email,
                 c.vermuk,
+                c.label,
                 c.notes,
                 c.created_at,
                 c.updated_at
             """
-            
+
             if include_stats:
                 select_fields += """
                     ,
@@ -183,42 +192,42 @@ class ChannelFilterRepository:
                     MIN(s.created_at) AS first_song_date,
                     MAX(s.created_at) AS last_song_date
                 """
-            
+
             # Additional filters for stats (HAVING clause)
             having = []
             having_params = {}
-            
+
             if has_artists is not None:
                 if has_artists:
                     having.append("COUNT(DISTINCT a.id) > 0")
                 else:
                     having.append("COUNT(DISTINCT a.id) = 0")
-            
+
             if has_songs is not None:
                 if has_songs:
                     having.append("COUNT(DISTINCT s.id) > 0")
                 else:
                     having.append("COUNT(DISTINCT s.id) = 0")
-            
+
             if min_artists is not None:
                 having.append("COUNT(DISTINCT a.id) >= %(min_artists)s")
                 having_params["min_artists"] = min_artists
-            
+
             if max_artists is not None:
                 having.append("COUNT(DISTINCT a.id) <= %(max_artists)s")
                 having_params["max_artists"] = max_artists
-            
+
             if min_songs is not None:
                 having.append("COUNT(DISTINCT s.id) >= %(min_songs)s")
                 having_params["min_songs"] = min_songs
-            
+
             if max_songs is not None:
                 having.append("COUNT(DISTINCT s.id) <= %(max_songs)s")
                 having_params["max_songs"] = max_songs
-            
+
             having_sql = " AND ".join(having) if having else ""
             having_clause = f"HAVING {having_sql}" if having_sql else ""
-            
+
             # Build main query
             query = f"""
             SELECT
@@ -227,27 +236,28 @@ class ChannelFilterRepository:
             LEFT JOIN artists a ON a.channel_id = c.id
             LEFT JOIN songs s ON s.artist_id = a.id
             WHERE {where_sql}
-            GROUP BY c.id, c.name, c.email, c.vermuk, c.notes, c.created_at, c.updated_at
+            GROUP BY c.id, c.name, c.email, c.vermuk, c.label, c.notes, c.created_at, c.updated_at
             {having_clause}
             ORDER BY {order_column} {order_direction}
             LIMIT %(limit)s OFFSET %(offset)s
             """
-            
+
             params["limit"] = length
             params["offset"] = start
-            
+
             # Merge having params
             params.update(having_params)
-            
+
             # Execute query
             cursor.execute(query, params)
             rows = cursor.fetchall()
-            
+
             # Get total count (without pagination)
             total = cls.count_filtered(
                 cursor,
                 keyword=keyword,
                 vermuk=vermuk,
+                label=label,
                 email=email,
                 date_from=date_from,
                 date_to=date_to,
@@ -258,10 +268,10 @@ class ChannelFilterRepository:
                 min_songs=min_songs,
                 max_songs=max_songs,
             )
-            
+
             # Prepare result
             data = [dict(row) for row in rows]
-            
+
             return {
                 "data": data,
                 "meta": {
@@ -276,6 +286,7 @@ class ChannelFilterRepository:
                     "filters": {
                         "keyword": keyword,
                         "vermuk": vermuk,
+                        "label": label,
                         "email": email,
                         "date_from": date_from.isoformat() if date_from else None,
                         "date_to": date_to.isoformat() if date_to else None,
@@ -288,21 +299,22 @@ class ChannelFilterRepository:
                     }
                 }
             }
-            
+
         except Exception as e:
             logger.error(f"Error applying filters: {e}")
             raise
-    
+
     # =====================================================
     # COUNT FILTERED
     # =====================================================
-    
+
     @staticmethod
     def count_filtered(
         cursor,
         *,
         keyword: Optional[str] = None,
         vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
         email: Optional[str] = None,
         date_from: Optional[date] = None,
         date_to: Optional[date] = None,
@@ -315,7 +327,7 @@ class ChannelFilterRepository:
     ) -> int:
         """
         Count total channels matching filters (without pagination).
-        
+
         Returns:
             Total count of matching channels
         """
@@ -323,7 +335,7 @@ class ChannelFilterRepository:
             # Build WHERE clause
             where = []
             params = {}
-            
+
             if keyword:
                 where.append("""
                     (
@@ -333,66 +345,70 @@ class ChannelFilterRepository:
                     )
                 """)
                 params["keyword"] = f"%{keyword}%"
-            
+
             if vermuk is not None:
                 where.append("vermuk = %(vermuk)s")
                 params["vermuk"] = vermuk
-            
+
+            if label is not None:
+                where.append("label = %(label)s")
+                params["label"] = label
+
             if email:
                 where.append("email = %(email)s")
                 params["email"] = email
-            
+
             if date_from:
                 where.append("created_at >= %(date_from)s")
                 params["date_from"] = date_from
-            
+
             if date_to:
                 where.append("created_at <= %(date_to)s")
                 params["date_to"] = date_to
-            
+
             where_sql = " AND ".join(where) if where else "1=1"
-            
+
             # Build query with subquery for stats filters
-            if any([has_artists is not None, has_songs is not None, 
+            if any([has_artists is not None, has_songs is not None,
                    min_artists, max_artists, min_songs, max_songs]):
-                
+
                 # Need to join artists and songs for counting
                 having = []
                 having_params = {}
-                
+
                 if has_artists is not None:
                     if has_artists:
                         having.append("COUNT(DISTINCT a.id) > 0")
                     else:
                         having.append("COUNT(DISTINCT a.id) = 0")
-                
+
                 if has_songs is not None:
                     if has_songs:
                         having.append("COUNT(DISTINCT s.id) > 0")
                     else:
                         having.append("COUNT(DISTINCT s.id) = 0")
-                
+
                 if min_artists is not None:
                     having.append("COUNT(DISTINCT a.id) >= %(min_artists)s")
                     having_params["min_artists"] = min_artists
-                
+
                 if max_artists is not None:
                     having.append("COUNT(DISTINCT a.id) <= %(max_artists)s")
                     having_params["max_artists"] = max_artists
-                
+
                 if min_songs is not None:
                     having.append("COUNT(DISTINCT s.id) >= %(min_songs)s")
                     having_params["min_songs"] = min_songs
-                
+
                 if max_songs is not None:
                     having.append("COUNT(DISTINCT s.id) <= %(max_songs)s")
                     having_params["max_songs"] = max_songs
-                
+
                 having_sql = " AND ".join(having) if having else ""
                 having_clause = f"HAVING {having_sql}" if having_sql else ""
-                
+
                 params.update(having_params)
-                
+
                 query = f"""
                 SELECT COUNT(*)
                 FROM (
@@ -405,7 +421,7 @@ class ChannelFilterRepository:
                     {having_clause}
                 ) filtered_channels
                 """
-                
+
             else:
                 # Simple count without joins
                 query = f"""
@@ -413,20 +429,20 @@ class ChannelFilterRepository:
                 FROM channels
                 WHERE {where_sql}
                 """
-            
+
             cursor.execute(query, params)
             row = cursor.fetchone()
-            
+
             return row[0] if row else 0
-            
+
         except Exception as e:
             logger.error(f"Error counting filtered channels: {e}")
             raise
-    
+
     # =====================================================
     # PRESET FILTERS
     # =====================================================
-    
+
     @classmethod
     def apply_preset(
         cls,
@@ -436,33 +452,33 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Apply a preset filter configuration.
-        
+
         Args:
             cursor: Database cursor
             preset: Preset name ('recent', 'most_songs', etc.)
             **kwargs: Additional filter parameters
-            
+
         Returns:
             Filtered channels with metadata
         """
         if preset not in cls.PRESETS:
             raise ValueError(f"Unknown preset: {preset}. Available: {list(cls.PRESETS.keys())}")
-        
+
         preset_config = cls.PRESETS[preset].copy()
-        
+
         # Override with kwargs if provided
         if 'order_by' in kwargs:
             preset_config['order_by'] = kwargs.pop('order_by')
         if 'order_dir' in kwargs:
             preset_config['order_dir'] = kwargs.pop('order_dir')
-        
+
         # Merge with kwargs
         return cls.apply(cursor, **preset_config, **kwargs)
-    
+
     # =====================================================
     # SIMPLE FILTERS
     # =====================================================
-    
+
     @classmethod
     def filter_by_vermuk(
         cls,
@@ -472,17 +488,27 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Get channels by vermuk status.
-        
+
         Args:
             cursor: Database cursor
             vermuk: Vermuk status to filter
             **kwargs: Additional filter parameters
-            
+
         Returns:
             Filtered channels
         """
         return cls.apply(cursor, vermuk=vermuk, **kwargs)
-    
+
+    @classmethod
+    def filter_by_label(
+        cls,
+        cursor,
+        label: bool = True,
+        **kwargs
+    ) -> Dict[str, Any]:
+        """Get channels by label status."""
+        return cls.apply(cursor, label=label, **kwargs)
+
     @classmethod
     def search(
         cls,
@@ -492,17 +518,17 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Search channels by keyword.
-        
+
         Args:
             cursor: Database cursor
             keyword: Search keyword
             **kwargs: Additional filter parameters
-            
+
         Returns:
             Filtered channels
         """
         return cls.apply(cursor, keyword=keyword, **kwargs)
-    
+
     @classmethod
     def get_recent(
         cls,
@@ -512,17 +538,17 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Get recently created channels.
-        
+
         Args:
             cursor: Database cursor
             days: Number of days to look back
             **kwargs: Additional filter parameters
-            
+
         Returns:
             Filtered channels
         """
         from datetime import date, timedelta
-        
+
         date_from = date.today() - timedelta(days=days)
         return cls.apply(
             cursor,
@@ -531,7 +557,7 @@ class ChannelFilterRepository:
             order_dir="desc",
             **kwargs
         )
-    
+
     @classmethod
     def get_active(
         cls,
@@ -541,12 +567,12 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Get active channels (with at least min_songs).
-        
+
         Args:
             cursor: Database cursor
             min_songs: Minimum number of songs
             **kwargs: Additional filter parameters
-            
+
         Returns:
             Filtered channels
         """
@@ -558,7 +584,7 @@ class ChannelFilterRepository:
             order_dir="desc",
             **kwargs
         )
-    
+
     @classmethod
     def get_inactive(
         cls,
@@ -567,11 +593,11 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Get inactive channels (no songs).
-        
+
         Args:
             cursor: Database cursor
             **kwargs: Additional filter parameters
-            
+
         Returns:
             Filtered channels
         """
@@ -582,11 +608,11 @@ class ChannelFilterRepository:
             order_dir="asc",
             **kwargs
         )
-    
+
     # =====================================================
     # ADVANCED FILTERS
     # =====================================================
-    
+
     @classmethod
     def filter_with_artist_stats(
         cls,
@@ -597,53 +623,53 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Filter channels by average songs per artist.
-        
+
         Args:
             cursor: Database cursor
             min_songs_per_artist: Minimum average songs per artist
             max_songs_per_artist: Maximum average songs per artist
             **kwargs: Additional filter parameters
-            
+
         Returns:
             Filtered channels with stats
         """
         try:
             # Build base filter
             result = cls.apply(cursor, include_stats=True, **kwargs)
-            
+
             if not result['data']:
                 return result
-            
+
             # Filter in Python (since we already have the data)
             filtered_data = []
-            
+
             for channel in result['data']:
                 total_artists = channel.get('total_artists', 0)
                 total_songs = channel.get('total_songs', 0)
-                
+
                 if total_artists == 0:
                     avg = 0
                 else:
                     avg = total_songs / total_artists
-                
+
                 if min_songs_per_artist is not None and avg < min_songs_per_artist:
                     continue
-                
+
                 if max_songs_per_artist is not None and avg > max_songs_per_artist:
                     continue
-                
+
                 channel['avg_songs_per_artist'] = round(avg, 2)
                 filtered_data.append(channel)
-            
+
             result['data'] = filtered_data
             result['meta']['filtered'] = len(filtered_data)
-            
+
             return result
-            
+
         except Exception as e:
             logger.error(f"Error filtering with artist stats: {e}")
             raise
-    
+
     @classmethod
     def filter_by_date_range(
         cls,
@@ -654,13 +680,13 @@ class ChannelFilterRepository:
     ) -> Dict[str, Any]:
         """
         Filter channels by creation date range.
-        
+
         Args:
             cursor: Database cursor
             start_date: Start date
             end_date: End date
             **kwargs: Additional filter parameters
-            
+
         Returns:
             Filtered channels
         """
@@ -670,53 +696,61 @@ class ChannelFilterRepository:
             date_to=end_date,
             **kwargs
         )
-    
+
     # =====================================================
     # UTILITY METHODS
     # =====================================================
-    
+
     @staticmethod
     def get_filter_options(cursor) -> Dict[str, Any]:
         """
         Get available filter options for UI.
-        
+
         Returns:
             Dict with available options
         """
         try:
             # Get unique vermuk values
             cursor.execute("""
-                SELECT 
+                SELECT
                     vermuk,
                     COUNT(*) as count
                 FROM channels
                 GROUP BY vermuk
             """)
             vermuk_options = [dict(row) for row in cursor.fetchall()]
-            
+
+            # Get unique label values
+            cursor.execute("""
+                SELECT label, COUNT(*) AS count
+                FROM channels
+                GROUP BY label
+            """)
+            label_options = [dict(row) for row in cursor.fetchall()]
+
             # Get date range
             cursor.execute("""
-                SELECT 
+                SELECT
                     MIN(created_at) as earliest,
                     MAX(created_at) as latest
                 FROM channels
             """)
             date_range = dict(cursor.fetchone())
-            
+
             # Get status counts
             cursor.execute("""
-                SELECT 
+                SELECT
                     'total' as type,
                     COUNT(*) as count
                 FROM channels
                 UNION ALL
-                SELECT 
+                SELECT
                     'with_artists' as type,
                     COUNT(DISTINCT c.id) as count
                 FROM channels c
                 JOIN artists a ON a.channel_id = c.id
                 UNION ALL
-                SELECT 
+                SELECT
                     'with_songs' as type,
                     COUNT(DISTINCT c.id) as count
                 FROM channels c
@@ -724,9 +758,10 @@ class ChannelFilterRepository:
                 JOIN songs s ON s.artist_id = a.id
             """)
             status_counts = {row['type']: row['count'] for row in cursor.fetchall()}
-            
+
             return {
                 'vermuk': vermuk_options,
+                'label': label_options,
                 'date_range': {
                     'min': date_range.get('earliest'),
                     'max': date_range.get('latest'),
@@ -740,32 +775,32 @@ class ChannelFilterRepository:
                     'limit': ChannelFilterRepository.DEFAULT_LIMIT,
                 }
             }
-            
+
         except Exception as e:
             logger.error(f"Error getting filter options: {e}")
             raise
-    
+
     @staticmethod
     def validate_order_by(order_by: str) -> bool:
         """
         Validate if order_by column is valid.
-        
+
         Args:
             order_by: Column name to sort by
-            
+
         Returns:
             True if valid, False otherwise
         """
         return order_by in ChannelFilterRepository.SORTABLE_COLUMNS
-    
+
     @staticmethod
     def validate_order_dir(order_dir: str) -> bool:
         """
         Validate if order_dir is valid.
-        
+
         Args:
             order_dir: Sort direction ('asc' or 'desc')
-            
+
         Returns:
             True if valid, False otherwise
         """

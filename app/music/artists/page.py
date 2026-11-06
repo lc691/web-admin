@@ -49,7 +49,7 @@ def render(
 # ==========================================================
 
 @router.get(
-    "/artists",
+    "/admin/artists",
     response_class=HTMLResponse,
 )
 def index(
@@ -72,7 +72,7 @@ def index(
 # ==========================================================
 
 @router.get(
-    "/artists/{artist_id}",
+    "/admin/artists/{artist_id}",
     response_class=HTMLResponse,
 )
 def detail(

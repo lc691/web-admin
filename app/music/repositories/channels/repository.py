@@ -67,6 +67,7 @@ class ChannelRepository:
                     c.email,
                     c.password,
                     c.vermuk,
+                    c.label,
                     c.notes,
                     c.created_at,
                     c.updated_at,
@@ -193,6 +194,7 @@ class ChannelRepository:
                     email,
                     password,
                     vermuk,
+                    label,
                     notes,
                     created_at,
                     updated_at
@@ -227,6 +229,7 @@ class ChannelRepository:
                     email,
                     password,
                     vermuk,
+                    label,
                     notes,
                     created_at,
                     updated_at
@@ -247,7 +250,8 @@ class ChannelRepository:
         limit: int = 100,
         offset: int = 0,
         search: Optional[str] = None,
-        vermuk: Optional[bool] = None
+        vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
     ) -> List[Dict[str, Any]]:
         """
         Get all channels with filtering and pagination.
@@ -258,6 +262,7 @@ class ChannelRepository:
             offset: Number of records to skip
             search: Search term for name or email
             vermuk: Filter by vermuk status
+            label: Filter by label status
 
         Returns:
             List of channel dictionaries
@@ -269,6 +274,7 @@ class ChannelRepository:
                     name,
                     email,
                     vermuk,
+                    label,
                     notes,
                     created_at,
                     updated_at
@@ -292,6 +298,10 @@ class ChannelRepository:
             if vermuk is not None:
                 query += " AND vermuk = %s"
                 params.append(vermuk)
+
+            if label is not None:
+                query += " AND label = %s"
+                params.append(label)
 
             # Order dan pagination
             query += " ORDER BY name LIMIT %s OFFSET %s"
@@ -359,6 +369,7 @@ class ChannelRepository:
                     name,
                     email,
                     vermuk,
+                    label,
                     created_at,
                     updated_at
                 FROM channels
@@ -450,6 +461,7 @@ class ChannelRepository:
                     c.id,
                     c.name,
                     c.vermuk,
+                    c.label,
                     COUNT(DISTINCT a.id) as artist_count,
                     COUNT(s.id) as song_count,
                     COUNT(s.id) FILTER (WHERE s.status = ANY(%s::release_status[])) as uploaded,
@@ -458,7 +470,7 @@ class ChannelRepository:
                 FROM channels c
                 LEFT JOIN artists a ON a.channel_id = c.id
                 LEFT JOIN songs s ON s.artist_id = a.id
-                GROUP BY c.id, c.name, c.vermuk
+                GROUP BY c.id, c.name, c.vermuk, c.label
                 ORDER BY c.name
             """, (
                 list(ChannelRepository.UPLOADED_STATUSES),
@@ -483,6 +495,7 @@ class ChannelRepository:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
     ) -> int:
         """
@@ -494,6 +507,7 @@ class ChannelRepository:
             email: Channel email (optional, unique if provided)
             password: Channel password (optional)
             vermuk: Vermuk status (default False)
+            label: Label status (default False)
             notes: Additional notes (optional)
 
         Returns:
@@ -527,15 +541,17 @@ class ChannelRepository:
                     email,
                     password,
                     vermuk,
+                    label,
                     notes
                 )
-                VALUES (%s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s)
                 RETURNING id
             """, (
                 name,
                 email,
                 password,
                 vermuk,
+                label,
                 notes,
             ))
 
@@ -576,6 +592,7 @@ class ChannelRepository:
                     email=channel_data.get('email'),
                     password=channel_data.get('password'),
                     vermuk=channel_data.get('vermuk', False),
+                    label=channel_data.get('label', False),
                     notes=channel_data.get('notes'),
                 )
                 success_count += 1
@@ -598,6 +615,7 @@ class ChannelRepository:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
     ) -> bool:
         """
@@ -610,6 +628,7 @@ class ChannelRepository:
             email: Channel email (optional)
             password: Channel password (optional)
             vermuk: Vermuk status
+            label: Label status
             notes: Additional notes (optional)
 
         Returns:
@@ -646,8 +665,9 @@ class ChannelRepository:
                 SET
                     name = %s,
                     email = %s,
-                    password = %s,
+                    password = COALESCE(%s, password),
                     vermuk = %s,
+                    label = %s,
                     notes = %s,
                     updated_at = CURRENT_TIMESTAMP
                 WHERE id = %s
@@ -656,6 +676,7 @@ class ChannelRepository:
                 email,
                 password,
                 vermuk,
+                label,
                 notes,
                 channel_id,
             ))
@@ -703,6 +724,32 @@ class ChannelRepository:
 
         except Exception as e:
             logger.error(f"Error bulk updating vermuk: {e}")
+            raise
+
+    @staticmethod
+    def update_label_bulk(cursor, channel_ids: List[int], label: bool) -> int:
+        """Bulk update label status for multiple channels."""
+        try:
+            if not channel_ids:
+                return 0
+
+            cursor.execute("""
+                UPDATE channels
+                SET
+                    label = %s,
+                    updated_at = CURRENT_TIMESTAMP
+                WHERE id = ANY(%s)
+            """, (label, channel_ids))
+
+            updated_count = cursor.rowcount
+            logger.info(
+                "Updated label to %s for %s channels",
+                label,
+                updated_count,
+            )
+            return updated_count
+        except Exception as e:
+            logger.error(f"Error bulk updating label: {e}")
             raise
 
     @staticmethod
@@ -936,7 +983,8 @@ class ChannelRepository:
     def count_all(
         cursor,
         search: Optional[str] = None,
-        vermuk: Optional[bool] = None
+        vermuk: Optional[bool] = None,
+        label: Optional[bool] = None,
     ) -> int:
         """
         Get total count of channels with filters.
@@ -945,6 +993,7 @@ class ChannelRepository:
             cursor: Database cursor
             search: Search term for name or email
             vermuk: Filter by vermuk status
+            label: Filter by label status
 
         Returns:
             Total count
@@ -963,6 +1012,10 @@ class ChannelRepository:
             if vermuk is not None:
                 query += " AND vermuk = %s"
                 params.append(vermuk)
+
+            if label is not None:
+                query += " AND label = %s"
+                params.append(label)
 
             cursor.execute(query, params)
             return cursor.fetchone()[0]
@@ -999,6 +1052,25 @@ class ChannelRepository:
             logger.error(f"Error counting by vermuk: {e}")
             raise
 
+    @staticmethod
+    def count_by_label(cursor) -> Dict[str, int]:
+        """Count channels by label status."""
+        try:
+            cursor.execute("""
+                SELECT label, COUNT(*) AS count
+                FROM channels
+                GROUP BY label
+            """)
+            results = {row['label']: row['count'] for row in cursor.fetchall()}
+            return {
+                'true': results.get(True, 0),
+                'false': results.get(False, 0),
+                'total': results.get(True, 0) + results.get(False, 0),
+            }
+        except Exception as e:
+            logger.error(f"Error counting by label: {e}")
+            raise
+
     # =====================================================
     # UTILITY
     # =====================================================
@@ -1011,6 +1083,7 @@ class ChannelRepository:
         email: Optional[str] = None,
         password: Optional[str] = None,
         vermuk: bool = False,
+        label: bool = False,
         notes: Optional[str] = None,
     ) -> Tuple[Dict[str, Any], bool]:
         """
@@ -1022,6 +1095,7 @@ class ChannelRepository:
             email: Channel email
             password: Channel password
             vermuk: Vermuk status
+            label: Label status
             notes: Additional notes
 
         Returns:
@@ -1040,6 +1114,7 @@ class ChannelRepository:
                 email=email,
                 password=password,
                 vermuk=vermuk,
+                label=label,
                 notes=notes,
             )
 
