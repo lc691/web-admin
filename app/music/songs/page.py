@@ -72,7 +72,7 @@ def index(
 # ==========================================================
 
 @router.get(
-    "/admin/songs/youtube-generator",
+    "/songs/youtube-generator",
     response_class=HTMLResponse,
 )
 def youtube_generator(

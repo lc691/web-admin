@@ -26,11 +26,12 @@ LABEL_GROUPS: dict[str, int] = {
     "MCL": 4,
     "FKR": 4,
     "RHN": 4,
-    "SPX": 2,
+    "SPX": 4,
+    "BPA": 4,
     "ZAM": 2,
     "XYZ": 4,
     "IKY": 4,
-    "BPA": 2,
+
 }
 
 SONGS_PER_GROUP = 10

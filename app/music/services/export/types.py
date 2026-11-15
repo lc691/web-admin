@@ -4,6 +4,8 @@ ExportMode = Literal[
     "normal",
     "clean",
     "blacklist",
+    "topic",
+    "no_ads",
 ]
 
 class SongRow(TypedDict):

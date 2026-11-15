@@ -29,9 +29,16 @@
 
             <div class="mb-3">
 
-                <label class="form-label" for="create-channel-id">
-                    Channel
-                </label>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <label class="form-label mb-0" for="create-channel-id">
+                        Channel
+                    </label>
+
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                        data-bs-target="#quick-create-channel-modal">
+                        <i class="ti ti-plus"></i> Channel
+                    </button>
+                </div>
 
                 <select id="create-channel-id" name="channel_id" class="form-select" required>
 
@@ -61,9 +68,16 @@
 
             <div class="mb-3">
 
-                <label class="form-label" for="create-artist-id">
-                    Artist
-                </label>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <label class="form-label mb-0" for="create-artist-id">
+                        Artist
+                    </label>
+
+                    <button type="button" id="quick-create-artist-btn" class="btn btn-sm btn-outline-primary"
+                        data-bs-toggle="modal" data-bs-target="#quick-create-artist-modal" disabled>
+                        <i class="ti ti-plus"></i> Artist
+                    </button>
+                </div>
 
                 <select id="create-artist-id" name="artist_id" class="form-select" required>
 

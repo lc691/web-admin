@@ -205,12 +205,6 @@ def export(
         selected_labels=selected_labels,
     )
 
-
-
-# ==========================================================
-# LOAD EXISTING
-# ==========================================================
-
 def load_existing_batch(
     *,
     day: int,
@@ -223,7 +217,7 @@ def load_existing_batch(
 
     Normal:
     - Validasi konfigurasi label.
-    - Ganti lagu yang statusnya bukan Live.
+    - Ganti lagu yang statusnya tidak sesuai mode.
     - Pertahankan perilaku normal.
 
     Testing:
@@ -247,7 +241,6 @@ def load_existing_batch(
     # TESTING: READ ONLY, SELURUH LAGU BATCH
     # ======================================================
     if testing:
-        # Hilangkan duplikasi berdasarkan ID lagu.
         unique_songs = []
         seen_ids = set()
 
@@ -257,6 +250,7 @@ def load_existing_batch(
             if song_id is not None:
                 if song_id in seen_ids:
                     continue
+
                 seen_ids.add(song_id)
 
             unique_songs.append(song)
@@ -279,11 +273,27 @@ def load_existing_batch(
         )
 
     # ======================================================
-    # NORMAL: REPLACEMENT LAGU BUKAN LIVE
+    # NORMAL: TENTUKAN STATUS VALID BERDASARKAN MODE
+    # ======================================================
+    expected_status = {
+        "normal": "live",
+        "clean": "live",
+        "blacklist": "live",
+        "topic": "topic",
+        "no_ads": "no_ads",
+    }.get(mode)
+
+    if expected_status is None:
+        raise ValueError(
+            f"Mode export tidak dikenal: {mode}"
+        )
+
+    # ======================================================
+    # NORMAL: REPLACEMENT LAGU DENGAN STATUS TIDAK SESUAI
     # ======================================================
     invalid_songs = [
         song for song in songs
-        if song["status"] != "live"
+        if song["status"] != expected_status
     ]
 
     if invalid_songs:
@@ -298,7 +308,8 @@ def load_existing_batch(
 
         if len(stock_songs) < replacement_count:
             raise ValueError(
-                f"Stock Live tidak cukup untuk replacement. "
+                f"Stock {expected_status.upper()} tidak cukup "
+                f"untuk replacement. "
                 f"Dibutuhkan {replacement_count}, "
                 f"tersedia {len(stock_songs)}."
             )

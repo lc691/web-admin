@@ -111,7 +111,6 @@ def validate_day(
 # MODE
 # ==========================================================
 
-
 def validate_mode(
     mode: ExportMode,
 ) -> None:
@@ -123,11 +122,12 @@ def validate_mode(
         "normal",
         "clean",
         "blacklist",
+        "topic",
+        "no_ads",
     ):
         raise ValueError(
             f"Invalid export mode: {mode}"
         )
-
 
 # ==========================================================
 # EXPORT REQUEST

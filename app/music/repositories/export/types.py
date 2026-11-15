@@ -14,6 +14,8 @@ ExportMode = Literal[
     "normal",
     "clean",
     "blacklist",
+    "topic",
+    "no_ads",
 ]
 
 
@@ -31,6 +33,7 @@ GroupLabel = Literal[
     "IKY",
     "BPA",
 ]
+
 
 # ==========================================================
 # SONG

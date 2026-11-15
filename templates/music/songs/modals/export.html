@@ -190,6 +190,8 @@
                                         <option value="normal">📁 Normal</option>
                                         <option value="clean">🧹 Clean</option>
                                         <option value="blacklist">🚫 Blacklist</option>
+                                        <option value="topic">🏷️ Topic</option>
+                                        <option value="no_ads">🔇 No Ads</option>
                                     </select>
                                 </div>
 
@@ -207,8 +209,16 @@
                                         </div>
                                     </div>
                                     <div class="row g-2" id="export-labels">
-                                        {% for label, count in [('MCL', 4), ('FKR', 4), ('RHN', 4), ('SPX', 2), ('ZAM',
-                                        2), ('XYZ', 4), ('IKY', 4), ('BPA', 2)] %}
+                                        {% for label, count in [
+                                        ('MCL', 4),
+                                        ('FKR', 4),
+                                        ('RHN', 4),
+                                        ('SPX', 4),
+                                        ('BPA', 4),
+                                        ('ZAM', 2),
+                                        ('XYZ', 4),
+                                        ('IKY', 4)
+                                        ] %}
                                         <div class="col-6">
                                             <label class="form-check border rounded-3 p-2 ps-5 mb-0 w-100">
                                                 <input class="form-check-input export-label-checkbox" type="checkbox"

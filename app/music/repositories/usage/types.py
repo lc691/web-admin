@@ -18,6 +18,8 @@ UsageMode = Literal[
     "normal",
     "clean",
     "blacklist",
+    "topic",
+    "no_ads",
 ]
 
 # ==========================================================

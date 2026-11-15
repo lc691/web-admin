@@ -57,6 +57,10 @@ def save_song_usage(
                 %s,
                 %s
             )
+            ON CONFLICT (song_id, mode)
+            DO UPDATE SET
+                day = EXCLUDED.day,
+                used_at = CURRENT_TIMESTAMP
             """,
             values,
         )
@@ -101,6 +105,10 @@ def save_song_usage_with_connection(
             %s,
             %s
         )
+        ON CONFLICT (song_id, mode)
+        DO UPDATE SET
+            day = EXCLUDED.day,
+            used_at = CURRENT_TIMESTAMP
         """,
         values,
     )
@@ -110,19 +118,40 @@ def save_song_usage_with_connection(
 # ==========================================================
 
 
+# def reset_song_usage(
+#     mode: ExportMode,
+# ) -> None:
+#     """
+#     Reset song usage for a specific export mode.
+#     """
+
+#     with get_dict_cursor() as (cursor, conn):
+#         cursor.execute(
+#             """
+#             DELETE
+#             FROM song_usage
+#             WHERE mode = %s
+#             """,
+#             (mode,),
+#         )
+
+#         conn.commit()
+
+
 def reset_song_usage(
     mode: ExportMode,
 ) -> None:
     """
-    Reset song usage for a specific export mode.
+    Hapus riwayat penggunaan yang sudah melewati cooldown.
+    Riwayat yang masih aktif tidak boleh dihapus.
     """
 
     with get_dict_cursor() as (cursor, conn):
         cursor.execute(
             """
-            DELETE
-            FROM song_usage
+            DELETE FROM song_usage
             WHERE mode = %s
+              AND used_at < NOW() - INTERVAL '5 days'
             """,
             (mode,),
         )

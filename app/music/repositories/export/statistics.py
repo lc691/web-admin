@@ -55,11 +55,59 @@ def export_exists(
 # ==========================================================
 
 
+# def get_remaining_song_count(
+#     mode: ExportMode,
+# ) -> int:
+#     """
+#     Return remaining available songs for export.
+#     """
+
+#     with get_dict_cursor() as (cursor, _):
+#         cursor.execute(
+#             """
+#             SELECT
+#                 COUNT(*) AS total
+#             FROM songs s
+#             JOIN artists a
+#                 ON s.artist_id = a.id
+#             JOIN channels c
+#                 ON a.channel_id = c.id
+#             LEFT JOIN song_usage u
+#                 ON u.song_id = s.id
+#                AND u.mode = %s
+#             LEFT JOIN channel_blacklists cb
+#                 ON cb.channel_id = c.id
+#             WHERE
+#                 s.status = 'live'
+#                 AND u.song_id IS NULL
+#                 AND (
+#                     %s = 'normal'
+#                     OR (
+#                         %s = 'clean'
+#                         AND cb.channel_id IS NULL
+#                     )
+#                     OR (
+#                         %s = 'blacklist'
+#                         AND cb.channel_id IS NOT NULL
+#                     )
+#                 )
+#             """,
+#             (
+#                 mode,
+#                 mode,
+#                 mode,
+#                 mode,
+#             ),
+#         )
+
+#         return cursor.fetchone()["total"]
+
 def get_remaining_song_count(
     mode: ExportMode,
 ) -> int:
     """
-    Return remaining available songs for export.
+    Return remaining available songs for export,
+    excluding songs within global cooldown.
     """
 
     with get_dict_cursor() as (cursor, _):
@@ -72,14 +120,18 @@ def get_remaining_song_count(
                 ON s.artist_id = a.id
             JOIN channels c
                 ON a.channel_id = c.id
-            LEFT JOIN song_usage u
-                ON u.song_id = s.id
-               AND u.mode = %s
             LEFT JOIN channel_blacklists cb
                 ON cb.channel_id = c.id
             WHERE
                 s.status = 'live'
-                AND u.song_id IS NULL
+
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM song_usage su
+                    WHERE su.song_id = s.id
+                      AND su.used_at >= NOW() - INTERVAL '5 days'
+                )
+
                 AND (
                     %s = 'normal'
                     OR (
@@ -96,12 +148,10 @@ def get_remaining_song_count(
                 mode,
                 mode,
                 mode,
-                mode,
             ),
         )
 
         return cursor.fetchone()["total"]
-
 
 # ==========================================================
 # TOTAL LIVE SONG COUNT
