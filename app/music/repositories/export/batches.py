@@ -33,7 +33,7 @@ def create_export_batch(
     channel_limit: int,
     selected_unique: int,
     excluded_channels: list[int],
-    selected_labels: list[str],
+    selected_labels: list[dict],
 ) -> int:
     """
     Create export batch and return batch id.

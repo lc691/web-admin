@@ -15,7 +15,7 @@ from app.utils.logger import log
 class PortalJokiAuthRepository:
     """
     Repository Authentication Portal Joki.
-    
+
     Table: joki
     Columns:
         - id: integer (PK)
@@ -40,10 +40,10 @@ class PortalJokiAuthRepository:
     def get_by_kode(kode: str) -> Optional[Dict[str, Any]]:
         """
         Mengambil data joki berdasarkan kode login (case-insensitive).
-        
+
         Args:
             kode: Kode login joki
-            
+
         Returns:
             dict: Data joki atau None jika tidak ditemukan
         """
@@ -77,10 +77,10 @@ class PortalJokiAuthRepository:
     def get_by_id(joki_id: int) -> Optional[Dict[str, Any]]:
         """
         Mengambil data joki berdasarkan ID.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Data joki atau None jika tidak ditemukan
         """
@@ -111,10 +111,10 @@ class PortalJokiAuthRepository:
     def get_by_nama(nama: str) -> Optional[Dict[str, Any]]:
         """
         Mengambil data joki berdasarkan nama.
-        
+
         Args:
             nama: Nama joki
-            
+
         Returns:
             dict: Data joki atau None jika tidak ditemukan
         """
@@ -149,14 +149,14 @@ class PortalJokiAuthRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mengambil semua data joki dengan pagination.
-        
+
         Args:
             limit: Jumlah data per page
             offset: Offset untuk pagination
             active_only: Hanya joki aktif
             order_by: Field untuk sorting
             order_dir: ASC atau DESC
-            
+
         Returns:
             List[dict]: List data joki
         """
@@ -164,10 +164,10 @@ class PortalJokiAuthRepository:
         allowed_order = ["id", "kode", "nama", "last_login", "created_at", "harga_per_judul", "max_absen"]
         if order_by not in allowed_order:
             order_by = "id"
-        
+
         if order_dir.upper() not in ["ASC", "DESC"]:
             order_dir = "DESC"
-        
+
         with get_clean_dict_cursor() as cur:
             query = """
                 SELECT
@@ -184,13 +184,13 @@ class PortalJokiAuthRepository:
                 FROM joki
             """
             params = []
-            
+
             if active_only:
                 query += " WHERE aktif = TRUE"
-            
+
             query += f" ORDER BY {order_by} {order_dir} LIMIT %s OFFSET %s"
             params.extend([limit, offset])
-            
+
             cur.execute(query, tuple(params))
             return cur.fetchall()
 
@@ -198,7 +198,7 @@ class PortalJokiAuthRepository:
     def get_active() -> List[Dict[str, Any]]:
         """
         Mengambil semua joki aktif.
-        
+
         Returns:
             List[dict]: List joki aktif
         """
@@ -223,7 +223,7 @@ class PortalJokiAuthRepository:
     def get_simple_list() -> List[Dict[str, Any]]:
         """
         Mengambil daftar joki (hanya id, kode, nama) untuk dropdown/select.
-        
+
         Returns:
             List[dict]: List joki (id, kode, nama)
         """
@@ -245,11 +245,11 @@ class PortalJokiAuthRepository:
     def search(keyword: str, limit: int = 50) -> List[Dict[str, Any]]:
         """
         Mencari joki berdasarkan keyword.
-        
+
         Args:
             keyword: Keyword untuk search (kode, nama, atau no_hp)
             limit: Batas hasil
-            
+
         Returns:
             List[dict]: List joki yang match
         """
@@ -279,10 +279,10 @@ class PortalJokiAuthRepository:
     def count(active_only: bool = False) -> int:
         """
         Menghitung total joki.
-        
+
         Args:
             active_only: Hanya joki aktif
-            
+
         Returns:
             int: Total count
         """
@@ -290,7 +290,7 @@ class PortalJokiAuthRepository:
             query = "SELECT COUNT(*) as total FROM joki"
             if active_only:
                 query += " WHERE aktif = TRUE"
-            
+
             cur.execute(query)
             result = cur.fetchone()
             return result["total"] if result else 0
@@ -299,7 +299,7 @@ class PortalJokiAuthRepository:
     def get_stats() -> Dict[str, Any]:
         """
         Mendapatkan statistik joki.
-        
+
         Returns:
             dict: Statistik (total, aktif, nonaktif, dll)
         """
@@ -320,7 +320,7 @@ class PortalJokiAuthRepository:
                 """
             )
             result = cur.fetchone()
-            
+
             # Tambahkan last login stats
             cur.execute(
                 """
@@ -331,25 +331,25 @@ class PortalJokiAuthRepository:
                 """
             )
             last_login = cur.fetchone()
-            
+
             result["logged_in_24h"] = last_login["logged_in_24h"] if last_login else 0
-            
+
             return result
 
     @staticmethod
     def get_by_ids(joki_ids: List[int]) -> List[Dict[str, Any]]:
         """
         Mengambil data joki berdasarkan multiple IDs.
-        
+
         Args:
             joki_ids: List ID joki
-            
+
         Returns:
             List[dict]: List data joki
         """
         if not joki_ids:
             return []
-        
+
         with get_clean_dict_cursor() as cur:
             cur.execute(
                 """
@@ -377,11 +377,11 @@ class PortalJokiAuthRepository:
     def update_password(joki_id: int, password_hash: str) -> bool:
         """
         Update password joki.
-        
+
         Args:
             joki_id: ID joki
             password_hash: Hash password baru
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -408,10 +408,10 @@ class PortalJokiAuthRepository:
     def update_last_login(joki_id: int) -> bool:
         """
         Update waktu login terakhir.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -438,36 +438,60 @@ class PortalJokiAuthRepository:
     def update_profile(joki_id: int, data: Dict[str, Any]) -> bool:
         """
         Update profile joki.
-        
+
         Args:
             joki_id: ID joki
             data: Data yang akan diupdate
-            
+
         Returns:
             bool: True jika berhasil
         """
         try:
             allowed_fields = [
-                "nama", "no_hp", "keterangan", "aktif", 
-                "harga_per_judul", "max_absen"
+                "kode",
+                "nama",
+                "no_hp",
+                "keterangan",
+                "aktif",
+                "harga_per_judul",
+                "max_absen",
             ]
             updates = []
             params = []
-            
+
             for field in allowed_fields:
                 if field in data:
                     updates.append(f"{field} = %s")
                     params.append(data[field])
-            
+
             if not updates:
                 log.warning(f"No valid fields to update for joki_id: {joki_id}")
                 return False
-            
+
+            if "kode" in data:
+                with get_clean_dict_cursor() as cur:
+                    cur.execute(
+                        """
+                        SELECT id
+                        FROM joki
+                        WHERE LOWER(kode) = LOWER(%s)
+                        AND id != %s
+                        LIMIT 1
+                        """,
+                        (data["kode"], joki_id),
+                    )
+
+                    if cur.fetchone():
+                        log.warning(
+                            f"Kode login sudah digunakan: {data['kode']}"
+                        )
+                        return False
+
             updates.append("updated_at = NOW()")
             params.append(joki_id)
-            
+
             query = f"UPDATE joki SET {', '.join(updates)} WHERE id = %s"
-            
+
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(query, tuple(params))
                 affected = cur.rowcount
@@ -481,11 +505,11 @@ class PortalJokiAuthRepository:
     def update_harga(joki_id: int, harga_per_judul: float) -> bool:
         """
         Update harga per judul joki.
-        
+
         Args:
             joki_id: ID joki
             harga_per_judul: Harga baru
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -497,11 +521,11 @@ class PortalJokiAuthRepository:
     def update_max_absen(joki_id: int, max_absen: int) -> bool:
         """
         Update max absen joki.
-        
+
         Args:
             joki_id: ID joki
             max_absen: Max absen baru
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -517,31 +541,31 @@ class PortalJokiAuthRepository:
     def create(data: Dict[str, Any]) -> Optional[int]:
         """
         Membuat joki baru.
-        
+
         Args:
             data: Data joki (kode, nama, password_hash, no_hp, dll)
-            
+
         Returns:
             int: ID joki baru atau None jika gagal
         """
         required_fields = ["kode", "nama", "password_hash"]
-        
+
         # Validasi required fields
         for field in required_fields:
             if field not in data or not data[field]:
                 log.error(f"Missing required field: {field}")
                 return None
-        
+
         # Cek duplikat kode
         if PortalJokiAuthRepository.exists(data["kode"]):
             log.error(f"Kode already exists: {data['kode']}")
             return None
-        
+
         # Cek duplikat nama
         if PortalJokiAuthRepository.exists_nama(data["nama"]):
             log.error(f"Nama already exists: {data['nama']}")
             return None
-        
+
         try:
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(
@@ -589,11 +613,11 @@ class PortalJokiAuthRepository:
     def delete(joki_id: int, hard_delete: bool = False) -> bool:
         """
         Menghapus joki.
-        
+
         Args:
             joki_id: ID joki
             hard_delete: True untuk hard delete, False untuk soft delete
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -616,7 +640,7 @@ class PortalJokiAuthRepository:
                         """,
                         (joki_id,),
                     )
-                
+
                 affected = cur.rowcount
                 log.info(f"Joki deleted (hard={hard_delete}): {joki_id}, affected: {affected}")
                 return affected > 0
@@ -628,10 +652,10 @@ class PortalJokiAuthRepository:
     def restore(joki_id: int) -> bool:
         """
         Merestore joki yang soft delete.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -662,19 +686,19 @@ class PortalJokiAuthRepository:
     def bulk_create(data_list: List[Dict[str, Any]]) -> int:
         """
         Bulk create multiple joki.
-        
+
         Args:
             data_list: List data joki
-            
+
         Returns:
             int: Jumlah joki yang berhasil dibuat
         """
         success_count = 0
-        
+
         for data in data_list:
             if PortalJokiAuthRepository.create(data):
                 success_count += 1
-        
+
         log.info(f"Bulk create: {success_count}/{len(data_list)} joki created")
         return success_count
 
@@ -682,17 +706,17 @@ class PortalJokiAuthRepository:
     def bulk_update_status(joki_ids: List[int], aktif: bool) -> int:
         """
         Bulk update status joki.
-        
+
         Args:
             joki_ids: List ID joki
             aktif: Status aktif (True/False)
-            
+
         Returns:
             int: Jumlah joki yang berhasil diupdate
         """
         if not joki_ids:
             return 0
-        
+
         try:
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(
@@ -720,10 +744,10 @@ class PortalJokiAuthRepository:
     def exists(kode: str) -> bool:
         """
         Cek apakah kode joki sudah digunakan.
-        
+
         Args:
             kode: Kode login joki
-            
+
         Returns:
             bool: True jika kode sudah digunakan
         """
@@ -744,10 +768,10 @@ class PortalJokiAuthRepository:
     def exists_nama(nama: str) -> bool:
         """
         Cek apakah nama joki sudah digunakan.
-        
+
         Args:
             nama: Nama joki
-            
+
         Returns:
             bool: True jika nama sudah digunakan
         """
@@ -768,10 +792,10 @@ class PortalJokiAuthRepository:
     def is_active(joki_id: int) -> bool:
         """
         Cek apakah joki masih aktif.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             bool: True jika aktif
         """
@@ -793,10 +817,10 @@ class PortalJokiAuthRepository:
     def get_max_absen(joki_id: int) -> int:
         """
         Mendapatkan max_absen joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             int: Max absen (default 4 jika tidak ditemukan)
         """

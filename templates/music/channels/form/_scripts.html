@@ -12,7 +12,28 @@
     }
 
     .form-password-wrapper .form-control {
-        padding-right: 3.5rem;
+        padding-right: 5.5rem;
+    }
+
+    .form-password-wrapper .btn-password-copy {
+        position: absolute;
+        right: 2.35rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        border: none;
+        background: transparent;
+        color: #6c7a91;
+        padding: 0.25rem 0.4rem;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .form-password-wrapper .btn-password-copy:hover {
+        color: #2fb344;
+        background: #f0f9f2;
     }
 
     .form-password-wrapper .btn-password-toggle {
@@ -439,30 +460,84 @@
     // ==========================================================
 
     const passwordInput = form.querySelector('[name="password"]');
-    if (passwordInput) {
-        const wrapper = passwordInput.closest(".mb-3");
-        if (wrapper) {
-            wrapper.classList.add("form-password-wrapper");
+    if (passwordInput && !passwordInput.closest(".form-password-wrapper")) {
+        // Bungkus input saja agar tombol mata sejajar dengan kolom password,
+        // bukan terhadap seluruh area label dan keterangan.
+        const wrapper = document.createElement("div");
+        wrapper.className = "form-password-wrapper";
 
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "btn-password-toggle";
-            button.setAttribute("aria-label", "Toggle password visibility");
-            button.innerHTML = '<i class="ti ti-eye"></i>';
+        passwordInput.parentNode.insertBefore(wrapper, passwordInput);
+        wrapper.appendChild(passwordInput);
 
-            button.addEventListener("click", () => {
-                const isHidden = passwordInput.type === "password";
-                passwordInput.type = isHidden ? "text" : "password";
-                button.innerHTML = isHidden
-                    ? '<i class="ti ti-eye-off"></i>'
-                    : '<i class="ti ti-eye"></i>';
-                button.setAttribute("aria-label",
-                    isHidden ? "Sembunyikan password" : "Tampilkan password"
-                );
-            });
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn-password-toggle";
+        button.setAttribute("aria-label", "Tampilkan password");
+        button.setAttribute("aria-pressed", "false");
+        button.innerHTML = '<i class="ti ti-eye"></i>';
 
-            wrapper.appendChild(button);
-        }
+        button.addEventListener("click", () => {
+            const showPassword = passwordInput.type === "password";
+            passwordInput.type = showPassword ? "text" : "password";
+            button.innerHTML = showPassword
+                ? '<i class="ti ti-eye-off"></i>'
+                : '<i class="ti ti-eye"></i>';
+            button.setAttribute(
+                "aria-label",
+                showPassword ? "Sembunyikan password" : "Tampilkan password"
+            );
+            button.setAttribute("aria-pressed", String(showPassword));
+        });
+
+        wrapper.appendChild(button);
+
+        // Tombol salin password ditempatkan di sebelah kiri ikon mata.
+        const copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.className = "btn-password-copy";
+        copyButton.setAttribute("aria-label", "Salin password");
+        copyButton.setAttribute("title", "Salin password");
+        copyButton.innerHTML = '<i class="ti ti-copy"></i>';
+
+        copyButton.addEventListener("click", async () => {
+            const value = passwordInput.value;
+
+            if (!value) {
+                showToast("Belum ada password untuk disalin", "warning");
+                passwordInput.focus();
+                return;
+            }
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(value);
+                } else {
+                    // Fallback untuk browser/konteks yang tidak mendukung Clipboard API.
+                    const wasReadOnly = passwordInput.hasAttribute("readonly");
+                    passwordInput.setAttribute("readonly", "");
+                    passwordInput.focus();
+                    passwordInput.select();
+                    const copied = document.execCommand("copy");
+                    passwordInput.setSelectionRange(value.length, value.length);
+                    if (!wasReadOnly) passwordInput.removeAttribute("readonly");
+                    if (!copied) throw new Error("Copy command gagal");
+                }
+
+                copyButton.innerHTML = '<i class="ti ti-check"></i>';
+                copyButton.setAttribute("aria-label", "Password berhasil disalin");
+                showToast("Password berhasil disalin", "success");
+
+                setTimeout(() => {
+                    copyButton.innerHTML = '<i class="ti ti-copy"></i>';
+                    copyButton.setAttribute("aria-label", "Salin password");
+                }, 1500);
+            } catch (error) {
+                console.error("Copy password error:", error);
+                showToast("Gagal menyalin password. Silakan salin secara manual.", "error");
+            }
+        });
+
+        wrapper.appendChild(copyButton);
     }
 
     // ==========================================================

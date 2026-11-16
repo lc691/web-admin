@@ -7,14 +7,14 @@ Repository untuk data dashboard portal joki.
 from typing import Optional, Dict, Any, List
 from datetime import date, datetime, timedelta
 
-from app.core.database import get_clean_dict_cursor
+from app.core.database import get_dict_cursor
 from app.utils.logger import log
 
 
 class PortalJokiDashboardRepository:
     """
     Repository Dashboard Portal Joki.
-    
+
     Menyediakan data untuk dashboard joki dan admin.
     """
 
@@ -26,14 +26,14 @@ class PortalJokiDashboardRepository:
     def get_summary(joki_id: int) -> Dict[str, Any]:
         """
         Mendapatkan ringkasan penugasan bulan ini untuk joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Ringkasan statistik
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -58,14 +58,14 @@ class PortalJokiDashboardRepository:
     def get_today_tasks(joki_id: int) -> List[Dict[str, Any]]:
         """
         Mendapatkan tugas hari ini untuk joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             List[dict]: List tugas hari ini
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -92,15 +92,15 @@ class PortalJokiDashboardRepository:
     def get_calendar(joki_id: int, days: int = 30) -> List[Dict[str, Any]]:
         """
         Mendapatkan data kalender untuk 30 hari terakhir.
-        
+
         Args:
             joki_id: ID joki
             days: Jumlah hari ke belakang
-            
+
         Returns:
             List[dict]: Data per hari
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -127,15 +127,15 @@ class PortalJokiDashboardRepository:
     def get_recent_uploads(joki_id: int, limit: int = 10) -> List[Dict[str, Any]]:
         """
         Mendapatkan upload terbaru dari joki.
-        
+
         Args:
             joki_id: ID joki
             limit: Jumlah data yang diambil
-            
+
         Returns:
             List[dict]: List upload terbaru
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -160,14 +160,14 @@ class PortalJokiDashboardRepository:
     def get_progress(joki_id: int) -> Dict[str, Any]:
         """
         Mendapatkan progress bulan ini untuk joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Progress dengan persentase
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -200,14 +200,14 @@ class PortalJokiDashboardRepository:
     def get_weekly_stats(joki_id: int) -> Dict[str, Any]:
         """
         Mendapatkan statistik minggu ini untuk joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Statistik minggu ini
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -236,11 +236,11 @@ class PortalJokiDashboardRepository:
     def get_admin_summary() -> Dict[str, Any]:
         """
         Mendapatkan ringkasan admin untuk bulan ini.
-        
+
         Returns:
             dict: Ringkasan statistik admin
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -263,11 +263,11 @@ class PortalJokiDashboardRepository:
     def get_admin_today_tasks() -> List[Dict[str, Any]]:
         """
         Mendapatkan semua tugas hari ini (admin view).
-        
+
         Returns:
             List[dict]: List semua tugas hari ini
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -293,11 +293,11 @@ class PortalJokiDashboardRepository:
     def get_admin_calendar() -> List[Dict[str, Any]]:
         """
         Mendapatkan data kalender admin untuk bulan ini.
-        
+
         Returns:
             List[dict]: Data per hari
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -312,6 +312,7 @@ class PortalJokiDashboardRepository:
                     COUNT(*) FILTER (WHERE status = 3) AS selesai
                 FROM portal_joki_penugasan
                 WHERE tanggal >= DATE_TRUNC('month', CURRENT_DATE)
+                    AND tanggal < DATE_TRUNC('month', CURRENT_DATE) + INTERVAL '1 month'
                 GROUP BY tanggal
                 ORDER BY tanggal
                 """
@@ -324,14 +325,14 @@ class PortalJokiDashboardRepository:
     def get_admin_recent_uploads(limit: int = 20) -> List[Dict[str, Any]]:
         """
         Mendapatkan upload terbaru semua joki (admin view).
-        
+
         Args:
             limit: Jumlah data yang diambil
-            
+
         Returns:
             List[dict]: List upload terbaru
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -357,11 +358,11 @@ class PortalJokiDashboardRepository:
     def get_admin_progress() -> Dict[str, Any]:
         """
         Mendapatkan progress admin untuk bulan ini.
-        
+
         Returns:
             dict: Progress dengan persentase
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -391,21 +392,21 @@ class PortalJokiDashboardRepository:
     def get_admin_top_joki(limit: int = 10) -> List[Dict[str, Any]]:
         """
         Mendapatkan top joki berdasarkan performa bulan ini.
-        
+
         Args:
             limit: Jumlah data yang diambil
-            
+
         Returns:
             List[dict]: Top joki berdasarkan persentase selesai
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
                     j.id,
                     j.kode,
                     j.nama,
-                    COUNT(*) AS total,
+                    COUNT(p.id) AS total,
                     COUNT(*) FILTER (WHERE p.status = 3) AS selesai,
                     COUNT(*) FILTER (WHERE p.status = 2) AS revisi,
                     COALESCE(SUM(p.target_judul), 0) AS target,
@@ -444,14 +445,14 @@ class PortalJokiDashboardRepository:
     def get_admin_latest_review(limit: int = 20) -> List[Dict[str, Any]]:
         """
         Mendapatkan review terbaru (admin view).
-        
+
         Args:
             limit: Jumlah data yang diambil
-            
+
         Returns:
             List[dict]: List review terbaru
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -488,15 +489,15 @@ class PortalJokiDashboardRepository:
     def get_joki_performance(joki_id: int, days: int = 30) -> Dict[str, Any]:
         """
         Mendapatkan performa joki dalam periode tertentu.
-        
+
         Args:
             joki_id: ID joki
             days: Jumlah hari ke belakang
-            
+
         Returns:
             dict: Statistik performa
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT
@@ -529,15 +530,15 @@ class PortalJokiDashboardRepository:
     def get_daily_activity(joki_id: int, days: int = 7) -> List[Dict[str, Any]]:
         """
         Mendapatkan aktivitas harian joki.
-        
+
         Args:
             joki_id: ID joki
             days: Jumlah hari ke belakang
-            
+
         Returns:
             List[dict]: Aktivitas per hari
         """
-        with get_clean_dict_cursor() as cur:
+        with get_dict_cursor() as (cur, _):
             cur.execute(
                 """
                 SELECT

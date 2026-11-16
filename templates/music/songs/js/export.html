@@ -4,53 +4,100 @@
         let testingCheckRequest = 0;
 
         // =====================================================
-        // KONFIGURASI LABEL
+        // ALOKASI JOKI DINAMIS
         // =====================================================
 
-        const LABEL_GROUPS = {
-            MCL: 4,
-            FKR: 4,
-            RHN: 4,
-            SPX: 4,
-            BPA: 4,
-            ZAM: 2,
-            XYZ: 4,
-            IKY: 4,
+        let activeJoki = [];
 
-        };
-
-        const SONGS_PER_GROUP = 10;
-
-        // =====================================================
-        // LABEL HELPERS
-        // =====================================================
-
-        function getSelectedLabels() {
-            return $('.export-label-checkbox:checked')
-                .map(function () {
-                    return this.value;
-                })
-                .get();
+        function getJokiAllocations() {
+            return $('.export-joki-input').map(function () {
+                return {
+                    joki_id: Number(this.dataset.jokiId),
+                    jumlah_lagu: Math.max(parseInt(this.value, 10) || 0, 0)
+                };
+            }).get().filter(item => item.jumlah_lagu > 0);
         }
 
-        function calculateLabelTarget() {
-            return getSelectedLabels().reduce((total, label) => {
-                return total
-                    + (LABEL_GROUPS[label] || 0) * SONGS_PER_GROUP;
-            }, 0);
-        }
-
-        function getDuplicate() {
-            return Math.max(
-                parseInt($('#export-duplicate').val(), 10) || 1,
-                1
+        function calculateJokiTarget() {
+            return getJokiAllocations().reduce(
+                (total, item) => total + item.jumlah_lagu,
+                0
             );
         }
 
-        function updateLabelEstimate() {
-            const target = calculateLabelTarget();
+        function renderJokiAllocations() {
+            const $container = $('#export-joki-allocations');
+
+            if (!activeJoki.length) {
+                $container.html(
+                    '<div class="col-12 text-danger small">Tidak ada joki aktif di database.</div>'
+                );
+                updateJokiEstimate();
+                return;
+            }
+
+            $container.html(activeJoki.map(joki => `
+                <div class="col-6">
+                    <label class="form-label small fw-semibold mb-1" for="joki-allocation-${joki.id}">
+                        ${$('<div>').text(joki.kode || joki.nama || `Joki ${joki.id}`).html()}
+                    </label>
+                    <div class="input-group input-group-sm">
+                        <input
+                            id="joki-allocation-${joki.id}"
+                            class="form-control export-joki-input"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value="0"
+                            data-joki-id="${joki.id}"
+                            placeholder="Jumlah lagu">
+                        <span class="input-group-text">lagu</span>
+                    </div>
+                </div>
+            `).join(''));
+
+            updateJokiEstimate();
+        }
+
+        async function loadActiveJoki() {
+            const $container = $('#export-joki-allocations');
+            $container.html('<div class="col-12 text-muted small">Memuat daftar joki...</div>');
+
+            try {
+                const response = await SongsAPI.getActiveJoki();
+
+                // API saat ini mengembalikan row sebagai array:
+                // [id, nama, kode]. Normalisasi juga mendukung object
+                // agar kompatibel jika format API berubah.
+                activeJoki = (Array.isArray(response) ? response : []).map(item => {
+                    if (Array.isArray(item)) {
+                        return {
+                            id: item[0],
+                            nama: item[1],
+                            kode: item[2]
+                        };
+                    }
+
+                    return {
+                        id: item?.id ?? item?.joki_id,
+                        nama: item?.nama ?? item?.name,
+                        kode: item?.kode ?? item?.code
+                    };
+                }).filter(joki => joki.id != null);
+
+                renderJokiAllocations();
+            } catch (error) {
+                console.error('Gagal memuat joki:', error);
+                $container.html(
+                    `<div class="col-12 text-danger small">${error.message || 'Gagal memuat daftar joki.'}</div>`
+                );
+            }
+        }
+
+        function updateJokiEstimate() {
+            const target = calculateJokiTarget();
             const duplicate = getDuplicate();
-            const unique = Math.ceil(target / duplicate);
+            const unique = target > 0 ? Math.ceil(target / duplicate) : 0;
 
             $('#export-target').val(target);
             $('#estimated-unique').text(unique);
@@ -60,7 +107,13 @@
             $('#selected-remaining').text(unique);
         }
 
-        // =====================================================
+        function getDuplicate() {
+            return Math.max(
+                parseInt($('#export-duplicate').val(), 10) || 1,
+                1
+            );
+        }
+
         // EXPORT TYPE
         // =====================================================
 
@@ -100,7 +153,7 @@
         $('#btn-export').on('click', function () {
             $('#modal-export').modal('show');
 
-            updateLabelEstimate();
+            updateJokiEstimate();
             loadStatus();
             renderDays();
 
@@ -230,7 +283,7 @@
                         d => Number(d.day) === Number(day)
                     );
 
-                    const target = calculateLabelTarget();
+                    const target = calculateJokiTarget();
                     const duplicate = getDuplicate();
                     const unique = Math.ceil(target / duplicate);
 
@@ -375,42 +428,27 @@
             }
         });
 
-        $(document).on(
-            'change',
-            '.export-label-checkbox',
-            function () {
-                updateLabelEstimate();
-
-                if (selectedDay) {
-                    loadDayDetail(selectedDay);
-                }
-            }
-        );
-
-        $('#export-label-select-all').on('click', function () {
-            $('.export-label-checkbox').prop('checked', true);
-
-            updateLabelEstimate();
-
-            if (selectedDay) {
-                loadDayDetail(selectedDay);
-            }
+        $(document).on('input change', '.export-joki-input', function () {
+            updateJokiEstimate();
+            if (selectedDay) loadDayDetail(selectedDay);
         });
 
-        $('#export-label-clear').on('click', function () {
-            $('.export-label-checkbox').prop('checked', false);
+        $('#export-joki-select-all').on('click', function () {
+            $('.export-joki-input').val(10);
+            updateJokiEstimate();
+            if (selectedDay) loadDayDetail(selectedDay);
+        });
 
-            updateLabelEstimate();
-
-            if (selectedDay) {
-                loadDayDetail(selectedDay);
-            }
+        $('#export-joki-clear').on('click', function () {
+            $('.export-joki-input').val(0);
+            updateJokiEstimate();
+            if (selectedDay) loadDayDetail(selectedDay);
         });
 
         $('#export-duplicate').on(
             'change input',
             function () {
-                updateLabelEstimate();
+                updateJokiEstimate();
 
                 if (selectedDay) {
                     loadDayDetail(selectedDay);
@@ -484,14 +522,13 @@
             ) || 1;
 
             const mode = $('#export-mode').val();
-            const selectedLabels = getSelectedLabels();
+            const allocations = getJokiAllocations();
 
-            if (!selectedLabels.length) {
+            if (!allocations.length) {
                 showToast(
-                    'Pilih minimal satu label untuk export',
+                    'Isi jumlah lagu minimal satu joki',
                     'warning'
                 );
-
                 return;
             }
 
@@ -514,7 +551,7 @@
 
             try {
                 SongsAPI.exportPlaylist(day, mode, {
-                    selected_labels: selectedLabels,
+                    allocations: allocations,
                     duplicate: duplicate,
                     channel_limit: channelLimit,
                     testing: false
@@ -570,7 +607,7 @@
 
                 // Testing memakai batch tersimpan, tanpa duplikasi.
                 SongsAPI.exportPlaylist(day, mode, {
-                    selected_labels: [],
+                    allocations: [],
                     duplicate: 1,
                     channel_limit: 2,
                     testing: true,
@@ -603,7 +640,7 @@
         // =====================================================
 
         toggleExportType();
-        updateLabelEstimate();
+        loadActiveJoki();
 
         $('#selected-channel-limit').text(
             parseInt(

@@ -271,6 +271,14 @@
 
 
         // ==========================================================
+        // JOKI
+        // ==========================================================
+
+        getActiveJoki() {
+            return this.request("/joki");
+        },
+
+        // ==========================================================
         // EXPORT
         // ==========================================================
 
@@ -295,12 +303,11 @@
                 String(params.testing ?? false)
             );
 
-            // Kirim setiap label sebagai parameter terpisah.
-            const selectedLabels = params.selected_labels ?? [];
-
-            selectedLabels.forEach((label) => {
-                query.append("selected_labels", label);
-            });
+            // Backend memvalidasi joki_id dan mengambil kode dari database.
+            query.set(
+                "allocations",
+                JSON.stringify(params.allocations ?? [])
+            );
 
             // Kirim setiap channel yang dikecualikan.
             const excludedChannels = params.excluded_channels ?? [];

@@ -50,11 +50,8 @@ from app.music.services.export.formatter import (
     build_testing_txt,
 )
 
-from .selector import (
-    LABEL_GROUPS,
-    calculate_target,
-    select_songs,
-)
+from .selector import calculate_target, select_songs
+from app.music.repositories.export.joki import normalize_joki_allocations
 from .validators import (
     calculate_target_unique,
     validate_export_request,
@@ -62,44 +59,15 @@ from .validators import (
 
 
 # ==========================================================
-# NORMALIZE LABELS
+# NORMALIZE JOKI ALLOCATIONS
 # ==========================================================
 
 
-def normalize_selected_labels(
-    selected_labels: list[str],
-) -> list[str]:
-    """
-    Validasi label dan susun sesuai urutan konfigurasi.
-    """
-
-    labels = {
-        label.strip().upper()
-        for label in selected_labels
-        if label.strip()
-    }
-
-    if not labels:
-        raise ValueError(
-            "Pilih minimal satu label untuk export."
-        )
-
-    unknown_labels = labels - LABEL_GROUPS.keys()
-
-    if unknown_labels:
-        raise ValueError(
-            f"Label tidak dikenal: {sorted(unknown_labels)}"
-        )
-
-    return [
-        label
-        for label in LABEL_GROUPS
-        if label in labels
-    ]
+def normalize_allocations(allocations: list[dict]) -> list[dict]:
+    """Validasi alokasi dan ambil kode joki dari database."""
+    return normalize_joki_allocations(allocations)
 
 
-# ==========================================================
-# EXPORT
 # ==========================================================
 
 
@@ -107,14 +75,14 @@ def export(
     *,
     day: int,
     mode: ExportMode,
-    selected_labels: list[str],
+    allocations: list[dict],
     duplicate: int,
     channel_limit: int,
     excluded_channels: list[int] | None = None,
     testing: bool = False,
 ) -> str:
     """
-    Export playlist berdasarkan label terpilih.
+    Export playlist berdasarkan alokasi jumlah lagu per joki.
 
     testing=False:
         Export normal, membuat batch jika belum tersedia,
@@ -142,7 +110,7 @@ def export(
         songs = load_existing_batch(
             day=day,
             mode=mode,
-            selected_labels=None,
+            allocations=None,
             testing=True,
         )
 
@@ -157,11 +125,9 @@ def export(
     # ======================================================
     # EXPORT NORMAL
     # ======================================================
-    selected_labels = normalize_selected_labels(
-        selected_labels
-    )
+    allocations = normalize_allocations(allocations)
 
-    target = calculate_target(selected_labels)
+    target = calculate_target(allocations)
 
     validate_export_request(
         day=day,
@@ -180,7 +146,7 @@ def export(
         songs = load_existing_batch(
             day=day,
             mode=mode,
-            selected_labels=selected_labels,
+            allocations=allocations,
         )
     else:
         songs = create_new_batch(
@@ -191,7 +157,7 @@ def export(
             duplicate=duplicate,
             channel_limit=channel_limit,
             excluded_channels=excluded_channels,
-            selected_labels=selected_labels,
+            allocations=allocations,
         )
 
     songs = duplicate_songs(
@@ -202,14 +168,14 @@ def export(
 
     return build_txt(
         songs,
-        selected_labels=selected_labels,
+        allocations=allocations,
     )
 
 def load_existing_batch(
     *,
     day: int,
     mode: ExportMode,
-    selected_labels: list[str] | None = None,
+    allocations: list[dict] | None = None,
     testing: bool = False,
 ):
     """
@@ -258,18 +224,15 @@ def load_existing_batch(
         return unique_songs
 
     # ======================================================
-    # NORMAL: VALIDASI LABEL
+    # NORMAL: VALIDASI ALOKASI JOKI
     # ======================================================
-    existing_labels = batch.get("selected_labels") or []
+    existing_allocations = batch.get("selected_labels") or []
 
-    if existing_labels != (selected_labels or []):
+    if existing_allocations != (allocations or []):
         raise ValueError(
-            f"Batch hari {day} mode {mode} memiliki "
-            f"konfigurasi label berbeda. "
-            f"Label batch: "
-            f"{existing_labels or 'belum dikonfigurasi'}. "
-            f"Label yang dipilih: {selected_labels}. "
-            f"Hapus batch lama sebelum membuat konfigurasi baru."
+            f"Batch hari {day} mode {mode} memiliki konfigurasi "
+            "alokasi joki berbeda. Hapus batch lama sebelum "
+            "membuat konfigurasi baru."
         )
 
     # ======================================================
@@ -360,10 +323,10 @@ def create_new_batch(
     duplicate: int,
     channel_limit: int,
     excluded_channels: list[int],
-    selected_labels: list[str],
+    allocations: list[dict],
 ):
     """
-    Create batch baru berdasarkan label terpilih.
+    Create batch baru berdasarkan alokasi lagu per joki.
     """
 
     remaining = get_remaining_song_count(
@@ -405,7 +368,7 @@ def create_new_batch(
         channel_limit=channel_limit,
         selected_unique=len(selected),
         excluded_channels=excluded_channels,
-        selected_labels=selected_labels,
+        selected_labels=allocations,
     )
 
     create_export_batch_items(

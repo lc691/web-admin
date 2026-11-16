@@ -1,0 +1,442 @@
+<script>
+
+    const SongsAPI = {
+
+        baseUrl: "/api/songs",
+
+        datatable: "/api/songs/data",
+
+        // ==========================================================
+        // REQUEST
+        // ==========================================================
+
+        async request(
+            endpoint,
+            options = {},
+        ) {
+
+            const url = `${this.baseUrl}${endpoint}`;
+
+            const response = await fetch(
+                url,
+                {
+                    ...options,
+                    headers: {
+                        "Content-Type": "application/json",
+                        ...options.headers,
+                    },
+                },
+            );
+
+            if (response.status === 401) {
+
+                window.location.href = "/login";
+
+                throw new Error(
+                    "Unauthorized",
+                );
+
+            }
+
+            if (!response.ok) {
+
+                const error = await response
+                    .json()
+                    .catch(
+                        () => ({}),
+                    );
+
+                throw new Error(
+                    error.detail ||
+                    error.message ||
+                    "API Error",
+                );
+
+            }
+
+            return response.json();
+
+        },
+
+        // ==========================================================
+        // DATA
+        // ==========================================================
+
+        getData(
+            params,
+        ) {
+
+            const query = new URLSearchParams(
+                params,
+            ).toString();
+
+            return this.request(
+                `/data?${query}`,
+            );
+
+        },
+
+
+        getStatistics() {
+
+            return this.request(
+                "/statistics",
+            );
+
+        },
+
+        // ==========================================================
+        // CRUD
+        // ==========================================================
+
+        getSong(
+            id,
+        ) {
+
+            return this.request(
+                `/${id}`,
+            );
+
+        },
+
+        create(
+            data,
+        ) {
+
+            return this.request(
+                "",
+                {
+                    method: "POST",
+                    body: JSON.stringify(
+                        data,
+                    ),
+                },
+            );
+
+        },
+
+        update(
+            id,
+            data,
+        ) {
+
+            return this.request(
+                `/${id}`,
+                {
+                    method: "PUT",
+                    body: JSON.stringify(
+                        data,
+                    ),
+                },
+            );
+
+        },
+
+        delete(
+            id,
+        ) {
+
+            return this.request(
+                `/${id}`,
+                {
+                    method: "DELETE",
+                },
+            );
+
+        },
+
+        // ==========================================================
+        // BULK
+        // ==========================================================
+
+        bulkUpdateStatus(
+            songIds,
+            status,
+        ) {
+
+            return this.request(
+                "/bulk/status",
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                        status,
+                    }),
+                },
+            );
+
+        },
+
+        bulkUpdateArtist(
+            songIds,
+            artistId,
+        ) {
+
+            return this.request(
+                "/bulk/artist",
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                        artist_id: artistId,
+                    }),
+                },
+            );
+
+        },
+
+        bulkUpdateReleaseDate(
+            songIds,
+            releaseDate,
+        ) {
+
+            return this.request(
+                "/bulk/release-date",
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                        release_date: releaseDate,
+                    }),
+                },
+            );
+
+        },
+
+        bulkDelete(
+            songIds,
+        ) {
+
+            return this.request(
+                "/bulk",
+                {
+                    method: "DELETE",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                    }),
+                },
+            );
+
+        },
+
+        // ==========================================================
+        // IMPORT
+        // ==========================================================
+
+        importSongs(
+            data,
+        ) {
+
+            return this.request(
+                "/import",
+                {
+                    method: "POST",
+                    body: JSON.stringify(
+                        data,
+                    ),
+                },
+            );
+
+        },
+
+        // Tambahkan method ini di object SongsAPI, setelah importSongs() dan sebelum bagian EXPORT.
+        async importChannelExcel(channelId, file) {
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const response = await fetch(
+                `${this.baseUrl}/import/channel/${encodeURIComponent(channelId)}`,
+                {
+                    method: "POST",
+                    body: formData,
+                    // Jangan set Content-Type secara manual; browser akan menambahkan multipart boundary.
+                }
+            );
+
+            if (response.status === 401) {
+                window.location.href = "/login";
+                throw new Error("Unauthorized");
+            }
+
+            const payload = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(
+                    payload.detail || payload.message || "Gagal mengimpor workbook Excel."
+                );
+            }
+
+            return payload;
+        },
+
+
+        // ==========================================================
+        // EXPORT
+        // ==========================================================
+
+        exportPlaylist(
+            day,
+            mode,
+            params = {},
+        ) {
+            const query = new URLSearchParams();
+
+            query.set("mode", mode);
+            query.set(
+                "duplicate",
+                String(params.duplicate ?? 2)
+            );
+            query.set(
+                "channel_limit",
+                String(params.channel_limit ?? 2)
+            );
+            query.set(
+                "testing",
+                String(params.testing ?? false)
+            );
+
+            // Kirim setiap label sebagai parameter terpisah.
+            const selectedLabels = params.selected_labels ?? [];
+
+            selectedLabels.forEach((label) => {
+                query.append("selected_labels", label);
+            });
+
+            // Kirim setiap channel yang dikecualikan.
+            const excludedChannels = params.excluded_channels ?? [];
+
+            excludedChannels.forEach((channelId) => {
+                query.append("excluded_channels", String(channelId));
+            });
+
+            window.location.href =
+                `${this.baseUrl}/export/day/${day}?${query.toString()}`;
+        },
+
+        getExportStatus(
+            mode,
+        ) {
+
+            return this.request(
+                `/export/status?mode=${mode}`,
+            );
+
+        },
+
+        exportExists(
+            day,
+            mode,
+        ) {
+
+            return this.request(
+                `/export/exists?day=${day}&mode=${mode}`,
+            );
+
+        },
+
+        exportChannel(channelId) {
+
+            if (channelId === "all") {
+
+                window.location.href =
+                    `${this.baseUrl}/export/channel/all`;
+
+                return;
+
+            }
+
+
+            window.location.href =
+                `${this.baseUrl}/export/channel/${channelId}`;
+
+        },
+
+        // ==========================================================
+        // USAGE
+        // ==========================================================
+
+        getUsageBatches(
+            mode = "normal",
+        ) {
+
+            return this.request(
+                `/usage?mode=${mode}`,
+            );
+
+        },
+
+        getUsageDetail(
+            day,
+            mode = "normal",
+        ) {
+
+            return this.request(
+                `/usage/day/${day}?mode=${mode}`,
+            );
+
+        },
+
+        deleteUsageBatch(
+            day,
+            mode = "normal",
+        ) {
+
+            return this.request(
+                `/usage/day/${day}?mode=${mode}`,
+                {
+                    method: "DELETE",
+                },
+            );
+
+        },
+
+        resetUsage(
+            mode = "normal",
+        ) {
+
+            return this.request(
+                `/usage?mode=${mode}`,
+                {
+                    method: "DELETE",
+                },
+            );
+
+        },
+
+        // ==========================================================
+        // FILTERS
+        // ==========================================================
+
+        getFilters() {
+
+            return this.request(
+                "/filters",
+            );
+
+        },
+
+        getChannels() {
+
+            return this.request(
+                "/channels",
+            );
+
+        },
+
+        getArtists(
+            channelId,
+        ) {
+
+            const query = channelId
+                ? `?channel_id=${channelId}`
+                : "";
+
+            return this.request(
+                `/artists${query}`,
+            );
+
+        },
+
+    };
+
+</script>

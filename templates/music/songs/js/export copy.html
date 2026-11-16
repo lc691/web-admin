@@ -1,0 +1,618 @@
+<script>
+    $(document).ready(function () {
+        let selectedDay = 1;
+        let testingCheckRequest = 0;
+
+        // =====================================================
+        // KONFIGURASI LABEL
+        // =====================================================
+
+        const LABEL_GROUPS = {
+            MCL: 4,
+            FKR: 4,
+            RHN: 4,
+            SPX: 4,
+            BPA: 4,
+            ZAM: 2,
+            XYZ: 4,
+            IKY: 4,
+
+        };
+
+        const SONGS_PER_GROUP = 10;
+
+        // =====================================================
+        // LABEL HELPERS
+        // =====================================================
+
+        function getSelectedLabels() {
+            return $('.export-label-checkbox:checked')
+                .map(function () {
+                    return this.value;
+                })
+                .get();
+        }
+
+        function calculateLabelTarget() {
+            return getSelectedLabels().reduce((total, label) => {
+                return total
+                    + (LABEL_GROUPS[label] || 0) * SONGS_PER_GROUP;
+            }, 0);
+        }
+
+        function getDuplicate() {
+            return Math.max(
+                parseInt($('#export-duplicate').val(), 10) || 1,
+                1
+            );
+        }
+
+        function updateLabelEstimate() {
+            const target = calculateLabelTarget();
+            const duplicate = getDuplicate();
+            const unique = Math.ceil(target / duplicate);
+
+            $('#export-target').val(target);
+            $('#estimated-unique').text(unique);
+            $('#estimated-playlist').text(target);
+            $('#estimated-duplicate').text(`×${duplicate}`);
+            $('#selected-target').text(target);
+            $('#selected-remaining').text(unique);
+        }
+
+        // =====================================================
+        // EXPORT TYPE
+        // =====================================================
+
+        function toggleExportType() {
+            const type = $('#export-type').val();
+
+            if (type === 'channel') {
+                $('#channel-export-box').removeClass('d-none');
+                $('#playlist-export-box').addClass('d-none');
+
+                $('#export-days')
+                    .closest('.col-lg-8')
+                    .hide();
+
+                $('#btn-export-testing').prop('disabled', true);
+            } else {
+                $('#channel-export-box').addClass('d-none');
+                $('#playlist-export-box').removeClass('d-none');
+
+                $('#export-days')
+                    .closest('.col-lg-8')
+                    .show();
+
+                updateTestingButton(
+                    selectedDay,
+                    $('#export-mode').val()
+                );
+            }
+        }
+
+        $('#export-type').on('change', toggleExportType);
+
+        // =====================================================
+        // OPEN MODAL
+        // =====================================================
+
+        $('#btn-export').on('click', function () {
+            $('#modal-export').modal('show');
+
+            updateLabelEstimate();
+            loadStatus();
+            renderDays();
+
+            updateTestingButton(
+                selectedDay,
+                $('#export-mode').val()
+            );
+        });
+
+        // =====================================================
+        // LOAD STATUS
+        // =====================================================
+
+        function loadStatus() {
+            const mode = $('#export-mode').val();
+
+            SongsAPI.getExportStatus(mode)
+                .then(data => {
+                    data.forEach(item => {
+                        const $day = $(
+                            `.export-day[data-day="${item.day}"]`
+                        );
+
+                        if (!$day.length) {
+                            return;
+                        }
+
+                        const status = item.completed
+                            ? '✅ Done'
+                            : item.exported > 0
+                                ? `${item.exported}/${item.target_unique}`
+                                : '📝 Ready';
+
+                        $day.find('.export-status').text(status);
+                        $day.toggleClass(
+                            'border-success',
+                            Boolean(item.completed)
+                        );
+                    });
+                })
+                .catch(error => {
+                    console.error(
+                        'Gagal memuat status export:',
+                        error
+                    );
+                });
+        }
+
+        // =====================================================
+        // RENDER DAYS
+        // =====================================================
+
+        function renderDays() {
+            const $container = $('#export-days');
+
+            $container.empty();
+
+            for (let i = 1; i <= 30; i++) {
+                const $col = $(`
+                <div class="col-md-2 col-4">
+                    <div
+                        class="card export-day border-0 shadow-sm"
+                        data-day="${i}"
+                    >
+                        <div class="card-body text-center p-2">
+                            <div class="h5 fw-bold mb-0 text-primary">
+                                Day ${i}
+                            </div>
+
+                            <div class="small text-muted export-status">
+                                Loading...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `);
+
+                $col.find('.export-day').on('click', function () {
+                    selectDay(i);
+                });
+
+                $container.append($col);
+            }
+
+            selectDay(selectedDay || 1);
+        }
+
+        // =====================================================
+        // SELECT DAY
+        // =====================================================
+
+        function selectDay(day) {
+            selectedDay = day;
+
+            $('.export-day').removeClass('border-primary');
+
+            $(`.export-day[data-day="${day}"]`)
+                .addClass('border-primary');
+
+            $('#export-day').val(day);
+            $('#selected-day-title').text(`Day ${day}`);
+
+            loadDayDetail(day);
+
+            updateTestingButton(
+                day,
+                $('#export-mode').val()
+            );
+        }
+
+        // =====================================================
+        // LOAD DAY DETAIL
+        // =====================================================
+
+        function loadDayDetail(day) {
+            const mode = $('#export-mode').val();
+
+            $('#selected-status').html(
+                '<span class="badge bg-warning">' +
+                '<i class="fas fa-spinner fa-spin me-1"></i>' +
+                ' Loading...</span>'
+            );
+
+            SongsAPI.getExportStatus(mode)
+                .then(data => {
+                    const item = data.find(
+                        d => Number(d.day) === Number(day)
+                    );
+
+                    const target = calculateLabelTarget();
+                    const duplicate = getDuplicate();
+                    const unique = Math.ceil(target / duplicate);
+
+                    if (item) {
+                        const exported = Number(item.exported || 0);
+
+                        const progress = unique > 0
+                            ? Math.min(
+                                (exported / unique) * 100,
+                                100
+                            )
+                            : 0;
+
+                        $('#selected-progress').css(
+                            'width',
+                            `${progress}%`
+                        );
+
+                        if (item.completed) {
+                            $('#selected-status').html(
+                                '<span class="badge bg-success">' +
+                                '✅ Completed</span>'
+                            );
+                        } else if (exported > 0) {
+                            $('#selected-status').html(
+                                `<span class="badge bg-info">` +
+                                `${exported}/${unique}</span>`
+                            );
+                        } else {
+                            $('#selected-status').html(
+                                '<span class="badge bg-primary">' +
+                                '▶️ Ready</span>'
+                            );
+                        }
+
+                        $('#selected-exported').text(exported);
+
+                        $('#selected-remaining').text(
+                            Math.max(unique - exported, 0)
+                        );
+                    } else {
+                        $('#selected-status').html(
+                            '<span class="badge bg-primary">' +
+                            '▶️ Ready</span>'
+                        );
+
+                        $('#selected-progress').css('width', '0%');
+                        $('#selected-exported').text(0);
+                        $('#selected-remaining').text(unique);
+                    }
+
+                    $('#estimated-unique').text(unique);
+                    $('#estimated-playlist').text(target);
+                    $('#estimated-duplicate').text(`×${duplicate}`);
+                    $('#selected-target').text(target);
+                })
+                .catch(error => {
+                    console.error(
+                        'Gagal memuat detail Day:',
+                        error
+                    );
+
+                    $('#selected-status').html(
+                        '<span class="badge bg-danger">' +
+                        '❌ Error</span>'
+                    );
+                });
+        }
+
+        // =====================================================
+        // CHECK BATCH UNTUK EXPORT TESTING
+        // =====================================================
+
+
+        async function updateTestingButton(day, mode) {
+            const requestId = ++testingCheckRequest;
+            const $button = $('#btn-export-testing');
+
+            if (!$button.length) {
+                console.error(
+                    'Tombol #btn-export-testing tidak ditemukan di HTML.'
+                );
+                return;
+            }
+
+            $button
+                .prop('disabled', true)
+                .attr('title', 'Memeriksa batch tersimpan...');
+
+            if ($('#export-type').val() === 'channel') {
+                return;
+            }
+
+            try {
+                const result = await SongsAPI.exportExists(day, mode);
+
+                if (requestId !== testingCheckRequest) {
+                    return;
+                }
+
+                const exists = result?.exists === true;
+
+                $button
+                    .prop('disabled', !exists)
+                    .attr(
+                        'title',
+                        exists
+                            ? 'Batch tersedia — siap testing'
+                            : 'Export Playlist terlebih dahulu'
+                    );
+
+            } catch (error) {
+                if (requestId !== testingCheckRequest) {
+                    return;
+                }
+
+                console.error(
+                    'Gagal memeriksa batch untuk testing:',
+                    error
+                );
+
+                $button
+                    .prop('disabled', true)
+                    .attr('title', 'Batch belum dapat diverifikasi');
+            }
+        }
+
+        // =====================================================
+        // SETTINGS EVENTS
+        // =====================================================
+
+        $('#export-mode').on('change', function () {
+            loadStatus();
+
+            if (selectedDay) {
+                loadDayDetail(selectedDay);
+
+                updateTestingButton(
+                    selectedDay,
+                    $('#export-mode').val()
+                );
+            }
+        });
+
+        $(document).on(
+            'change',
+            '.export-label-checkbox',
+            function () {
+                updateLabelEstimate();
+
+                if (selectedDay) {
+                    loadDayDetail(selectedDay);
+                }
+            }
+        );
+
+        $('#export-label-select-all').on('click', function () {
+            $('.export-label-checkbox').prop('checked', true);
+
+            updateLabelEstimate();
+
+            if (selectedDay) {
+                loadDayDetail(selectedDay);
+            }
+        });
+
+        $('#export-label-clear').on('click', function () {
+            $('.export-label-checkbox').prop('checked', false);
+
+            updateLabelEstimate();
+
+            if (selectedDay) {
+                loadDayDetail(selectedDay);
+            }
+        });
+
+        $('#export-duplicate').on(
+            'change input',
+            function () {
+                updateLabelEstimate();
+
+                if (selectedDay) {
+                    loadDayDetail(selectedDay);
+                }
+            }
+        );
+
+        $('#export-channel-limit').on(
+            'change input',
+            function () {
+                $('#selected-channel-limit').text(
+                    parseInt($(this).val(), 10) || 1
+                );
+            }
+        );
+
+        // =====================================================
+        // EXPORT PLAYLIST NORMAL
+        // =====================================================
+
+        $('#btn-export-run').on('click', function () {
+            const type = $('#export-type').val();
+            const $button = $(this);
+
+            // -------------------------------------------------
+            // EXPORT CHANNEL
+            // -------------------------------------------------
+
+            if (type === 'channel') {
+                const channelId = $('#export-channel').val();
+
+                if (!channelId) {
+                    showToast(
+                        'Pilih channel terlebih dahulu',
+                        'warning'
+                    );
+
+                    return;
+                }
+
+                $button
+                    .prop('disabled', true)
+                    .html(
+                        '<i class="fas fa-spinner fa-spin me-1"></i>' +
+                        ' Exporting...'
+                    );
+
+                try {
+                    SongsAPI.exportChannel(channelId);
+                } finally {
+                    setTimeout(() => {
+                        $button
+                            .prop('disabled', false)
+                            .html(
+                                '<i class="ti ti-file-export me-1"></i>' +
+                                ' Export Playlist'
+                            );
+                    }, 1500);
+                }
+
+                return;
+            }
+
+            // -------------------------------------------------
+            // EXPORT PLAYLIST
+            // -------------------------------------------------
+
+            const day = parseInt(
+                $('#export-day').val(),
+                10
+            ) || 1;
+
+            const mode = $('#export-mode').val();
+            const selectedLabels = getSelectedLabels();
+
+            if (!selectedLabels.length) {
+                showToast(
+                    'Pilih minimal satu label untuk export',
+                    'warning'
+                );
+
+                return;
+            }
+
+            const duplicate = getDuplicate();
+
+            const channelLimit = Math.max(
+                parseInt(
+                    $('#export-channel-limit').val(),
+                    10
+                ) || 2,
+                1
+            );
+
+            $button
+                .prop('disabled', true)
+                .html(
+                    '<i class="fas fa-spinner fa-spin me-1"></i>' +
+                    ' Exporting...'
+                );
+
+            try {
+                SongsAPI.exportPlaylist(day, mode, {
+                    selected_labels: selectedLabels,
+                    duplicate: duplicate,
+                    channel_limit: channelLimit,
+                    testing: false
+                });
+            } finally {
+                setTimeout(() => {
+                    $button
+                        .prop('disabled', false)
+                        .html(
+                            '<i class="ti ti-file-export me-1"></i>' +
+                            ' Export Playlist'
+                        );
+                }, 1500);
+            }
+        });
+
+        // =====================================================
+        // EXPORT TESTING
+        // =====================================================
+
+        $('#btn-export-testing').on('click', async function () {
+            const $button = $(this);
+
+            const day = parseInt(
+                $('#export-day').val(),
+                10
+            ) || 1;
+
+            const mode = $('#export-mode').val();
+
+            $button
+                .prop('disabled', true)
+                .html(
+                    '<i class="fas fa-spinner fa-spin me-1"></i>' +
+                    ' Testing...'
+                );
+
+            try {
+                // Periksa ulang saat tombol diklik.
+                const result = await SongsAPI.exportExists(
+                    day,
+                    mode
+                );
+
+                if (!result || result.exists !== true) {
+                    showToast(
+                        'Batch belum tersedia. Jalankan Export Playlist terlebih dahulu.',
+                        'warning'
+                    );
+
+                    return;
+                }
+
+                // Testing memakai batch tersimpan, tanpa duplikasi.
+                SongsAPI.exportPlaylist(day, mode, {
+                    selected_labels: [],
+                    duplicate: 1,
+                    channel_limit: 2,
+                    testing: true,
+                });
+            } catch (error) {
+                console.error(
+                    'Export Testing gagal:',
+                    error
+                );
+
+                showToast(
+                    error.message ||
+                    'Gagal memeriksa batch untuk testing',
+                    'danger'
+                );
+            } finally {
+                setTimeout(() => {
+                    $button.html(
+                        '<i class="ti ti-test-pipe me-1"></i>' +
+                        ' Export Testing'
+                    );
+
+                    updateTestingButton(day, mode);
+                }, 1500);
+            }
+        });
+
+        // =====================================================
+        // INITIALIZE
+        // =====================================================
+
+        toggleExportType();
+        updateLabelEstimate();
+
+        $('#selected-channel-limit').text(
+            parseInt(
+                $('#export-channel-limit').val(),
+                10
+            ) || 2
+        );
+
+        // Testing selalu nonaktif sampai keberadaan batch terverifikasi.
+        $('#btn-export-testing').prop('disabled', true);
+    });
+</script>

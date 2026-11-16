@@ -198,39 +198,23 @@
                                 <div class="mb-3">
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <label class="form-label fw-semibold mb-0">
-                                            <i class="ti ti-tags me-1 text-primary"></i>
-                                            Pilih Label Export
+                                            <i class="ti ti-users me-1 text-primary"></i>
+                                            Alokasi Lagu per Joki
                                         </label>
-                                        <div class="btn-group btn-group-sm" role="group" aria-label="Pilihan label">
-                                            <button type="button" id="export-label-select-all"
-                                                class="btn btn-outline-primary">Semua</button>
-                                            <button type="button" id="export-label-clear"
+                                        <div class="btn-group btn-group-sm" role="group" aria-label="Alokasi joki">
+                                            <button type="button" id="export-joki-select-all"
+                                                class="btn btn-outline-primary">Isi 10 Semua</button>
+                                            <button type="button" id="export-joki-clear"
                                                 class="btn btn-outline-secondary">Hapus</button>
                                         </div>
                                     </div>
-                                    <div class="row g-2" id="export-labels">
-                                        {% for label, count in [
-                                        ('MCL', 4),
-                                        ('FKR', 4),
-                                        ('RHN', 4),
-                                        ('SPX', 4),
-                                        ('BPA', 4),
-                                        ('ZAM', 2),
-                                        ('XYZ', 4),
-                                        ('IKY', 4)
-                                        ] %}
-                                        <div class="col-6">
-                                            <label class="form-check border rounded-3 p-2 ps-5 mb-0 w-100">
-                                                <input class="form-check-input export-label-checkbox" type="checkbox"
-                                                    value="{{ label }}" data-groups="{{ count }}" checked>
-                                                <span class="form-check-label fw-semibold">{{ label }}</span>
-                                                <span class="text-muted small d-block">{{ count * 10 }} lagu</span>
-                                            </label>
-                                        </div>
-                                        {% endfor %}
+                                    <div class="row g-2" id="export-joki-allocations">
+                                        <div class="col-12 text-muted small">Memuat daftar joki...</div>
                                     </div>
-                                    <div class="form-hint mt-2">Setiap grup berisi 10 lagu. Target dihitung otomatis
-                                        dari label yang dicentang.</div>
+                                    <div class="form-hint mt-2">
+                                        Isi jumlah lagu untuk setiap joki. Setiap 10 lagu otomatis menjadi satu grup.
+                                        Contoh: AMR 15 menghasilkan AMR 1 (10 lagu) dan AMR 2 (5 lagu).
+                                    </div>
                                 </div>
 
                                 <div class="mb-3">
@@ -239,7 +223,7 @@
                                         Total Playlist (otomatis)
                                     </label>
                                     <input id="export-target" class="form-control modal-export-rounded" type="number"
-                                        min="0" step="1" value="240" readonly>
+                                        min="0" step="1" value="0" readonly>
                                 </div>
 
                                 <div class="mb-3">

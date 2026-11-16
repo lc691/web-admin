@@ -1,35 +1,948 @@
-[2026-11-15 09:22:38] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=16.06 status=200
-[2026-11-15 09:22:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.73 status=200
-[2026-11-15 09:23:13] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.11 status=200
-[2026-11-15 09:23:13] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=4.41 status=200
-[2026-11-15 09:23:14] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.49 status=200
-[2026-11-15 09:23:14] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=4.5 status=200
-[2026-11-15 09:23:17] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.65 status=200
-[2026-11-15 09:23:33] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.37 status=200
-[2026-11-15 09:23:50] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=6.13 status=200
-[2026-11-15 09:23:50] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/14 ms=16.31 status=200
-[2026-11-15 09:23:55] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=4.67 status=200
-[2026-11-15 09:23:55] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/11 ms=15.39 status=200
-[2026-11-15 09:24:00] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=6.49 status=200
-[2026-11-15 09:24:00] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=4.63 status=200
-[2026-11-15 09:24:03] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=4.85 status=200
-[2026-11-15 09:24:04] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.95 status=200
-[2026-11-15 09:24:05] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=7.33 status=200
-[2026-11-15 09:24:05] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=9.9 status=200
-[2026-11-15 09:24:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.88 status=200
-[2026-11-15 09:25:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.16 status=200
-[2026-11-15 09:27:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.44 status=200
-[2026-11-15 09:29:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.64 status=200
-[2026-11-15 09:32:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.72 status=200
-[2026-11-15 09:33:48] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.13 status=200
-[2026-11-15 09:35:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.41 status=200
-[2026-11-15 09:37:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.14 status=200
-[2026-11-15 09:38:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.75 status=200
-[2026-11-15 09:39:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.16 status=200
-[2026-11-15 09:42:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=18.74 status=200
-[2026-11-15 09:44:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.43 status=200
-[2026-11-15 09:46:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.62 status=200
-[2026-11-15 09:49:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.29 status=200
-[2026-11-15 09:51:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.61 status=200
-[2026-11-15 09:52:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.37 status=200
-[2026-11-15 09:55:53] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.93 status=200
+[2026-11-16 07:31:47] [INFO] [soundon] [Dashboard] Loaded Users=10722 Shows=4693
+[2026-11-16 07:31:47] [INFO] [soundon] [REQ DONE] path=/admin/ ms=248.59 status=200
+[2026-11-16 07:31:51] [INFO] [soundon] [REQ DONE] path=/api/songs/joki ms=6.32 status=200
+[2026-11-16 07:31:51] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.28 status=200
+[2026-11-16 07:32:29] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.38 status=200
+[2026-11-16 07:32:31] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=6.11 status=200
+[2026-11-16 07:32:39] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.58 status=200
+[2026-11-16 07:32:42] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.7 status=200
+[2026-11-16 07:32:42] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.65 status=200
+[2026-11-16 07:32:46] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.56 status=200
+[2026-11-16 07:32:49] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.44 status=200
+[2026-11-16 07:32:51] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.06 status=200
+[2026-11-16 07:32:51] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.65 status=200
+[2026-11-16 07:32:52] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.83 status=200
+[2026-11-16 07:32:53] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.03 status=200
+[2026-11-16 07:32:53] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.18 status=200
+[2026-11-16 07:32:54] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.4 status=200
+[2026-11-16 07:34:52] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.16 status=200
+[2026-11-16 07:35:52] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.45 status=200
+[2026-11-16 07:36:52] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.84 status=200
+[2026-11-16 07:38:14] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.4 status=200
+[2026-11-16 07:38:52] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.44 status=200
+[2026-11-16 07:40:52] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.77 status=200
+[2026-11-16 07:44:45] [INFO] [soundon] [REQ DONE] path=/api/songs/export/day/15 ms=247.78 status=200
+[2026-11-16 07:44:52] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.53 status=200
+[2026-11-16 07:46:52] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.51 status=200
+[2026-11-16 07:47:52] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.89 status=200
+[2026-11-16 07:50:44] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.49 status=200
+[2026-11-16 07:51:44] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.79 status=200
+[2026-11-16 07:56:44] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.16 status=200
+[2026-11-16 07:57:13] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=4.58 status=200
+[2026-11-16 07:57:14] [INFO] [soundon] [REQ DONE] path=/api/songs/usage ms=5.53 status=200
+[2026-11-16 07:57:14] [INFO] [soundon] [REQ DONE] path=/api/songs/usage/day/15 ms=18.98 status=200
+[2026-11-16 08:00:13] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.11 status=200
+[2026-11-16 08:01:14] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.12 status=200
+[2026-11-16 09:25:56] [WARNING] [soundon] [AUTH] No token found for path=/robots.txt
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.local
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/backend/.env
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.save
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.development
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/api/.env
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env~
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/laravel/.env
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.backup
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.production
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.test
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/admin/.env
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.dev
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.swp
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.live
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.copy
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.prod
+[2026-11-16 12:20:49] [WARNING] [soundon] [AUTH] No token found for path=/.env.testing
+[2026-11-16 12:20:50] [WARNING] [soundon] [AUTH] No token found for path=/.env.stage
+[2026-11-16 12:20:50] [WARNING] [soundon] [AUTH] No token found for path=/.env.production.local
+[2026-11-16 12:20:50] [WARNING] [soundon] [AUTH] No token found for path=/.env.development.local
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/public/.env
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/web/.env
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/config/.env
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/cms/.env
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/frontend/.env
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/.anthropic/config.json
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/api-backend/.env
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/.claude/settings.json
+[2026-11-16 12:20:51] [WARNING] [soundon] [AUTH] No token found for path=/.claude/settings.local.json
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.codeium/windsurf/mcp_config.json
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.config/llm/credentials
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.llm/credentials
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.aws/credentials
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.aws/config
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.aws/credentials.bak
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.config/gcloud/application_default_credentials.json
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.azure/accessTokens.json
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.s3cfg
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.docker/config.json
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.dockercfg
+[2026-11-16 12:20:52] [WARNING] [soundon] [AUTH] No token found for path=/.boto
+[2026-11-16 12:20:53] [WARNING] [soundon] [AUTH] No token found for path=/.git/index
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/.git/logs/refs/heads/master
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/.git-credentials
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/.github/workflows/deploy.yml
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/.DS_Store
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/api/actuator/env
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/@fs/root/.aws/credentials
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/phpinfo.php
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/phpinfo
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/symfony/_profiler/phpinfo
+[2026-11-16 12:20:54] [WARNING] [soundon] [AUTH] No token found for path=/php_info.php
+[2026-11-16 12:20:55] [WARNING] [soundon] [AUTH] No token found for path=/config.yml
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/config/config.json
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/appsettings.Production.json
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/appsettings.json
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/credentials.yml
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/secrets.yml
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/config/parameters.yml
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/secrets.yaml
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/settings.json
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/.npmrc
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/.cargo/credentials.toml
+[2026-11-16 12:20:56] [WARNING] [soundon] [AUTH] No token found for path=/web.config
+[2026-11-16 12:20:57] [WARNING] [soundon] [AUTH] No token found for path=/configuration.php.old
+[2026-11-16 12:20:57] [WARNING] [soundon] [AUTH] No token found for path=/config.php.bak
+[2026-11-16 12:20:57] [WARNING] [soundon] [AUTH] No token found for path=/serverless.yml
+[2026-11-16 12:20:57] [WARNING] [soundon] [AUTH] No token found for path=/serverless.yaml
+[2026-11-16 12:20:57] [WARNING] [soundon] [AUTH] No token found for path=/vercel.json
+[2026-11-16 12:20:57] [WARNING] [soundon] [AUTH] No token found for path=/compose.yaml
+[2026-11-16 12:20:57] [WARNING] [soundon] [AUTH] No token found for path=/docker-compose.yml
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/.circleci/config.yml
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/.travis.yml
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/azure-pipelines.yml
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/netlify.toml
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/bitbucket-pipelines.yml
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/database.sql
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/Jenkinsfile
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/backup.sql
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/.drone.yml
+[2026-11-16 12:20:59] [WARNING] [soundon] [AUTH] No token found for path=/db.sql
+[2026-11-16 12:21:00] [WARNING] [soundon] [AUTH] No token found for path=/env.txt
+[2026-11-16 12:21:00] [WARNING] [soundon] [AUTH] No token found for path=/.codex/auth.json
+[2026-11-16 12:21:00] [WARNING] [soundon] [AUTH] No token found for path=/.gemini/settings.json
+[2026-11-16 12:21:00] [WARNING] [soundon] [AUTH] No token found for path=/auth.json
+[2026-11-16 12:21:00] [WARNING] [soundon] [AUTH] No token found for path=/env.js
+[2026-11-16 12:21:01] [WARNING] [soundon] [AUTH] No token found for path=/.pgpass
+[2026-11-16 12:21:01] [WARNING] [soundon] [AUTH] No token found for path=/.my.cnf
+[2026-11-16 12:21:02] [WARNING] [soundon] [AUTH] No token found for path=/.env-example
+[2026-11-16 12:21:02] [WARNING] [soundon] [AUTH] No token found for path=/.env.anthropic
+[2026-11-16 12:21:02] [WARNING] [soundon] [AUTH] No token found for path=/.env.php
+[2026-11-16 12:21:03] [WARNING] [soundon] [AUTH] No token found for path=/.htaccess
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/config.php
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/config/aws.yml
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/app.config.js
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/aws-exports.js
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/credentials.ini
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/config/config.js
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/dev/.env
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/sendgrid.env
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/settings.php
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/server-info
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/sentry.properties
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/staging/.env
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/runtime-config.js
+[2026-11-16 12:21:04] [WARNING] [soundon] [AUTH] No token found for path=/index.js
+[2026-11-16 12:21:05] [WARNING] [soundon] [AUTH] No token found for path=/storage/logs/laravel.log
+[2026-11-16 12:21:06] [WARNING] [soundon] [AUTH] No token found for path=/app/config/parameters.yml
+[2026-11-16 12:21:06] [WARNING] [soundon] [AUTH] No token found for path=/vendor/composer/installed.json
+[2026-11-16 12:21:06] [WARNING] [soundon] [AUTH] No token found for path=/v2/.env
+[2026-11-16 12:45:38] [WARNING] [soundon] [AUTH] No token found for path=/robots.txt
+[2026-11-16 13:52:10] [INFO] [soundon] [AUTH] Login attempt: admin | IP=172.69.165.58
+[2026-11-16 13:52:10] [INFO] [soundon] [AUTH] Admin login success: admin | IP=172.69.165.58 | Remember=False
+[2026-11-16 13:52:13] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=8.38 status=200
+[2026-11-16 13:52:13] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.69 status=200
+[2026-11-16 13:52:22] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=37.63 status=200
+[2026-11-16 13:56:13] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 13:56:17] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 13:56:17] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 13:56:21] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 13:56:21] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 13:56:21] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 13:56:21] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 13:56:21] [INFO] [soundon] Mode debug: False
+[2026-11-16 13:56:21] [INFO] [soundon] Environment: production
+[2026-11-16 13:56:21] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 13:56:21] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 13:56:21] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 13:56:21] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 13:56:21] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 13:56:21] [INFO] [soundon] Mode debug: False
+[2026-11-16 13:56:21] [INFO] [soundon] Environment: production
+[2026-11-16 13:56:21] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 13:56:21] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 13:56:21] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 13:57:07] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 13:57:07] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=200.0 status=200
+[2026-11-16 13:57:24] [INFO] [soundon] [REQ DONE] path=/admin/songs ms=490.68 status=200
+[2026-11-16 13:57:25] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=23.39 status=200
+[2026-11-16 13:57:25] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 13:57:25] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.92 status=200
+[2026-11-16 13:57:25] [INFO] [soundon] [REQ DONE] path=/api/songs/joki ms=7.73 status=200
+[2026-11-16 13:57:25] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=11.19 status=200
+[2026-11-16 13:57:31] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=221.52 status=200
+[2026-11-16 13:57:32] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=9.82 status=200
+[2026-11-16 13:57:32] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=27.04 status=200
+[2026-11-16 13:57:32] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=27.96 status=200
+[2026-11-16 13:57:34] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=13.59 status=200
+[2026-11-16 13:57:40] [INFO] [soundon] [REQ DONE] path=/admin/channels/5/edit ms=94.74 status=200
+[2026-11-16 13:57:44] [INFO] [soundon] [REQ DONE] path=/api/channels/5 ms=294.35 status=200
+[2026-11-16 13:57:45] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=33.45 status=200
+[2026-11-16 13:57:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.39 status=200
+[2026-11-16 13:57:45] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=19.65 status=200
+[2026-11-16 13:57:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=12.11 status=200
+[2026-11-16 13:58:01] [INFO] [soundon] [REQ DONE] path=/admin/songs ms=253.32 status=200
+[2026-11-16 13:58:01] [INFO] [soundon] [REQ DONE] path=/api/songs/joki ms=11.95 status=200
+[2026-11-16 13:58:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.03 status=200
+[2026-11-16 13:58:01] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=13.63 status=200
+[2026-11-16 13:58:02] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=18.07 status=200
+[2026-11-16 13:58:05] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=34.1 status=200
+[2026-11-16 13:58:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.92 status=200
+[2026-11-16 13:58:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.8 status=200
+[2026-11-16 13:58:07] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=20.15 status=200
+[2026-11-16 13:58:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.85 status=200
+[2026-11-16 13:58:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.22 status=200
+[2026-11-16 13:58:10] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=17.85 status=200
+[2026-11-16 13:58:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.79 status=200
+[2026-11-16 13:58:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.49 status=200
+[2026-11-16 13:58:10] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.75 status=200
+[2026-11-16 13:58:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.34 status=200
+[2026-11-16 13:58:19] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.18 status=200
+[2026-11-16 13:58:19] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=17.04 status=200
+[2026-11-16 13:58:19] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.67 status=200
+[2026-11-16 13:58:19] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.94 status=200
+[2026-11-16 13:58:22] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=10.93 status=200
+[2026-11-16 13:58:22] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.44 status=200
+[2026-11-16 13:58:22] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.5 status=200
+[2026-11-16 13:58:22] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.48 status=200
+[2026-11-16 13:58:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.7 status=200
+[2026-11-16 13:58:46] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=17.7 status=200
+[2026-11-16 13:58:51] [INFO] [soundon] [REQ DONE] path=/admin/channels/25/edit ms=35.03 status=200
+[2026-11-16 13:58:55] [INFO] [soundon] [REQ DONE] path=/api/channels/25 ms=22.88 status=200
+[2026-11-16 13:58:56] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=97.94 status=200
+[2026-11-16 13:58:56] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.43 status=200
+[2026-11-16 13:58:57] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=22.93 status=200
+[2026-11-16 13:58:57] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=23.64 status=200
+[2026-11-16 13:59:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=42.46 status=200
+[2026-11-16 13:59:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.34 status=200
+[2026-11-16 13:59:30] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=12.02 status=200
+[2026-11-16 13:59:34] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=20.14 status=200
+[2026-11-16 13:59:39] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=13.98 status=200
+[2026-11-16 13:59:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.52 status=200
+[2026-11-16 13:59:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.96 status=200
+[2026-11-16 13:59:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.19 status=200
+[2026-11-16 13:59:57] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.71 status=200
+[2026-11-16 14:00:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.48 status=200
+[2026-11-16 14:00:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.69 status=200
+[2026-11-16 14:00:57] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.51 status=200
+[2026-11-16 14:01:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.17 status=200
+[2026-11-16 14:01:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.88 status=200
+[2026-11-16 14:01:57] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.77 status=200
+[2026-11-16 14:02:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.94 status=200
+[2026-11-16 14:02:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.16 status=200
+[2026-11-16 14:03:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=18.29 status=200
+[2026-11-16 14:03:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.17 status=200
+[2026-11-16 14:04:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.32 status=200
+[2026-11-16 14:04:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.34 status=200
+[2026-11-16 14:05:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.56 status=200
+[2026-11-16 14:05:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.3 status=200
+[2026-11-16 14:06:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.47 status=200
+[2026-11-16 14:06:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.96 status=200
+[2026-11-16 14:07:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.96 status=200
+[2026-11-16 14:07:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.16 status=200
+[2026-11-16 14:08:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.0 status=200
+[2026-11-16 14:08:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.97 status=200
+[2026-11-16 14:09:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.04 status=200
+[2026-11-16 14:09:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.72 status=200
+[2026-11-16 14:09:57] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.02 status=200
+[2026-11-16 14:10:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.81 status=200
+[2026-11-16 14:10:26] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.06 status=200
+[2026-11-16 14:11:30] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.13 status=200
+[2026-11-16 14:11:32] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=20.92 status=200
+[2026-11-16 14:11:32] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.52 status=200
+[2026-11-16 14:11:34] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=13.54 status=200
+[2026-11-16 14:11:34] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.1 status=200
+[2026-11-16 14:11:34] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.69 status=200
+[2026-11-16 14:11:34] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=22.66 status=200
+[2026-11-16 14:11:35] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=19.83 status=200
+[2026-11-16 14:11:35] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.62 status=200
+[2026-11-16 14:11:35] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.6 status=200
+[2026-11-16 14:11:35] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.44 status=200
+[2026-11-16 14:11:36] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=22.65 status=200
+[2026-11-16 14:11:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.67 status=200
+[2026-11-16 14:11:37] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=16.52 status=200
+[2026-11-16 14:11:56] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=15.44 status=200
+[2026-11-16 14:11:56] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.45 status=200
+[2026-11-16 14:11:58] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=29.56 status=200
+[2026-11-16 14:11:58] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=19.51 status=200
+[2026-11-16 14:11:58] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.24 status=200
+[2026-11-16 14:12:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=26.77 status=200
+[2026-11-16 14:12:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.4 status=200
+[2026-11-16 14:13:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.53 status=200
+[2026-11-16 14:13:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.72 status=200
+[2026-11-16 14:14:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.38 status=200
+[2026-11-16 14:14:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.54 status=200
+[2026-11-16 14:15:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.02 status=200
+[2026-11-16 14:15:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.81 status=200
+[2026-11-16 14:16:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.98 status=200
+[2026-11-16 14:16:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.55 status=200
+[2026-11-16 14:17:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=23.79 status=200
+[2026-11-16 14:17:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=18.22 status=200
+[2026-11-16 14:18:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=16.94 status=200
+[2026-11-16 14:18:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=25.16 status=200
+[2026-11-16 14:19:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.26 status=200
+[2026-11-16 14:19:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=22.06 status=200
+[2026-11-16 14:20:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=18.15 status=200
+[2026-11-16 14:20:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=34.6 status=200
+[2026-11-16 14:21:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=28.62 status=200
+[2026-11-16 14:21:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=15.44 status=200
+[2026-11-16 14:22:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=32.41 status=200
+[2026-11-16 14:22:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.79 status=200
+[2026-11-16 14:23:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=19.56 status=200
+[2026-11-16 14:23:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=45.89 status=200
+[2026-11-16 14:24:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.2 status=200
+[2026-11-16 14:24:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.67 status=200
+[2026-11-16 14:27:55] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.8 status=200
+[2026-11-16 14:27:55] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=20.45 status=200
+[2026-11-16 14:28:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.35 status=200
+[2026-11-16 14:28:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.42 status=200
+[2026-11-16 14:29:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=14.08 status=200
+[2026-11-16 14:29:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=21.97 status=200
+[2026-11-16 14:30:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=25.54 status=200
+[2026-11-16 14:30:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=32.18 status=200
+[2026-11-16 14:31:18] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=20.13 status=200
+[2026-11-16 14:31:20] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=19.54 status=200
+[2026-11-16 14:31:21] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=36.16 status=200
+[2026-11-16 14:31:21] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=36.96 status=200
+[2026-11-16 14:31:22] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=20.3 status=200
+[2026-11-16 14:31:23] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=34.92 status=200
+[2026-11-16 14:31:23] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.93 status=200
+[2026-11-16 14:31:23] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.8 status=200
+[2026-11-16 14:31:24] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=25.9 status=200
+[2026-11-16 14:31:24] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=18.73 status=200
+[2026-11-16 14:31:24] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.56 status=200
+[2026-11-16 14:31:26] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.62 status=200
+[2026-11-16 14:31:56] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.12 status=200
+[2026-11-16 14:32:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=28.74 status=200
+[2026-11-16 14:32:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.33 status=200
+[2026-11-16 14:32:05] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=20.51 status=200
+[2026-11-16 14:32:05] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=18.61 status=200
+[2026-11-16 14:32:06] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=24.91 status=200
+[2026-11-16 14:32:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.88 status=200
+[2026-11-16 14:32:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.36 status=200
+[2026-11-16 14:32:07] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.35 status=200
+[2026-11-16 14:32:14] [INFO] [soundon] [REQ DONE] path=/api/artists/ ms=32.12 status=200
+[2026-11-16 14:32:36] [INFO] [soundon] [REQ DONE] path=/api/songs ms=7.31 status=307
+[2026-11-16 14:32:36] [INFO] [soundon] [REQ DONE] path=/api/songs/ ms=35.11 status=200
+[2026-11-16 14:32:36] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=19.73 status=200
+[2026-11-16 14:32:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.95 status=200
+[2026-11-16 14:33:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.18 status=200
+[2026-11-16 14:33:30] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=21.01 status=200
+[2026-11-16 14:33:30] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.95 status=200
+[2026-11-16 14:33:30] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.49 status=200
+[2026-11-16 14:33:31] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.42 status=200
+[2026-11-16 14:33:34] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=14.74 status=200
+[2026-11-16 14:33:34] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.16 status=200
+[2026-11-16 14:33:34] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.66 status=200
+[2026-11-16 14:33:36] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=17.26 status=200
+[2026-11-16 14:33:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.15 status=200
+[2026-11-16 14:33:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.96 status=200
+[2026-11-16 14:33:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.75 status=200
+[2026-11-16 14:33:51] [INFO] [soundon] [REQ DONE] path=/api/artists/ ms=14.09 status=200
+[2026-11-16 14:34:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.46 status=200
+[2026-11-16 14:34:13] [INFO] [soundon] [REQ DONE] path=/api/songs ms=3.8 status=307
+[2026-11-16 14:34:13] [INFO] [soundon] [REQ DONE] path=/api/songs/ ms=17.48 status=200
+[2026-11-16 14:34:13] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=15.96 status=200
+[2026-11-16 14:34:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.34 status=200
+[2026-11-16 14:35:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=31.27 status=200
+[2026-11-16 14:35:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.3 status=200
+[2026-11-16 14:36:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=14.97 status=200
+[2026-11-16 14:36:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.4 status=200
+[2026-11-16 14:37:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.45 status=200
+[2026-11-16 14:37:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.67 status=200
+[2026-11-16 14:38:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.99 status=200
+[2026-11-16 14:38:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.39 status=200
+[2026-11-16 14:39:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.88 status=200
+[2026-11-16 14:39:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.03 status=200
+[2026-11-16 14:40:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.39 status=200
+[2026-11-16 14:40:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.97 status=200
+[2026-11-16 14:41:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.3 status=200
+[2026-11-16 14:41:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.17 status=200
+[2026-11-16 14:42:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=24.96 status=200
+[2026-11-16 14:42:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=25.11 status=200
+[2026-11-16 14:43:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.5 status=200
+[2026-11-16 14:43:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.67 status=200
+[2026-11-16 14:44:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=14.25 status=200
+[2026-11-16 14:44:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.36 status=200
+[2026-11-16 14:45:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.99 status=200
+[2026-11-16 14:45:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.11 status=200
+[2026-11-16 14:46:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.09 status=200
+[2026-11-16 14:46:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.17 status=200
+[2026-11-16 14:46:59] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.33 status=200
+[2026-11-16 14:47:01] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=15.93 status=200
+[2026-11-16 14:47:08] [INFO] [soundon] [REQ DONE] path=/admin/channels/19/edit ms=60.53 status=200
+[2026-11-16 14:47:14] [INFO] [soundon] [REQ DONE] path=/api/channels/19 ms=27.07 status=200
+[2026-11-16 14:47:15] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=49.93 status=200
+[2026-11-16 14:47:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=11.65 status=200
+[2026-11-16 14:47:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.54 status=200
+[2026-11-16 14:47:15] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=23.73 status=200
+[2026-11-16 14:47:18] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=16.96 status=200
+[2026-11-16 14:47:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.84 status=200
+[2026-11-16 14:47:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.93 status=200
+[2026-11-16 14:48:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.34 status=200
+[2026-11-16 14:48:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.8 status=200
+[2026-11-16 14:48:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.11 status=200
+[2026-11-16 14:49:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.53 status=200
+[2026-11-16 14:49:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.5 status=200
+[2026-11-16 14:49:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.75 status=200
+[2026-11-16 14:50:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.02 status=200
+[2026-11-16 14:50:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.18 status=200
+[2026-11-16 14:51:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.05 status=200
+[2026-11-16 14:51:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.56 status=200
+[2026-11-16 14:52:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.29 status=200
+[2026-11-16 14:52:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.62 status=200
+[2026-11-16 14:52:58] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.27 status=200
+[2026-11-16 14:53:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=27.1 status=200
+[2026-11-16 14:53:09] [INFO] [soundon] [REQ DONE] path=/api/artists/ ms=11.44 status=200
+[2026-11-16 14:53:15] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.67 status=200
+[2026-11-16 14:53:30] [INFO] [soundon] [REQ DONE] path=/api/songs ms=3.34 status=307
+[2026-11-16 14:53:30] [INFO] [soundon] [REQ DONE] path=/api/songs/ ms=29.33 status=200
+[2026-11-16 14:53:30] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=13.2 status=200
+[2026-11-16 14:53:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.63 status=200
+[2026-11-16 14:54:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.61 status=200
+[2026-11-16 14:54:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.69 status=200
+[2026-11-16 14:54:45] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.23 status=200
+[2026-11-16 14:54:50] [INFO] [soundon] [REQ DONE] path=/admin/channels/2/edit ms=44.37 status=200
+[2026-11-16 14:55:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.78 status=200
+[2026-11-16 14:55:21] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=16.41 status=200
+[2026-11-16 14:55:27] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=26.2 status=200
+[2026-11-16 14:55:27] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=16.75 status=200
+[2026-11-16 14:55:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.31 status=200
+[2026-11-16 14:55:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=16.22 status=200
+[2026-11-16 14:55:28] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=20.01 status=200
+[2026-11-16 14:55:32] [INFO] [soundon] [REQ DONE] path=/admin/channels/10 ms=164.17 status=200
+[2026-11-16 14:55:35] [INFO] [soundon] [REQ DONE] path=/channels/10/edit ms=2.99 status=404
+[2026-11-16 14:55:39] [INFO] [soundon] [REQ DONE] path=/admin/channels/10/edit ms=47.37 status=200
+[2026-11-16 14:56:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.17 status=200
+[2026-11-16 14:57:27] [INFO] [soundon] [REQ DONE] path=/api/channels/10 ms=53.7 status=200
+[2026-11-16 14:57:28] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=41.51 status=200
+[2026-11-16 14:57:28] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=23.58 status=200
+[2026-11-16 14:57:28] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=16.33 status=200
+[2026-11-16 14:57:28] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.26 status=200
+[2026-11-16 14:57:34] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=15.37 status=200
+[2026-11-16 14:57:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.92 status=200
+[2026-11-16 14:57:38] [INFO] [soundon] [REQ DONE] path=/admin/channels/11/edit ms=53.38 status=200
+[2026-11-16 14:58:30] [INFO] [soundon] [REQ DONE] path=/api/channels/11 ms=42.28 status=200
+[2026-11-16 14:58:31] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=53.65 status=200
+[2026-11-16 14:58:31] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.93 status=200
+[2026-11-16 14:58:31] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=12.98 status=200
+[2026-11-16 14:58:31] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=21.89 status=200
+[2026-11-16 14:58:35] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=17.39 status=200
+[2026-11-16 14:58:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.28 status=200
+[2026-11-16 14:58:44] [WARNING] [soundon] [AUTH] No token found for path=/robots.txt
+[2026-11-16 14:59:02] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.6 status=200
+[2026-11-16 14:59:08] [INFO] [soundon] [REQ DONE] path=/admin/channels/15/edit ms=112.11 status=200
+[2026-11-16 14:59:26] [INFO] [soundon] [REQ DONE] path=/api/channels/15 ms=28.59 status=200
+[2026-11-16 14:59:27] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=52.03 status=200
+[2026-11-16 14:59:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=18.32 status=200
+[2026-11-16 14:59:27] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=24.33 status=200
+[2026-11-16 14:59:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=31.54 status=200
+[2026-11-16 14:59:33] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=15.95 status=200
+[2026-11-16 14:59:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.11 status=200
+[2026-11-16 14:59:57] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.96 status=200
+[2026-11-16 15:00:27] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=19.44 status=200
+[2026-11-16 15:00:28] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=22.06 status=200
+[2026-11-16 15:00:35] [INFO] [soundon] [REQ DONE] path=/admin/channels/16/edit ms=74.6 status=200
+[2026-11-16 15:00:49] [INFO] [soundon] [REQ DONE] path=/api/channels/16 ms=43.47 status=200
+[2026-11-16 15:00:50] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=73.32 status=200
+[2026-11-16 15:00:50] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=20.55 status=200
+[2026-11-16 15:00:50] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=14.84 status=200
+[2026-11-16 15:00:50] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=29.74 status=200
+[2026-11-16 15:00:54] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=22.18 status=200
+[2026-11-16 15:01:00] [INFO] [soundon] [REQ DONE] path=/admin/channels/17/edit ms=63.64 status=200
+[2026-11-16 15:01:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=29.89 status=200
+[2026-11-16 15:02:00] [INFO] [soundon] [REQ DONE] path=/api/channels/17 ms=45.17 status=200
+[2026-11-16 15:02:01] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=59.3 status=200
+[2026-11-16 15:02:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.59 status=200
+[2026-11-16 15:02:02] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=49.39 status=200
+[2026-11-16 15:02:02] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=20.11 status=200
+[2026-11-16 15:02:02] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=19.58 status=200
+[2026-11-16 15:02:11] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=14.73 status=200
+[2026-11-16 15:02:14] [INFO] [soundon] [REQ DONE] path=/admin/channels/23/edit ms=32.49 status=200
+[2026-11-16 15:02:45] [WARNING] [soundon] [AUTH] No token found for path=/.env
+[2026-11-16 15:03:02] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=64.42 status=200
+[2026-11-16 15:04:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.19 status=200
+[2026-11-16 15:05:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.18 status=200
+[2026-11-16 15:06:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=7.39 status=200
+[2026-11-16 15:07:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.41 status=200
+[2026-11-16 15:08:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.52 status=200
+[2026-11-16 15:09:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.05 status=200
+[2026-11-16 15:10:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.98 status=200
+[2026-11-16 15:11:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.62 status=200
+[2026-11-16 15:12:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.9 status=200
+[2026-11-16 15:12:46] [INFO] [soundon] [REQ DONE] path=/api/channels/23 ms=31.4 status=200
+[2026-11-16 15:12:47] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=46.77 status=200
+[2026-11-16 15:12:47] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=14.81 status=200
+[2026-11-16 15:12:47] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.57 status=200
+[2026-11-16 15:12:47] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=25.61 status=200
+[2026-11-16 15:13:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=24.78 status=200
+[2026-11-16 15:13:18] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.06 status=200
+[2026-11-16 15:13:49] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.66 status=200
+[2026-11-16 15:14:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.33 status=200
+[2026-11-16 15:14:18] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.12 status=200
+[2026-11-16 15:14:48] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.42 status=200
+[2026-11-16 15:15:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.42 status=200
+[2026-11-16 15:15:18] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.5 status=200
+[2026-11-16 15:15:48] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.42 status=200
+[2026-11-16 15:16:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.06 status=200
+[2026-11-16 15:16:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.35 status=200
+[2026-11-16 15:17:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.55 status=200
+[2026-11-16 15:17:21] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.44 status=200
+[2026-11-16 15:17:25] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/dashboard ms=4.24 status=307
+[2026-11-16 15:17:26] [INFO] [soundon] Admin dashboard page: refresh=False
+[2026-11-16 15:17:26] [INFO] [soundon] Execute admin dashboard
+[2026-11-16 15:17:26] [WARNING] [soundon] Calendar raw data is empty
+[2026-11-16 15:17:26] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/dashboard/ ms=185.61 status=200
+[2026-11-16 15:17:28] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=3.86 status=307
+[2026-11-16 15:17:28] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=85.03 status=200
+[2026-11-16 15:17:47] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.81 status=200
+[2026-11-16 15:18:18] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.52 status=200
+[2026-11-16 15:19:15] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 15:19:15] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 15:19:18] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 15:19:18] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 15:19:23] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 15:19:23] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 15:19:23] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 15:19:23] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 15:19:23] [INFO] [soundon] Mode debug: False
+[2026-11-16 15:19:23] [INFO] [soundon] Environment: production
+[2026-11-16 15:19:23] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 15:19:23] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 15:19:23] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 15:19:23] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 15:19:23] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 15:19:23] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 15:19:23] [INFO] [soundon] Mode debug: False
+[2026-11-16 15:19:23] [INFO] [soundon] Environment: production
+[2026-11-16 15:19:23] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 15:19:24] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 15:19:39] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 15:19:39] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=28.81 status=200
+[2026-11-16 15:19:48] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 15:19:48] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=38.37 status=200
+[2026-11-16 15:19:55] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/dashboard ms=7.95 status=307
+[2026-11-16 15:19:55] [INFO] [soundon] Admin dashboard page: refresh=False
+[2026-11-16 15:19:55] [INFO] [soundon] Execute admin dashboard
+[2026-11-16 15:19:55] [WARNING] [soundon] Calendar raw data is empty
+[2026-11-16 15:19:56] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/dashboard/ ms=322.71 status=200
+[2026-11-16 15:20:00] [INFO] [soundon] [REQ DONE] path=/admin/songs ms=833.73 status=200
+[2026-11-16 15:20:01] [INFO] [soundon] [REQ DONE] path=/api/songs/joki ms=26.35 status=200
+[2026-11-16 15:20:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=26.52 status=200
+[2026-11-16 15:20:01] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=13.1 status=200
+[2026-11-16 15:20:01] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=23.61 status=200
+[2026-11-16 15:20:03] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=40.74 status=200
+[2026-11-16 15:20:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=36.92 status=200
+[2026-11-16 15:20:04] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=21.93 status=200
+[2026-11-16 15:20:17] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=17.12 status=200
+[2026-11-16 15:20:48] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=18.0 status=200
+[2026-11-16 15:21:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=34.12 status=200
+[2026-11-16 15:21:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.97 status=200
+[2026-11-16 15:22:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=36.68 status=200
+[2026-11-16 15:22:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.73 status=200
+[2026-11-16 15:23:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=29.68 status=200
+[2026-11-16 15:23:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=18.3 status=200
+[2026-11-16 15:24:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=51.09 status=200
+[2026-11-16 15:24:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.6 status=200
+[2026-11-16 15:25:01] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=29.28 status=200
+[2026-11-16 15:25:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=24.82 status=200
+[2026-11-16 15:26:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=40.77 status=200
+[2026-11-16 15:26:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=63.1 status=200
+[2026-11-16 15:27:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=29.02 status=200
+[2026-11-16 15:27:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=28.6 status=200
+[2026-11-16 15:28:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.55 status=200
+[2026-11-16 15:28:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=20.59 status=200
+[2026-11-16 15:28:46] [WARNING] [soundon] [AUTH] No token found for path=/robots.txt
+[2026-11-16 15:29:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.37 status=200
+[2026-11-16 15:29:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.66 status=200
+[2026-11-16 15:30:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.24 status=200
+[2026-11-16 15:30:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=18.17 status=200
+[2026-11-16 15:31:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.39 status=200
+[2026-11-16 15:31:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=26.82 status=200
+[2026-11-16 15:32:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.16 status=200
+[2026-11-16 15:32:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.5 status=200
+[2026-11-16 15:33:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.34 status=200
+[2026-11-16 15:33:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=16.64 status=200
+[2026-11-16 15:34:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.7 status=200
+[2026-11-16 15:34:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.36 status=200
+[2026-11-16 15:35:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.5 status=200
+[2026-11-16 15:35:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=11.45 status=200
+[2026-11-16 15:36:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.95 status=200
+[2026-11-16 15:36:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.77 status=200
+[2026-11-16 15:37:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.52 status=200
+[2026-11-16 15:37:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=16.51 status=200
+[2026-11-16 15:38:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=17.55 status=200
+[2026-11-16 15:38:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=21.07 status=200
+[2026-11-16 15:39:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=18.81 status=200
+[2026-11-16 15:39:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=21.88 status=200
+[2026-11-16 15:40:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=17.32 status=200
+[2026-11-16 15:40:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=32.78 status=200
+[2026-11-16 15:41:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.29 status=200
+[2026-11-16 15:41:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.52 status=200
+[2026-11-16 15:42:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.77 status=200
+[2026-11-16 15:42:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=18.5 status=200
+[2026-11-16 15:43:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.2 status=200
+[2026-11-16 15:43:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.86 status=200
+[2026-11-16 15:44:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.75 status=200
+[2026-11-16 15:44:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.37 status=200
+[2026-11-16 15:45:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.02 status=200
+[2026-11-16 15:45:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=20.09 status=200
+[2026-11-16 15:46:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.58 status=200
+[2026-11-16 15:46:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.74 status=200
+[2026-11-16 15:47:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.38 status=200
+[2026-11-16 15:47:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=19.1 status=200
+[2026-11-16 15:48:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.13 status=200
+[2026-11-16 15:48:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.16 status=200
+[2026-11-16 15:49:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.09 status=200
+[2026-11-16 15:49:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=18.7 status=200
+[2026-11-16 15:50:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=11.28 status=200
+[2026-11-16 15:50:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=13.83 status=200
+[2026-11-16 15:51:12] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.24 status=200
+[2026-11-16 15:51:12] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=21.58 status=200
+[2026-11-16 15:51:16] [INFO] [soundon] [REQ DONE] path=/admin/songs ms=521.03 status=200
+[2026-11-16 15:51:17] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=15.22 status=200
+[2026-11-16 15:51:17] [INFO] [soundon] [REQ DONE] path=/api/songs/joki ms=11.69 status=200
+[2026-11-16 15:51:17] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=6.64 status=200
+[2026-11-16 15:51:17] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=15.39 status=200
+[2026-11-16 15:51:18] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.76 status=200
+[2026-11-16 15:51:21] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=3.64 status=307
+[2026-11-16 15:51:21] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=80.43 status=200
+[2026-11-16 15:51:48] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.05 status=200
+[2026-11-16 15:52:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.01 status=200
+[2026-11-16 15:53:30] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 15:53:30] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 15:53:31] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 15:53:32] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 15:53:34] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 15:53:34] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 15:53:34] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 15:53:34] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 15:53:34] [INFO] [soundon] Mode debug: False
+[2026-11-16 15:53:34] [INFO] [soundon] Environment: production
+[2026-11-16 15:53:34] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 15:53:34] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 15:53:34] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 15:53:34] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 15:53:34] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 15:53:34] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 15:53:34] [INFO] [soundon] Mode debug: False
+[2026-11-16 15:53:34] [INFO] [soundon] Environment: production
+[2026-11-16 15:53:34] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 15:53:34] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 15:53:38] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 15:53:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=15.45 status=200
+[2026-11-16 15:53:43] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=150.39 status=200
+[2026-11-16 15:53:44] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 15:54:19] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=10.13 status=200
+[2026-11-16 15:54:48] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.81 status=200
+[2026-11-16 15:55:17] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.08 status=200
+[2026-11-16 15:56:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=6.82 status=200
+[2026-11-16 15:57:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.87 status=200
+[2026-11-16 15:58:19] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 15:58:19] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 15:58:21] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 15:58:21] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 15:58:23] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 15:58:23] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 15:58:23] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 15:58:23] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 15:58:23] [INFO] [soundon] Mode debug: False
+[2026-11-16 15:58:23] [INFO] [soundon] Environment: production
+[2026-11-16 15:58:23] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 15:58:23] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 15:58:23] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 15:58:23] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 15:58:23] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 15:58:23] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 15:58:23] [INFO] [soundon] Mode debug: False
+[2026-11-16 15:58:23] [INFO] [soundon] Environment: production
+[2026-11-16 15:58:23] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 15:58:23] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 15:58:30] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 15:58:30] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=142.11 status=200
+[2026-11-16 15:58:30] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 15:58:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=14.36 status=200
+[2026-11-16 15:58:46] [INFO] [soundon] Profile updated for joki_id: 5, affected: 1
+[2026-11-16 15:58:46] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/5/update ms=13.47 status=303
+[2026-11-16 15:58:46] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.76 status=307
+[2026-11-16 15:58:46] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=139.79 status=200
+[2026-11-16 15:59:17] [INFO] [soundon] Profile updated for joki_id: 1, affected: 1
+[2026-11-16 15:59:17] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/1/update ms=14.0 status=303
+[2026-11-16 15:59:17] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.56 status=307
+[2026-11-16 15:59:17] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=20.15 status=200
+[2026-11-16 15:59:32] [INFO] [soundon] Profile updated for joki_id: 1, affected: 1
+[2026-11-16 15:59:32] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/1/update ms=12.28 status=303
+[2026-11-16 15:59:32] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.29 status=307
+[2026-11-16 15:59:32] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=23.08 status=200
+[2026-11-16 15:59:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=12.07 status=200
+[2026-11-16 15:59:44] [INFO] [soundon] Profile updated for joki_id: 5, affected: 1
+[2026-11-16 15:59:44] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/5/update ms=12.13 status=303
+[2026-11-16 15:59:44] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.43 status=307
+[2026-11-16 15:59:45] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=23.69 status=200
+[2026-11-16 15:59:49] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=20.53 status=200
+[2026-11-16 16:00:36] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/create ms=4.23 status=303
+[2026-11-16 16:00:36] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.56 status=307
+[2026-11-16 16:00:36] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=23.95 status=200
+[2026-11-16 16:00:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.88 status=200
+[2026-11-16 16:00:56] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.61 status=307
+[2026-11-16 16:00:57] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=27.4 status=200
+[2026-11-16 16:01:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.2 status=200
+[2026-11-16 16:02:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.29 status=200
+[2026-11-16 16:03:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=34.68 status=200
+[2026-11-16 16:03:46] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:03:46] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:03:48] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:03:48] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:03:52] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:03:52] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:03:52] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:03:52] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:03:52] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:03:52] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:03:52] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:03:52] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:03:52] [INFO] [soundon] Environment: production
+[2026-11-16 16:03:52] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:03:52] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:03:52] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:03:52] [INFO] [soundon] Environment: production
+[2026-11-16 16:03:52] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:03:52] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:03:52] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:03:52] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:03:52] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=222.11 status=200
+[2026-11-16 16:04:01] [INFO] [soundon] Profile updated for joki_id: 5, affected: 1
+[2026-11-16 16:04:01] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/5/update ms=12.97 status=303
+[2026-11-16 16:04:01] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.31 status=307
+[2026-11-16 16:04:01] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:04:01] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=145.86 status=200
+[2026-11-16 16:04:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=13.39 status=200
+[2026-11-16 16:04:57] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:04:57] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:04:58] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:04:58] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:05:00] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:05:00] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:05:00] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:05:00] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:05:00] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:05:00] [INFO] [soundon] Environment: production
+[2026-11-16 16:05:00] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:05:00] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:05:01] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:05:01] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:05:01] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:05:01] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:05:01] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:05:01] [INFO] [soundon] Environment: production
+[2026-11-16 16:05:01] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:05:01] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:05:38] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:05:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=21.19 status=200
+[2026-11-16 16:06:38] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:06:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=18.17 status=200
+[2026-11-16 16:06:56] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:06:56] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:06:57] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:06:57] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:07:00] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:07:00] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:07:00] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:07:00] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:07:00] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:07:00] [INFO] [soundon] Environment: production
+[2026-11-16 16:07:00] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:07:00] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:07:00] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:07:00] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:07:00] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:07:00] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:07:00] [INFO] [soundon] Environment: production
+[2026-11-16 16:07:00] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:07:00] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:07:00] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:07:08] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:07:08] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=135.26 status=200
+[2026-11-16 16:07:22] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=70.64 status=200
+[2026-11-16 16:07:22] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:07:22] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=18.4 status=200
+[2026-11-16 16:07:22] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=8.97 status=200
+[2026-11-16 16:07:22] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=17.07 status=200
+[2026-11-16 16:07:34] [INFO] [soundon] [REQ DONE] path=/admin/channels/1/edit ms=150.33 status=200
+[2026-11-16 16:07:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.22 status=200
+[2026-11-16 16:08:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.33 status=200
+[2026-11-16 16:09:38] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.6 status=200
+[2026-11-16 16:09:50] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=7.15 status=200
+[2026-11-16 16:09:54] [INFO] [soundon] [REQ DONE] path=/admin/channels/1/edit ms=42.3 status=200
+[2026-11-16 16:14:41] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:14:41] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:14:43] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:14:43] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:14:45] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:14:45] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:14:45] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:14:45] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:14:45] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:14:45] [INFO] [soundon] Environment: production
+[2026-11-16 16:14:45] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:14:45] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:14:45] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:14:45] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:14:45] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:14:45] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:14:45] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:14:45] [INFO] [soundon] Environment: production
+[2026-11-16 16:14:45] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:14:45] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:14:54] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:14:54] [INFO] [soundon] [REQ DONE] path=/admin/channels/1/edit ms=153.07 status=200
+[2026-11-16 16:18:22] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:18:22] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:18:23] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:18:24] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:18:26] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:18:26] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:18:26] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:18:26] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:18:26] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:18:26] [INFO] [soundon] Environment: production
+[2026-11-16 16:18:26] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:18:26] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:18:26] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:18:26] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:18:26] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:18:26] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:18:26] [INFO] [soundon] Environment: production
+[2026-11-16 16:18:26] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:18:26] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:18:26] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:18:26] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:18:26] [INFO] [soundon] [REQ DONE] path=/admin/channels/1/edit ms=161.57 status=200
+[2026-11-16 16:18:40] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:18:40] [INFO] [soundon] [REQ DONE] path=/admin/channels/1/edit ms=146.78 status=200
+[2026-11-16 16:18:43] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=16.24 status=200
+[2026-11-16 16:18:44] [INFO] [soundon] [REQ DONE] path=/admin/channels ms=76.37 status=200
+[2026-11-16 16:18:44] [INFO] [soundon] [REQ DONE] path=/api/channels/data ms=16.12 status=200
+[2026-11-16 16:18:44] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics/summary ms=9.49 status=200
+[2026-11-16 16:18:44] [INFO] [soundon] [REQ DONE] path=/api/channels/statistics ms=7.66 status=200
+[2026-11-16 16:18:47] [INFO] [soundon] [REQ DONE] path=/admin/channels/1/edit ms=33.52 status=200
+[2026-11-16 16:20:18] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:20:18] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:20:19] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:20:19] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:20:21] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:20:21] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:20:21] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:20:21] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:20:21] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:20:21] [INFO] [soundon] Environment: production
+[2026-11-16 16:20:21] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:20:21] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:20:21] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:20:21] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:20:21] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:20:21] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:20:21] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:20:21] [INFO] [soundon] Environment: production
+[2026-11-16 16:20:21] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:20:21] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:20:28] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:20:28] [INFO] [soundon] [REQ DONE] path=/admin/channels/1/edit ms=171.97 status=200
+[2026-11-16 16:21:10] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:21:10] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-11-16 16:21:11] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:21:11] [INFO] [soundon] ✅ Middleware setup completed
+[2026-11-16 16:21:14] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:21:14] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:21:14] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:21:14] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:21:14] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:21:14] [INFO] [soundon] Environment: production
+[2026-11-16 16:21:14] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:21:14] [INFO] [soundon] ✅ Registered 30 routers
+[2026-11-16 16:21:14] [INFO] [soundon] ✅ All routers registered successfully
+[2026-11-16 16:21:14] [INFO] [soundon] 📦 File statis dipasang di: /opt/web-admin/static
+[2026-11-16 16:21:14] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-11-16 16:21:14] [INFO] [soundon] Mode debug: False
+[2026-11-16 16:21:14] [INFO] [soundon] Environment: production
+[2026-11-16 16:21:14] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-11-16 16:21:14] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:21:14] [INFO] [soundon] ✅ Database connected successfully
+[2026-11-16 16:21:28] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:21:28] [WARNING] [soundon] [AUTH] No token found for path=/admin
+[2026-11-16 16:21:29] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-11-16 16:26:44] [INFO] [soundon] [REQ DONE] path=/admin/channels/1/edit ms=158.25 status=200
+[2026-11-16 16:28:05] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.92 status=307
+[2026-11-16 16:28:05] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=162.66 status=200
+[2026-11-16 16:29:06] [INFO] [soundon] Created new joki: NUN (ID: 7)
+[2026-11-16 16:29:06] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/create ms=412.96 status=303
+[2026-11-16 16:29:06] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.97 status=307
+[2026-11-16 16:29:06] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=50.07 status=200
+[2026-11-16 16:29:53] [INFO] [soundon] Created new joki: IKY (ID: 8)
+[2026-11-16 16:29:53] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/create ms=364.47 status=303
+[2026-11-16 16:29:53] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.56 status=307
+[2026-11-16 16:29:53] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=21.9 status=200
+[2026-11-16 16:30:34] [INFO] [soundon] Created new joki: XYZ (ID: 9)
+[2026-11-16 16:30:34] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/create ms=370.06 status=303
+[2026-11-16 16:30:34] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki ms=2.14 status=307
+[2026-11-16 16:30:34] [INFO] [soundon] [REQ DONE] path=/admin/portal-joki/joki/ ms=23.48 status=200
+[2026-11-16 16:30:41] [INFO] [soundon] [REQ DONE] path=/admin/songs ms=300.57 status=200
+[2026-11-16 16:30:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=9.99 status=200
+[2026-11-16 16:30:42] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=5.58 status=200
+[2026-11-16 16:30:42] [INFO] [soundon] [REQ DONE] path=/api/songs/joki ms=3.84 status=200
+[2026-11-16 16:30:42] [INFO] [soundon] [REQ DONE] path=/api/songs/data ms=14.14 status=200
+[2026-11-16 16:30:43] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=6.67 status=200
+[2026-11-16 16:30:43] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.38 status=200
+[2026-11-16 16:30:43] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=4.18 status=200
+[2026-11-16 16:30:43] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=4.16 status=200
+[2026-11-16 16:30:45] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.44 status=200
+[2026-11-16 16:30:45] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=3.3 status=200
+[2026-11-16 16:30:50] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.37 status=200
+[2026-11-16 16:30:50] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.84 status=200
+[2026-11-16 16:30:51] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.74 status=200
+[2026-11-16 16:30:52] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.3 status=200
+[2026-11-16 16:30:53] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.45 status=200
+[2026-11-16 16:30:53] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.28 status=200
+[2026-11-16 16:30:54] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=6.21 status=200
+[2026-11-16 16:30:54] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.58 status=200
+[2026-11-16 16:30:57] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=3.98 status=200
+[2026-11-16 16:30:59] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.65 status=200
+[2026-11-16 16:31:00] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.8 status=200
+[2026-11-16 16:31:01] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.8 status=200
+[2026-11-16 16:31:04] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.3 status=200
+[2026-11-16 16:31:05] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.45 status=200
+[2026-11-16 16:31:05] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.51 status=200
+[2026-11-16 16:31:05] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.33 status=200
+[2026-11-16 16:31:08] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.7 status=200
+[2026-11-16 16:31:09] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=3.97 status=200
+[2026-11-16 16:31:09] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.21 status=200
+[2026-11-16 16:31:11] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.95 status=200
+[2026-11-16 16:31:13] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.23 status=200
+[2026-11-16 16:31:13] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.23 status=200
+[2026-11-16 16:31:18] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.19 status=200
+[2026-11-16 16:31:24] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.45 status=200
+[2026-11-16 16:31:25] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.89 status=200
+[2026-11-16 16:31:25] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=4.93 status=200
+[2026-11-16 16:31:39] [INFO] [soundon] [REQ DONE] path=/api/songs/export/day/16 ms=164.7 status=200
+[2026-11-16 16:31:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.9 status=200
+[2026-11-16 16:32:17] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.05 status=200
+[2026-11-16 16:32:17] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=5.25 status=200
+[2026-11-16 16:32:17] [INFO] [soundon] [REQ DONE] path=/api/songs/export/exists ms=5.07 status=200
+[2026-11-16 16:32:17] [INFO] [soundon] [REQ DONE] path=/api/songs/export/status ms=5.88 status=200
+[2026-11-16 16:32:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.57 status=200
+[2026-11-16 16:33:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.08 status=200
+[2026-11-16 16:34:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=6.08 status=200
+[2026-11-16 16:35:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=5.66 status=200
+[2026-11-16 16:37:39] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=8.93 status=200
+[2026-11-16 16:38:36] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=16.9 status=200
+[2026-11-16 16:38:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=12.38 status=200
+[2026-11-16 16:39:42] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=10.88 status=200
+[2026-11-16 16:41:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=17.59 status=200
+[2026-11-16 16:42:38] [INFO] [soundon] [REQ DONE] path=/api/songs/statistics ms=14.94 status=200

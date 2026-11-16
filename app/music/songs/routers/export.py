@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import random
 import re
+import json
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Query
@@ -29,6 +30,7 @@ from app.music.services.export.channel_service import (
     export_channel_excel,
 )
 from app.music.services.export.service import export, export_exists, status
+from app.music.repositories.export.joki import get_active_joki
 
 
 # ==========================================================
@@ -131,6 +133,12 @@ def export_txt(
 # Fungsi: mengembalikan status export berdasarkan mode.
 # ==========================================================
 
+@router.get("/joki")
+def list_active_joki():
+    """Daftar joki aktif untuk form alokasi export."""
+    return get_active_joki()
+
+
 @router.get("/export/status")
 def export_status(mode: ExportMode = "normal"):
     # [locked] Delegasikan ke service status().
@@ -169,7 +177,7 @@ def check_export_exists(
 def export_playlist(
     day: int,
     mode: ExportMode = Query("normal"),
-    selected_labels: list[str] = Query([]),
+    allocations: str = Query("[]"),
     duplicate: int = Query(2, ge=1, le=20),
     channel_limit: int = Query(2, ge=1),
     excluded_channels: list[int] = Query([]),
@@ -177,10 +185,15 @@ def export_playlist(
 ) -> Response:
     # [locked] Step 1: panggil service export() dengan seluruh parameter.
     try:
+        try:
+            parsed_allocations = json.loads(allocations)
+        except (TypeError, json.JSONDecodeError) as exc:
+            raise ValueError("Format alokasi joki tidak valid.") from exc
+
         text = export(
             day=day,
             mode=mode,
-            selected_labels=selected_labels,
+            allocations=parsed_allocations,
             duplicate=duplicate,
             channel_limit=channel_limit,
             excluded_channels=excluded_channels,

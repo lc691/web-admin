@@ -238,9 +238,10 @@
 
                 </label>
 
-                <input type="password" name="password" class="form-control" placeholder="Masukkan password..."
+                <input type="password" name="password" class="form-control"
+                    placeholder="{{ 'Kosongkan jika tidak ingin mengubah password' if mode == 'edit' else 'Masukkan password...' }}"
                     value="{{ channel.password if channel and channel.password else '' }}" minlength="6" maxlength="255"
-                    autocomplete="off">
+                    autocomplete="new-password">
 
                 <div class="form-hint">
 
