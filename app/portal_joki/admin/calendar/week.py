@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.calendar.calendar_service import (
-    PortalJokiCalendarService,
+    CalendarService,
 )
 from app.utils.logger import log
 
@@ -45,7 +45,7 @@ async def week_data(
                 status_code=400,
             )
 
-        result = PortalJokiCalendarService.week_admin(
+        result = CalendarService.week_admin(
             tanggal=tanggal,
         )
 

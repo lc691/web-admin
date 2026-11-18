@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.dashboard.dashboard_service import (
-    PortalJokiDashboardService,
+    DashboardService,
 )
 from app.utils.logger import log
 
@@ -35,7 +35,7 @@ async def refresh(
     try:
         require_admin(request)
 
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         data = format_dashboard_result(result)
 
         return JSONResponse(

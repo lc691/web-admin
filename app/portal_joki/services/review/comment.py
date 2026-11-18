@@ -8,10 +8,10 @@ from typing import Optional, Dict, Any
 from datetime import datetime
 
 from app.portal_joki.repositories.review.review_repo import (
-    PortalJokiReviewRepository,
+    ReviewRepository,
 )
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.utils.logger import log
 
@@ -23,7 +23,7 @@ class CommentResult:
     """
     Result object untuk update komentar.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -35,7 +35,7 @@ class CommentResult:
         self.message = message
         self.data = data or {}
         self.warnings = warnings or []
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -44,7 +44,7 @@ class CommentResult:
             "data": self.data,
             "warnings": self.warnings,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -54,7 +54,7 @@ class CommentResult:
     ) -> "CommentResult":
         """Create success result."""
         return cls(True, message, data or {}, warnings or [])
-    
+
     @classmethod
     def error(
         cls,
@@ -68,10 +68,10 @@ class CommentResult:
 # ==========================================================
 # COMMENT SERVICE
 # ==========================================================
-class PortalJokiCommentService:
+class CommentService:
     """
     Service Comment Review Portal Joki.
-    
+
     Menyediakan fungsi untuk:
     - Update komentar review
     - Add komentar (via create review)
@@ -87,12 +87,12 @@ class PortalJokiCommentService:
     ) -> CommentResult:
         """
         Update komentar review.
-        
+
         Args:
             review_id: ID review
             komentar: Komentar baru
             updated_by: Pengupdate (opsional)
-            
+
         Returns:
             CommentResult: Result status
         """
@@ -102,7 +102,7 @@ class PortalJokiCommentService:
         # 1. VALIDASI REVIEW
         # ==========================================================
         try:
-            review = PortalJokiReviewRepository.get(review_id)
+            review = ReviewRepository.get(review_id)
         except Exception as e:
             log.error(f"Failed to get review: {e}")
             return CommentResult.error(f"Gagal mengambil data review: {str(e)}")
@@ -129,7 +129,7 @@ class PortalJokiCommentService:
         # 3. CEK PERUBAHAN
         # ==========================================================
         old_komentar = review.get("komentar", "")
-        
+
         if old_komentar == komentar:
             log.debug(f"No changes to comment: review_id={review_id}")
             return CommentResult.ok(
@@ -145,7 +145,7 @@ class PortalJokiCommentService:
         # 4. UPDATE KOMENTAR
         # ==========================================================
         try:
-            success = PortalJokiReviewRepository.update_comment(
+            success = ReviewRepository.update_comment(
                 review_id,
                 komentar,
             )
@@ -157,7 +157,7 @@ class PortalJokiCommentService:
             log.info(f"Comment updated: review_id={review_id}")
 
             # Get updated review
-            updated_review = PortalJokiReviewRepository.get(review_id)
+            updated_review = ReviewRepository.get(review_id)
 
             return CommentResult.ok(
                 "Komentar berhasil diperbarui.",
@@ -185,13 +185,13 @@ class PortalJokiCommentService:
     ) -> CommentResult:
         """
         Add comment as new review.
-        
+
         Args:
             penugasan_id: ID penugasan
             komentar: Komentar
             status: Status review (default: 1 = upload)
             reviewed_by: Reviewer
-            
+
         Returns:
             CommentResult: Result dengan review_id
         """
@@ -215,7 +215,7 @@ class PortalJokiCommentService:
         # 2. VALIDASI PENUGASAN
         # ==========================================================
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
         except Exception as e:
             log.error(f"Failed to get penugasan: {e}")
             return CommentResult.error(f"Gagal mengambil data penugasan: {str(e)}")
@@ -228,7 +228,7 @@ class PortalJokiCommentService:
         # 3. CREATE REVIEW
         # ==========================================================
         try:
-            review_id = PortalJokiReviewRepository.create(
+            review_id = ReviewRepository.create(
                 penugasan_id=penugasan_id,
                 status=status,
                 komentar=komentar,
@@ -262,17 +262,17 @@ class PortalJokiCommentService:
     ) -> Dict[str, Any]:
         """
         Get comment history for penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: List of comments
         """
         log.debug(f"Get comment history: penugasan_id={penugasan_id}")
 
         try:
-            reviews = PortalJokiReviewRepository.get_history(penugasan_id)
+            reviews = ReviewRepository.get_history(penugasan_id)
 
             comments = []
             for review in reviews:
@@ -305,4 +305,4 @@ class PortalJokiCommentService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-comment_service = PortalJokiCommentService()
+comment_service = CommentService()

@@ -7,12 +7,12 @@ Service untuk membuat penugasan baru.
 from typing import Optional, Dict, Any
 from datetime import date, datetime, timedelta
 
-from app.portal_joki.repositories.auth.auth_repo import PortalJokiAuthRepository
+from app.portal_joki.repositories.auth.auth_repo import AuthRepository
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.portal_joki.repositories.penugasan.kloter_repo import (
-    PortalJokiKloterRepository,
+    KloterRepository,
 )
 from app.utils.logger import log
 
@@ -24,7 +24,7 @@ class CreatePenugasanResult:
     """
     Result object untuk create penugasan.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -38,7 +38,7 @@ class CreatePenugasanResult:
         self.penugasan_id = penugasan_id
         self.data = data or {}
         self.errors = errors or []
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -48,7 +48,7 @@ class CreatePenugasanResult:
             "data": self.data,
             "errors": self.errors,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -58,7 +58,7 @@ class CreatePenugasanResult:
     ) -> "CreatePenugasanResult":
         """Create success result."""
         return cls(True, message, penugasan_id, data or {})
-    
+
     @classmethod
     def error(
         cls,
@@ -72,10 +72,10 @@ class CreatePenugasanResult:
 # ==========================================================
 # CREATE SERVICE
 # ==========================================================
-class PortalJokiCreateService:
+class CreateService:
     """
     Service Create Penugasan Portal Joki.
-    
+
     Business Flow:
     1. Validasi joki (exists & aktif)
     2. Validasi kloter (exists & aktif)
@@ -103,7 +103,7 @@ class PortalJokiCreateService:
     ) -> CreatePenugasanResult:
         """
         Create new penugasan.
-        
+
         Args:
             tanggal: Tanggal penugasan
             joki_id: ID joki
@@ -115,25 +115,25 @@ class PortalJokiCreateService:
             deadline: Deadline (opsional)
             created_by: Pembuat (default: admin)
             skip_conflict_check: Skip conflict check (admin override)
-            
+
         Returns:
             CreatePenugasanResult: Result dengan ID penugasan
         """
         log.info(f"Create penugasan: joki_id={joki_id}, tanggal={tanggal}, kloter_id={kloter_id}")
-        
+
         # ==========================================================
         # 1. VALIDASI JOKI
         # ==========================================================
         try:
-            joki = PortalJokiAuthRepository.get_by_id(joki_id)
+            joki = AuthRepository.get_by_id(joki_id)
         except Exception as e:
             log.error(f"Failed to get joki: {e}")
             return CreatePenugasanResult.error(f"Gagal mengambil data joki: {str(e)}")
-        
+
         if not joki:
             log.warning(f"Joki not found: joki_id={joki_id}")
             return CreatePenugasanResult.error("Joki tidak ditemukan.")
-        
+
         if not joki.get("aktif", False):
             log.warning(f"Joki not active: joki_id={joki_id}")
             return CreatePenugasanResult.error(f"Joki '{joki.get('kode')}' tidak aktif.")
@@ -142,15 +142,15 @@ class PortalJokiCreateService:
         # 2. VALIDASI KLOTER
         # ==========================================================
         try:
-            kloter = PortalJokiKloterRepository.get_by_id(kloter_id)
+            kloter = KloterRepository.get_by_id(kloter_id)
         except Exception as e:
             log.error(f"Failed to get kloter: {e}")
             return CreatePenugasanResult.error(f"Gagal mengambil data kloter: {str(e)}")
-        
+
         if not kloter:
             log.warning(f"Kloter not found: kloter_id={kloter_id}")
             return CreatePenugasanResult.error("Kloter tidak ditemukan.")
-        
+
         if not kloter.get("aktif", False):
             log.warning(f"Kloter not active: kloter_id={kloter_id}")
             return CreatePenugasanResult.error(f"Kloter '{kloter.get('nama')}' tidak aktif.")
@@ -159,16 +159,16 @@ class PortalJokiCreateService:
         # 3. VALIDASI ABSEN
         # ==========================================================
         max_absen = joki.get("max_absen", 4)
-        
+
         if absen_awal <= 0:
             return CreatePenugasanResult.error("Absen awal harus lebih dari 0.")
-        
+
         if absen_akhir <= 0:
             return CreatePenugasanResult.error("Absen akhir harus lebih dari 0.")
-        
+
         if absen_awal > absen_akhir:
             return CreatePenugasanResult.error("Absen awal harus lebih kecil atau sama dengan absen akhir.")
-        
+
         if absen_akhir > max_absen:
             return CreatePenugasanResult.error(
                 f"Absen maksimal untuk '{joki.get('kode')}' adalah {max_absen}."
@@ -179,7 +179,7 @@ class PortalJokiCreateService:
         # ==========================================================
         if target_judul <= 0:
             return CreatePenugasanResult.error("Target judul harus lebih dari 0.")
-        
+
         if target_judul > 200:
             return CreatePenugasanResult.error("Target judul maksimal 200.")
 
@@ -187,13 +187,13 @@ class PortalJokiCreateService:
         # 5. VALIDASI INSTRUKSI
         # ==========================================================
         instruksi = instruksi.strip()
-        
+
         if not instruksi:
             return CreatePenugasanResult.error("Instruksi tidak boleh kosong.")
-        
+
         if len(instruksi) < 10:
             return CreatePenugasanResult.error("Instruksi minimal 10 karakter.")
-        
+
         if len(instruksi) > 1000:
             return CreatePenugasanResult.error("Instruksi maksimal 1000 karakter.")
 
@@ -205,7 +205,7 @@ class PortalJokiCreateService:
                 return CreatePenugasanResult.error(
                     "Deadline tidak boleh sebelum tanggal penugasan."
                 )
-            
+
             # Deadline max 30 days ahead
             max_deadline = tanggal + timedelta(days=30)
             if deadline > max_deadline:
@@ -218,13 +218,13 @@ class PortalJokiCreateService:
         # ==========================================================
         if not skip_conflict_check:
             try:
-                has_conflict = PortalJokiPenugasanRepository.exists_absen_conflict(
+                has_conflict = PenugasanRepository.exists_absen_conflict(
                     tanggal=tanggal,
                     joki_id=joki_id,
                     absen_awal=absen_awal,
                     absen_akhir=absen_akhir,
                 )
-                
+
                 if has_conflict:
                     log.warning(f"Absen conflict: joki_id={joki_id}, tanggal={tanggal}")
                     return CreatePenugasanResult.error(
@@ -238,7 +238,7 @@ class PortalJokiCreateService:
         # 8. SIMPAN
         # ==========================================================
         try:
-            penugasan_id = PortalJokiPenugasanRepository.create(
+            penugasan_id = PenugasanRepository.create(
                 tanggal=tanggal,
                 joki_id=joki_id,
                 kloter_id=kloter_id,
@@ -249,13 +249,13 @@ class PortalJokiCreateService:
                 deadline=deadline,
                 created_by=created_by,
             )
-            
+
             if not penugasan_id:
                 log.error(f"Failed to create penugasan: unknown error")
                 return CreatePenugasanResult.error("Gagal membuat penugasan.")
-            
+
             log.info(f"Penugasan created: ID={penugasan_id}, joki={joki.get('kode')}, tanggal={tanggal}")
-            
+
             return CreatePenugasanResult.ok(
                 penugasan_id,
                 "Penugasan berhasil dibuat.",
@@ -268,7 +268,7 @@ class PortalJokiCreateService:
                     "target": target_judul,
                 }
             )
-            
+
         except Exception as e:
             log.error(f"Failed to create penugasan: {e}")
             return CreatePenugasanResult.error(f"Gagal membuat penugasan: {str(e)}")
@@ -280,27 +280,27 @@ class PortalJokiCreateService:
     ) -> Dict[str, Any]:
         """
         Bulk create multiple penugasan.
-        
+
         Args:
             penugasan_list: List data penugasan
             created_by: Pembuat
-            
+
         Returns:
             dict: Result dengan summary
         """
         log.info(f"Bulk create penugasan: {len(penugasan_list)} items")
-        
+
         success_count = 0
         failed_count = 0
         created_ids = []
         errors = []
-        
+
         for idx, data in enumerate(penugasan_list):
-            result = PortalJokiCreateService.execute(
+            result = CreateService.execute(
                 **data,
                 created_by=created_by,
             )
-            
+
             if result.success:
                 success_count += 1
                 created_ids.append(result.penugasan_id)
@@ -311,9 +311,9 @@ class PortalJokiCreateService:
                     "data": data,
                     "error": result.message,
                 })
-        
+
         log.info(f"Bulk create: {success_count} success, {failed_count} failed")
-        
+
         return {
             "success": failed_count == 0,
             "message": f"{success_count} berhasil, {failed_count} gagal.",
@@ -327,4 +327,4 @@ class PortalJokiCreateService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-create_service = PortalJokiCreateService()
+create_service = CreateService()

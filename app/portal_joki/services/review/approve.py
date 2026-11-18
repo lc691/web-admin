@@ -8,16 +8,16 @@ from typing import Optional, Dict, Any
 from datetime import datetime
 
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.portal_joki.repositories.review.review_repo import (
-    PortalJokiReviewRepository,
+    ReviewRepository,
 )
 from app.portal_joki.repositories.upload.upload_repo import (
-    PortalJokiUploadRepository,
+    UploadRepository,
 )
 from app.portal_joki.services.penugasan.progress import (
-    PortalJokiProgressService,
+    ProgressService,
 )
 from app.utils.logger import log
 
@@ -29,7 +29,7 @@ class ApproveResult:
     """
     Result object untuk approve penugasan.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -43,7 +43,7 @@ class ApproveResult:
         self.review_id = review_id
         self.data = data or {}
         self.warnings = warnings or []
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -53,7 +53,7 @@ class ApproveResult:
             "data": self.data,
             "warnings": self.warnings,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -64,7 +64,7 @@ class ApproveResult:
     ) -> "ApproveResult":
         """Create success result."""
         return cls(True, message, review_id, data or {}, warnings or [])
-    
+
     @classmethod
     def error(
         cls,
@@ -78,10 +78,10 @@ class ApproveResult:
 # ==========================================================
 # APPROVE SERVICE
 # ==========================================================
-class PortalJokiApproveService:
+class ApproveService:
     """
     Service Approve Review Portal Joki.
-    
+
     Business Flow:
     1. Validasi penugasan exists
     2. Validasi status penugasan (tidak boleh sudah selesai)
@@ -104,13 +104,13 @@ class PortalJokiApproveService:
     ) -> ApproveResult:
         """
         Approve penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             komentar: Komentar review (opsional)
             reviewed_by: Nama/ID reviewer
             skip_upload_check: Skip upload validation (admin override)
-            
+
         Returns:
             ApproveResult: Result dengan review_id
         """
@@ -120,7 +120,7 @@ class PortalJokiApproveService:
         # 1. VALIDASI PENUGASAN
         # ==========================================================
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
         except Exception as e:
             log.error(f"Failed to get penugasan: {e}")
             return ApproveResult.error(f"Gagal mengambil data penugasan: {str(e)}")
@@ -133,8 +133,8 @@ class PortalJokiApproveService:
         # 2. VALIDASI STATUS
         # ==========================================================
         current_status = penugasan.get("status", 0)
-        
-        if current_status == PortalJokiApproveService.STATUS_SELESAI:
+
+        if current_status == ApproveService.STATUS_SELESAI:
             log.warning(f"Penugasan already completed: ID={penugasan_id}")
             return ApproveResult.error("Penugasan sudah selesai.")
 
@@ -142,20 +142,20 @@ class PortalJokiApproveService:
         # 3. VALIDASI UPLOAD
         # ==========================================================
         warnings = []
-        
+
         if not skip_upload_check:
             try:
-                upload_count = PortalJokiUploadRepository.count_by_penugasan(penugasan_id)
-                
+                upload_count = UploadRepository.count_by_penugasan(penugasan_id)
+
                 if upload_count == 0:
                     log.warning(f"No upload found for penugasan: ID={penugasan_id}")
                     return ApproveResult.error(
                         "Belum ada upload untuk penugasan ini. Upload terlebih dahulu."
                     )
-                
+
                 if upload_count < 1:
                     warnings.append(f"Minimal upload: {upload_count} upload ditemukan.")
-                    
+
             except Exception as e:
                 log.warning(f"Failed to check uploads: {e}")
                 warnings.append("Gagal mengecek upload.")
@@ -164,9 +164,9 @@ class PortalJokiApproveService:
         # 4. CREATE REVIEW
         # ==========================================================
         try:
-            review_id = PortalJokiReviewRepository.create(
+            review_id = ReviewRepository.create(
                 penugasan_id=penugasan_id,
-                status=PortalJokiApproveService.STATUS_SELESAI,
+                status=ApproveService.STATUS_SELESAI,
                 komentar=komentar,
                 reviewed_by=reviewed_by,
             )
@@ -185,9 +185,9 @@ class PortalJokiApproveService:
         # 5. UPDATE STATUS PENUGASAN
         # ==========================================================
         try:
-            status_updated = PortalJokiProgressService.execute(
+            status_updated = ProgressService.execute(
                 penugasan_id=penugasan_id,
-                status=PortalJokiApproveService.STATUS_SELESAI,
+                status=ApproveService.STATUS_SELESAI,
                 updated_by=reviewed_by,
                 force=True,
             )
@@ -229,13 +229,13 @@ class PortalJokiApproveService:
     ) -> Dict[str, Any]:
         """
         Bulk approve multiple penugasan.
-        
+
         Args:
             penugasan_ids: List ID penugasan
             reviewed_by: Nama/ID reviewer
             komentar: Komentar (sama untuk semua)
             skip_upload_check: Skip upload validation
-            
+
         Returns:
             dict: Result dengan summary
         """
@@ -249,7 +249,7 @@ class PortalJokiApproveService:
         warnings = []
 
         for penugasan_id in penugasan_ids:
-            result = PortalJokiApproveService.execute(
+            result = ApproveService.execute(
                 penugasan_id=penugasan_id,
                 komentar=komentar,
                 reviewed_by=reviewed_by,
@@ -288,17 +288,17 @@ class PortalJokiApproveService:
     ) -> Dict[str, Any]:
         """
         Check if penugasan can be approved.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Check result
         """
         log.debug(f"Check approvable: penugasan_id={penugasan_id}")
 
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
 
             if not penugasan:
                 return {
@@ -306,13 +306,13 @@ class PortalJokiApproveService:
                     "reason": "Penugasan tidak ditemukan.",
                 }
 
-            if penugasan.get("status") == PortalJokiApproveService.STATUS_SELESAI:
+            if penugasan.get("status") == ApproveService.STATUS_SELESAI:
                 return {
                     "approvable": False,
                     "reason": "Penugasan sudah selesai.",
                 }
 
-            upload_count = PortalJokiUploadRepository.count_by_penugasan(penugasan_id)
+            upload_count = UploadRepository.count_by_penugasan(penugasan_id)
 
             if upload_count == 0:
                 return {
@@ -338,4 +338,4 @@ class PortalJokiApproveService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-approve_service = PortalJokiApproveService()
+approve_service = ApproveService()

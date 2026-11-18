@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.laporan.statistik import (
-    PortalJokiStatistikService,
+    StatistikService,
 )
 from app.utils.logger import log
 
@@ -29,7 +29,7 @@ async def laporan_statistik(
     try:
         require_admin(request)
 
-        result = PortalJokiStatistikService.execute()
+        result = StatistikService.execute()
 
         if not result.success:
             return JSONResponse(

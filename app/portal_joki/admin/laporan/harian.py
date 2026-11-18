@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.laporan.harian import (
-    PortalJokiHarianService,
+    HarianService,
 )
 from app.utils.logger import log
 
@@ -46,7 +46,7 @@ async def laporan_harian(
                 status_code=400,
             )
 
-        result = PortalJokiHarianService.execute(tanggal_date)
+        result = HarianService.execute(tanggal_date)
 
         if not result.success:
             return JSONResponse(

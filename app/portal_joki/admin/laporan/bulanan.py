@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.laporan.bulanan import (
-    PortalJokiBulananService,
+    BulananService,
 )
 from app.portal_joki.admin.laporan.helpers import (
     get_month_name,
@@ -43,7 +43,7 @@ async def laporan_bulanan(
                 status_code=400,
             )
 
-        result = PortalJokiBulananService.execute(
+        result = BulananService.execute(
             tahun=tahun,
             bulan=bulan,
         )

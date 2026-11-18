@@ -12,7 +12,7 @@ from app.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.dashboard.dashboard_service import (
-    PortalJokiDashboardService,
+    DashboardService,
 )
 from .helpers import format_dashboard_result, format_calendar_data
 from app.utils.logger import log
@@ -35,9 +35,9 @@ async def dashboard(
 
     try:
         admin = require_admin(request)
-        
+
         # Get dashboard data
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         data = format_dashboard_result(result)
 
         # Format calendar dengan posisi yang benar
@@ -46,7 +46,7 @@ async def dashboard(
         # Calculate additional stats
         summary = data["summary"]
         progress = data["progress"]
-        
+
         stats = {
             "total_tasks": summary.get("total_penugasan", 0),
             "completed": summary.get("selesai", 0),

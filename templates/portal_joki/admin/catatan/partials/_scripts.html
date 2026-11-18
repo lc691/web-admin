@@ -1,0 +1,131 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // ============================================================
+    // AUTO-CALCULATE TOTAL
+    // ============================================================
+    const jokiSelect = document.getElementById("joki_id");
+    const jumlahInput = document.getElementById("jumlah_judul");
+    const hargaInput = document.getElementById("harga_per_judul");
+    const totalInput = document.getElementById("total_pendapatan");
+
+    function formatRupiah(number) {
+        number = parseFloat(number || 0);
+        return "Rp " + number.toLocaleString("id-ID");
+    }
+
+    function calculateTotal() {
+        const jumlah = parseFloat(jumlahInput.value || 0);
+        const harga = parseFloat(hargaInput.value || 0);
+        const total = jumlah * harga;
+        totalInput.value = formatRupiah(total);
+    }
+
+    function updateHarga() {
+        const selected = jokiSelect.options[jokiSelect.selectedIndex];
+        const harga = selected?.dataset?.harga || 0;
+        hargaInput.value = harga;
+        calculateTotal();
+    }
+
+    // Event listeners
+    if (jokiSelect) {
+        jokiSelect.addEventListener("change", updateHarga);
+    }
+
+    if (jumlahInput) {
+        jumlahInput.addEventListener("input", calculateTotal);
+        jumlahInput.addEventListener("change", calculateTotal);
+    }
+
+    // Inisialisasi
+    updateHarga();
+
+    // ============================================================
+    // VALIDASI FORM
+    // ============================================================
+    const form = document.getElementById("catatanForm");
+
+    form.addEventListener("submit", function (e) {
+        const tanggal = document.getElementById("tanggal").value;
+        const joki_id = document.getElementById("joki_id").value;
+        const kloter_id = document.getElementById("kloter_id").value;
+        const jumlah = document.getElementById("jumlah_judul").value;
+
+        let isValid = true;
+
+        // Reset validasi
+        document.querySelectorAll(".is-invalid").forEach(function(el) {
+            el.classList.remove("is-invalid");
+        });
+
+        // Validasi Tanggal
+        if (!tanggal) {
+            document.getElementById("tanggal").classList.add("is-invalid");
+            isValid = false;
+        }
+
+        // Validasi Joki
+        if (!joki_id) {
+            document.getElementById("joki_id").classList.add("is-invalid");
+            isValid = false;
+        }
+
+        // Validasi Kloter
+        if (!kloter_id) {
+            document.getElementById("kloter_id").classList.add("is-invalid");
+            isValid = false;
+        }
+
+        // Validasi Jumlah
+        if (!jumlah || parseInt(jumlah) < 1) {
+            document.getElementById("jumlah_judul").classList.add("is-invalid");
+            isValid = false;
+        }
+
+        if (!isValid) {
+            e.preventDefault();
+            const firstError = form.querySelector(".is-invalid");
+            if (firstError) {
+                firstError.focus();
+                firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+    });
+
+    // ============================================================
+    // DELETE CONFIRMATION WITH SWEETALERT
+    // ============================================================
+    document.querySelectorAll('.delete-form').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const row = this.closest('tr');
+            const jokiName = row?.querySelector('td:nth-child(2)')?.textContent?.trim() || 'catatan ini';
+            
+            Swal.fire({
+                title: 'Hapus Catatan?',
+                text: `Apakah Anda yakin ingin menghapus catatan untuk ${jokiName}?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.submit();
+                }
+            });
+        });
+    });
+
+    // ============================================================
+    // AUTO-HIDE ALERT
+    // ============================================================
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(function(alert) {
+        setTimeout(function() {
+            alert.classList.remove('show');
+        }, 5000);
+    });
+});
+</script>

@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.dashboard.dashboard_service import (
-    PortalJokiDashboardService,
+    DashboardService,
 )
 from app.utils.logger import log
 
@@ -33,7 +33,7 @@ async def quick_stats(
     try:
         require_admin(request)
 
-        stats = PortalJokiDashboardService.get_admin_quick_stats()
+        stats = DashboardService.get_admin_quick_stats()
 
         return JSONResponse(
             {

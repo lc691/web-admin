@@ -10,13 +10,13 @@ import os
 import mimetypes
 
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.portal_joki.repositories.upload.upload_repo import (
-    PortalJokiUploadRepository,
+    UploadRepository,
 )
 from app.portal_joki.services.penugasan.progress import (
-    PortalJokiProgressService,
+    ProgressService,
 )
 from app.utils.logger import log
 
@@ -28,7 +28,7 @@ class UploadResult:
     """
     Result object untuk upload.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -42,7 +42,7 @@ class UploadResult:
         self.upload_id = upload_id
         self.data = data or {}
         self.warnings = warnings or []
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -52,7 +52,7 @@ class UploadResult:
             "data": self.data,
             "warnings": self.warnings,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -63,7 +63,7 @@ class UploadResult:
     ) -> "UploadResult":
         """Create success result."""
         return cls(True, message, upload_id, data or {}, warnings or [])
-    
+
     @classmethod
     def error(
         cls,
@@ -77,10 +77,10 @@ class UploadResult:
 # ==========================================================
 # UPLOAD SERVICE
 # ==========================================================
-class PortalJokiUploadService:
+class UploadService:
     """
     Service Upload Portal Joki.
-    
+
     Business Flow:
     1. Validasi penugasan exists
     2. Validasi status penugasan (tidak boleh sudah selesai)
@@ -101,9 +101,9 @@ class PortalJokiUploadService:
         "image/bmp": ".bmp",
         "image/tiff": ".tiff",
     }
-    
+
     ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".bmp", ".tiff"}
-    
+
     MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
     STATUS_UPLOAD = 1
     STATUS_SELESAI = 3
@@ -123,7 +123,7 @@ class PortalJokiUploadService:
     ) -> UploadResult:
         """
         Upload file untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             file_path: Path file yang diupload
@@ -134,7 +134,7 @@ class PortalJokiUploadService:
             catatan: Catatan tambahan
             auto_update_status: Auto update status ke upload
             skip_status_check: Skip status validation
-            
+
         Returns:
             UploadResult: Result dengan upload_id
         """
@@ -144,7 +144,7 @@ class PortalJokiUploadService:
         # 1. VALIDASI PENUGASAN
         # ==========================================================
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
         except Exception as e:
             log.error(f"Failed to get penugasan: {e}")
             return UploadResult.error(f"Gagal mengambil data penugasan: {str(e)}")
@@ -158,13 +158,13 @@ class PortalJokiUploadService:
         # ==========================================================
         warnings = []
         current_status = penugasan.get("status", 0)
-        
+
         if not skip_status_check:
-            if current_status == PortalJokiUploadService.STATUS_SELESAI:
+            if current_status == UploadService.STATUS_SELESAI:
                 log.warning(f"Penugasan already completed: ID={penugasan_id}")
                 return UploadResult.error("Penugasan sudah selesai, tidak bisa upload.")
-            
-            if current_status != PortalJokiUploadService.STATUS_UPLOAD:
+
+            if current_status != UploadService.STATUS_UPLOAD:
                 warnings.append(f"Status penugasan akan diubah ke 'upload'.")
 
         # ==========================================================
@@ -180,22 +180,22 @@ class PortalJokiUploadService:
             return UploadResult.error("File harus berupa gambar (image/*).")
 
         # Check if mime type is allowed
-        if mime_type not in PortalJokiUploadService.ALLOWED_MIME_TYPES:
-            allowed_types = ", ".join(PortalJokiUploadService.ALLOWED_MIME_TYPES.keys())
+        if mime_type not in UploadService.ALLOWED_MIME_TYPES:
+            allowed_types = ", ".join(UploadService.ALLOWED_MIME_TYPES.keys())
             return UploadResult.error(f"Tipe file tidak didukung. Gunakan: {allowed_types}")
 
         # Check file extension
         _, ext = os.path.splitext(original_filename.lower())
-        if ext not in PortalJokiUploadService.ALLOWED_EXTENSIONS:
-            allowed_exts = ", ".join(PortalJokiUploadService.ALLOWED_EXTENSIONS)
+        if ext not in UploadService.ALLOWED_EXTENSIONS:
+            allowed_exts = ", ".join(UploadService.ALLOWED_EXTENSIONS)
             return UploadResult.error(f"Ekstensi file tidak didukung. Gunakan: {allowed_exts}")
 
         # Validate file size
         if file_size <= 0:
             return UploadResult.error("File kosong atau tidak valid.")
 
-        if file_size > PortalJokiUploadService.MAX_FILE_SIZE:
-            max_size_mb = PortalJokiUploadService.MAX_FILE_SIZE / (1024 * 1024)
+        if file_size > UploadService.MAX_FILE_SIZE:
+            max_size_mb = UploadService.MAX_FILE_SIZE / (1024 * 1024)
             return UploadResult.error(f"Ukuran file maksimal {max_size_mb:.0f} MB.")
 
         # Minimum file size (1 KB)
@@ -207,7 +207,7 @@ class PortalJokiUploadService:
         # ==========================================================
         if nomor is None:
             try:
-                nomor = PortalJokiUploadRepository.get_next_nomor(penugasan_id)
+                nomor = UploadRepository.get_next_nomor(penugasan_id)
             except Exception as e:
                 log.warning(f"Failed to get next nomor: {e}")
                 nomor = 1
@@ -224,7 +224,7 @@ class PortalJokiUploadService:
         # 6. SAVE UPLOAD
         # ==========================================================
         try:
-            upload_id = PortalJokiUploadRepository.create(
+            upload_id = UploadRepository.create(
                 penugasan_id=penugasan_id,
                 file_path=file_path,
                 original_filename=original_filename,
@@ -247,11 +247,11 @@ class PortalJokiUploadService:
         # ==========================================================
         # 7. UPDATE STATUS PENUGASAN
         # ==========================================================
-        if auto_update_status and current_status != PortalJokiUploadService.STATUS_UPLOAD:
+        if auto_update_status and current_status != UploadService.STATUS_UPLOAD:
             try:
-                status_updated = PortalJokiProgressService.execute(
+                status_updated = ProgressService.execute(
                     penugasan_id=penugasan_id,
-                    status=PortalJokiUploadService.STATUS_UPLOAD,
+                    status=UploadService.STATUS_UPLOAD,
                     updated_by="system",
                     force=True,
                 )
@@ -278,7 +278,7 @@ class PortalJokiUploadService:
                 "nomor": nomor,
                 "filename": original_filename,
                 "file_size": file_size,
-                "file_size_formatted": PortalJokiUploadService._format_file_size(file_size),
+                "file_size_formatted": UploadService._format_file_size(file_size),
                 "tanggal": penugasan.get("tanggal"),
                 "joki_kode": penugasan.get("joki_kode"),
                 "joki_nama": penugasan.get("joki_nama"),
@@ -295,12 +295,12 @@ class PortalJokiUploadService:
     ) -> Dict[str, Any]:
         """
         Bulk upload multiple files for one penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             files: List data file [{"file_path": str, "original_filename": str, ...}]
             auto_update_status: Auto update status ke upload
-            
+
         Returns:
             dict: Result dengan summary
         """
@@ -312,7 +312,7 @@ class PortalJokiUploadService:
         errors = []
 
         for idx, file_data in enumerate(files):
-            result = PortalJokiUploadService.execute(
+            result = UploadService.execute(
                 penugasan_id=penugasan_id,
                 auto_update_status=(auto_update_status and idx == 0),
                 **file_data,
@@ -349,13 +349,13 @@ class PortalJokiUploadService:
     ) -> Dict[str, Any]:
         """
         Validate file before upload.
-        
+
         Args:
             file_path: Path file
             original_filename: Nama file asli
             mime_type: Tipe MIME
             file_size: Ukuran file
-            
+
         Returns:
             dict: Validation result
         """
@@ -371,21 +371,21 @@ class PortalJokiUploadService:
             errors.append("Tipe file tidak terdeteksi.")
         elif not mime_type.startswith("image/"):
             errors.append("File harus berupa gambar (image/*).")
-        elif mime_type not in PortalJokiUploadService.ALLOWED_MIME_TYPES:
-            allowed_types = ", ".join(PortalJokiUploadService.ALLOWED_MIME_TYPES.keys())
+        elif mime_type not in UploadService.ALLOWED_MIME_TYPES:
+            allowed_types = ", ".join(UploadService.ALLOWED_MIME_TYPES.keys())
             errors.append(f"Tipe file tidak didukung. Gunakan: {allowed_types}")
 
         # Check extension
         _, ext = os.path.splitext(original_filename.lower())
-        if ext not in PortalJokiUploadService.ALLOWED_EXTENSIONS:
-            allowed_exts = ", ".join(PortalJokiUploadService.ALLOWED_EXTENSIONS)
+        if ext not in UploadService.ALLOWED_EXTENSIONS:
+            allowed_exts = ", ".join(UploadService.ALLOWED_EXTENSIONS)
             errors.append(f"Ekstensi file tidak didukung. Gunakan: {allowed_exts}")
 
         # Check file size
         if file_size <= 0:
             errors.append("File kosong atau tidak valid.")
-        elif file_size > PortalJokiUploadService.MAX_FILE_SIZE:
-            max_size_mb = PortalJokiUploadService.MAX_FILE_SIZE / (1024 * 1024)
+        elif file_size > UploadService.MAX_FILE_SIZE:
+            max_size_mb = UploadService.MAX_FILE_SIZE / (1024 * 1024)
             errors.append(f"Ukuran file maksimal {max_size_mb:.0f} MB.")
         elif file_size < 1024:
             warnings.append("Ukuran file sangat kecil, mungkin thumbnail atau file corrupt.")
@@ -394,8 +394,8 @@ class PortalJokiUploadService:
             "valid": len(errors) == 0,
             "errors": errors,
             "warnings": warnings,
-            "file_type": PortalJokiUploadService._get_file_type(mime_type),
-            "file_size_formatted": PortalJokiUploadService._format_file_size(file_size),
+            "file_type": UploadService._get_file_type(mime_type),
+            "file_size_formatted": UploadService._format_file_size(file_size),
         }
 
     @staticmethod
@@ -403,9 +403,9 @@ class PortalJokiUploadService:
         """Get file type from mime type."""
         if not mime_type:
             return "unknown"
-        
+
         mime_type = mime_type.lower()
-        
+
         if mime_type.startswith("image/"):
             return "image"
         elif mime_type.startswith("video/"):
@@ -422,19 +422,19 @@ class PortalJokiUploadService:
         """Format file size to human readable."""
         if size_bytes == 0:
             return "0 B"
-        
+
         size_names = ["B", "KB", "MB", "GB", "TB"]
         i = 0
         size = float(size_bytes)
-        
+
         while size >= 1024 and i < len(size_names) - 1:
             size /= 1024
             i += 1
-        
+
         return f"{size:.1f} {size_names[i]}"
 
 
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-upload_service = PortalJokiUploadService()
+upload_service = UploadService()

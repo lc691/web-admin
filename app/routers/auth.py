@@ -21,7 +21,7 @@ from app.core.config import settings
 from app.templates import templates
 from app.utils.logger import log
 
-from app.portal_joki.services.auth.login import PortalJokiLoginService
+from app.portal_joki.services.auth.login import LoginService
 
 
 router = APIRouter(
@@ -81,7 +81,7 @@ def authenticate_joki(
         return None
 
     try:
-        result = PortalJokiLoginService.login(
+        result = LoginService.login(
             kode=kode,
             password=password,
         )

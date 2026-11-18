@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.laporan.bulanan import (
-    PortalJokiBulananService,
+    BulananService,
 )
 from app.utils.logger import log
 
@@ -39,7 +39,7 @@ async def laporan_trend(
     try:
         require_admin(request)
 
-        result = PortalJokiBulananService.get_trend(
+        result = BulananService.get_trend(
             joki_id=joki_id,
             months=months,
         )

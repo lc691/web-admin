@@ -1,0 +1,23 @@
+{% set total_stat = stats.get('total', total) if stats is mapping else total %}
+{% set active_stat = stats.get('aktif', stats.get('active', 0)) if stats is mapping else 0 %}
+{% set inactive_stat = stats.get('nonaktif', stats.get('inactive', 0)) if stats is mapping else 0 %}
+<div class="row row-cards">
+    <div class="col-sm-6 col-xl-4">
+        <div class="card kloter-stat"><div class="card-body">
+            <div class="subheader">Total Kloter</div>
+            <div class="h1 mb-0">{{ total_stat or 0 }}</div>
+        </div></div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card kloter-stat"><div class="card-body">
+            <div class="subheader">Kloter Aktif</div>
+            <div class="h1 mb-0 text-success">{{ active_stat or 0 }}</div>
+        </div></div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card kloter-stat"><div class="card-body">
+            <div class="subheader">Kloter Nonaktif</div>
+            <div class="h1 mb-0 text-danger">{{ inactive_stat or 0 }}</div>
+        </div></div>
+    </div>
+</div>

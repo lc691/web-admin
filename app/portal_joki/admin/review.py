@@ -13,19 +13,19 @@ from app.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.review.approve import (
-    PortalJokiApproveService,
+    ApproveService,
 )
 from app.portal_joki.services.review.revisi import (
-    PortalJokiRevisiService,
+    RevisiService,
 )
 from app.portal_joki.services.review.comment import (
-    PortalJokiCommentService,
+    CommentService,
 )
 from app.portal_joki.repositories.review.review_repo import (
-    PortalJokiReviewRepository,
+    ReviewRepository,
 )
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.utils.logger import log
 
@@ -75,23 +75,23 @@ async def review_list(
 
         # Get reviews
         if penugasan_id:
-            data = PortalJokiReviewRepository.get_history(penugasan_id, limit)
+            data = ReviewRepository.get_history(penugasan_id, limit)
             total = len(data)
         elif status is not None:
-            data = PortalJokiReviewRepository.get_by_status(
+            data = ReviewRepository.get_by_status(
                 status=status,
                 limit=limit,
                 offset=offset,
             )
-            total = PortalJokiReviewRepository.count(status=status)
+            total = ReviewRepository.count(status=status)
         else:
             # Get all reviews - use get_all if available, or get by status with all statuses
-            data = PortalJokiReviewRepository.get_by_status(
+            data = ReviewRepository.get_by_status(
                 status=1,  # Default to approved
                 limit=limit,
                 offset=offset,
             )
-            total = PortalJokiReviewRepository.count()
+            total = ReviewRepository.count()
 
         # Add status labels
         for item in data:
@@ -157,7 +157,7 @@ async def review_detail(
     try:
         admin = require_admin(request)
 
-        review = PortalJokiReviewRepository.get(review_id)
+        review = ReviewRepository.get(review_id)
 
         if not review:
             return templates.TemplateResponse(
@@ -171,7 +171,7 @@ async def review_detail(
             )
 
         # Get penugasan detail
-        penugasan = PortalJokiPenugasanRepository.get(review.get("penugasan_id"))
+        penugasan = PenugasanRepository.get(review.get("penugasan_id"))
 
         review["status_label"] = get_review_status_label(review.get("status", 0))
         review["status_color"] = get_review_status_color(review.get("status", 0))
@@ -222,7 +222,7 @@ async def review_approve(
         admin = require_admin(request)
 
         # Get review to get penugasan_id
-        review = PortalJokiReviewRepository.get(review_id)
+        review = ReviewRepository.get(review_id)
 
         if not review:
             return JSONResponse({
@@ -239,7 +239,7 @@ async def review_approve(
             }, status_code=404)
 
         # Approve via service
-        result = PortalJokiApproveService.execute(
+        result = ApproveService.execute(
             penugasan_id=penugasan_id,
             komentar=komentar or review.get("komentar"),
             reviewed_by=admin.get("username", "admin"),
@@ -293,7 +293,7 @@ async def review_reject(
             }, status_code=400)
 
         # Get review to get penugasan_id
-        review = PortalJokiReviewRepository.get(review_id)
+        review = ReviewRepository.get(review_id)
 
         if not review:
             return JSONResponse({
@@ -310,7 +310,7 @@ async def review_reject(
             }, status_code=404)
 
         # Send revision via service
-        result = PortalJokiRevisiService.execute(
+        result = RevisiService.execute(
             penugasan_id=penugasan_id,
             komentar=komentar,
             reviewed_by=admin.get("username", "admin"),
@@ -363,7 +363,7 @@ async def review_comment(
                 "error": "Komentar tidak boleh kosong.",
             }, status_code=400)
 
-        result = PortalJokiCommentService.execute(
+        result = CommentService.execute(
             review_id=review_id,
             komentar=komentar,
             updated_by=admin.get("username", "admin"),
@@ -409,7 +409,7 @@ async def review_history(
     try:
         require_admin(request)
 
-        data = PortalJokiReviewRepository.get_history(penugasan_id, limit)
+        data = ReviewRepository.get_history(penugasan_id, limit)
 
         # Add status labels
         for item in data:
@@ -452,7 +452,7 @@ async def review_stats(
 
         if penugasan_id:
             # Stats for specific penugasan
-            counter = PortalJokiReviewRepository.get_counter(penugasan_id)
+            counter = ReviewRepository.get_counter(penugasan_id)
             return JSONResponse({
                 "success": True,
                 "data": counter,
@@ -460,10 +460,10 @@ async def review_stats(
             })
 
         # Overall stats
-        total = PortalJokiReviewRepository.count()
-        approved = PortalJokiReviewRepository.count(status=1)
-        revision = PortalJokiReviewRepository.count(status=2)
-        rejected = PortalJokiReviewRepository.count(status=3)
+        total = ReviewRepository.count()
+        approved = ReviewRepository.count(status=1)
+        revision = ReviewRepository.count(status=2)
+        rejected = ReviewRepository.count(status=3)
 
         return JSONResponse({
             "success": True,
@@ -502,7 +502,7 @@ async def review_pending(
     try:
         require_admin(request)
 
-        data = PortalJokiReviewRepository.get_pending_reviews(limit)
+        data = ReviewRepository.get_pending_reviews(limit)
 
         for item in data:
             item["status_label"] = get_review_status_label(item.get("status", 0))

@@ -12,7 +12,7 @@ from app.core.database import get_clean_dict_cursor, get_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiAuthRepository:
+class AuthRepository:
     """
     Repository Authentication Portal Joki.
 
@@ -513,7 +513,7 @@ class PortalJokiAuthRepository:
         Returns:
             bool: True jika berhasil
         """
-        return PortalJokiAuthRepository.update_profile(
+        return AuthRepository.update_profile(
             joki_id, {"harga_per_judul": harga_per_judul}
         )
 
@@ -529,7 +529,7 @@ class PortalJokiAuthRepository:
         Returns:
             bool: True jika berhasil
         """
-        return PortalJokiAuthRepository.update_profile(
+        return AuthRepository.update_profile(
             joki_id, {"max_absen": max_absen}
         )
 
@@ -557,12 +557,12 @@ class PortalJokiAuthRepository:
                 return None
 
         # Cek duplikat kode
-        if PortalJokiAuthRepository.exists(data["kode"]):
+        if AuthRepository.exists(data["kode"]):
             log.error(f"Kode already exists: {data['kode']}")
             return None
 
         # Cek duplikat nama
-        if PortalJokiAuthRepository.exists_nama(data["nama"]):
+        if AuthRepository.exists_nama(data["nama"]):
             log.error(f"Nama already exists: {data['nama']}")
             return None
 
@@ -696,7 +696,7 @@ class PortalJokiAuthRepository:
         success_count = 0
 
         for data in data_list:
-            if PortalJokiAuthRepository.create(data):
+            if AuthRepository.create(data):
                 success_count += 1
 
         log.info(f"Bulk create: {success_count}/{len(data_list)} joki created")
@@ -840,4 +840,4 @@ class PortalJokiAuthRepository:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-auth_repo = PortalJokiAuthRepository()
+auth_repo = AuthRepository()

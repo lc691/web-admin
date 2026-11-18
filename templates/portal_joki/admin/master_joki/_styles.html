@@ -1,0 +1,146 @@
+<style>
+    .master-joki-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .master-joki-card {
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
+        overflow: hidden;
+    }
+
+    .master-joki-card .card-header {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--tblr-border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .master-joki-card .card-body {
+        padding: 1.25rem;
+    }
+
+    .joki-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--tblr-primary-lt);
+        color: var(--tblr-primary);
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .joki-name {
+        font-weight: 600;
+        color: var(--tblr-body-color);
+    }
+
+    .joki-code {
+        font-size: 12px;
+        color: var(--tblr-muted);
+    }
+
+    .joki-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 9px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .joki-status.active {
+        background: #e6f7ed;
+        color: #16834a;
+    }
+
+    .joki-status.inactive {
+        background: #feecec;
+        color: #c0392b;
+    }
+
+    .joki-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
+    }
+
+    .joki-actions .btn {
+        padding: 5px 8px;
+    }
+
+    .joki-filter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .joki-filter .form-control,
+    .joki-filter .form-select {
+        min-width: 150px;
+    }
+
+    .joki-empty {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: var(--tblr-muted);
+    }
+
+    .joki-empty .icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+    }
+
+    .required {
+        color: var(--tblr-danger);
+    }
+
+    .modal .form-hint {
+        font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .master-joki-card .card-header {
+            align-items: stretch;
+        }
+
+        .joki-filter {
+            width: 100%;
+        }
+
+        .joki-filter form {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .joki-filter .form-control,
+        .joki-filter .form-select {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .joki-actions {
+            min-width: 120px;
+        }
+    }
+</style>

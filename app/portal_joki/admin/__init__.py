@@ -5,6 +5,7 @@ from .calendar import router as calendar_router
 from .holiday import router as holiday_router
 from .penugasan import router as penugasan_router
 from .master_joki import router as master_joki_router
+from .master_kloter import router as master_kloter_router
 from .review import router as review_router
 from .laporan import router as laporan_router
 
@@ -24,6 +25,8 @@ router.include_router(penugasan_router)
 
 # Master Joki
 router.include_router(master_joki_router)
+router.include_router(master_kloter_router)
+
 
 # Review hasil pekerjaan
 router.include_router(review_router)

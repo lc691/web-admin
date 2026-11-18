@@ -6,7 +6,7 @@ from app.dependencies.auth import (
 )
 
 from app.portal_joki.services.dashboard.dashboard_service import (
-    PortalJokiDashboardService,
+    DashboardService,
 )
 
 
@@ -33,7 +33,7 @@ async def dashboard(
     user=Depends(get_current_joki),
 ):
 
-    result = PortalJokiDashboardService.execute(
+    result = DashboardService.execute(
         joki_id=user["id"],
     )
 
@@ -70,7 +70,7 @@ async def dashboard_data(
     user=Depends(get_current_joki),
 ):
 
-    result = PortalJokiDashboardService.execute(
+    result = DashboardService.execute(
         joki_id=user["id"],
     )
 

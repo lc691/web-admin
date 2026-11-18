@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiHolidayRepository:
+class HolidayRepository:
     """
     Repository Holiday Portal Joki.
-    
+
     Table: portal_joki_holiday
     Columns:
         - id: integer (PK)
@@ -38,13 +38,13 @@ class PortalJokiHolidayRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan semua data holiday dengan pagination.
-        
+
         Args:
             limit: Jumlah data per page
             offset: Offset untuk pagination
             order_by: Field untuk sorting
             order_dir: ASC atau DESC
-            
+
         Returns:
             List[dict]: List data holiday
         """
@@ -52,10 +52,10 @@ class PortalJokiHolidayRepository:
         allowed_order = ["id", "tanggal", "nama", "created_at"]
         if order_by not in allowed_order:
             order_by = "tanggal"
-        
+
         if order_dir.upper() not in ["ASC", "DESC"]:
             order_dir = "ASC"
-        
+
         with get_clean_dict_cursor() as cur:
             query = """
                 SELECT
@@ -68,12 +68,12 @@ class PortalJokiHolidayRepository:
                 FROM portal_joki_holiday
                 ORDER BY {} {}
             """.format(order_by, order_dir)
-            
+
             params = []
             if limit is not None:
                 query += " LIMIT %s OFFSET %s"
                 params.extend([limit, offset])
-            
+
             cur.execute(query, tuple(params) if params else None)
             result = cur.fetchall()
             log.debug(f"Get all holidays: {len(result)} rows")
@@ -83,10 +83,10 @@ class PortalJokiHolidayRepository:
     def get_upcoming(days: int = 30) -> List[Dict[str, Any]]:
         """
         Mendapatkan holiday yang akan datang.
-        
+
         Args:
             days: Jumlah hari ke depan (default 30)
-            
+
         Returns:
             List[dict]: List holiday yang akan datang
         """
@@ -114,10 +114,10 @@ class PortalJokiHolidayRepository:
     def get_by_year(year: int) -> List[Dict[str, Any]]:
         """
         Mendapatkan holiday berdasarkan tahun.
-        
+
         Args:
             year: Tahun (YYYY)
-            
+
         Returns:
             List[dict]: List holiday di tahun tersebut
         """
@@ -151,11 +151,11 @@ class PortalJokiHolidayRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan holiday dalam bulan tertentu.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             List[dict]: List holiday di bulan tersebut
         """
@@ -187,11 +187,11 @@ class PortalJokiHolidayRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan holiday dalam bulan tertentu dengan nama hari.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             List[dict]: List holiday dengan nama hari
         """
@@ -225,10 +225,10 @@ class PortalJokiHolidayRepository:
     def get(holiday_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan detail holiday berdasarkan ID.
-        
+
         Args:
             holiday_id: ID holiday
-            
+
         Returns:
             dict: Data holiday atau None jika tidak ditemukan
         """
@@ -256,10 +256,10 @@ class PortalJokiHolidayRepository:
     def get_by_date(tanggal: date) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan holiday berdasarkan tanggal.
-        
+
         Args:
             tanggal: Tanggal yang dicari
-            
+
         Returns:
             dict: Data holiday atau None jika tidak ditemukan
         """
@@ -288,11 +288,11 @@ class PortalJokiHolidayRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan holiday dalam rentang tanggal.
-        
+
         Args:
             start_date: Tanggal awal
             end_date: Tanggal akhir
-            
+
         Returns:
             List[dict]: List holiday dalam rentang
         """
@@ -322,10 +322,10 @@ class PortalJokiHolidayRepository:
     def exists(tanggal: date) -> bool:
         """
         Cek apakah tanggal adalah hari libur.
-        
+
         Args:
             tanggal: Tanggal yang dicek
-            
+
         Returns:
             bool: True jika tanggal adalah hari libur
         """
@@ -347,11 +347,11 @@ class PortalJokiHolidayRepository:
     def exists_in_month(tahun: int, bulan: int) -> bool:
         """
         Cek apakah ada holiday dalam bulan tertentu.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             bool: True jika ada holiday
         """
@@ -379,21 +379,21 @@ class PortalJokiHolidayRepository:
     def count(year: Optional[int] = None) -> int:
         """
         Menghitung total holiday.
-        
+
         Args:
             year: Tahun (opsional)
-            
+
         Returns:
             int: Total count
         """
         with get_clean_dict_cursor() as cur:
             query = "SELECT COUNT(*) AS total FROM portal_joki_holiday"
             params = []
-            
+
             if year is not None:
                 query += " WHERE EXTRACT(YEAR FROM tanggal) = %s"
                 params.append(year)
-            
+
             cur.execute(query, tuple(params) if params else None)
             result = cur.fetchone()
             total = result["total"] if result else 0
@@ -413,20 +413,20 @@ class PortalJokiHolidayRepository:
     ) -> Optional[int]:
         """
         Membuat holiday baru.
-        
+
         Args:
             tanggal: Tanggal libur
             nama: Nama libur
             keterangan: Keterangan tambahan (opsional)
-            
+
         Returns:
             int: ID holiday baru atau None jika gagal
         """
         # Cek duplikat
-        if PortalJokiHolidayRepository.exists(tanggal):
+        if HolidayRepository.exists(tanggal):
             log.warning(f"Holiday already exists for date: {tanggal}")
             return None
-        
+
         try:
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(
@@ -456,19 +456,19 @@ class PortalJokiHolidayRepository:
     def create_bulk(holidays: List[Dict[str, Any]]) -> int:
         """
         Bulk create multiple holidays.
-        
+
         Args:
             holidays: List data holiday [{"tanggal": date, "nama": str, "keterangan": str}]
-            
+
         Returns:
             int: Jumlah holiday yang berhasil dibuat
         """
         success_count = 0
-        
+
         for data in holidays:
-            if PortalJokiHolidayRepository.create(**data):
+            if HolidayRepository.create(**data):
                 success_count += 1
-        
+
         log.info(f"Bulk create holidays: {success_count}/{len(holidays)} created")
         return success_count
 
@@ -486,13 +486,13 @@ class PortalJokiHolidayRepository:
     ) -> bool:
         """
         Update data holiday.
-        
+
         Args:
             holiday_id: ID holiday
             tanggal: Tanggal libur
             nama: Nama libur
             keterangan: Keterangan tambahan
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -524,11 +524,11 @@ class PortalJokiHolidayRepository:
     ) -> bool:
         """
         Update partial data holiday.
-        
+
         Args:
             holiday_id: ID holiday
             data: Data yang akan diupdate
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -536,21 +536,21 @@ class PortalJokiHolidayRepository:
             allowed_fields = ["tanggal", "nama", "keterangan"]
             updates = []
             params = []
-            
+
             for field in allowed_fields:
                 if field in data:
                     updates.append(f"{field} = %s")
                     params.append(data[field])
-            
+
             if not updates:
                 log.warning(f"No valid fields to update for holiday_id: {holiday_id}")
                 return False
-            
+
             updates.append("updated_at = NOW()")
             params.append(holiday_id)
-            
+
             query = f"UPDATE portal_joki_holiday SET {', '.join(updates)} WHERE id = %s"
-            
+
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(query, tuple(params))
                 affected = cur.rowcount
@@ -568,10 +568,10 @@ class PortalJokiHolidayRepository:
     def delete(holiday_id: int) -> bool:
         """
         Menghapus holiday.
-        
+
         Args:
             holiday_id: ID holiday
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -595,10 +595,10 @@ class PortalJokiHolidayRepository:
     def delete_by_date(tanggal: date) -> bool:
         """
         Menghapus holiday berdasarkan tanggal.
-        
+
         Args:
             tanggal: Tanggal libur
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -622,16 +622,16 @@ class PortalJokiHolidayRepository:
     def delete_bulk(holiday_ids: List[int]) -> int:
         """
         Bulk delete multiple holidays.
-        
+
         Args:
             holiday_ids: List ID holiday
-            
+
         Returns:
             int: Jumlah holiday yang berhasil dihapus
         """
         if not holiday_ids:
             return 0
-        
+
         try:
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(
@@ -656,31 +656,31 @@ class PortalJokiHolidayRepository:
     def is_holiday(tanggal: date) -> bool:
         """
         Cek apakah tanggal adalah hari libur (alias untuk exists).
-        
+
         Args:
             tanggal: Tanggal yang dicek
-            
+
         Returns:
             bool: True jika hari libur
         """
-        return PortalJokiHolidayRepository.exists(tanggal)
+        return HolidayRepository.exists(tanggal)
 
     @staticmethod
     def get_holiday_name(tanggal: date) -> Optional[str]:
         """
         Mendapatkan nama holiday untuk tanggal tertentu.
-        
+
         Args:
             tanggal: Tanggal yang dicari
-            
+
         Returns:
             str: Nama holiday atau None jika bukan hari libur
         """
-        holiday = PortalJokiHolidayRepository.get_by_date(tanggal)
+        holiday = HolidayRepository.get_by_date(tanggal)
         return holiday["nama"] if holiday else None
 
 
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-holiday_repo = PortalJokiHolidayRepository()
+holiday_repo = HolidayRepository()

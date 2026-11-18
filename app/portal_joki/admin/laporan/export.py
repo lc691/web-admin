@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse, Response
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.repositories.laporan.laporan_repo import (
-    PortalJokiLaporanRepository,
+    LaporanRepository,
 )
 from app.utils.logger import log
 
@@ -85,7 +85,7 @@ async def laporan_export(
         # ==========================================================
         # AMBIL DATA
         # ==========================================================
-        data = PortalJokiLaporanRepository.get_for_export(
+        data = LaporanRepository.get_for_export(
             start,
             end,
         )

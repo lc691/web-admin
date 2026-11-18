@@ -1,0 +1,53 @@
+<script>
+(function () {
+    "use strict";
+    const selectAll = document.getElementById("selectAllKloter");
+    const checks = () => Array.from(document.querySelectorAll(".kloter-check"));
+    const deleteButton = document.getElementById("bulkDeleteButton");
+    const statusButton = document.getElementById("bulkStatusButton");
+
+    function syncSelection() {
+        const selected = checks().filter(el => el.checked).map(el => el.value);
+        if (deleteButton) deleteButton.disabled = selected.length === 0;
+        if (statusButton) statusButton.disabled = selected.length === 0;
+        const deleteIds = document.getElementById("bulkDeleteIds");
+        const statusIds = document.getElementById("bulkStatusIds");
+        if (deleteIds) deleteIds.value = selected.join(",");
+        if (statusIds) statusIds.value = selected.join(",");
+        if (selectAll) {
+            selectAll.checked = checks().length > 0 && selected.length === checks().length;
+            selectAll.indeterminate = selected.length > 0 && selected.length < checks().length;
+        }
+    }
+
+    if (selectAll) {
+        selectAll.addEventListener("change", () => {
+            checks().forEach(el => el.checked = selectAll.checked);
+            syncSelection();
+        });
+    }
+    document.addEventListener("change", event => {
+        if (event.target.matches(".kloter-check")) syncSelection();
+    });
+
+    const bulkDeleteForm = document.getElementById("bulkDeleteForm");
+    const bulkStatusForm = document.getElementById("bulkStatusForm");
+    if (bulkDeleteForm) {
+        bulkDeleteForm.addEventListener("submit", event => {
+            if (!document.getElementById("bulkDeleteIds").value) {
+                event.preventDefault();
+                alert("Pilih minimal satu kloter.");
+            }
+        });
+    }
+    if (bulkStatusForm) {
+        bulkStatusForm.addEventListener("submit", event => {
+            if (!document.getElementById("bulkStatusIds").value) {
+                event.preventDefault();
+                alert("Pilih minimal satu kloter.");
+            }
+        });
+    }
+    syncSelection();
+})();
+</script>

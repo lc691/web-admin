@@ -13,7 +13,7 @@ from app.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.dashboard.dashboard_service import (
-    PortalJokiDashboardService,
+    DashboardService,
 )
 from app.utils.logger import log
 
@@ -64,7 +64,7 @@ async def dashboard(
         admin = require_admin(request)
 
         # Get dashboard data
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         data = _format_dashboard_result(result)
 
         # Calculate additional stats
@@ -152,7 +152,7 @@ async def dashboard_data(
     try:
         require_admin(request)
 
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         data = _format_dashboard_result(result)
 
         return JSONResponse({
@@ -189,7 +189,7 @@ async def summary(
     try:
         require_admin(request)
 
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         summary = result.summary or {}
 
         # Add completion rate
@@ -229,7 +229,7 @@ async def today(
     try:
         require_admin(request)
 
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         today_data = result.today or []
 
         # Add status labels
@@ -271,7 +271,7 @@ async def uploads(
     try:
         require_admin(request)
 
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         uploads_data = result.recent_uploads or []
 
         # Limit results
@@ -313,7 +313,7 @@ async def top_joki(
     try:
         require_admin(request)
 
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         top_joki_data = result.top_joki or []
 
         # Limit results
@@ -355,7 +355,7 @@ async def latest_review(
     try:
         require_admin(request)
 
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         reviews_data = result.latest_review or []
 
         # Limit results
@@ -401,7 +401,7 @@ async def quick_stats(
     try:
         require_admin(request)
 
-        stats = PortalJokiDashboardService.get_admin_quick_stats()
+        stats = DashboardService.get_admin_quick_stats()
 
         return JSONResponse({
             "success": True,
@@ -436,7 +436,7 @@ async def chart_data(
     try:
         require_admin(request)
 
-        chart_data = PortalJokiDashboardService.get_chart_data(days=days)
+        chart_data = DashboardService.get_chart_data(days=days)
 
         return JSONResponse({
             "success": True,
@@ -472,7 +472,7 @@ async def refresh(
         require_admin(request)
 
         # Force refresh by getting fresh data
-        result = PortalJokiDashboardService.execute_admin()
+        result = DashboardService.execute_admin()
         data = _format_dashboard_result(result)
 
         return JSONResponse({

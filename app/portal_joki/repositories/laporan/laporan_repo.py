@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiLaporanRepository:
+class LaporanRepository:
     """
     Repository Laporan Portal Joki.
-    
+
     Menyediakan data untuk laporan harian, bulanan, dan statistik.
     """
 
@@ -28,10 +28,10 @@ class PortalJokiLaporanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan laporan harian untuk tanggal tertentu.
-        
+
         Args:
             tanggal: Tanggal laporan
-            
+
         Returns:
             List[dict]: Detail penugasan per joki dan kloter
         """
@@ -86,11 +86,11 @@ class PortalJokiLaporanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan laporan harian untuk joki tertentu.
-        
+
         Args:
             tanggal: Tanggal laporan
             joki_id: ID joki
-            
+
         Returns:
             List[dict]: Detail penugasan joki pada tanggal tersebut
         """
@@ -144,11 +144,11 @@ class PortalJokiLaporanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan laporan harian untuk kloter tertentu.
-        
+
         Args:
             tanggal: Tanggal laporan
             kloter_id: ID kloter
-            
+
         Returns:
             List[dict]: Detail penugasan kloter pada tanggal tersebut
         """
@@ -206,11 +206,11 @@ class PortalJokiLaporanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan laporan bulanan per joki.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             List[dict]: Ringkasan performa per joki
         """
@@ -259,12 +259,12 @@ class PortalJokiLaporanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan laporan bulanan detail per hari.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
             joki_id: ID joki (opsional)
-            
+
         Returns:
             List[dict]: Detail penugasan per hari
         """
@@ -287,11 +287,11 @@ class PortalJokiLaporanRepository:
                     AND EXTRACT(MONTH FROM p.tanggal) = %s
             """
             params = [tahun, bulan]
-            
+
             if joki_id is not None:
                 query += " AND p.joki_id = %s"
                 params.append(joki_id)
-            
+
             query += """
                 ORDER BY
                     p.tanggal,
@@ -299,7 +299,7 @@ class PortalJokiLaporanRepository:
                     k.nama,
                     p.absen_awal
             """
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Laporan bulanan detail: tahun={tahun}, bulan={bulan}, rows={len(result)}")
@@ -313,7 +313,7 @@ class PortalJokiLaporanRepository:
     def get_statistik() -> Dict[str, Any]:
         """
         Mendapatkan statistik keseluruhan.
-        
+
         Returns:
             dict: Statistik total
         """
@@ -347,11 +347,11 @@ class PortalJokiLaporanRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan statistik dalam periode tertentu.
-        
+
         Args:
             start_date: Tanggal awal
             end_date: Tanggal akhir
-            
+
         Returns:
             dict: Statistik dalam periode
         """
@@ -386,10 +386,10 @@ class PortalJokiLaporanRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan statistik untuk joki tertentu.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Statistik joki
         """
@@ -429,10 +429,10 @@ class PortalJokiLaporanRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan rekap harian.
-        
+
         Args:
             tanggal: Tanggal rekap
-            
+
         Returns:
             dict: Rekap statistik harian
         """
@@ -464,11 +464,11 @@ class PortalJokiLaporanRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan rekap bulanan.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             dict: Rekap statistik bulanan
         """
@@ -512,11 +512,11 @@ class PortalJokiLaporanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan data untuk ekspor dalam rentang tanggal.
-        
+
         Args:
             start_date: Tanggal awal
             end_date: Tanggal akhir
-            
+
         Returns:
             List[dict]: Data lengkap untuk ekspor
         """
@@ -580,11 +580,11 @@ class PortalJokiLaporanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan trend performa joki per bulan.
-        
+
         Args:
             joki_id: ID joki
             months: Jumlah bulan ke belakang
-            
+
         Returns:
             List[dict]: Trend performa per bulan
         """
@@ -618,4 +618,4 @@ class PortalJokiLaporanRepository:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-laporan_repo = PortalJokiLaporanRepository()
+laporan_repo = LaporanRepository()

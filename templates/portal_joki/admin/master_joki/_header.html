@@ -1,0 +1,37 @@
+<div class="page-header d-print-none mb-3">
+    <div class="row align-items-center">
+        <div class="col">
+            <div class="page-pretitle">
+                Portal Joki
+            </div>
+            <h2 class="page-title">
+                <i class="ti ti-users me-2"></i>
+                Master Joki
+            </h2>
+            <div class="text-muted mt-1">
+                Kelola akun, informasi, harga, dan akses joki.
+            </div>
+        </div>
+
+        <div class="col-auto ms-auto">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCreateJoki">
+                <i class="ti ti-plus me-1"></i>
+                Tambah Joki
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<div class="master-joki-container">
+
+    <!-- FLASH / NOTIFICATION -->
+    {% if error %}
+    <div class="alert alert-danger alert-dismissible" role="alert">
+        <i class="ti ti-alert-circle me-2"></i>
+        {{ error }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+    </div>
+    {% endif %}
+
+    <div id="notificationArea" aria-live="polite" aria-atomic="true"></div>

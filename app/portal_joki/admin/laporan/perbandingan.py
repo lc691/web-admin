@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.laporan.bulanan import (
-    PortalJokiBulananService,
+    BulananService,
 )
 from app.utils.logger import log
 
@@ -65,7 +65,7 @@ async def laporan_perbandingan(
                 status_code=400,
             )
 
-        result = PortalJokiBulananService.get_comparison(
+        result = BulananService.get_comparison(
             tahun1=tahun1,
             bulan1=bulan1,
             tahun2=tahun2,

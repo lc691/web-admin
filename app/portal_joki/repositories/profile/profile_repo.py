@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiProfileRepository:
+class ProfileRepository:
     """
     Repository Profile Portal Joki.
-    
+
     Table: joki
     """
 
@@ -26,10 +26,10 @@ class PortalJokiProfileRepository:
     def get(joki_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan profile joki berdasarkan ID.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Data profile joki atau None jika tidak ditemukan
         """
@@ -63,10 +63,10 @@ class PortalJokiProfileRepository:
     def get_by_kode(kode: str) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan profile joki berdasarkan kode.
-        
+
         Args:
             kode: Kode joki
-            
+
         Returns:
             dict: Data profile joki atau None jika tidak ditemukan
         """
@@ -100,10 +100,10 @@ class PortalJokiProfileRepository:
     def get_public(joki_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan profile publik joki (tanpa data sensitif).
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Data profile publik atau None jika tidak ditemukan
         """
@@ -135,10 +135,10 @@ class PortalJokiProfileRepository:
     def get_settings(joki_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan setting joki (harga, max_absen, dll).
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Setting joki atau None jika tidak ditemukan
         """
@@ -175,13 +175,13 @@ class PortalJokiProfileRepository:
     ) -> bool:
         """
         Update profile joki.
-        
+
         Args:
             joki_id: ID joki
             nama: Nama joki
             no_hp: Nomor HP (opsional)
             keterangan: Keterangan (opsional)
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -213,11 +213,11 @@ class PortalJokiProfileRepository:
     ) -> bool:
         """
         Update full profile joki.
-        
+
         Args:
             joki_id: ID joki
             data: Data lengkap profile
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -228,21 +228,21 @@ class PortalJokiProfileRepository:
             ]
             updates = []
             params = []
-            
+
             for field in allowed_fields:
                 if field in data:
                     updates.append(f"{field} = %s")
                     params.append(data[field])
-            
+
             if not updates:
                 log.warning(f"No valid fields to update for joki_id: {joki_id}")
                 return False
-            
+
             updates.append("updated_at = NOW()")
             params.append(joki_id)
-            
+
             query = f"UPDATE joki SET {', '.join(updates)} WHERE id = %s"
-            
+
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(query, tuple(params))
                 affected = cur.rowcount
@@ -256,15 +256,15 @@ class PortalJokiProfileRepository:
     def update_nama(joki_id: int, nama: str) -> bool:
         """
         Update nama joki.
-        
+
         Args:
             joki_id: ID joki
             nama: Nama baru
-            
+
         Returns:
             bool: True jika berhasil
         """
-        return PortalJokiProfileRepository.update_full(
+        return ProfileRepository.update_full(
             joki_id, {"nama": nama}
         )
 
@@ -272,15 +272,15 @@ class PortalJokiProfileRepository:
     def update_no_hp(joki_id: int, no_hp: str) -> bool:
         """
         Update nomor HP joki.
-        
+
         Args:
             joki_id: ID joki
             no_hp: Nomor HP baru
-            
+
         Returns:
             bool: True jika berhasil
         """
-        return PortalJokiProfileRepository.update_full(
+        return ProfileRepository.update_full(
             joki_id, {"no_hp": no_hp}
         )
 
@@ -288,15 +288,15 @@ class PortalJokiProfileRepository:
     def update_keterangan(joki_id: int, keterangan: str) -> bool:
         """
         Update keterangan joki.
-        
+
         Args:
             joki_id: ID joki
             keterangan: Keterangan baru
-            
+
         Returns:
             bool: True jika berhasil
         """
-        return PortalJokiProfileRepository.update_full(
+        return ProfileRepository.update_full(
             joki_id, {"keterangan": keterangan}
         )
 
@@ -304,15 +304,15 @@ class PortalJokiProfileRepository:
     def update_harga(joki_id: int, harga_per_judul: float) -> bool:
         """
         Update harga per judul joki.
-        
+
         Args:
             joki_id: ID joki
             harga_per_judul: Harga baru
-            
+
         Returns:
             bool: True jika berhasil
         """
-        return PortalJokiProfileRepository.update_full(
+        return ProfileRepository.update_full(
             joki_id, {"harga_per_judul": harga_per_judul}
         )
 
@@ -320,15 +320,15 @@ class PortalJokiProfileRepository:
     def update_max_absen(joki_id: int, max_absen: int) -> bool:
         """
         Update max absen joki.
-        
+
         Args:
             joki_id: ID joki
             max_absen: Max absen baru
-            
+
         Returns:
             bool: True jika berhasil
         """
-        return PortalJokiProfileRepository.update_full(
+        return ProfileRepository.update_full(
             joki_id, {"max_absen": max_absen}
         )
 
@@ -336,15 +336,15 @@ class PortalJokiProfileRepository:
     def update_status(joki_id: int, aktif: bool) -> bool:
         """
         Update status aktif joki.
-        
+
         Args:
             joki_id: ID joki
             aktif: Status aktif (True/False)
-            
+
         Returns:
             bool: True jika berhasil
         """
-        return PortalJokiProfileRepository.update_full(
+        return ProfileRepository.update_full(
             joki_id, {"aktif": aktif}
         )
 
@@ -356,11 +356,11 @@ class PortalJokiProfileRepository:
     def update_password(joki_id: int, password_hash: str) -> bool:
         """
         Update password joki.
-        
+
         Args:
             joki_id: ID joki
             password_hash: Hash password baru
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -387,10 +387,10 @@ class PortalJokiProfileRepository:
     def get_password_hash(joki_id: int) -> Optional[str]:
         """
         Mendapatkan password hash joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             str: Password hash atau None jika tidak ditemukan
         """
@@ -415,10 +415,10 @@ class PortalJokiProfileRepository:
     def update_last_login(joki_id: int) -> bool:
         """
         Update waktu login terakhir.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -444,10 +444,10 @@ class PortalJokiProfileRepository:
     def get_last_login(joki_id: int) -> Optional[datetime]:
         """
         Mendapatkan waktu login terakhir.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             datetime: Waktu login terakhir atau None
         """
@@ -472,10 +472,10 @@ class PortalJokiProfileRepository:
     def exists(joki_id: int) -> bool:
         """
         Cek apakah joki ada.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             bool: True jika ada
         """
@@ -496,10 +496,10 @@ class PortalJokiProfileRepository:
     def exists_kode(kode: str) -> bool:
         """
         Cek apakah kode joki sudah digunakan.
-        
+
         Args:
             kode: Kode joki
-            
+
         Returns:
             bool: True jika kode sudah digunakan
         """
@@ -520,10 +520,10 @@ class PortalJokiProfileRepository:
     def exists_nama(nama: str) -> bool:
         """
         Cek apakah nama joki sudah digunakan.
-        
+
         Args:
             nama: Nama joki
-            
+
         Returns:
             bool: True jika nama sudah digunakan
         """
@@ -544,10 +544,10 @@ class PortalJokiProfileRepository:
     def is_active(joki_id: int) -> bool:
         """
         Cek apakah joki aktif.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             bool: True jika aktif
         """
@@ -573,10 +573,10 @@ class PortalJokiProfileRepository:
     def get_stats(joki_id: int) -> Dict[str, Any]:
         """
         Mendapatkan statistik profile joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Statistik profile
         """
@@ -607,12 +607,12 @@ class PortalJokiProfileRepository:
     def get_monthly_stats(joki_id: int, bulan: int, tahun: int) -> Dict[str, Any]:
         """
         Mendapatkan statistik bulanan joki.
-        
+
         Args:
             joki_id: ID joki
             bulan: Bulan (1-12)
             tahun: Tahun (YYYY)
-            
+
         Returns:
             dict: Statistik bulanan
         """
@@ -646,4 +646,4 @@ class PortalJokiProfileRepository:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-profile_repo = PortalJokiProfileRepository()
+profile_repo = ProfileRepository()

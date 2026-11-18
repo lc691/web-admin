@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiReviewRepository:
+class ReviewRepository:
     """
     Repository Review Portal Joki.
-    
+
     Table: portal_joki_review
     """
 
@@ -24,13 +24,13 @@ class PortalJokiReviewRepository:
     STATUS_APPROVED = 1
     STATUS_REVISION = 2
     STATUS_REJECTED = 3
-    
+
     STATUS_LABELS = {
         1: "Approved",
         2: "Revision",
         3: "Rejected",
     }
-    
+
     STATUS_COLORS = {
         1: "success",
         2: "warning",
@@ -50,13 +50,13 @@ class PortalJokiReviewRepository:
     ) -> Optional[int]:
         """
         Membuat review baru.
-        
+
         Args:
             penugasan_id: ID penugasan
             status: Status review (1=Approved, 2=Revision, 3=Rejected)
             komentar: Komentar review (opsional)
             reviewed_by: Nama/ID reviewer
-            
+
         Returns:
             int: ID review baru atau None jika gagal
         """
@@ -94,18 +94,18 @@ class PortalJokiReviewRepository:
     ) -> Optional[int]:
         """
         Membuat review dengan status Approved.
-        
+
         Args:
             penugasan_id: ID penugasan
             komentar: Komentar (opsional)
             reviewed_by: Nama/ID reviewer
-            
+
         Returns:
             int: ID review baru atau None
         """
-        return PortalJokiReviewRepository.create(
+        return ReviewRepository.create(
             penugasan_id,
-            PortalJokiReviewRepository.STATUS_APPROVED,
+            ReviewRepository.STATUS_APPROVED,
             komentar,
             reviewed_by,
         )
@@ -118,18 +118,18 @@ class PortalJokiReviewRepository:
     ) -> Optional[int]:
         """
         Membuat review dengan status Revision.
-        
+
         Args:
             penugasan_id: ID penugasan
             komentar: Komentar revisi (wajib)
             reviewed_by: Nama/ID reviewer
-            
+
         Returns:
             int: ID review baru atau None
         """
-        return PortalJokiReviewRepository.create(
+        return ReviewRepository.create(
             penugasan_id,
-            PortalJokiReviewRepository.STATUS_REVISION,
+            ReviewRepository.STATUS_REVISION,
             komentar,
             reviewed_by,
         )
@@ -142,18 +142,18 @@ class PortalJokiReviewRepository:
     ) -> Optional[int]:
         """
         Membuat review dengan status Rejected.
-        
+
         Args:
             penugasan_id: ID penugasan
             komentar: Komentar reject (wajib)
             reviewed_by: Nama/ID reviewer
-            
+
         Returns:
             int: ID review baru atau None
         """
-        return PortalJokiReviewRepository.create(
+        return ReviewRepository.create(
             penugasan_id,
-            PortalJokiReviewRepository.STATUS_REJECTED,
+            ReviewRepository.STATUS_REJECTED,
             komentar,
             reviewed_by,
         )
@@ -166,10 +166,10 @@ class PortalJokiReviewRepository:
     def get(review_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan detail review berdasarkan ID.
-        
+
         Args:
             review_id: ID review
-            
+
         Returns:
             dict: Detail review atau None jika tidak ditemukan
         """
@@ -199,10 +199,10 @@ class PortalJokiReviewRepository:
     def get_by_penugasan(penugasan_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan review terbaru untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Review terbaru atau None
         """
@@ -225,37 +225,37 @@ class PortalJokiReviewRepository:
     def get_latest_review(penugasan_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan review terbaru untuk penugasan (alias get_by_penugasan).
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Review terbaru atau None
         """
-        return PortalJokiReviewRepository.get_by_penugasan(penugasan_id)
+        return ReviewRepository.get_by_penugasan(penugasan_id)
 
     @staticmethod
     def get_last(penugasan_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan review terakhir untuk penugasan (alias get_by_penugasan).
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Review terakhir atau None
         """
-        return PortalJokiReviewRepository.get_by_penugasan(penugasan_id)
+        return ReviewRepository.get_by_penugasan(penugasan_id)
 
     @staticmethod
     def get_history(penugasan_id: int, limit: Optional[int] = None) -> List[Dict[str, Any]]:
         """
         Mendapatkan history review untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             limit: Jumlah data yang diambil
-            
+
         Returns:
             List[dict]: History review
         """
@@ -267,11 +267,11 @@ class PortalJokiReviewRepository:
                 ORDER BY reviewed_at DESC, id DESC
             """
             params = [penugasan_id]
-            
+
             if limit is not None:
                 query += " LIMIT %s"
                 params.append(limit)
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get history: penugasan_id={penugasan_id}, rows={len(result)}")
@@ -281,10 +281,10 @@ class PortalJokiReviewRepository:
     def get_history_with_detail(penugasan_id: int) -> List[Dict[str, Any]]:
         """
         Mendapatkan history review dengan detail penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             List[dict]: History review dengan detail
         """
@@ -319,12 +319,12 @@ class PortalJokiReviewRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan review berdasarkan status.
-        
+
         Args:
             status: Status review
             limit: Jumlah data per page
             offset: Offset untuk pagination
-            
+
         Returns:
             List[dict]: List review
         """
@@ -351,10 +351,10 @@ class PortalJokiReviewRepository:
     def get_pending_reviews(limit: int = 50) -> List[Dict[str, Any]]:
         """
         Mendapatkan review yang perlu ditindaklanjuti.
-        
+
         Args:
             limit: Jumlah data yang diambil
-            
+
         Returns:
             List[dict]: List review pending
         """
@@ -390,11 +390,11 @@ class PortalJokiReviewRepository:
     ) -> bool:
         """
         Update komentar review.
-        
+
         Args:
             review_id: ID review
             komentar: Komentar baru
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -424,11 +424,11 @@ class PortalJokiReviewRepository:
     ) -> bool:
         """
         Update status review.
-        
+
         Args:
             review_id: ID review
             status: Status baru
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -459,12 +459,12 @@ class PortalJokiReviewRepository:
     ) -> bool:
         """
         Update review (status dan komentar).
-        
+
         Args:
             review_id: ID review
             status: Status baru
             komentar: Komentar baru (opsional)
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -508,10 +508,10 @@ class PortalJokiReviewRepository:
     def delete(review_id: int) -> bool:
         """
         Menghapus review.
-        
+
         Args:
             review_id: ID review
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -535,10 +535,10 @@ class PortalJokiReviewRepository:
     def delete_by_penugasan(penugasan_id: int) -> int:
         """
         Menghapus semua review untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             int: Jumlah review yang dihapus
         """
@@ -566,10 +566,10 @@ class PortalJokiReviewRepository:
     def exists(review_id: int) -> bool:
         """
         Cek apakah review ada.
-        
+
         Args:
             review_id: ID review
-            
+
         Returns:
             bool: True jika ada
         """
@@ -590,10 +590,10 @@ class PortalJokiReviewRepository:
     def has_review(penugasan_id: int) -> bool:
         """
         Cek apakah penugasan sudah memiliki review.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             bool: True jika ada review
         """
@@ -615,10 +615,10 @@ class PortalJokiReviewRepository:
     def has_pending_review(penugasan_id: int) -> bool:
         """
         Cek apakah penugasan memiliki review pending (revisi/reject).
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             bool: True jika ada review pending
         """
@@ -631,9 +631,9 @@ class PortalJokiReviewRepository:
                   AND status IN (%s, %s)
                 LIMIT 1
                 """,
-                (penugasan_id, 
-                 PortalJokiReviewRepository.STATUS_REVISION,
-                 PortalJokiReviewRepository.STATUS_REJECTED),
+                (penugasan_id,
+                 ReviewRepository.STATUS_REVISION,
+                 ReviewRepository.STATUS_REJECTED),
             )
             result = cur.fetchone() is not None
             log.debug(f"Check has pending review: penugasan_id={penugasan_id} -> {result}")
@@ -651,12 +651,12 @@ class PortalJokiReviewRepository:
     ) -> int:
         """
         Menghitung total review dengan filter.
-        
+
         Args:
             status: Filter by status
             start_date: Filter tanggal mulai
             end_date: Filter tanggal akhir
-            
+
         Returns:
             int: Total count
         """
@@ -668,19 +668,19 @@ class PortalJokiReviewRepository:
                 WHERE 1=1
             """
             params = []
-            
+
             if status is not None:
                 query += " AND r.status = %s"
                 params.append(status)
-            
+
             if start_date is not None:
                 query += " AND p.tanggal >= %s"
                 params.append(start_date)
-            
+
             if end_date is not None:
                 query += " AND p.tanggal <= %s"
                 params.append(end_date)
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchone()
             total = result["total"] if result else 0
@@ -691,10 +691,10 @@ class PortalJokiReviewRepository:
     def count_by_penugasan(penugasan_id: int) -> int:
         """
         Menghitung total review untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             int: Total review
         """
@@ -719,30 +719,30 @@ class PortalJokiReviewRepository:
     @staticmethod
     def get_status_label(status: int) -> str:
         """Mendapatkan label status."""
-        return PortalJokiReviewRepository.STATUS_LABELS.get(status, "Unknown")
+        return ReviewRepository.STATUS_LABELS.get(status, "Unknown")
 
     @staticmethod
     def get_status_color(status: int) -> str:
         """Mendapatkan warna status untuk UI."""
-        return PortalJokiReviewRepository.STATUS_COLORS.get(status, "secondary")
+        return ReviewRepository.STATUS_COLORS.get(status, "secondary")
 
     @staticmethod
     def is_approved(status: int) -> bool:
         """Cek apakah status Approved."""
-        return status == PortalJokiReviewRepository.STATUS_APPROVED
+        return status == ReviewRepository.STATUS_APPROVED
 
     @staticmethod
     def is_revision(status: int) -> bool:
         """Cek apakah status Revision."""
-        return status == PortalJokiReviewRepository.STATUS_REVISION
+        return status == ReviewRepository.STATUS_REVISION
 
     @staticmethod
     def is_rejected(status: int) -> bool:
         """Cek apakah status Rejected."""
-        return status == PortalJokiReviewRepository.STATUS_REJECTED
+        return status == ReviewRepository.STATUS_REJECTED
 
 
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-review_repo = PortalJokiReviewRepository()
+review_repo = ReviewRepository()

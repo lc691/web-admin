@@ -9,13 +9,13 @@ from datetime import datetime
 import os
 
 from app.portal_joki.repositories.upload.upload_repo import (
-    PortalJokiUploadRepository,
+    UploadRepository,
 )
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.portal_joki.services.penugasan.progress import (
-    PortalJokiProgressService,
+    ProgressService,
 )
 from app.utils.logger import log
 
@@ -27,7 +27,7 @@ class DeleteUploadResult:
     """
     Result object untuk delete upload.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -39,7 +39,7 @@ class DeleteUploadResult:
         self.message = message
         self.data = data or {}
         self.warnings = warnings or []
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -48,7 +48,7 @@ class DeleteUploadResult:
             "data": self.data,
             "warnings": self.warnings,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -58,7 +58,7 @@ class DeleteUploadResult:
     ) -> "DeleteUploadResult":
         """Create success result."""
         return cls(True, message, data or {}, warnings or [])
-    
+
     @classmethod
     def error(
         cls,
@@ -72,10 +72,10 @@ class DeleteUploadResult:
 # ==========================================================
 # DELETE UPLOAD SERVICE
 # ==========================================================
-class PortalJokiDeleteUploadService:
+class DeleteUploadService:
     """
     Service Delete Upload Portal Joki.
-    
+
     Business Flow:
     1. Validasi upload exists
     2. Hapus file dari database
@@ -92,12 +92,12 @@ class PortalJokiDeleteUploadService:
     ) -> DeleteUploadResult:
         """
         Delete upload.
-        
+
         Args:
             upload_id: ID upload
             delete_physical_file: Delete file from storage
             auto_update_status: Auto update status penugasan
-            
+
         Returns:
             DeleteUploadResult: Result status
         """
@@ -107,7 +107,7 @@ class PortalJokiDeleteUploadService:
         # 1. CEK UPLOAD
         # ==========================================================
         try:
-            upload = PortalJokiUploadRepository.get(upload_id)
+            upload = UploadRepository.get(upload_id)
         except Exception as e:
             log.error(f"Failed to get upload: {e}")
             return DeleteUploadResult.error(f"Gagal mengambil data upload: {str(e)}")
@@ -140,7 +140,7 @@ class PortalJokiDeleteUploadService:
         # 3. HAPUS DARI DATABASE
         # ==========================================================
         try:
-            success = PortalJokiUploadRepository.delete(upload_id)
+            success = UploadRepository.delete(upload_id)
 
             if not success:
                 log.error(f"Failed to delete upload: ID={upload_id}")
@@ -157,19 +157,19 @@ class PortalJokiDeleteUploadService:
         # ==========================================================
         if auto_update_status and penugasan_id:
             try:
-                total_upload = PortalJokiUploadRepository.count_by_penugasan(penugasan_id)
-                
+                total_upload = UploadRepository.count_by_penugasan(penugasan_id)
+
                 # Jika tidak ada upload lagi, update status ke pending
                 if total_upload == 0:
                     log.info(f"No uploads left for penugasan_id={penugasan_id}, updating status to pending")
-                    
-                    status_updated = PortalJokiProgressService.execute(
+
+                    status_updated = ProgressService.execute(
                         penugasan_id=penugasan_id,
                         status=0,  # Pending
                         updated_by="system",
                         force=True,
                     )
-                    
+
                     if not status_updated.success:
                         log.warning(f"Failed to update status: {status_updated.message}")
                         warnings.append(f"Status penugasan tidak diperbarui: {status_updated.message}")
@@ -208,12 +208,12 @@ class PortalJokiDeleteUploadService:
     ) -> Dict[str, Any]:
         """
         Bulk delete multiple uploads.
-        
+
         Args:
             upload_ids: List ID upload
             delete_physical_file: Delete file from storage
             auto_update_status: Auto update status penugasan
-            
+
         Returns:
             dict: Result dengan summary
         """
@@ -226,7 +226,7 @@ class PortalJokiDeleteUploadService:
         warnings = []
 
         for upload_id in upload_ids:
-            result = PortalJokiDeleteUploadService.execute(
+            result = DeleteUploadService.execute(
                 upload_id=upload_id,
                 delete_physical_file=delete_physical_file,
                 auto_update_status=auto_update_status,
@@ -264,12 +264,12 @@ class PortalJokiDeleteUploadService:
     ) -> Dict[str, Any]:
         """
         Delete all uploads for a penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             delete_physical_file: Delete file from storage
             auto_update_status: Auto update status penugasan
-            
+
         Returns:
             dict: Result dengan summary
         """
@@ -277,8 +277,8 @@ class PortalJokiDeleteUploadService:
 
         try:
             # Get all uploads
-            uploads = PortalJokiUploadRepository.get_by_penugasan(penugasan_id)
-            
+            uploads = UploadRepository.get_by_penugasan(penugasan_id)
+
             if not uploads:
                 return {
                     "success": True,
@@ -290,7 +290,7 @@ class PortalJokiDeleteUploadService:
             upload_ids = [u["id"] for u in uploads]
 
             # Delete all
-            result = PortalJokiDeleteUploadService.execute_bulk(
+            result = DeleteUploadService.execute_bulk(
                 upload_ids=upload_ids,
                 delete_physical_file=delete_physical_file,
                 auto_update_status=auto_update_status,
@@ -322,17 +322,17 @@ class PortalJokiDeleteUploadService:
     ) -> Dict[str, Any]:
         """
         Check if upload can be deleted.
-        
+
         Args:
             upload_id: ID upload
-            
+
         Returns:
             dict: Check result
         """
         log.debug(f"Check deletable: upload_id={upload_id}")
 
         try:
-            upload = PortalJokiUploadRepository.get(upload_id)
+            upload = UploadRepository.get(upload_id)
 
             if not upload:
                 return {
@@ -341,8 +341,8 @@ class PortalJokiDeleteUploadService:
                 }
 
             # Get penugasan status
-            penugasan = PortalJokiPenugasanRepository.get(upload.get("penugasan_id"))
-            
+            penugasan = PenugasanRepository.get(upload.get("penugasan_id"))
+
             if penugasan and penugasan.get("status") == 3:
                 return {
                     "deletable": False,
@@ -370,4 +370,4 @@ class PortalJokiDeleteUploadService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-delete_upload_service = PortalJokiDeleteUploadService()
+delete_upload_service = DeleteUploadService()

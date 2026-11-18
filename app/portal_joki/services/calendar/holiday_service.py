@@ -8,7 +8,7 @@ from typing import Optional, List, Dict, Any
 from datetime import date, datetime
 
 from app.portal_joki.repositories.calendar.holiday_repo import (
-    PortalJokiHolidayRepository,
+    HolidayRepository,
 )
 from app.utils.logger import log
 
@@ -20,7 +20,7 @@ class HolidayResult:
     """
     Result object untuk operasi holiday.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -32,7 +32,7 @@ class HolidayResult:
         self.message = message
         self.data = data
         self.errors = errors or []
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -41,12 +41,12 @@ class HolidayResult:
             "data": self.data,
             "errors": self.errors,
         }
-    
+
     @classmethod
     def ok(cls, message: str = "OK", data: Any = None) -> "HolidayResult":
         """Create success result."""
         return cls(True, message, data)
-    
+
     @classmethod
     def error(cls, message: str, errors: Optional[List[str]] = None) -> "HolidayResult":
         """Create error result."""
@@ -56,10 +56,10 @@ class HolidayResult:
 # ==========================================================
 # HOLIDAY SERVICE
 # ==========================================================
-class PortalJokiHolidayService:
+class HolidayService:
     """
     Service Holiday Portal Joki.
-    
+
     Menyediakan fungsi untuk:
     - List semua holiday
     - List holiday per bulan
@@ -83,30 +83,30 @@ class PortalJokiHolidayService:
     ) -> HolidayResult:
         """
         Mendapatkan semua data holiday.
-        
+
         Args:
             limit: Jumlah data per page
             offset: Offset untuk pagination
             year: Filter by tahun (opsional)
-            
+
         Returns:
             HolidayResult: Result dengan data holiday
         """
         log.info(f"Get all holidays: limit={limit}, offset={offset}, year={year}")
-        
+
         try:
             if year:
-                data = PortalJokiHolidayRepository.get_by_year(year)
+                data = HolidayRepository.get_by_year(year)
             else:
-                data = PortalJokiHolidayRepository.get_all(
+                data = HolidayRepository.get_all(
                     limit=limit,
                     offset=offset,
                 )
-            
-            total = PortalJokiHolidayRepository.count(year=year)
-            
+
+            total = HolidayRepository.count(year=year)
+
             log.debug(f"Get all holidays: {len(data)} rows, total={total}")
-            
+
             return HolidayResult.ok(
                 "OK",
                 {
@@ -132,11 +132,11 @@ class PortalJokiHolidayService:
     ) -> HolidayResult:
         """
         Mendapatkan holiday dalam bulan tertentu.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             HolidayResult: Result dengan data holiday
         """
@@ -144,23 +144,23 @@ class PortalJokiHolidayService:
         if bulan < 1 or bulan > 12:
             log.warning(f"Invalid month: {bulan}")
             return HolidayResult.error("Bulan tidak valid. (1-12)")
-        
+
         log.info(f"Get holidays month: tahun={tahun}, bulan={bulan}")
-        
+
         try:
-            data = PortalJokiHolidayRepository.get_month(
+            data = HolidayRepository.get_month(
                 tahun=tahun,
                 bulan=bulan,
             )
-            
+
             # Get with day names
-            data_with_day = PortalJokiHolidayRepository.get_month_with_day_names(
+            data_with_day = HolidayRepository.get_month_with_day_names(
                 tahun=tahun,
                 bulan=bulan,
             )
-            
+
             log.debug(f"Get month holidays: {len(data)} rows")
-            
+
             return HolidayResult.ok(
                 "OK",
                 {
@@ -183,24 +183,24 @@ class PortalJokiHolidayService:
     def detail(holiday_id: int) -> HolidayResult:
         """
         Mendapatkan detail holiday berdasarkan ID.
-        
+
         Args:
             holiday_id: ID holiday
-            
+
         Returns:
             HolidayResult: Result dengan data holiday
         """
         log.info(f"Get holiday detail: holiday_id={holiday_id}")
-        
+
         try:
-            data = PortalJokiHolidayRepository.get(holiday_id)
-            
+            data = HolidayRepository.get(holiday_id)
+
             if not data:
                 log.warning(f"Holiday not found: holiday_id={holiday_id}")
                 return HolidayResult.error("Hari libur tidak ditemukan.")
-            
+
             log.debug(f"Holiday detail found: {data.get('nama')}")
-            
+
             return HolidayResult.ok("OK", data)
         except Exception as e:
             log.error(f"Failed to get holiday detail: {e}")
@@ -214,27 +214,27 @@ class PortalJokiHolidayService:
     def by_date(tanggal: date) -> HolidayResult:
         """
         Mendapatkan holiday berdasarkan tanggal.
-        
+
         Args:
             tanggal: Tanggal yang dicari
-            
+
         Returns:
             HolidayResult: Result dengan data holiday
         """
         log.info(f"Get holiday by date: {tanggal}")
-        
+
         try:
-            data = PortalJokiHolidayRepository.get_by_date(tanggal)
-            
+            data = HolidayRepository.get_by_date(tanggal)
+
             if not data:
                 log.debug(f"No holiday on {tanggal}")
                 return HolidayResult.ok(
                     "Bukan hari libur.",
                     {"tanggal": tanggal.isoformat(), "is_holiday": False}
                 )
-            
+
             log.debug(f"Holiday found on {tanggal}: {data.get('nama')}")
-            
+
             return HolidayResult.ok(
                 "Hari libur.",
                 {
@@ -255,15 +255,15 @@ class PortalJokiHolidayService:
     def is_holiday(tanggal: date) -> bool:
         """
         Cek apakah tanggal adalah hari libur.
-        
+
         Args:
             tanggal: Tanggal yang dicek
-            
+
         Returns:
             bool: True jika hari libur
         """
         try:
-            result = PortalJokiHolidayRepository.is_holiday(tanggal)
+            result = HolidayRepository.is_holiday(tanggal)
             log.debug(f"Is holiday: {tanggal} -> {result}")
             return result
         except Exception as e:
@@ -283,52 +283,52 @@ class PortalJokiHolidayService:
     ) -> HolidayResult:
         """
         Membuat holiday baru.
-        
+
         Args:
             tanggal: Tanggal libur
             nama: Nama libur
             keterangan: Keterangan tambahan
-            
+
         Returns:
             HolidayResult: Result dengan ID holiday
         """
         nama = nama.strip()
-        
+
         log.info(f"Create holiday: {nama} ({tanggal})")
-        
+
         # ==========================================================
         # 1. Validasi
         # ==========================================================
         if not nama:
             return HolidayResult.error("Nama hari libur wajib diisi.")
-        
+
         if len(nama) < 3:
             return HolidayResult.error("Nama hari libur minimal 3 karakter.")
-        
+
         # Cek duplikat
         try:
-            if PortalJokiHolidayRepository.exists(tanggal):
+            if HolidayRepository.exists(tanggal):
                 log.warning(f"Holiday already exists on {tanggal}")
                 return HolidayResult.error(f"Tanggal {tanggal} sudah menjadi hari libur.")
         except Exception as e:
             log.error(f"Failed to check holiday exists: {e}")
             return HolidayResult.error(f"Gagal mengecek duplikat: {str(e)}")
-        
+
         # ==========================================================
         # 2. Create
         # ==========================================================
         try:
-            holiday_id = PortalJokiHolidayRepository.create(
+            holiday_id = HolidayRepository.create(
                 tanggal=tanggal,
                 nama=nama,
                 keterangan=keterangan,
             )
-            
+
             if not holiday_id:
                 return HolidayResult.error("Gagal menambahkan hari libur.")
-            
+
             log.info(f"Holiday created: ID={holiday_id}, {nama} ({tanggal})")
-            
+
             return HolidayResult.ok(
                 "Hari libur berhasil ditambahkan.",
                 {
@@ -355,70 +355,70 @@ class PortalJokiHolidayService:
     ) -> HolidayResult:
         """
         Update holiday.
-        
+
         Args:
             holiday_id: ID holiday
             tanggal: Tanggal libur baru
             nama: Nama libur baru
             keterangan: Keterangan baru
-            
+
         Returns:
             HolidayResult: Result status
         """
         nama = nama.strip()
-        
+
         log.info(f"Update holiday: ID={holiday_id}, {nama} ({tanggal})")
-        
+
         # ==========================================================
         # 1. Validasi existence
         # ==========================================================
         try:
-            holiday = PortalJokiHolidayRepository.get(holiday_id)
-            
+            holiday = HolidayRepository.get(holiday_id)
+
             if not holiday:
                 log.warning(f"Holiday not found: ID={holiday_id}")
                 return HolidayResult.error("Hari libur tidak ditemukan.")
         except Exception as e:
             log.error(f"Failed to get holiday: {e}")
             return HolidayResult.error(f"Gagal mengambil data holiday: {str(e)}")
-        
+
         # ==========================================================
         # 2. Validasi nama
         # ==========================================================
         if not nama:
             return HolidayResult.error("Nama hari libur wajib diisi.")
-        
+
         if len(nama) < 3:
             return HolidayResult.error("Nama hari libur minimal 3 karakter.")
-        
+
         # ==========================================================
         # 3. Validasi duplikat (jika tanggal berubah)
         # ==========================================================
         try:
             if holiday["tanggal"] != tanggal:
-                if PortalJokiHolidayRepository.exists(tanggal):
+                if HolidayRepository.exists(tanggal):
                     log.warning(f"Holiday already exists on {tanggal}")
                     return HolidayResult.error(f"Tanggal {tanggal} sudah menjadi hari libur.")
         except Exception as e:
             log.error(f"Failed to check holiday exists: {e}")
             return HolidayResult.error(f"Gagal mengecek duplikat: {str(e)}")
-        
+
         # ==========================================================
         # 4. Update
         # ==========================================================
         try:
-            success = PortalJokiHolidayRepository.update(
+            success = HolidayRepository.update(
                 holiday_id=holiday_id,
                 tanggal=tanggal,
                 nama=nama,
                 keterangan=keterangan,
             )
-            
+
             if not success:
                 return HolidayResult.error("Gagal memperbarui hari libur.")
-            
+
             log.info(f"Holiday updated: ID={holiday_id}")
-            
+
             return HolidayResult.ok(
                 "Hari libur berhasil diperbarui.",
                 {
@@ -439,39 +439,39 @@ class PortalJokiHolidayService:
     def delete(holiday_id: int) -> HolidayResult:
         """
         Delete holiday.
-        
+
         Args:
             holiday_id: ID holiday
-            
+
         Returns:
             HolidayResult: Result status
         """
         log.info(f"Delete holiday: ID={holiday_id}")
-        
+
         # ==========================================================
         # 1. Validasi existence
         # ==========================================================
         try:
-            holiday = PortalJokiHolidayRepository.get(holiday_id)
-            
+            holiday = HolidayRepository.get(holiday_id)
+
             if not holiday:
                 log.warning(f"Holiday not found: ID={holiday_id}")
                 return HolidayResult.error("Hari libur tidak ditemukan.")
         except Exception as e:
             log.error(f"Failed to get holiday: {e}")
             return HolidayResult.error(f"Gagal mengambil data holiday: {str(e)}")
-        
+
         # ==========================================================
         # 2. Delete
         # ==========================================================
         try:
-            success = PortalJokiHolidayRepository.delete(holiday_id)
-            
+            success = HolidayRepository.delete(holiday_id)
+
             if not success:
                 return HolidayResult.error("Gagal menghapus hari libur.")
-            
+
             log.info(f"Holiday deleted: ID={holiday_id}, {holiday.get('nama')} ({holiday.get('tanggal')})")
-            
+
             return HolidayResult.ok(
                 "Hari libur berhasil dihapus.",
                 {
@@ -494,30 +494,30 @@ class PortalJokiHolidayService:
     ) -> HolidayResult:
         """
         Bulk create holidays.
-        
+
         Args:
             holidays: List data holiday [{"tanggal": date, "nama": str, "keterangan": str}]
-            
+
         Returns:
             HolidayResult: Result dengan jumlah sukses
         """
         log.info(f"Bulk create holidays: {len(holidays)} items")
-        
+
         success_count = 0
         errors = []
-        
+
         for idx, data in enumerate(holidays):
             try:
-                result = PortalJokiHolidayService.create(**data)
+                result = HolidayService.create(**data)
                 if result.success:
                     success_count += 1
                 else:
                     errors.append(f"Item {idx+1}: {result.message}")
             except Exception as e:
                 errors.append(f"Item {idx+1}: {str(e)}")
-        
+
         log.info(f"Bulk create holidays: {success_count}/{len(holidays)} success")
-        
+
         if success_count == len(holidays):
             return HolidayResult.ok(
                 f"Semua {success_count} hari libur berhasil ditambahkan.",
@@ -535,30 +535,30 @@ class PortalJokiHolidayService:
     def delete_bulk(holiday_ids: List[int]) -> HolidayResult:
         """
         Bulk delete holidays.
-        
+
         Args:
             holiday_ids: List ID holiday
-            
+
         Returns:
             HolidayResult: Result dengan jumlah sukses
         """
         log.info(f"Bulk delete holidays: {len(holiday_ids)} items")
-        
+
         success_count = 0
         errors = []
-        
+
         for holiday_id in holiday_ids:
             try:
-                result = PortalJokiHolidayService.delete(holiday_id)
+                result = HolidayService.delete(holiday_id)
                 if result.success:
                     success_count += 1
                 else:
                     errors.append(f"ID {holiday_id}: {result.message}")
             except Exception as e:
                 errors.append(f"ID {holiday_id}: {str(e)}")
-        
+
         log.info(f"Bulk delete holidays: {success_count}/{len(holiday_ids)} success")
-        
+
         if success_count == len(holiday_ids):
             return HolidayResult.ok(
                 f"Semua {success_count} hari libur berhasil dihapus.",
@@ -580,20 +580,20 @@ class PortalJokiHolidayService:
     def upcoming(days: int = 30) -> HolidayResult:
         """
         Mendapatkan holiday yang akan datang.
-        
+
         Args:
             days: Jumlah hari ke depan
-            
+
         Returns:
             HolidayResult: Result dengan data upcoming holidays
         """
         log.info(f"Get upcoming holidays: {days} days")
-        
+
         try:
-            data = PortalJokiHolidayRepository.get_upcoming(days)
-            
+            data = HolidayRepository.get_upcoming(days)
+
             log.debug(f"Upcoming holidays: {len(data)} rows")
-            
+
             return HolidayResult.ok(
                 "OK",
                 {
@@ -610,4 +610,4 @@ class PortalJokiHolidayService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-holiday_service = PortalJokiHolidayService()
+holiday_service = HolidayService()

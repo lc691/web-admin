@@ -8,13 +8,13 @@ from typing import Optional, Dict, Any, List
 from datetime import datetime
 
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.portal_joki.repositories.upload.upload_repo import (
-    PortalJokiUploadRepository,
+    UploadRepository,
 )
 from app.portal_joki.repositories.review.review_repo import (
-    PortalJokiReviewRepository,
+    ReviewRepository,
 )
 from app.utils.logger import log
 
@@ -26,7 +26,7 @@ class ProgressPenugasanResult:
     """
     Result object untuk progress penugasan.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -42,7 +42,7 @@ class ProgressPenugasanResult:
         self.old_status = old_status
         self.data = data or {}
         self.warnings = warnings or []
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -53,7 +53,7 @@ class ProgressPenugasanResult:
             "data": self.data,
             "warnings": self.warnings,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -65,7 +65,7 @@ class ProgressPenugasanResult:
     ) -> "ProgressPenugasanResult":
         """Create success result."""
         return cls(True, message, status, old_status, data or {}, warnings or [])
-    
+
     @classmethod
     def error(
         cls,
@@ -75,7 +75,7 @@ class ProgressPenugasanResult:
     ) -> "ProgressPenugasanResult":
         """Create error result."""
         return cls(False, message, status, None, {}, warnings or [])
-    
+
     @property
     def status_label(self) -> str:
         """Get status label."""
@@ -86,10 +86,10 @@ class ProgressPenugasanResult:
 # ==========================================================
 # PROGRESS SERVICE
 # ==========================================================
-class PortalJokiProgressService:
+class ProgressService:
     """
     Service Progress Penugasan Portal Joki.
-    
+
     Business Flow:
     1. Validasi status
     2. Validasi penugasan exists
@@ -137,13 +137,13 @@ class PortalJokiProgressService:
     ) -> ProgressPenugasanResult:
         """
         Update status penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             status: Status baru (0-3)
             updated_by: Pengupdate (opsional)
             force: Force update (skip flow validation)
-            
+
         Returns:
             ProgressPenugasanResult: Result dengan status
         """
@@ -152,17 +152,17 @@ class PortalJokiProgressService:
         # ==========================================================
         # 1. VALIDASI STATUS
         # ==========================================================
-        if status not in PortalJokiProgressService.VALID_STATUS:
+        if status not in ProgressService.VALID_STATUS:
             log.warning(f"Invalid status: {status}")
             return ProgressPenugasanResult.error(
-                f"Status tidak valid. Gunakan: {', '.join(map(str, PortalJokiProgressService.VALID_STATUS))}"
+                f"Status tidak valid. Gunakan: {', '.join(map(str, ProgressService.VALID_STATUS))}"
             )
 
         # ==========================================================
         # 2. CEK PENUGASAN
         # ==========================================================
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
         except Exception as e:
             log.error(f"Failed to get penugasan: {e}")
             return ProgressPenugasanResult.error(f"Gagal mengambil data penugasan: {str(e)}")
@@ -172,7 +172,7 @@ class PortalJokiProgressService:
             return ProgressPenugasanResult.error("Penugasan tidak ditemukan.")
 
         old_status = penugasan.get("status", 0)
-        old_status_label = PortalJokiProgressService.STATUS_LABELS.get(old_status, "Unknown")
+        old_status_label = ProgressService.STATUS_LABELS.get(old_status, "Unknown")
 
         # ==========================================================
         # 3. TIDAK ADA PERUBAHAN
@@ -186,7 +186,7 @@ class PortalJokiProgressService:
                 data={
                     "penugasan_id": penugasan_id,
                     "status": status,
-                    "status_label": PortalJokiProgressService.STATUS_LABELS.get(status),
+                    "status_label": ProgressService.STATUS_LABELS.get(status),
                 },
             )
 
@@ -194,15 +194,15 @@ class PortalJokiProgressService:
         # 4. VALIDASI FLOW
         # ==========================================================
         warnings = []
-        
+
         if not force:
-            allowed_next = PortalJokiProgressService.FLOW_ALLOWED.get(old_status, [])
-            
+            allowed_next = ProgressService.FLOW_ALLOWED.get(old_status, [])
+
             if status not in allowed_next:
-                allowed_str = ", ".join([PortalJokiProgressService.STATUS_LABELS.get(s, str(s)) for s in allowed_next])
-                log.warning(f"Invalid flow: {old_status_label} -> {PortalJokiProgressService.STATUS_LABELS.get(status)}")
+                allowed_str = ", ".join([ProgressService.STATUS_LABELS.get(s, str(s)) for s in allowed_next])
+                log.warning(f"Invalid flow: {old_status_label} -> {ProgressService.STATUS_LABELS.get(status)}")
                 return ProgressPenugasanResult.error(
-                    f"Tidak dapat mengubah dari '{old_status_label}' ke '{PortalJokiProgressService.STATUS_LABELS.get(status)}'. "
+                    f"Tidak dapat mengubah dari '{old_status_label}' ke '{ProgressService.STATUS_LABELS.get(status)}'. "
                     f"Flow yang valid: {allowed_str}",
                     status=status,
                 )
@@ -210,20 +210,20 @@ class PortalJokiProgressService:
         # ==========================================================
         # 5. VALIDASI KHUSUS
         # ==========================================================
-        
+
         # Cek jika mau mark selesai tapi belum ada upload
-        if status == PortalJokiProgressService.STATUS_SELESAI:
+        if status == ProgressService.STATUS_SELESAI:
             try:
-                upload_count = PortalJokiUploadRepository.count_by_penugasan(penugasan_id)
+                upload_count = UploadRepository.count_by_penugasan(penugasan_id)
                 if upload_count == 0:
                     warnings.append("Penugasan ditandai selesai tanpa ada upload.")
             except Exception as e:
                 log.warning(f"Failed to check uploads: {e}")
 
         # Cek jika mau revisi tapi belum ada upload/review
-        if status == PortalJokiProgressService.STATUS_REVISI:
+        if status == ProgressService.STATUS_REVISI:
             try:
-                upload_count = PortalJokiUploadRepository.count_by_penugasan(penugasan_id)
+                upload_count = UploadRepository.count_by_penugasan(penugasan_id)
                 if upload_count == 0:
                     warnings.append("Penugasan direvisi tanpa ada upload sebelumnya.")
             except Exception as e:
@@ -233,26 +233,26 @@ class PortalJokiProgressService:
         # 6. UPDATE STATUS
         # ==========================================================
         try:
-            success = PortalJokiPenugasanRepository.update_status(
+            success = PenugasanRepository.update_status(
                 penugasan_id,
                 status,
             )
-            
+
             if not success:
                 log.error(f"Failed to update status: penugasan_id={penugasan_id}")
                 return ProgressPenugasanResult.error("Gagal memperbarui status.")
 
-            log.info(f"Status updated: penugasan_id={penugasan_id}, {old_status_label} -> {PortalJokiProgressService.STATUS_LABELS.get(status)}")
+            log.info(f"Status updated: penugasan_id={penugasan_id}, {old_status_label} -> {ProgressService.STATUS_LABELS.get(status)}")
 
             return ProgressPenugasanResult.ok(
                 status=status,
                 old_status=old_status,
-                message=f"Status berhasil diperbarui dari '{old_status_label}' ke '{PortalJokiProgressService.STATUS_LABELS.get(status)}'.",
+                message=f"Status berhasil diperbarui dari '{old_status_label}' ke '{ProgressService.STATUS_LABELS.get(status)}'.",
                 data={
                     "penugasan_id": penugasan_id,
                     "status": status,
                     "old_status": old_status,
-                    "status_label": PortalJokiProgressService.STATUS_LABELS.get(status),
+                    "status_label": ProgressService.STATUS_LABELS.get(status),
                     "old_status_label": old_status_label,
                     "updated_by": updated_by,
                 },
@@ -272,13 +272,13 @@ class PortalJokiProgressService:
     ) -> Dict[str, Any]:
         """
         Bulk update status penugasan.
-        
+
         Args:
             penugasan_ids: List ID penugasan
             status: Status baru
             updated_by: Pengupdate
             force: Force update
-            
+
         Returns:
             dict: Result dengan summary
         """
@@ -291,7 +291,7 @@ class PortalJokiProgressService:
         warnings = []
 
         for penugasan_id in penugasan_ids:
-            result = PortalJokiProgressService.execute(
+            result = ProgressService.execute(
                 penugasan_id=penugasan_id,
                 status=status,
                 updated_by=updated_by,
@@ -319,7 +319,7 @@ class PortalJokiProgressService:
             "failed_count": failed_count,
             "updated_ids": updated_ids,
             "status": status,
-            "status_label": PortalJokiProgressService.STATUS_LABELS.get(status),
+            "status_label": ProgressService.STATUS_LABELS.get(status),
             "errors": errors,
             "warnings": warnings,
         }
@@ -327,12 +327,12 @@ class PortalJokiProgressService:
     @staticmethod
     def get_status_label(status: int) -> str:
         """Get status label."""
-        return PortalJokiProgressService.STATUS_LABELS.get(status, "Unknown")
+        return ProgressService.STATUS_LABELS.get(status, "Unknown")
 
     @staticmethod
     def get_status_color(status: int) -> str:
         """Get status color for UI."""
-        return PortalJokiProgressService.STATUS_COLORS.get(status, "secondary")
+        return ProgressService.STATUS_COLORS.get(status, "secondary")
 
     @staticmethod
     def can_transition(
@@ -342,7 +342,7 @@ class PortalJokiProgressService:
         """Check if status transition is allowed."""
         if from_status == to_status:
             return True
-        allowed = PortalJokiProgressService.FLOW_ALLOWED.get(from_status, [])
+        allowed = ProgressService.FLOW_ALLOWED.get(from_status, [])
         return to_status in allowed
 
     @staticmethod
@@ -350,7 +350,7 @@ class PortalJokiProgressService:
         current_status: int,
     ) -> List[int]:
         """Get allowed next statuses."""
-        return PortalJokiProgressService.FLOW_ALLOWED.get(current_status, [])
+        return ProgressService.FLOW_ALLOWED.get(current_status, [])
 
     @staticmethod
     def get_statuses_with_labels() -> List[Dict[str, Any]]:
@@ -358,14 +358,14 @@ class PortalJokiProgressService:
         return [
             {
                 "value": status,
-                "label": PortalJokiProgressService.STATUS_LABELS.get(status),
-                "color": PortalJokiProgressService.STATUS_COLORS.get(status),
+                "label": ProgressService.STATUS_LABELS.get(status),
+                "color": ProgressService.STATUS_COLORS.get(status),
             }
-            for status in PortalJokiProgressService.VALID_STATUS
+            for status in ProgressService.VALID_STATUS
         ]
 
 
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-progress_service = PortalJokiProgressService()
+progress_service = ProgressService()

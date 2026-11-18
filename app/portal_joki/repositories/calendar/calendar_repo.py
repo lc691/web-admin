@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiCalendarRepository:
+class CalendarRepository:
     """
     Repository Calendar Portal Joki.
-    
+
     Table: portal_joki_penugasan
     """
 
@@ -25,14 +25,14 @@ class PortalJokiCalendarRepository:
     STATUS_UPLOAD = 1
     STATUS_REVISI = 2
     STATUS_SELESAI = 3
-    
+
     STATUS_LABELS = {
         0: "Pending",
         1: "Upload",
         2: "Revisi",
         3: "Selesai",
     }
-    
+
     STATUS_COLORS = {
         0: "warning",
         1: "info",
@@ -53,12 +53,12 @@ class PortalJokiCalendarRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan ringkasan penugasan per hari untuk joki tertentu.
-        
+
         Args:
             joki_id: ID joki
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             List[dict]: Data per hari dengan statistik
         """
@@ -100,11 +100,11 @@ class PortalJokiCalendarRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan detail penugasan untuk tanggal tertentu.
-        
+
         Args:
             joki_id: ID joki
             tanggal: Tanggal yang dicari
-            
+
         Returns:
             List[dict]: Detail penugasan per kloter
         """
@@ -145,12 +145,12 @@ class PortalJokiCalendarRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan detail semua penugasan dalam bulan tertentu.
-        
+
         Args:
             joki_id: ID joki
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             List[dict]: Detail penugasan
         """
@@ -198,11 +198,11 @@ class PortalJokiCalendarRepository:
     ) -> bool:
         """
         Cek apakah ada penugasan untuk joki pada tanggal tertentu.
-        
+
         Args:
             joki_id: ID joki
             tanggal: Tanggal yang dicek
-            
+
         Returns:
             bool: True jika ada penugasan
         """
@@ -232,11 +232,11 @@ class PortalJokiCalendarRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan ringkasan penugasan per hari untuk semua joki (admin view).
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             List[dict]: Data per hari dengan statistik
         """
@@ -319,11 +319,11 @@ class PortalJokiCalendarRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan detail semua penugasan dalam bulan tertentu (admin view).
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             List[dict]: Detail penugasan semua joki
         """
@@ -374,11 +374,11 @@ class PortalJokiCalendarRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan statistik ringkasan untuk admin.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             dict: Statistik ringkasan
         """
@@ -423,12 +423,12 @@ class PortalJokiCalendarRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan statistik ringkasan untuk joki tertentu.
-        
+
         Args:
             joki_id: ID joki
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             dict: Statistik ringkasan
         """
@@ -468,56 +468,56 @@ class PortalJokiCalendarRepository:
     def get_status_label(status: int) -> str:
         """
         Mendapatkan label status.
-        
+
         Args:
             status: Status code
-            
+
         Returns:
             str: Label status
         """
-        return PortalJokiCalendarRepository.STATUS_LABELS.get(status, "Unknown")
+        return CalendarRepository.STATUS_LABELS.get(status, "Unknown")
 
     @staticmethod
     def get_status_color(status: int) -> str:
         """
         Mendapatkan warna status untuk UI.
-        
+
         Args:
             status: Status code
-            
+
         Returns:
             str: Warna status (Bootstrap class)
         """
-        return PortalJokiCalendarRepository.STATUS_COLORS.get(status, "secondary")
+        return CalendarRepository.STATUS_COLORS.get(status, "secondary")
 
     @staticmethod
     def is_completed(status: int) -> bool:
         """
         Cek apakah penugasan sudah selesai.
-        
+
         Args:
             status: Status code
-            
+
         Returns:
             bool: True jika selesai
         """
-        return status == PortalJokiCalendarRepository.STATUS_SELESAI
+        return status == CalendarRepository.STATUS_SELESAI
 
     @staticmethod
     def is_pending(status: int) -> bool:
         """
         Cek apakah penugasan masih pending.
-        
+
         Args:
             status: Status code
-            
+
         Returns:
             bool: True jika pending
         """
-        return status == PortalJokiCalendarRepository.STATUS_PENDING
+        return status == CalendarRepository.STATUS_PENDING
 
 
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-calendar_repo = PortalJokiCalendarRepository()
+calendar_repo = CalendarRepository()

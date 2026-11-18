@@ -1,0 +1,33 @@
+<div class="row g-3">
+    <div class="col-md-4">
+        <label for="kode" class="form-label">Kode Kloter <span class="required">*</span></label>
+        <input type="text" class="form-control" id="kode" name="kode"
+               value="{{ item.kode if item else '' }}" maxlength="50" required
+               placeholder="Contoh: KLT-001">
+        <div class="form-hint">Kode harus unik dan mudah dikenali.</div>
+    </div>
+    <div class="col-md-8">
+        <label for="nama" class="form-label">Nama Kloter <span class="required">*</span></label>
+        <input type="text" class="form-control" id="nama" name="nama"
+               value="{{ item.nama if item else '' }}" maxlength="150" required
+               placeholder="Masukkan nama kloter">
+    </div>
+    <div class="col-12">
+        <label for="keterangan" class="form-label">Keterangan</label>
+        <textarea class="form-control" id="keterangan" name="keterangan" rows="3"
+                  placeholder="Keterangan tambahan (opsional)">{{ item.keterangan if item and item.keterangan else '' }}</textarea>
+    </div>
+    <div class="col-md-6">
+        <label for="urutan" class="form-label">Urutan</label>
+        <input type="number" class="form-control" id="urutan" name="urutan"
+               value="{{ item.urutan if item and item.urutan is not none else 0 }}" min="0" step="1">
+        <div class="form-hint">Digunakan untuk mengatur urutan tampilan.</div>
+    </div>
+    <div class="col-md-6">
+        <label for="aktif" class="form-label">Status</label>
+        <select class="form-select" id="aktif" name="aktif">
+            <option value="true" {% if not item or item.aktif %}selected{% endif %}>Aktif</option>
+            <option value="false" {% if item and not item.aktif %}selected{% endif %}>Nonaktif</option>
+        </select>
+    </div>
+</div>

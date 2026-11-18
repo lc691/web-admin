@@ -13,7 +13,7 @@ from app.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.calendar.holiday_service import (
-    PortalJokiHolidayService,
+    HolidayService,
 )
 from app.utils.logger import log
 
@@ -71,7 +71,7 @@ async def holiday_list(
             year = now.year
 
         # Get holidays
-        result = PortalJokiHolidayService.month(
+        result = HolidayService.month(
             tahun=year,
             bulan=month,
         )
@@ -87,7 +87,7 @@ async def holiday_list(
                 holidays = []
 
         # Get all holidays for year (for calendar view)
-        all_result = PortalJokiHolidayService.all(year=year)
+        all_result = HolidayService.all(year=year)
         all_holidays = []
         if all_result.success and all_result.data:
             if isinstance(all_result.data, dict):
@@ -168,7 +168,7 @@ async def holiday_create(
             }, status_code=400)
 
         # Create holiday
-        result = PortalJokiHolidayService.create(
+        result = HolidayService.create(
             tanggal=tanggal_date,
             nama=nama.strip(),
             keterangan=keterangan.strip() if keterangan else None,
@@ -234,7 +234,7 @@ async def holiday_update(
             }, status_code=400)
 
         # Update holiday
-        result = PortalJokiHolidayService.update(
+        result = HolidayService.update(
             holiday_id=holiday_id,
             tanggal=tanggal_date,
             nama=nama.strip(),
@@ -281,7 +281,7 @@ async def holiday_delete(
     try:
         require_admin(request)
 
-        result = PortalJokiHolidayService.delete(holiday_id)
+        result = HolidayService.delete(holiday_id)
 
         if result.success:
             log.info(f"Holiday deleted: ID={holiday_id}")
@@ -332,7 +332,7 @@ async def holiday_bulk_delete(
                 "error": "Tidak ada ID yang dipilih.",
             }, status_code=400)
 
-        result = PortalJokiHolidayService.delete_bulk(ids)
+        result = HolidayService.delete_bulk(ids)
 
         if result.success:
             log.info(f"Holidays bulk deleted: {len(ids)} items")
@@ -375,7 +375,7 @@ async def holiday_detail(
     try:
         require_admin(request)
 
-        result = PortalJokiHolidayService.detail(holiday_id)
+        result = HolidayService.detail(holiday_id)
 
         if result.success:
             return JSONResponse({
@@ -415,7 +415,7 @@ async def holiday_upcoming(
     try:
         require_admin(request)
 
-        result = PortalJokiHolidayService.upcoming(days)
+        result = HolidayService.upcoming(days)
 
         if result.success:
             return JSONResponse({
@@ -456,7 +456,7 @@ async def holiday_yearly(
     try:
         require_admin(request)
 
-        result = PortalJokiHolidayService.all(year=year)
+        result = HolidayService.all(year=year)
 
         if result.success:
             data = []
@@ -514,7 +514,7 @@ async def holiday_check(
                 "error": "Format tanggal tidak valid. Gunakan YYYY-MM-DD.",
             }, status_code=400)
 
-        result = PortalJokiHolidayService.by_date(tanggal_date)
+        result = HolidayService.by_date(tanggal_date)
 
         return JSONResponse({
             "success": True,

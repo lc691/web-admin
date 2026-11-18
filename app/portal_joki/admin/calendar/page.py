@@ -9,7 +9,7 @@ from fastapi import APIRouter, Query, Request
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.calendar.calendar_service import (
-    PortalJokiCalendarService,
+    CalendarService,
 )
 from app.templates import templates
 from app.utils.logger import log
@@ -50,7 +50,7 @@ async def calendar_page(
                 year = now.year
                 month = now.month
 
-        result = PortalJokiCalendarService.month_admin(
+        result = CalendarService.month_admin(
             tahun=year,
             bulan=month,
         )

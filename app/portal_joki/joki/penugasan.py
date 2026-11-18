@@ -7,7 +7,7 @@ from app.dependencies.auth import (
 )
 
 from app.portal_joki.services.penugasan.list import (
-    PortalJokiListService,
+    ListService,
 )
 
 
@@ -57,7 +57,7 @@ async def penugasan_data(
     user=Depends(get_current_joki),
 ):
 
-    data = PortalJokiListService.by_joki(
+    data = ListService.by_joki(
         user["id"],
     )
 
@@ -77,11 +77,11 @@ async def penugasan_data(
 from fastapi import Form
 
 from app.portal_joki.services.penugasan.detail import (
-    PortalJokiDetailService,
+    DetailService,
 )
 
 from app.portal_joki.services.penugasan.create import (
-    PortalJokiCreateService,
+    CreateService,
 )
 
 
@@ -95,7 +95,7 @@ async def penugasan_detail(
     user=Depends(get_current_joki),
 ):
 
-    result = PortalJokiDetailService.execute(
+    result = DetailService.execute(
         penugasan_id,
     )
 
@@ -169,7 +169,7 @@ async def create(
     user=Depends(get_current_joki),
 ):
 
-    result = PortalJokiCreateService.execute(
+    result = CreateService.execute(
         tanggal=tanggal,
         joki_id=joki_id,
         kloter_id=kloter_id,

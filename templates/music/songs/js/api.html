@@ -282,7 +282,7 @@
         // EXPORT
         // ==========================================================
 
-        exportPlaylist(
+        async exportPlaylist(
             day,
             mode,
             params = {},
@@ -290,34 +290,79 @@
             const query = new URLSearchParams();
 
             query.set("mode", mode);
-            query.set(
-                "duplicate",
-                String(params.duplicate ?? 2)
-            );
-            query.set(
-                "channel_limit",
-                String(params.channel_limit ?? 2)
-            );
-            query.set(
-                "testing",
-                String(params.testing ?? false)
-            );
+            query.set("duplicate", String(params.duplicate ?? 2));
+            query.set("channel_limit", String(params.channel_limit ?? 2));
+            query.set("testing", String(params.testing ?? false));
+            query.set("allocations", JSON.stringify(params.allocations ?? []));
 
-            // Backend memvalidasi joki_id dan mengambil kode dari database.
-            query.set(
-                "allocations",
-                JSON.stringify(params.allocations ?? [])
-            );
-
-            // Kirim setiap channel yang dikecualikan.
             const excludedChannels = params.excluded_channels ?? [];
-
             excludedChannels.forEach((channelId) => {
                 query.append("excluded_channels", String(channelId));
             });
 
-            window.location.href =
-                `${this.baseUrl}/export/day/${day}?${query.toString()}`;
+            const url = `${this.baseUrl}/export/day/${day}?${query.toString()}`;
+            const response = await fetch(url, {
+                method: "GET",
+                credentials: "same-origin",
+                headers: { "Accept": "text/plain" }
+            });
+
+            if (response.status === 401) {
+                window.location.href = "/login";
+                throw new Error("Sesi login berakhir. Silakan login kembali.");
+            }
+
+            if (!response.ok) {
+                const contentType = response.headers.get("content-type") || "";
+                let message = "Gagal membuat export playlist.";
+                if (contentType.includes("application/json")) {
+                    const payload = await response.json().catch(() => ({}));
+                    message = payload.detail || payload.message || message;
+                } else {
+                    message = (await response.text().catch(() => "")) || message;
+                }
+                throw new Error(message);
+            }
+
+            const text = await response.text();
+            if (!text.trim()) {
+                throw new Error("Hasil export kosong.");
+            }
+
+            // Simpan teks yang sama persis dengan file TXT untuk fitur WhatsApp.
+            if (!params.testing) {
+                window.lastPlaylistExport = {
+                    text,
+                    day,
+                    mode,
+                    testing: false,
+                    createdAt: Date.now()
+                };
+            }
+
+            // Pertahankan perilaku download TXT seperti sebelumnya.
+            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+            const objectUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            const disposition = response.headers.get("Content-Disposition") || "";
+            const filenameMatch = disposition.match(/filename\*?=(?:UTF-8''|\")?([^\";]+)/i);
+            const filename = filenameMatch
+                ? decodeURIComponent(filenameMatch[1].replace(/\"/g, "").trim())
+                : `${mode}_day_${day}${params.testing ? "_testing" : ""}.txt`;
+
+            link.href = objectUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+
+            // Hanya export playlist normal yang menjadi sumber pesan WhatsApp.
+            // Export Testing tidak menimpa hasil normal karena formatnya tanpa label absen.
+            if (!params.testing) {
+                $(document).trigger("playlist:exported", [window.lastPlaylistExport]);
+            }
+            return params.testing ? { text, testing: true } : window.lastPlaylistExport;
         },
 
         getExportStatus(

@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiPenugasanRepository:
+class PenugasanRepository:
     """
     Repository Penugasan Portal Joki.
-    
+
     Table: portal_joki_penugasan
     """
 
@@ -25,14 +25,14 @@ class PortalJokiPenugasanRepository:
     STATUS_UPLOAD = 1
     STATUS_REVISI = 2
     STATUS_SELESAI = 3
-    
+
     STATUS_LABELS = {
         0: "Pending",
         1: "Upload",
         2: "Revisi",
         3: "Selesai",
     }
-    
+
     STATUS_COLORS = {
         0: "warning",
         1: "info",
@@ -55,7 +55,7 @@ class PortalJokiPenugasanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan data penugasan untuk datatable dengan filter.
-        
+
         Args:
             limit: Jumlah data per page
             offset: Offset untuk pagination
@@ -63,7 +63,7 @@ class PortalJokiPenugasanRepository:
             joki_id: Filter by joki
             start_date: Filter tanggal mulai
             end_date: Filter tanggal akhir
-            
+
         Returns:
             List[dict]: List penugasan
         """
@@ -88,34 +88,34 @@ class PortalJokiPenugasanRepository:
                 WHERE 1=1
             """
             params = []
-            
+
             if status is not None:
                 query += " AND p.status = %s"
                 params.append(status)
-            
+
             if joki_id is not None:
                 query += " AND p.joki_id = %s"
                 params.append(joki_id)
-            
+
             if start_date is not None:
                 query += " AND p.tanggal >= %s"
                 params.append(start_date)
-            
+
             if end_date is not None:
                 query += " AND p.tanggal <= %s"
                 params.append(end_date)
-            
+
             query += """
                 ORDER BY
                     p.tanggal DESC,
                     j.nama,
                     p.kloter_id
             """
-            
+
             if limit is not None:
                 query += " LIMIT %s OFFSET %s"
                 params.extend([limit, offset])
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get datatable: rows={len(result)}")
@@ -128,11 +128,11 @@ class PortalJokiPenugasanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan penugasan berdasarkan tanggal.
-        
+
         Args:
             tanggal: Tanggal yang dicari
             joki_id: Filter by joki (opsional)
-            
+
         Returns:
             List[dict]: List penugasan
         """
@@ -149,18 +149,18 @@ class PortalJokiPenugasanRepository:
                 WHERE p.tanggal = %s
             """
             params = [tanggal]
-            
+
             if joki_id is not None:
                 query += " AND p.joki_id = %s"
                 params.append(joki_id)
-            
+
             query += """
                 ORDER BY
                     j.nama,
                     p.kloter_id,
                     p.absen_awal
             """
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get by date: tanggal={tanggal}, rows={len(result)}")
@@ -174,12 +174,12 @@ class PortalJokiPenugasanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan penugasan berdasarkan joki.
-        
+
         Args:
             joki_id: ID joki
             limit: Jumlah data per page
             offset: Offset untuk pagination
-            
+
         Returns:
             List[dict]: List penugasan
         """
@@ -200,11 +200,11 @@ class PortalJokiPenugasanRepository:
                     p.absen_awal
             """
             params = [joki_id]
-            
+
             if limit is not None:
                 query += " LIMIT %s OFFSET %s"
                 params.extend([limit, offset])
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get by joki: joki_id={joki_id}, rows={len(result)}")
@@ -217,11 +217,11 @@ class PortalJokiPenugasanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan penugasan joki pada tanggal tertentu.
-        
+
         Args:
             joki_id: ID joki
             tanggal: Tanggal yang dicari
-            
+
         Returns:
             List[dict]: List penugasan
         """
@@ -253,11 +253,11 @@ class PortalJokiPenugasanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan penugasan berdasarkan kloter.
-        
+
         Args:
             kloter_id: ID kloter
             tanggal: Filter tanggal (opsional)
-            
+
         Returns:
             List[dict]: List penugasan
         """
@@ -272,17 +272,17 @@ class PortalJokiPenugasanRepository:
                 WHERE p.kloter_id = %s
             """
             params = [kloter_id]
-            
+
             if tanggal is not None:
                 query += " AND p.tanggal = %s"
                 params.append(tanggal)
-            
+
             query += """
                 ORDER BY
                     j.nama,
                     p.absen_awal
             """
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get by kloter: kloter_id={kloter_id}, rows={len(result)}")
@@ -295,11 +295,11 @@ class PortalJokiPenugasanRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan penugasan berdasarkan status.
-        
+
         Args:
             status: Status penugasan
             tanggal: Filter tanggal (opsional)
-            
+
         Returns:
             List[dict]: List penugasan
         """
@@ -316,17 +316,17 @@ class PortalJokiPenugasanRepository:
                 WHERE p.status = %s
             """
             params = [status]
-            
+
             if tanggal is not None:
                 query += " AND p.tanggal = %s"
                 params.append(tanggal)
-            
+
             query += """
                 ORDER BY
                     p.tanggal DESC,
                     j.nama
             """
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get by status: status={status}, rows={len(result)}")
@@ -340,10 +340,10 @@ class PortalJokiPenugasanRepository:
     def get(penugasan_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan detail penugasan berdasarkan ID.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Detail penugasan atau None jika tidak ditemukan
         """
@@ -397,10 +397,10 @@ class PortalJokiPenugasanRepository:
     def get_with_upload_history(penugasan_id: int) -> Dict[str, Any]:
         """
         Mendapatkan detail penugasan dengan history upload.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Detail penugasan dengan history upload
         """
@@ -465,7 +465,7 @@ class PortalJokiPenugasanRepository:
     ) -> Optional[int]:
         """
         Membuat penugasan baru.
-        
+
         Args:
             tanggal: Tanggal penugasan
             joki_id: ID joki
@@ -476,17 +476,17 @@ class PortalJokiPenugasanRepository:
             instruksi: Instruksi tambahan
             deadline: Deadline
             created_by: Pembuat
-            
+
         Returns:
             int: ID penugasan baru atau None jika gagal
         """
         # Cek konflik absen
-        if PortalJokiPenugasanRepository.exists_absen_conflict(
+        if PenugasanRepository.exists_absen_conflict(
             tanggal, joki_id, absen_awal, absen_akhir
         ):
             log.warning(f"Absen conflict: tanggal={tanggal}, joki_id={joki_id}")
             return None
-        
+
         try:
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(
@@ -536,19 +536,19 @@ class PortalJokiPenugasanRepository:
     def create_bulk(penugasan_list: List[Dict[str, Any]]) -> int:
         """
         Bulk create multiple penugasan.
-        
+
         Args:
             penugasan_list: List data penugasan
-            
+
         Returns:
             int: Jumlah penugasan yang berhasil dibuat
         """
         success_count = 0
-        
+
         for data in penugasan_list:
-            if PortalJokiPenugasanRepository.create(**data):
+            if PenugasanRepository.create(**data):
                 success_count += 1
-        
+
         log.info(f"Bulk create penugasan: {success_count}/{len(penugasan_list)} created")
         return success_count
 
@@ -571,7 +571,7 @@ class PortalJokiPenugasanRepository:
     ) -> bool:
         """
         Update penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             tanggal: Tanggal penugasan
@@ -583,18 +583,18 @@ class PortalJokiPenugasanRepository:
             instruksi: Instruksi tambahan
             deadline: Deadline
             updated_by: Pengupdate
-            
+
         Returns:
             bool: True jika berhasil
         """
         try:
             # Cek konflik absen (exclude current)
-            if PortalJokiPenugasanRepository.exists_absen_conflict(
+            if PenugasanRepository.exists_absen_conflict(
                 tanggal, joki_id, absen_awal, absen_akhir, exclude_id=penugasan_id
             ):
                 log.warning(f"Absen conflict on update: penugasan_id={penugasan_id}")
                 return False
-            
+
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(
                     """
@@ -640,19 +640,19 @@ class PortalJokiPenugasanRepository:
     ) -> bool:
         """
         Update status penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             status: Status baru
             updated_by: Pengupdate
-            
+
         Returns:
             bool: True jika berhasil
         """
-        if status not in PortalJokiPenugasanRepository.STATUS_LABELS:
+        if status not in PenugasanRepository.STATUS_LABELS:
             log.error(f"Invalid status: {status}")
             return False
-        
+
         try:
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(
@@ -677,11 +677,11 @@ class PortalJokiPenugasanRepository:
     def update_partial(penugasan_id: int, data: Dict[str, Any]) -> bool:
         """
         Update partial data penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             data: Data yang akan diupdate
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -692,21 +692,21 @@ class PortalJokiPenugasanRepository:
             ]
             updates = []
             params = []
-            
+
             for field in allowed_fields:
                 if field in data:
                     updates.append(f"{field} = %s")
                     params.append(data[field])
-            
+
             if not updates:
                 log.warning(f"No valid fields to update for penugasan_id: {penugasan_id}")
                 return False
-            
+
             updates.append("updated_at = NOW()")
             params.append(penugasan_id)
-            
+
             query = f"UPDATE portal_joki_penugasan SET {', '.join(updates)} WHERE id = %s"
-            
+
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(query, tuple(params))
                 affected = cur.rowcount
@@ -724,10 +724,10 @@ class PortalJokiPenugasanRepository:
     def delete(penugasan_id: int) -> bool:
         """
         Menghapus penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -751,10 +751,10 @@ class PortalJokiPenugasanRepository:
     def delete_by_date(tanggal: date) -> int:
         """
         Menghapus semua penugasan pada tanggal tertentu.
-        
+
         Args:
             tanggal: Tanggal yang akan dihapus
-            
+
         Returns:
             int: Jumlah penugasan yang dihapus
         """
@@ -788,14 +788,14 @@ class PortalJokiPenugasanRepository:
     ) -> bool:
         """
         Cek apakah ada konflik absen untuk joki pada tanggal tertentu.
-        
+
         Args:
             tanggal: Tanggal penugasan
             joki_id: ID joki
             absen_awal: Absen awal
             absen_akhir: Absen akhir
             exclude_id: ID penugasan yang dikecualikan (untuk update)
-            
+
         Returns:
             bool: True jika ada konflik
         """
@@ -831,10 +831,10 @@ class PortalJokiPenugasanRepository:
     def exists(penugasan_id: int) -> bool:
         """
         Cek apakah penugasan ada.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             bool: True jika ada
         """
@@ -858,11 +858,11 @@ class PortalJokiPenugasanRepository:
     ) -> bool:
         """
         Cek apakah joki memiliki penugasan pada tanggal tertentu.
-        
+
         Args:
             joki_id: ID joki
             tanggal: Tanggal yang dicek
-            
+
         Returns:
             bool: True jika ada penugasan
         """
@@ -893,36 +893,36 @@ class PortalJokiPenugasanRepository:
     ) -> int:
         """
         Menghitung total penugasan dengan filter.
-        
+
         Args:
             status: Filter by status
             joki_id: Filter by joki
             start_date: Filter tanggal mulai
             end_date: Filter tanggal akhir
-            
+
         Returns:
             int: Total count
         """
         with get_clean_dict_cursor() as cur:
             query = "SELECT COUNT(*) AS total FROM portal_joki_penugasan WHERE 1=1"
             params = []
-            
+
             if status is not None:
                 query += " AND status = %s"
                 params.append(status)
-            
+
             if joki_id is not None:
                 query += " AND joki_id = %s"
                 params.append(joki_id)
-            
+
             if start_date is not None:
                 query += " AND tanggal >= %s"
                 params.append(start_date)
-            
+
             if end_date is not None:
                 query += " AND tanggal <= %s"
                 params.append(end_date)
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchone()
             total = result["total"] if result else 0
@@ -936,25 +936,25 @@ class PortalJokiPenugasanRepository:
     @staticmethod
     def get_status_label(status: int) -> str:
         """Mendapatkan label status."""
-        return PortalJokiPenugasanRepository.STATUS_LABELS.get(status, "Unknown")
+        return PenugasanRepository.STATUS_LABELS.get(status, "Unknown")
 
     @staticmethod
     def get_status_color(status: int) -> str:
         """Mendapatkan warna status untuk UI."""
-        return PortalJokiPenugasanRepository.STATUS_COLORS.get(status, "secondary")
+        return PenugasanRepository.STATUS_COLORS.get(status, "secondary")
 
     @staticmethod
     def is_completed(status: int) -> bool:
         """Cek apakah penugasan sudah selesai."""
-        return status == PortalJokiPenugasanRepository.STATUS_SELESAI
+        return status == PenugasanRepository.STATUS_SELESAI
 
     @staticmethod
     def is_pending(status: int) -> bool:
         """Cek apakah penugasan masih pending."""
-        return status == PortalJokiPenugasanRepository.STATUS_PENDING
+        return status == PenugasanRepository.STATUS_PENDING
 
 
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-penugasan_repo = PortalJokiPenugasanRepository()
+penugasan_repo = PenugasanRepository()

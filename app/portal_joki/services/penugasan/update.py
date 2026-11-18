@@ -8,16 +8,16 @@ from typing import Optional, Dict, Any, List
 from datetime import date, datetime
 
 from app.portal_joki.repositories.auth.auth_repo import (
-    PortalJokiAuthRepository,
+    AuthRepository,
 )
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.portal_joki.repositories.penugasan.kloter_repo import (
-    PortalJokiKloterRepository,
+    KloterRepository,
 )
 from app.portal_joki.repositories.upload.upload_repo import (
-    PortalJokiUploadRepository,
+    UploadRepository,
 )
 from app.utils.logger import log
 
@@ -29,7 +29,7 @@ class UpdatePenugasanResult:
     """
     Result object untuk update penugasan.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -43,7 +43,7 @@ class UpdatePenugasanResult:
         self.data = data or {}
         self.warnings = warnings or []
         self.changes = changes or {}
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -53,7 +53,7 @@ class UpdatePenugasanResult:
             "warnings": self.warnings,
             "changes": self.changes,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -64,7 +64,7 @@ class UpdatePenugasanResult:
     ) -> "UpdatePenugasanResult":
         """Create success result."""
         return cls(True, message, data or {}, warnings or [], changes or {})
-    
+
     @classmethod
     def error(
         cls,
@@ -78,10 +78,10 @@ class UpdatePenugasanResult:
 # ==========================================================
 # UPDATE SERVICE
 # ==========================================================
-class PortalJokiUpdateService:
+class UpdateService:
     """
     Service Update Penugasan Portal Joki.
-    
+
     Business Flow:
     1. Validasi penugasan exists
     2. Validasi joki (exists & aktif)
@@ -112,7 +112,7 @@ class PortalJokiUpdateService:
     ) -> UpdatePenugasanResult:
         """
         Update penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             tanggal: Tanggal penugasan
@@ -125,7 +125,7 @@ class PortalJokiUpdateService:
             deadline: Deadline (opsional)
             updated_by: Pengupdate (default: admin)
             skip_conflict_check: Skip conflict check (admin override)
-            
+
         Returns:
             UpdatePenugasanResult: Result dengan status
         """
@@ -135,7 +135,7 @@ class PortalJokiUpdateService:
         # 1. CEK PENUGASAN
         # ==========================================================
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
         except Exception as e:
             log.error(f"Failed to get penugasan: {e}")
             return UpdatePenugasanResult.error(f"Gagal mengambil data penugasan: {str(e)}")
@@ -154,7 +154,7 @@ class PortalJokiUpdateService:
         # 2. VALIDASI JOKI
         # ==========================================================
         try:
-            joki = PortalJokiAuthRepository.get_by_id(joki_id)
+            joki = AuthRepository.get_by_id(joki_id)
         except Exception as e:
             log.error(f"Failed to get joki: {e}")
             return UpdatePenugasanResult.error(f"Gagal mengambil data joki: {str(e)}")
@@ -171,7 +171,7 @@ class PortalJokiUpdateService:
         # 3. VALIDASI KLOTER
         # ==========================================================
         try:
-            kloter = PortalJokiKloterRepository.get_by_id(kloter_id)
+            kloter = KloterRepository.get_by_id(kloter_id)
         except Exception as e:
             log.error(f"Failed to get kloter: {e}")
             return UpdatePenugasanResult.error(f"Gagal mengambil data kloter: {str(e)}")
@@ -246,7 +246,7 @@ class PortalJokiUpdateService:
         # ==========================================================
         if not skip_conflict_check:
             try:
-                has_conflict = PortalJokiPenugasanRepository.exists_absen_conflict(
+                has_conflict = PenugasanRepository.exists_absen_conflict(
                     tanggal=tanggal,
                     joki_id=joki_id,
                     absen_awal=absen_awal,
@@ -267,29 +267,29 @@ class PortalJokiUpdateService:
         # 9. CEK PERUBAHAN
         # ==========================================================
         changes = {}
-        
+
         # Compare with current data
         if penugasan.get("tanggal") != tanggal:
             changes["tanggal"] = {"old": penugasan.get("tanggal"), "new": tanggal}
-        
+
         if penugasan.get("joki_id") != joki_id:
             changes["joki_id"] = {"old": penugasan.get("joki_id"), "new": joki_id}
-        
+
         if penugasan.get("kloter_id") != kloter_id:
             changes["kloter_id"] = {"old": penugasan.get("kloter_id"), "new": kloter_id}
-        
+
         if penugasan.get("absen_awal") != absen_awal:
             changes["absen_awal"] = {"old": penugasan.get("absen_awal"), "new": absen_awal}
-        
+
         if penugasan.get("absen_akhir") != absen_akhir:
             changes["absen_akhir"] = {"old": penugasan.get("absen_akhir"), "new": absen_akhir}
-        
+
         if penugasan.get("target_judul") != target_judul:
             changes["target_judul"] = {"old": penugasan.get("target_judul"), "new": target_judul}
-        
+
         if penugasan.get("instruksi") != instruksi:
             changes["instruksi"] = {"old": True, "new": True}  # Just flag that it changed
-        
+
         if penugasan.get("deadline") != deadline:
             changes["deadline"] = {"old": penugasan.get("deadline"), "new": deadline}
 
@@ -305,7 +305,7 @@ class PortalJokiUpdateService:
         # 10. UPDATE
         # ==========================================================
         try:
-            success = PortalJokiPenugasanRepository.update(
+            success = PenugasanRepository.update(
                 penugasan_id=penugasan_id,
                 tanggal=tanggal,
                 joki_id=joki_id,
@@ -351,11 +351,11 @@ class PortalJokiUpdateService:
     ) -> Dict[str, Any]:
         """
         Bulk update multiple penugasan.
-        
+
         Args:
             penugasan_list: List data penugasan dengan ID
             updated_by: Pengupdate
-            
+
         Returns:
             dict: Result dengan summary
         """
@@ -378,7 +378,7 @@ class PortalJokiUpdateService:
                 failed_count += 1
                 continue
 
-            result = PortalJokiUpdateService.execute(
+            result = UpdateService.execute(
                 **data,
                 updated_by=updated_by,
             )
@@ -411,4 +411,4 @@ class PortalJokiUpdateService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-update_service = PortalJokiUpdateService()
+update_service = UpdateService()

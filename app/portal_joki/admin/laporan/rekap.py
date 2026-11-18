@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.laporan.bulanan import (
-    PortalJokiBulananService,
+    BulananService,
 )
 from app.utils.logger import log
 
@@ -40,7 +40,7 @@ async def rekap_bulanan(
                 status_code=400,
             )
 
-        result = PortalJokiBulananService.get_rekap(
+        result = BulananService.get_rekap(
             tahun=tahun,
             bulan=bulan,
         )

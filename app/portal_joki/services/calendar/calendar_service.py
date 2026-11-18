@@ -9,10 +9,10 @@ from datetime import date, datetime, timedelta
 from calendar import monthrange
 
 from app.portal_joki.repositories.calendar.calendar_repo import (
-    PortalJokiCalendarRepository,
+    CalendarRepository,
 )
 from app.portal_joki.repositories.calendar.holiday_repo import (
-    PortalJokiHolidayRepository,
+    HolidayRepository,
 )
 from app.utils.logger import log
 
@@ -47,13 +47,13 @@ class CalendarMonthResult:
             "holidays": self.holidays,
             "stats": self.stats,
         }
-    
+
 
 class CalendarDayResult:
     """
     Result object untuk calendar harian.
     """
-    
+
     def __init__(
         self,
         data: List[Dict[str, Any]],
@@ -63,7 +63,7 @@ class CalendarDayResult:
         self.data = data
         self.tanggal = tanggal or date.today()
         self.stats = stats or {}
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -71,29 +71,29 @@ class CalendarDayResult:
             "data": self.data,
             "stats": self.stats,
         }
-    
+
     @property
     def total_tasks(self) -> int:
         """Total penugasan hari ini."""
         return len(self.data)
-    
+
     @property
     def total_joki(self) -> int:
         """Total joki yang bertugas."""
         return len(set(item.get("joki_id") for item in self.data if item.get("joki_id")))
-    
+
     @property
     def total_kloter(self) -> int:
         """Total kloter yang bertugas."""
         return len(set(item.get("kloter_id") for item in self.data if item.get("kloter_id")))
-    
+
     @property
     def completion_rate(self) -> float:
         """Completion rate hari ini."""
         total = self.total_tasks
         if total == 0:
             return 0.0
-        
+
         completed = sum(1 for item in self.data if item.get("status") == 3)
         return round((completed / total) * 100, 2)
 
@@ -101,10 +101,10 @@ class CalendarDayResult:
 # ==========================================================
 # CALENDAR SERVICE
 # ==========================================================
-class PortalJokiCalendarService:
+class CalendarService:
     """
     Service Calendar Portal Joki.
-    
+
     Menyediakan fungsi untuk:
     - Calendar bulanan (joki & admin)
     - Calendar harian (joki & admin)
@@ -120,24 +120,24 @@ class PortalJokiCalendarService:
     def get_month_names(year: int) -> List[str]:
         """
         Mendapatkan list nama bulan untuk tahun tertentu.
-        
+
         Args:
             year: Tahun
-            
+
         Returns:
             List[str]: List nama bulan (Januari - Desember)
         """
         return [date(year, month, 1).strftime("%B") for month in range(1, 13)]
-    
+
     @staticmethod
     def get_month_name(year: int, month: int) -> str:
         """
         Mendapatkan nama bulan untuk tahun dan bulan tertentu.
-        
+
         Args:
             year: Tahun
             month: Bulan (1-12)
-            
+
         Returns:
             str: Nama bulan
         """
@@ -175,17 +175,17 @@ class PortalJokiCalendarService:
         # CALENDAR
         # ==========================================================
 
-        calendar = PortalJokiCalendarRepository.get_month(
+        calendar = CalendarRepository.get_month(
             joki_id=joki_id,
             tahun=tahun,
             bulan=bulan,
         )
 
-        calendar = PortalJokiCalendarService._enrich_calendar(
+        calendar = CalendarService._enrich_calendar(
             calendar,
         )
 
-        grid = PortalJokiCalendarService._build_calendar_grid(
+        grid = CalendarService._build_calendar_grid(
             tahun=tahun,
             bulan=bulan,
             calendar=calendar,
@@ -195,7 +195,7 @@ class PortalJokiCalendarService:
         # HOLIDAYS
         # ==========================================================
 
-        holidays = PortalJokiHolidayRepository.get_month(
+        holidays = HolidayRepository.get_month(
             tahun=tahun,
             bulan=bulan,
         )
@@ -204,13 +204,13 @@ class PortalJokiCalendarService:
         # STATS
         # ==========================================================
 
-        stats = PortalJokiCalendarRepository.get_joki_stats(
+        stats = CalendarRepository.get_joki_stats(
             joki_id=joki_id,
             tahun=tahun,
             bulan=bulan,
         )
 
-        stats = PortalJokiCalendarService._build_month_summary(
+        stats = CalendarService._build_month_summary(
             calendar=grid,
             stats=stats,
         )
@@ -222,7 +222,7 @@ class PortalJokiCalendarService:
         return CalendarMonthResult(
             tahun=tahun,
             bulan=bulan,
-            month_name=PortalJokiCalendarService.get_month_name(
+            month_name=CalendarService.get_month_name(
                 tahun,
                 bulan,
             ),
@@ -243,25 +243,25 @@ class PortalJokiCalendarService:
     ) -> CalendarDayResult:
         """
         Mendapatkan calendar harian untuk joki.
-        
+
         Args:
             joki_id: ID joki
             tanggal: Tanggal (default: hari ini)
-            
+
         Returns:
             CalendarDayResult: Data calendar harian
         """
         if tanggal is None:
             tanggal = date.today()
-        
+
         log.info(f"Get calendar day: joki_id={joki_id}, tanggal={tanggal}")
-        
-        data = PortalJokiCalendarRepository.get_day(
+
+        data = CalendarRepository.get_day(
             joki_id=joki_id,
             tanggal=tanggal,
         )
 
-        stats = PortalJokiCalendarService._build_day_summary(data)
+        stats = CalendarService._build_day_summary(data)
 
         log.debug(f"Calendar day: {len(data)} tasks")
 
@@ -283,21 +283,21 @@ class PortalJokiCalendarService:
     ) -> Dict[str, Any]:
         """
         Mendapatkan calendar mingguan untuk joki.
-        
+
         Args:
             joki_id: ID joki
             tanggal: Tanggal referensi (default: hari ini)
-            
+
         Returns:
             dict: Data calendar mingguan
         """
         if tanggal is None:
             tanggal = date.today()
-        
+
         # Get start and end of week
         start_of_week = tanggal - timedelta(days=tanggal.weekday())
         end_of_week = start_of_week + timedelta(days=6)
-        
+
         log.info(f"Get calendar week: joki_id={joki_id}, week={start_of_week} - {end_of_week}")
 
         result = []
@@ -306,12 +306,12 @@ class PortalJokiCalendarService:
 
         while current <= end_of_week:
 
-            day_data = PortalJokiCalendarRepository.get_day(
+            day_data = CalendarRepository.get_day(
                 joki_id=joki_id,
                 tanggal=current,
             )
 
-            summary = PortalJokiCalendarService._build_day_summary(day_data)
+            summary = CalendarService._build_day_summary(day_data)
 
             result.append({
                 "tanggal": current.isoformat(),
@@ -322,7 +322,7 @@ class PortalJokiCalendarService:
 
             current += timedelta(days=1)
 
-        week_summary = PortalJokiCalendarService._build_week_summary(result)
+        week_summary = CalendarService._build_week_summary(result)
 
         log.debug(f"Calendar week: {len(result)} days")
 
@@ -345,52 +345,52 @@ class PortalJokiCalendarService:
     ) -> CalendarMonthResult:
         """
         Mendapatkan calendar bulanan untuk admin.
-        
+
         Args:
             tahun: Tahun (default: tahun ini)
             bulan: Bulan (default: bulan ini)
-            
+
         Returns:
             CalendarMonthResult: Data calendar bulanan admin
         """
         today = date.today()
-        
+
         if tahun is None:
             tahun = today.year
         if bulan is None:
             bulan = today.month
-        
+
         log.info(f"Get admin calendar month: tahun={tahun}, bulan={bulan}")
-        
+
         # Holiday
-        holidays = PortalJokiHolidayRepository.get_month(
+        holidays = HolidayRepository.get_month(
             tahun=tahun,
             bulan=bulan,
         )
 
         # Calendar
-        calendar = PortalJokiCalendarRepository.get_admin_month(
+        calendar = CalendarRepository.get_admin_month(
             tahun=tahun,
             bulan=bulan,
         )
 
-        calendar = PortalJokiCalendarService._enrich_calendar(
+        calendar = CalendarService._enrich_calendar(
             calendar,
         )
 
-        grid = PortalJokiCalendarService._build_calendar_grid(
+        grid = CalendarService._build_calendar_grid(
             tahun=tahun,
             bulan=bulan,
             calendar=calendar,
         )
 
         # Stats
-        stats = PortalJokiCalendarRepository.get_admin_stats(
+        stats = CalendarRepository.get_admin_stats(
             tahun=tahun,
             bulan=bulan,
         )
 
-        stats = PortalJokiCalendarService._build_month_summary(
+        stats = CalendarService._build_month_summary(
             calendar=grid,
             stats=stats,
         )
@@ -398,7 +398,7 @@ class PortalJokiCalendarService:
         return CalendarMonthResult(
             tahun=tahun,
             bulan=bulan,
-            month_name=PortalJokiCalendarService.get_month_name(
+            month_name=CalendarService.get_month_name(
                 tahun,
                 bulan,
             ),
@@ -418,23 +418,23 @@ class PortalJokiCalendarService:
     ) -> CalendarDayResult:
         """
         Mendapatkan calendar harian untuk admin.
-        
+
         Args:
             tanggal: Tanggal (default: hari ini)
-            
+
         Returns:
             CalendarDayResult: Data calendar harian admin
         """
         if tanggal is None:
             tanggal = date.today()
-        
+
         log.info(f"Get admin calendar day: tanggal={tanggal}")
-        
-        data = PortalJokiCalendarRepository.get_admin_day(
+
+        data = CalendarRepository.get_admin_day(
             tanggal=tanggal,
         )
 
-        stats = PortalJokiCalendarService._build_day_summary(data)
+        stats = CalendarService._build_day_summary(data)
 
         log.debug(f"Calendar day: {len(data)} tasks")
 
@@ -455,44 +455,44 @@ class PortalJokiCalendarService:
     ) -> Dict[str, Any]:
         """
         Mendapatkan calendar mingguan untuk admin.
-        
+
         Args:
             tanggal: Tanggal referensi (default: hari ini)
-            
+
         Returns:
             dict: Data calendar mingguan admin
         """
         if tanggal is None:
             tanggal = date.today()
-        
+
         start_of_week = tanggal - timedelta(days=tanggal.weekday())
         end_of_week = start_of_week + timedelta(days=6)
-        
+
         log.info(f"Get admin calendar week: {start_of_week} - {end_of_week}")
-        
+
         result = []
         current = start_of_week
-        
+
         while current <= end_of_week:
-            day_data = PortalJokiCalendarRepository.get_admin_day(
+            day_data = CalendarRepository.get_admin_day(
                 tanggal=current,
             )
 
-            summary = PortalJokiCalendarService._build_day_summary(day_data)
-            
+            summary = CalendarService._build_day_summary(day_data)
+
             result.append({
                 "tanggal": current.isoformat(),
                 "hari": current.strftime("%A"),
                 "data": day_data,
                 **summary,
             })
-            
+
             current += timedelta(days=1)
 
-        week_summary = PortalJokiCalendarService._build_week_summary(result)
-        
+        week_summary = CalendarService._build_week_summary(result)
+
         log.debug(f"Admin calendar week: {len(result)} days")
-        
+
         return {
             "start_date": start_of_week.isoformat(),
             "end_date": end_of_week.isoformat(),
@@ -509,7 +509,7 @@ class PortalJokiCalendarService:
         """
 
         return [
-            PortalJokiCalendarService._build_view_model(day)
+            CalendarService._build_view_model(day)
             for day in calendar
         ]
 
@@ -525,13 +525,13 @@ class PortalJokiCalendarService:
 
         item = dict(day)
 
-        PortalJokiCalendarService._build_day(item)
-        PortalJokiCalendarService._build_progress(item)
-        PortalJokiCalendarService._build_heat(item)
-        PortalJokiCalendarService._build_priority(item)
-        PortalJokiCalendarService._build_summary(item)
-        PortalJokiCalendarService._build_status_badges(item)
-        PortalJokiCalendarService._build_tooltip(item)
+        CalendarService._build_day(item)
+        CalendarService._build_progress(item)
+        CalendarService._build_heat(item)
+        CalendarService._build_priority(item)
+        CalendarService._build_summary(item)
+        CalendarService._build_status_badges(item)
+        CalendarService._build_tooltip(item)
 
         return item
 
@@ -1419,16 +1419,16 @@ class PortalJokiCalendarService:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan data holiday.
-        
+
         Args:
             tahun: Tahun
             bulan: Bulan
-            
+
         Returns:
             List[dict]: Data holiday
         """
         log.debug(f"Get holidays: tahun={tahun}, bulan={bulan}")
-        return PortalJokiHolidayRepository.get_month(
+        return HolidayRepository.get_month(
             tahun=tahun,
             bulan=bulan,
         )
@@ -1439,15 +1439,15 @@ class PortalJokiCalendarService:
     ) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan holiday berdasarkan tanggal.
-        
+
         Args:
             tanggal: Tanggal
-            
+
         Returns:
             dict: Data holiday atau None
         """
         log.debug(f"Get holiday by date: {tanggal}")
-        return PortalJokiHolidayRepository.get_by_date(tanggal)
+        return HolidayRepository.get_by_date(tanggal)
 
     @staticmethod
     def is_holiday(
@@ -1455,14 +1455,14 @@ class PortalJokiCalendarService:
     ) -> bool:
         """
         Cek apakah tanggal adalah hari libur.
-        
+
         Args:
             tanggal: Tanggal yang dicek
-            
+
         Returns:
             bool: True jika hari libur
         """
-        return PortalJokiHolidayRepository.is_holiday(tanggal)
+        return HolidayRepository.is_holiday(tanggal)
 
     # ==========================================================
     # STATISTICS
@@ -1477,36 +1477,36 @@ class PortalJokiCalendarService:
     ) -> Dict[str, Any]:
         """
         Mendapatkan statistik calendar.
-        
+
         Args:
             joki_id: ID joki (opsional, untuk joki spesifik)
             tahun: Tahun (default: tahun ini)
             bulan: Bulan (default: bulan ini)
-            
+
         Returns:
             dict: Statistik calendar
         """
         today = date.today()
-        
+
         if tahun is None:
             tahun = today.year
         if bulan is None:
             bulan = today.month
-        
+
         if joki_id:
-            stats = PortalJokiCalendarRepository.get_joki_stats(
+            stats = CalendarRepository.get_joki_stats(
                 joki_id=joki_id,
                 tahun=tahun,
                 bulan=bulan,
             )
             log.debug(f"Get stats for joki: {joki_id}")
         else:
-            stats = PortalJokiCalendarRepository.get_admin_stats(
+            stats = CalendarRepository.get_admin_stats(
                 tahun=tahun,
                 bulan=bulan,
             )
             log.debug(f"Get admin stats: tahun={tahun}, bulan={bulan}")
-        
+
         return stats or {}
 
     # ==========================================================
@@ -1522,29 +1522,29 @@ class PortalJokiCalendarService:
     ) -> Dict[str, Any]:
         """
         Export data calendar bulanan.
-        
+
         Args:
             joki_id: ID joki (opsional)
             tahun: Tahun
             bulan: Bulan
-            
+
         Returns:
             dict: Data export
         """
         log.info(f"Export month: joki_id={joki_id}, tahun={tahun}, bulan={bulan}")
-        
+
         if joki_id:
-            result = PortalJokiCalendarService.month(
+            result = CalendarService.month(
                 joki_id=joki_id,
                 tahun=tahun,
                 bulan=bulan,
             )
         else:
-            result = PortalJokiCalendarService.month_admin(
+            result = CalendarService.month_admin(
                 tahun=tahun,
                 bulan=bulan,
             )
-        
+
         return {
             "metadata": {
                 "tahun": tahun,
@@ -1562,4 +1562,4 @@ class PortalJokiCalendarService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-calendar_service = PortalJokiCalendarService()
+calendar_service = CalendarService()

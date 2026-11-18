@@ -11,7 +11,7 @@ from app.core.database import get_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiDashboardRepository:
+class DashboardRepository:
     """
     Repository Dashboard Portal Joki.
 
@@ -563,4 +563,4 @@ class PortalJokiDashboardRepository:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-dashboard_repo = PortalJokiDashboardRepository()
+dashboard_repo = DashboardRepository()

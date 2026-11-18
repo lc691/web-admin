@@ -8,16 +8,16 @@ from typing import Optional, Dict, Any, List
 from datetime import datetime
 
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.portal_joki.repositories.review.review_repo import (
-    PortalJokiReviewRepository,
+    ReviewRepository,
 )
 from app.portal_joki.repositories.upload.upload_repo import (
-    PortalJokiUploadRepository,
+    UploadRepository,
 )
 from app.portal_joki.services.penugasan.progress import (
-    PortalJokiProgressService,
+    ProgressService,
 )
 from app.utils.logger import log
 
@@ -29,7 +29,7 @@ class RevisiResult:
     """
     Result object untuk revisi penugasan.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -43,7 +43,7 @@ class RevisiResult:
         self.review_id = review_id
         self.data = data or {}
         self.warnings = warnings or []
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -53,7 +53,7 @@ class RevisiResult:
             "data": self.data,
             "warnings": self.warnings,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -64,7 +64,7 @@ class RevisiResult:
     ) -> "RevisiResult":
         """Create success result."""
         return cls(True, message, review_id, data or {}, warnings or [])
-    
+
     @classmethod
     def error(
         cls,
@@ -78,10 +78,10 @@ class RevisiResult:
 # ==========================================================
 # REVISI SERVICE
 # ==========================================================
-class PortalJokiRevisiService:
+class RevisiService:
     """
     Service Revisi Review Portal Joki.
-    
+
     Business Flow:
     1. Validasi penugasan exists
     2. Validasi komentar wajib diisi
@@ -106,13 +106,13 @@ class PortalJokiRevisiService:
     ) -> RevisiResult:
         """
         Kirim revisi penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             komentar: Komentar revisi (wajib)
             reviewed_by: Nama/ID reviewer
             skip_upload_check: Skip upload validation (admin override)
-            
+
         Returns:
             RevisiResult: Result dengan review_id
         """
@@ -122,7 +122,7 @@ class PortalJokiRevisiService:
         # 1. VALIDASI PENUGASAN
         # ==========================================================
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
         except Exception as e:
             log.error(f"Failed to get penugasan: {e}")
             return RevisiResult.error(f"Gagal mengambil data penugasan: {str(e)}")
@@ -150,12 +150,12 @@ class PortalJokiRevisiService:
         # 3. VALIDASI STATUS
         # ==========================================================
         current_status = penugasan.get("status", 0)
-        
-        if current_status == PortalJokiRevisiService.STATUS_SELESAI:
+
+        if current_status == RevisiService.STATUS_SELESAI:
             log.warning(f"Penugasan already completed: ID={penugasan_id}")
             return RevisiResult.error("Penugasan sudah selesai, tidak bisa direvisi.")
 
-        if current_status == PortalJokiRevisiService.STATUS_PENDING:
+        if current_status == RevisiService.STATUS_PENDING:
             warnings = ["Penugasan masih pending, revisi akan mengubah status ke revisi."]
         else:
             warnings = []
@@ -165,14 +165,14 @@ class PortalJokiRevisiService:
         # ==========================================================
         if not skip_upload_check:
             try:
-                upload_count = PortalJokiUploadRepository.count_by_penugasan(penugasan_id)
-                
+                upload_count = UploadRepository.count_by_penugasan(penugasan_id)
+
                 if upload_count == 0:
                     log.warning(f"No upload found for revisi: penugasan_id={penugasan_id}")
                     return RevisiResult.error(
                         "Belum ada upload untuk penugasan ini. Upload terlebih dahulu."
                     )
-                    
+
             except Exception as e:
                 log.warning(f"Failed to check uploads: {e}")
                 warnings.append("Gagal mengecek upload.")
@@ -181,9 +181,9 @@ class PortalJokiRevisiService:
         # 5. CREATE REVIEW
         # ==========================================================
         try:
-            review_id = PortalJokiReviewRepository.create(
+            review_id = ReviewRepository.create(
                 penugasan_id=penugasan_id,
-                status=PortalJokiRevisiService.STATUS_REVISI,
+                status=RevisiService.STATUS_REVISI,
                 komentar=komentar,
                 reviewed_by=reviewed_by,
             )
@@ -202,9 +202,9 @@ class PortalJokiRevisiService:
         # 6. UPDATE STATUS PENUGASAN
         # ==========================================================
         try:
-            status_updated = PortalJokiProgressService.execute(
+            status_updated = ProgressService.execute(
                 penugasan_id=penugasan_id,
-                status=PortalJokiRevisiService.STATUS_REVISI,
+                status=RevisiService.STATUS_REVISI,
                 updated_by=reviewed_by,
                 force=True,
             )
@@ -247,13 +247,13 @@ class PortalJokiRevisiService:
     ) -> Dict[str, Any]:
         """
         Bulk revisi multiple penugasan.
-        
+
         Args:
             penugasan_ids: List ID penugasan
             komentar: Komentar revisi (sama untuk semua)
             reviewed_by: Nama/ID reviewer
             skip_upload_check: Skip upload validation
-            
+
         Returns:
             dict: Result dengan summary
         """
@@ -267,7 +267,7 @@ class PortalJokiRevisiService:
         warnings = []
 
         for penugasan_id in penugasan_ids:
-            result = PortalJokiRevisiService.execute(
+            result = RevisiService.execute(
                 penugasan_id=penugasan_id,
                 komentar=komentar,
                 reviewed_by=reviewed_by,
@@ -306,17 +306,17 @@ class PortalJokiRevisiService:
     ) -> Dict[str, Any]:
         """
         Check if penugasan can be revised.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Check result
         """
         log.debug(f"Check revisable: penugasan_id={penugasan_id}")
 
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
 
             if not penugasan:
                 return {
@@ -324,13 +324,13 @@ class PortalJokiRevisiService:
                     "reason": "Penugasan tidak ditemukan.",
                 }
 
-            if penugasan.get("status") == PortalJokiRevisiService.STATUS_SELESAI:
+            if penugasan.get("status") == RevisiService.STATUS_SELESAI:
                 return {
                     "revisable": False,
                     "reason": "Penugasan sudah selesai, tidak bisa direvisi.",
                 }
 
-            upload_count = PortalJokiUploadRepository.count_by_penugasan(penugasan_id)
+            upload_count = UploadRepository.count_by_penugasan(penugasan_id)
 
             if upload_count == 0:
                 return {
@@ -359,22 +359,22 @@ class PortalJokiRevisiService:
     ) -> Dict[str, Any]:
         """
         Get revision history for penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             limit: Jumlah history yang diambil
-            
+
         Returns:
             dict: Revision history
         """
         log.debug(f"Get revisi history: penugasan_id={penugasan_id}")
 
         try:
-            reviews = PortalJokiReviewRepository.get_history(penugasan_id, limit)
+            reviews = ReviewRepository.get_history(penugasan_id, limit)
 
             revisions = []
             for review in reviews:
-                if review.get("status") == PortalJokiRevisiService.STATUS_REVISI:
+                if review.get("status") == RevisiService.STATUS_REVISI:
                     revisions.append({
                         "id": review.get("id"),
                         "komentar": review.get("komentar"),
@@ -402,4 +402,4 @@ class PortalJokiRevisiService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-revisi_service = PortalJokiRevisiService()
+revisi_service = RevisiService()

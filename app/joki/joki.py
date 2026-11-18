@@ -5,7 +5,7 @@ from starlette.status import HTTP_302_FOUND
 from app.templates import templates
 from app.utils.logger import log
 
-from .repositories.master.joki_repo import JokiRepository
+from ..portal_joki.repositories.master.joki_repo import JokiRepository
 
 
 router = APIRouter(

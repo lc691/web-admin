@@ -8,16 +8,16 @@ from typing import Optional, Dict, Any
 from datetime import date, datetime
 
 from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PortalJokiPenugasanRepository,
+    PenugasanRepository,
 )
 from app.portal_joki.repositories.upload.upload_repo import (
-    PortalJokiUploadRepository,
+    UploadRepository,
 )
 from app.portal_joki.repositories.review.review_repo import (
-    PortalJokiReviewRepository,
+    ReviewRepository,
 )
 from app.portal_joki.repositories.penugasan.progress_repo import (
-    PortalJokiProgressRepository,
+    ProgressRepository,
 )
 from app.utils.logger import log
 
@@ -29,7 +29,7 @@ class DetailPenugasanResult:
     """
     Result object untuk detail penugasan.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -41,7 +41,7 @@ class DetailPenugasanResult:
         self.message = message
         self.data = data or {}
         self.related = related or {}
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -50,7 +50,7 @@ class DetailPenugasanResult:
             "data": self.data,
             "related": self.related,
         }
-    
+
     @classmethod
     def ok(
         cls,
@@ -60,7 +60,7 @@ class DetailPenugasanResult:
     ) -> "DetailPenugasanResult":
         """Create success result."""
         return cls(True, message, data, related or {})
-    
+
     @classmethod
     def error(
         cls,
@@ -68,38 +68,38 @@ class DetailPenugasanResult:
     ) -> "DetailPenugasanResult":
         """Create error result."""
         return cls(False, message)
-    
+
     @property
     def penugasan_id(self) -> Optional[int]:
         """Get penugasan ID."""
         return self.data.get("id")
-    
+
     @property
     def status(self) -> int:
         """Get status."""
         return self.data.get("status", 0)
-    
+
     @property
     def status_label(self) -> str:
         """Get status label."""
         status_map = {0: "Pending", 1: "Upload", 2: "Revisi", 3: "Selesai"}
         return status_map.get(self.status, "Unknown")
-    
+
     @property
     def joki_nama(self) -> str:
         """Get joki nama."""
         return self.data.get("joki_nama", "")
-    
+
     @property
     def joki_kode(self) -> str:
         """Get joki kode."""
         return self.data.get("joki_kode", "")
-    
+
     @property
     def kloter_nama(self) -> str:
         """Get kloter nama."""
         return self.data.get("kloter_nama", "")
-    
+
     @property
     def is_completed(self) -> bool:
         """Check if completed."""
@@ -109,10 +109,10 @@ class DetailPenugasanResult:
 # ==========================================================
 # DETAIL SERVICE
 # ==========================================================
-class PortalJokiDetailService:
+class DetailService:
     """
     Service Detail Penugasan Portal Joki.
-    
+
     Menyediakan fungsi untuk:
     - Detail penugasan dengan related data
     - Detail dengan upload history
@@ -128,105 +128,105 @@ class PortalJokiDetailService:
     ) -> DetailPenugasanResult:
         """
         Get detail penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             include_related: Include related data (uploads, reviews)
             include_history: Include full history
-            
+
         Returns:
             DetailPenugasanResult: Detail penugasan
         """
         log.info(f"Get detail penugasan: ID={penugasan_id}, include_related={include_related}")
-        
+
         # ==========================================================
         # 1. GET PENUGASAN DATA
         # ==========================================================
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
+            penugasan = PenugasanRepository.get(penugasan_id)
         except Exception as e:
             log.error(f"Failed to get penugasan: {e}")
             return DetailPenugasanResult.error(f"Gagal mengambil data penugasan: {str(e)}")
-        
+
         if not penugasan:
             log.warning(f"Penugasan not found: ID={penugasan_id}")
             return DetailPenugasanResult.error("Penugasan tidak ditemukan.")
-        
+
         # ==========================================================
         # 2. GET RELATED DATA
         # ==========================================================
         related = {}
-        
+
         if include_related:
             try:
                 # Get uploads
-                uploads = PortalJokiUploadRepository.get_by_penugasan(penugasan_id)
+                uploads = UploadRepository.get_by_penugasan(penugasan_id)
                 related["uploads"] = uploads
                 related["upload_count"] = len(uploads)
-                
+
                 # Get latest upload
-                latest_upload = PortalJokiUploadRepository.get_latest_by_penugasan(penugasan_id)
+                latest_upload = UploadRepository.get_latest_by_penugasan(penugasan_id)
                 related["latest_upload"] = latest_upload
-                
+
                 # Get reviews
-                reviews = PortalJokiReviewRepository.get_history(penugasan_id)
+                reviews = ReviewRepository.get_history(penugasan_id)
                 related["reviews"] = reviews
                 related["review_count"] = len(reviews)
-                
+
                 # Get latest review
-                latest_review = PortalJokiReviewRepository.get_latest_review(penugasan_id)
+                latest_review = ReviewRepository.get_latest_review(penugasan_id)
                 related["latest_review"] = latest_review
-                
+
                 # Get progress stats
-                progress_stats = PortalJokiProgressRepository.get_progress_stats(penugasan_id)
+                progress_stats = ProgressRepository.get_progress_stats(penugasan_id)
                 related["progress_stats"] = progress_stats
-                
+
                 log.debug(f"Related data: uploads={len(uploads)}, reviews={len(reviews)}")
-                
+
             except Exception as e:
                 log.warning(f"Failed to get related data: {e}")
                 related["error"] = str(e)
-        
+
         # ==========================================================
         # 3. GET HISTORY (if requested)
         # ==========================================================
         if include_history:
             try:
-                upload_history = PortalJokiUploadRepository.get_by_penugasan(penugasan_id)
-                review_history = PortalJokiReviewRepository.get_history(penugasan_id)
+                upload_history = UploadRepository.get_by_penugasan(penugasan_id)
+                review_history = ReviewRepository.get_history(penugasan_id)
                 related["upload_history"] = upload_history
                 related["review_history"] = review_history
             except Exception as e:
                 log.warning(f"Failed to get history: {e}")
                 related["history_error"] = str(e)
-        
+
         # ==========================================================
         # 4. ADD COMPUTED FIELDS
         # ==========================================================
         # Add status label
         status_map = {0: "Pending", 1: "Upload", 2: "Revisi", 3: "Selesai"}
         penugasan["status_label"] = status_map.get(penugasan.get("status", 0), "Unknown")
-        
+
         # Check if has upload
         penugasan["has_upload"] = related.get("upload_count", 0) > 0
-        
+
         # Check if has review
         penugasan["has_review"] = related.get("review_count", 0) > 0
-        
+
         # Calculate days since created
         if penugasan.get("created_at"):
             days = (datetime.now() - penugasan["created_at"]).days
             penugasan["days_since_created"] = days
-        
+
         # Check if overdue
         if penugasan.get("deadline"):
             if penugasan["deadline"] < date.today() and penugasan.get("status") != 3:
                 penugasan["is_overdue"] = True
             else:
                 penugasan["is_overdue"] = False
-        
+
         log.debug(f"Detail penugasan: ID={penugasan_id}, status={penugasan.get('status_label')}")
-        
+
         return DetailPenugasanResult.ok(penugasan, related)
 
     @staticmethod
@@ -235,31 +235,31 @@ class PortalJokiDetailService:
     ) -> Dict[str, Any]:
         """
         Get detail penugasan with full upload history.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Detail dengan upload history
         """
         log.info(f"Get detail with upload history: ID={penugasan_id}")
-        
+
         try:
-            data = PortalJokiPenugasanRepository.get_with_upload_history(penugasan_id)
-            
+            data = PenugasanRepository.get_with_upload_history(penugasan_id)
+
             if not data:
                 log.warning(f"Penugasan not found: ID={penugasan_id}")
                 return {
                     "success": False,
                     "message": "Penugasan tidak ditemukan.",
                 }
-            
+
             return {
                 "success": True,
                 "message": "OK",
                 "data": data,
             }
-            
+
         except Exception as e:
             log.error(f"Failed to get detail with upload history: {e}")
             return {
@@ -273,24 +273,24 @@ class PortalJokiDetailService:
     ) -> Dict[str, Any]:
         """
         Get quick info for penugasan (lightweight).
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Quick info
         """
         log.debug(f"Get quick info: ID={penugasan_id}")
-        
+
         try:
-            penugasan = PortalJokiPenugasanRepository.get(penugasan_id)
-            
+            penugasan = PenugasanRepository.get(penugasan_id)
+
             if not penugasan:
                 return {
                     "success": False,
                     "message": "Penugasan tidak ditemukan.",
                 }
-            
+
             return {
                 "success": True,
                 "id": penugasan.get("id"),
@@ -304,7 +304,7 @@ class PortalJokiDetailService:
                 "deadline": penugasan.get("deadline"),
                 "has_upload": penugasan.get("upload_id") is not None,
             }
-            
+
         except Exception as e:
             log.error(f"Failed to get quick info: {e}")
             return {
@@ -320,29 +320,29 @@ class PortalJokiDetailService:
     ) -> Dict[str, Any]:
         """
         Get penugasan by joki with pagination.
-        
+
         Args:
             joki_id: ID joki
             limit: Jumlah data
             offset: Offset
-            
+
         Returns:
             dict: List penugasan
         """
         log.info(f"Get penugasan by joki: joki_id={joki_id}, limit={limit}, offset={offset}")
-        
+
         try:
-            data = PortalJokiPenugasanRepository.get_by_joki(
+            data = PenugasanRepository.get_by_joki(
                 joki_id, limit, offset
             )
-            
+
             # Add status labels
             status_map = {0: "Pending", 1: "Upload", 2: "Revisi", 3: "Selesai"}
             for item in data:
                 item["status_label"] = status_map.get(item.get("status", 0), "Unknown")
-            
-            total = PortalJokiPenugasanRepository.count(joki_id=joki_id)
-            
+
+            total = PenugasanRepository.count(joki_id=joki_id)
+
             return {
                 "success": True,
                 "data": data,
@@ -351,7 +351,7 @@ class PortalJokiDetailService:
                 "offset": offset,
                 "joki_id": joki_id,
             }
-            
+
         except Exception as e:
             log.error(f"Failed to get penugasan by joki: {e}")
             return {
@@ -368,23 +368,23 @@ class PortalJokiDetailService:
     ) -> Dict[str, Any]:
         """
         Get penugasan by date.
-        
+
         Args:
             tanggal: Tanggal
             joki_id: Filter by joki (opsional)
-            
+
         Returns:
             dict: List penugasan
         """
         log.info(f"Get penugasan by date: tanggal={tanggal}, joki_id={joki_id}")
-        
+
         try:
-            data = PortalJokiPenugasanRepository.get_by_date(tanggal, joki_id)
-            
+            data = PenugasanRepository.get_by_date(tanggal, joki_id)
+
             status_map = {0: "Pending", 1: "Upload", 2: "Revisi", 3: "Selesai"}
             for item in data:
                 item["status_label"] = status_map.get(item.get("status", 0), "Unknown")
-            
+
             return {
                 "success": True,
                 "data": data,
@@ -392,7 +392,7 @@ class PortalJokiDetailService:
                 "tanggal": tanggal.isoformat(),
                 "joki_id": joki_id,
             }
-            
+
         except Exception as e:
             log.error(f"Failed to get penugasan by date: {e}")
             return {
@@ -406,4 +406,4 @@ class PortalJokiDetailService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-detail_service = PortalJokiDetailService()
+detail_service = DetailService()

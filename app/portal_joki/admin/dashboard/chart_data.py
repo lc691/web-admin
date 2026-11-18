@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.dashboard.dashboard_service import (
-    PortalJokiDashboardService,
+    DashboardService,
 )
 from app.utils.logger import log
 
@@ -39,7 +39,7 @@ async def chart_data(
     try:
         require_admin(request)
 
-        data = PortalJokiDashboardService.get_chart_data(days=days)
+        data = DashboardService.get_chart_data(days=days)
 
         return JSONResponse(
             {

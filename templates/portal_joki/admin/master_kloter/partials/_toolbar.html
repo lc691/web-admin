@@ -1,0 +1,69 @@
+<div class="kloter-card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <!-- FILTER / PENCARIAN -->
+            <form method="get"
+                  action="/admin/portal-joki/kloter/"
+                  class="kloter-filter">
+
+                <div class="input-icon">
+                    <span class="input-icon-addon">
+                        <i class="ti ti-search"></i>
+                    </span>
+
+                    <input type="text"
+                           class="form-control"
+                           name="keyword"
+                           value="{{ keyword or '' }}"
+                           placeholder="Cari kode, nama, keterangan...">
+                </div>
+
+                <input type="hidden"
+                       name="per_page"
+                       value="{{ per_page or 10 }}">
+
+                <button type="submit" class="btn btn-primary">
+                    Cari
+                </button>
+
+                {% if keyword %}
+                <a href="/admin/portal-joki/kloter/"
+                   class="btn btn-outline-secondary">
+                    Reset
+                </a>
+                {% endif %}
+
+            </form>
+
+            <!-- BULK STATUS -->
+            <form method="post"
+                  action="/admin/portal-joki/kloter/bulk-status"
+                  id="bulkStatusForm"
+                  class="d-flex gap-2 align-items-center">
+
+                <input type="hidden"
+                       name="ids"
+                       id="bulkStatusIds">
+
+                <select class="form-select"
+                        name="aktif"
+                        aria-label="Status massal">
+
+                    <option value="true">Aktifkan</option>
+                    <option value="false">Nonaktifkan</option>
+
+                </select>
+
+                <button type="submit"
+                        class="btn btn-outline-primary"
+                        id="bulkStatusButton"
+                        disabled>
+                    Terapkan ke pilihan
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>

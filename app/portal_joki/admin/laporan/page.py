@@ -11,16 +11,16 @@ from app.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.repositories.auth.auth_repo import (
-    PortalJokiAuthRepository,
+    AuthRepository,
 )
 from app.portal_joki.services.laporan.bulanan import (
-    PortalJokiBulananService,
+    BulananService,
 )
 from app.portal_joki.services.laporan.harian import (
-    PortalJokiHarianService,
+    HarianService,
 )
 from app.portal_joki.services.laporan.statistik import (
-    PortalJokiStatistikService,
+    StatistikService,
 )
 from app.utils.logger import log
 
@@ -94,7 +94,7 @@ async def laporan_page(
         # Statistik
         # ======================================================
 
-        statistik_result = PortalJokiStatistikService.execute()
+        statistik_result = StatistikService.execute()
 
         statistik = (
             statistik_result.data
@@ -106,7 +106,7 @@ async def laporan_page(
         # Bulanan
         # ======================================================
 
-        bulanan_result = PortalJokiBulananService.execute(
+        bulanan_result = BulananService.execute(
             tahun=tahun,
             bulan=bulan,
         )
@@ -128,7 +128,7 @@ async def laporan_page(
         tanggal_date = parse_date(tanggal)
 
         if tanggal_date:
-            harian_result = PortalJokiHarianService.execute(
+            harian_result = HarianService.execute(
                 tanggal_date
             )
 
@@ -140,7 +140,7 @@ async def laporan_page(
         # Joki
         # ======================================================
 
-        joki_list = PortalJokiAuthRepository.get_active()
+        joki_list = AuthRepository.get_active()
 
         month_name = get_month_name(bulan)
 

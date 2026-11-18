@@ -5,7 +5,7 @@ from fastapi.responses import HTMLResponse
 
 from app.templates import templates
 
-from .repositories.laporan.rekap_repo import RekapRepository
+from app.portal_joki.repositories.laporan.rekap_repo import RekapRepository
 
 
 router = APIRouter(

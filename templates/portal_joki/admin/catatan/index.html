@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    {% include "portal_joki/admin/catatan/partials/_header.html" %}
+    {% include "portal_joki/admin/catatan/partials/_alerts.html" %}
+    {% include "portal_joki/admin/catatan/partials/_stats.html" %}
+
+    <div class="row g-4">
+        {% include "portal_joki/admin/catatan/partials/_toolbar.html" %}
+        <div class="col-lg-7">
+            {% include "portal_joki/admin/catatan/partials/_table.html" %}
+            {% include "portal_joki/admin/catatan/partials/_pagination.html" %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    {% include "portal_joki/admin/catatan/partials/_scripts.html" %}
+{% endblock %}

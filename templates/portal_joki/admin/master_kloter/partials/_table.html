@@ -1,0 +1,160 @@
+<div class="kloter-card">
+    <div class="card-header">
+        <div>
+            <h3 class="card-title mb-1">Daftar Kloter</h3>
+            <div class="text-secondary small">
+                Menampilkan {{ data|length }} dari {{ total or 0 }} data
+            </div>
+        </div>
+
+        <form method="post"
+              action="/admin/portal-joki/kloter/bulk-delete"
+              id="bulkDeleteForm"
+              class="m-0"
+              onsubmit="return confirm('Hapus seluruh kloter yang dipilih?')">
+
+            <input type="hidden" name="ids" id="bulkDeleteIds">
+
+            <button type="submit"
+                    class="btn btn-outline-danger btn-sm"
+                    id="bulkDeleteButton"
+                    disabled>
+                <i class="ti ti-trash me-1"></i> Hapus pilihan
+            </button>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-vcenter table-hover card-table">
+            <thead>
+                <tr>
+                    <th class="w-1">
+                        <input class="form-check-input m-0"
+                               type="checkbox"
+                               id="selectAllKloter"
+                               aria-label="Pilih semua">
+                    </th>
+
+                    <th class="w-1">No.</th>
+                    <th>Kode</th>
+                    <th>Nama Kloter</th>
+                    <th>Keterangan</th>
+                    <th class="text-center">Urutan</th>
+                    <th>Status</th>
+                    <th class="text-end">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td>
+                        <input class="form-check-input m-0 kloter-check"
+                               type="checkbox"
+                               value="{{ item.id }}"
+                               aria-label="Pilih {{ item.nama }}">
+                    </td>
+
+                    <td class="text-secondary">
+                        {{ (page - 1) * per_page + loop.index }}
+                    </td>
+
+                    <td>
+                        <span class="kloter-code">{{ item.kode }}</span>
+                    </td>
+
+                    <td class="fw-semibold">{{ item.nama }}</td>
+
+                    <td class="text-secondary">
+                        {{ item.keterangan or '—' }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ item.urutan if item.urutan is not none else 0 }}
+                    </td>
+
+                    <td>
+                        {% if item.aktif %}
+                            <span class="kloter-status active">
+                                <i class="ti ti-check"></i> Aktif
+                            </span>
+                        {% else %}
+                            <span class="kloter-status inactive">
+                                <i class="ti ti-x"></i> Nonaktif
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="kloter-actions">
+
+                            <!-- EDIT -->
+                            <a href="/admin/portal-joki/kloter/edit/{{ item.id }}"
+                               class="btn btn-sm btn-outline-primary"
+                               title="Edit">
+                                <i class="ti ti-edit"></i>
+                            </a>
+
+                            <!-- TOGGLE STATUS -->
+                            <form method="post"
+                                  action="/admin/portal-joki/kloter/toggle/{{ item.id }}"
+                                  class="d-inline">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-warning"
+                                        title="Ubah status">
+
+                                    <i class="ti ti-toggle-{{ 'right' if item.aktif else 'left' }}"></i>
+                                </button>
+                            </form>
+
+                            <!-- DELETE -->
+                            <form method="post"
+                                  action="/admin/portal-joki/kloter/delete/{{ item.id }}"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Yakin ingin menghapus kloter {{ item.nama|e }}?')">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger"
+                                        title="Hapus">
+                                    <i class="ti ti-trash"></i>
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="8">
+                        <div class="kloter-empty">
+                            <i class="ti ti-database-off icon d-block fs-1 mb-2"></i>
+
+                            <div class="fw-semibold">
+                                Data kloter belum tersedia
+                            </div>
+
+                            <div class="text-secondary small mb-3">
+                                {% if keyword %}
+                                    Tidak ditemukan hasil untuk "{{ keyword }}".
+                                {% else %}
+                                    Silakan tambahkan data kloter terlebih dahulu.
+                                {% endif %}
+                            </div>
+
+                            {% if not keyword %}
+                                <a href="/admin/portal-joki/kloter/add"
+                                   class="btn btn-primary btn-sm">
+                                    <i class="ti ti-plus me-1"></i>
+                                    Tambah Kloter
+                                </a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

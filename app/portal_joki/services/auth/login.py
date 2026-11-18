@@ -8,7 +8,7 @@ from typing import Optional, Dict, Any
 from datetime import datetime
 from passlib.context import CryptContext
 
-from app.portal_joki.repositories.auth.auth_repo import PortalJokiAuthRepository
+from app.portal_joki.repositories.auth.auth_repo import AuthRepository
 from app.utils.logger import log
 
 # ==========================================================
@@ -27,7 +27,7 @@ class LoginResult:
     """
     Result object untuk proses login.
     """
-    
+
     def __init__(
         self,
         success: bool,
@@ -39,7 +39,7 @@ class LoginResult:
         self.message = message
         self.user = user
         self.data = data or {}
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert result to dictionary."""
         return {
@@ -48,12 +48,12 @@ class LoginResult:
             "user": self.user,
             "data": self.data,
         }
-    
+
     @classmethod
     def success(cls, message: str, user: Dict[str, Any]) -> "LoginResult":
         """Create success result."""
         return cls(True, message, user)
-    
+
     @classmethod
     def error(cls, message: str) -> "LoginResult":
         """Create error result."""
@@ -63,7 +63,7 @@ class LoginResult:
 # ==========================================================
 # LOGIN SERVICE
 # ==========================================================
-class PortalJokiLoginService:
+class LoginService:
     """
     Service Login Portal Joki.
 
@@ -83,12 +83,12 @@ class PortalJokiLoginService:
     ) -> LoginResult:
         """
         Proses login joki.
-        
+
         Args:
             kode: Kode login joki
             password: Password plain text
             ip_address: IP address (untuk logging)
-            
+
         Returns:
             LoginResult: Hasil login
         """
@@ -98,7 +98,7 @@ class PortalJokiLoginService:
         # ==========================================================
         # 1. Cari Joki
         # ==========================================================
-        user = PortalJokiAuthRepository.get_by_kode(kode)
+        user = AuthRepository.get_by_kode(kode)
 
         if not user:
             log.warning(f"Login failed: kode not found - {kode}")
@@ -138,7 +138,7 @@ class PortalJokiLoginService:
         # 5. Update Last Login
         # ==========================================================
         try:
-            PortalJokiAuthRepository.update_last_login(user["id"])
+            AuthRepository.update_last_login(user["id"])
             log.info(f"Updated last_login for: {kode}")
         except Exception as e:
             log.error(f"Failed to update last_login for {kode}: {e}")
@@ -147,7 +147,7 @@ class PortalJokiLoginService:
         # ==========================================================
         # 6. Refresh Data
         # ==========================================================
-        user = PortalJokiAuthRepository.get_by_id(user["id"])
+        user = AuthRepository.get_by_id(user["id"])
 
         # Remove sensitive data for return
         if user and "password_hash" in user:
@@ -157,7 +157,7 @@ class PortalJokiLoginService:
             user_copy = user
 
         log.info(f"Login successful: {kode} | ID: {user['id']}")
-        
+
         return LoginResult.success(
             "Login berhasil.",
             user_copy,
@@ -171,22 +171,22 @@ class PortalJokiLoginService:
     ) -> LoginResult:
         """
         Change password for joki.
-        
+
         Args:
             joki_id: ID joki
             password_baru: Password baru
             old_password: Password lama (opsional, untuk verifikasi)
-            
+
         Returns:
             LoginResult: Hasil perubahan password
         """
         log.info(f"Change password attempt for joki_id: {joki_id}")
-        
+
         # ==========================================================
         # 1. Validate user exists
         # ==========================================================
-        user = PortalJokiAuthRepository.get_by_id(joki_id)
-        
+        user = AuthRepository.get_by_id(joki_id)
+
         if not user:
             log.warning(f"Change password failed: user not found - {joki_id}")
             return LoginResult.error("Joki tidak ditemukan.")
@@ -197,7 +197,7 @@ class PortalJokiLoginService:
         if old_password is not None:
             if not user.get("password_hash"):
                 return LoginResult.error("Password belum dibuat.")
-            
+
             if not pwd_context.verify(old_password, user["password_hash"]):
                 log.warning(f"Change password failed: wrong old password - {joki_id}")
                 return LoginResult.error("Password lama salah.")
@@ -205,7 +205,7 @@ class PortalJokiLoginService:
         # ==========================================================
         # 3. Validate new password
         # ==========================================================
-        password_validation = PortalJokiLoginService.validate_password(password_baru)
+        password_validation = LoginService.validate_password(password_baru)
         if not password_validation["valid"]:
             return LoginResult.error(password_validation["message"])
 
@@ -213,12 +213,12 @@ class PortalJokiLoginService:
         # 4. Update password
         # ==========================================================
         try:
-            password_hash = PortalJokiLoginService.hash_password(password_baru)
-            PortalJokiAuthRepository.update_password(joki_id, password_hash)
-            
+            password_hash = LoginService.hash_password(password_baru)
+            AuthRepository.update_password(joki_id, password_hash)
+
             log.info(f"Password changed successfully for joki_id: {joki_id}")
             return LoginResult.success("Password berhasil diubah.", None)
-            
+
         except Exception as e:
             log.error(f"Failed to change password for joki_id {joki_id}: {e}")
             return LoginResult.error("Gagal mengubah password.")
@@ -230,11 +230,11 @@ class PortalJokiLoginService:
     ) -> bool:
         """
         Verify plain password against hash.
-        
+
         Args:
             plain_password: Password plain text
             password_hash: Password hash
-            
+
         Returns:
             bool: True jika valid
         """
@@ -250,10 +250,10 @@ class PortalJokiLoginService:
     ) -> str:
         """
         Hash password using bcrypt.
-        
+
         Args:
             password: Password plain text
-            
+
         Returns:
             str: Password hash
         """
@@ -266,38 +266,38 @@ class PortalJokiLoginService:
     ) -> Dict[str, Any]:
         """
         Validate password strength.
-        
+
         Args:
             password: Password to validate
             min_length: Minimum length
-            
+
         Returns:
             dict: Validation result
         """
         errors = []
-        
+
         if len(password) < min_length:
             errors.append(f"Password minimal {min_length} karakter.")
-        
+
         if not any(c.isupper() for c in password):
             errors.append("Password harus mengandung huruf kapital.")
-        
+
         if not any(c.islower() for c in password):
             errors.append("Password harus mengandung huruf kecil.")
-        
+
         if not any(c.isdigit() for c in password):
             errors.append("Password harus mengandung angka.")
-        
+
         # Cek common passwords
         common_passwords = {
             "password", "12345678", "qwerty123", "admin123",
             "password123", "123456789", "admin", "root",
             "joki123", "abcdefgh", "11111111", "test1234"
         }
-        
+
         if password.lower() in common_passwords:
             errors.append("Password terlalu umum/lemah.")
-        
+
         return {
             "valid": len(errors) == 0,
             "errors": errors,
@@ -311,24 +311,24 @@ class PortalJokiLoginService:
     ) -> LoginResult:
         """
         Reset password (admin function).
-        
+
         Args:
             joki_id: ID joki
             new_password: Password baru (opsional, akan generate jika None)
-            
+
         Returns:
             LoginResult: Hasil reset password
         """
         import secrets
         import string
-        
+
         log.info(f"Reset password attempt for joki_id: {joki_id}")
-        
+
         # ==========================================================
         # 1. Validate user exists
         # ==========================================================
-        user = PortalJokiAuthRepository.get_by_id(joki_id)
-        
+        user = AuthRepository.get_by_id(joki_id)
+
         if not user:
             log.warning(f"Reset password failed: user not found - {joki_id}")
             return LoginResult.error("Joki tidak ditemukan.")
@@ -340,10 +340,10 @@ class PortalJokiLoginService:
             # Generate random password: 12 chars with upper, lower, digits
             alphabet = string.ascii_letters + string.digits
             new_password = ''.join(secrets.choice(alphabet) for _ in range(12))
-        
+
         # Validate password (if provided manually)
         if new_password:
-            validation = PortalJokiLoginService.validate_password(new_password)
+            validation = LoginService.validate_password(new_password)
             if not validation["valid"]:
                 return LoginResult.error(validation["message"])
 
@@ -351,16 +351,16 @@ class PortalJokiLoginService:
         # 3. Update password
         # ==========================================================
         try:
-            password_hash = PortalJokiLoginService.hash_password(new_password)
-            PortalJokiAuthRepository.update_password(joki_id, password_hash)
-            
+            password_hash = LoginService.hash_password(new_password)
+            AuthRepository.update_password(joki_id, password_hash)
+
             log.info(f"Password reset successfully for joki_id: {joki_id}")
-            
+
             return LoginResult.success(
                 f"Password berhasil direset. Password baru: {new_password}",
                 {"new_password": new_password},
             )
-            
+
         except Exception as e:
             log.error(f"Failed to reset password for joki_id {joki_id}: {e}")
             return LoginResult.error("Gagal mereset password.")
@@ -369,16 +369,16 @@ class PortalJokiLoginService:
     def get_joki_session_data(user: Dict[str, Any]) -> Dict[str, Any]:
         """
         Prepare session data for authenticated joki.
-        
+
         Args:
             user: User data from repository
-            
+
         Returns:
             dict: Session data (without password hash)
         """
         if not user:
             return {}
-        
+
         return {
             "id": user.get("id"),
             "kode": user.get("kode"),
@@ -392,4 +392,4 @@ class PortalJokiLoginService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-login_service = PortalJokiLoginService()
+login_service = LoginService()

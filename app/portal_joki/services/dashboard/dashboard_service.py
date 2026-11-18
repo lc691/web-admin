@@ -8,7 +8,7 @@ from typing import Optional, List, Dict, Any
 from datetime import date, datetime, timedelta
 
 from app.portal_joki.repositories.dashboard.dashboard_repo import (
-    PortalJokiDashboardRepository,
+    DashboardRepository,
 )
 from app.utils.logger import log
 
@@ -20,7 +20,7 @@ class DashboardResult:
     """
     Result object untuk dashboard data.
     """
-    
+
     def __init__(
         self,
         summary: Dict[str, Any],
@@ -42,7 +42,7 @@ class DashboardResult:
         self.latest_review = latest_review or []
         self.weekly_stats = weekly_stats or {}
         self.additional_data = additional_data or {}
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
         return {
@@ -56,32 +56,32 @@ class DashboardResult:
             "weekly_stats": self.weekly_stats,
             "additional_data": self.additional_data,
         }
-    
+
     @property
     def total_today(self) -> int:
         """Total tugas hari ini."""
         return len(self.today)
-    
+
     @property
     def completed_today(self) -> int:
         """Total tugas selesai hari ini."""
         return sum(1 for item in self.today if item.get("status") == 3)
-    
+
     @property
     def pending_today(self) -> int:
         """Total tugas pending hari ini."""
         return sum(1 for item in self.today if item.get("status") == 0)
-    
+
     @property
     def completion_rate(self) -> float:
         """Completion rate dari progress."""
         return self.progress.get("persen", 0.0)
-    
+
     @property
     def total_tasks(self) -> int:
         """Total tugas dari summary."""
         return self.summary.get("total", 0)
-    
+
     @property
     def total_completed(self) -> int:
         """Total tugas selesai dari summary."""
@@ -91,10 +91,10 @@ class DashboardResult:
 # ==========================================================
 # DASHBOARD SERVICE
 # ==========================================================
-class PortalJokiDashboardService:
+class DashboardService:
     """
     Service Dashboard Portal Joki.
-    
+
     Menyediakan fungsi untuk:
     - Joki dashboard
     - Admin dashboard
@@ -114,30 +114,30 @@ class PortalJokiDashboardService:
     ) -> DashboardResult:
         """
         Execute dashboard untuk joki.
-        
+
         Args:
             joki_id: ID joki
             include_weekly: Sertakan statistik mingguan
             include_details: Sertakan detail tambahan
-            
+
         Returns:
             DashboardResult: Data dashboard joki
         """
         log.info(f"Execute dashboard for joki: {joki_id}")
-        
+
         try:
             # Get all dashboard data
-            summary = PortalJokiDashboardRepository.get_summary(joki_id)
-            today = PortalJokiDashboardRepository.get_today_tasks(joki_id)
-            calendar = PortalJokiDashboardRepository.get_calendar(joki_id)
-            recent_uploads = PortalJokiDashboardRepository.get_recent_uploads(joki_id)
-            progress = PortalJokiDashboardRepository.get_progress(joki_id)
-            
+            summary = DashboardRepository.get_summary(joki_id)
+            today = DashboardRepository.get_today_tasks(joki_id)
+            calendar = DashboardRepository.get_calendar(joki_id)
+            recent_uploads = DashboardRepository.get_recent_uploads(joki_id)
+            progress = DashboardRepository.get_progress(joki_id)
+
             # Optional weekly stats
             weekly_stats = {}
             if include_weekly:
-                weekly_stats = PortalJokiDashboardRepository.get_weekly_stats(joki_id)
-            
+                weekly_stats = DashboardRepository.get_weekly_stats(joki_id)
+
             # Optional additional data
             additional_data = {}
             if include_details:
@@ -146,9 +146,9 @@ class PortalJokiDashboardService:
                     "today_count": len(today),
                     "calendar_days": len(calendar),
                 }
-            
+
             log.debug(f"Dashboard data: summary={summary.get('total', 0)}, today={len(today)}")
-            
+
             return DashboardResult(
                 summary=summary,
                 today=today,
@@ -158,7 +158,7 @@ class PortalJokiDashboardService:
                 weekly_stats=weekly_stats,
                 additional_data=additional_data,
             )
-            
+
         except Exception as e:
             log.error(f"Failed to execute dashboard for joki {joki_id}: {e}")
             # Return empty result
@@ -175,34 +175,34 @@ class PortalJokiDashboardService:
     ) -> Dict[str, Any]:
         """
         Execute detailed dashboard untuk joki.
-        
+
         Args:
             joki_id: ID joki
             days: Jumlah hari untuk calendar
-            
+
         Returns:
             dict: Detailed dashboard data
         """
         log.info(f"Execute detailed dashboard for joki: {joki_id}, days={days}")
-        
+
         try:
-            result = PortalJokiDashboardService.execute(joki_id)
-            
+            result = DashboardService.execute(joki_id)
+
             # Get detailed calendar
-            calendar_detail = PortalJokiDashboardRepository.get_calendar(
+            calendar_detail = DashboardRepository.get_calendar(
                 joki_id, days=days
             )
-            
+
             # Get performance
-            performance = PortalJokiDashboardRepository.get_joki_performance(
+            performance = DashboardRepository.get_joki_performance(
                 joki_id, days=days
             )
-            
+
             # Get daily activity
-            daily_activity = PortalJokiDashboardRepository.get_daily_activity(
+            daily_activity = DashboardRepository.get_daily_activity(
                 joki_id, days=7
             )
-            
+
             return {
                 "summary": result.summary,
                 "today": result.today,
@@ -213,7 +213,7 @@ class PortalJokiDashboardService:
                 "performance": performance,
                 "daily_activity": daily_activity,
             }
-            
+
         except Exception as e:
             log.error(f"Failed to execute detailed dashboard for joki {joki_id}: {e}")
             return {}
@@ -229,34 +229,34 @@ class PortalJokiDashboardService:
     ) -> DashboardResult:
         """
         Execute dashboard untuk admin.
-        
+
         Args:
             include_top: Sertakan top joki
             include_review: Sertakan latest review
-            
+
         Returns:
             DashboardResult: Data dashboard admin
         """
         log.info("Execute admin dashboard")
-        
+
         try:
             # Get all dashboard data
-            summary = PortalJokiDashboardRepository.get_admin_summary()
-            today = PortalJokiDashboardRepository.get_admin_today_tasks()
-            calendar = PortalJokiDashboardRepository.get_admin_calendar()
-            recent_uploads = PortalJokiDashboardRepository.get_admin_recent_uploads()
-            progress = PortalJokiDashboardRepository.get_admin_progress()
-            
+            summary = DashboardRepository.get_admin_summary()
+            today = DashboardRepository.get_admin_today_tasks()
+            calendar = DashboardRepository.get_admin_calendar()
+            recent_uploads = DashboardRepository.get_admin_recent_uploads()
+            progress = DashboardRepository.get_admin_progress()
+
             # Optional data
             top_joki = []
             latest_review = []
-            
+
             if include_top:
-                top_joki = PortalJokiDashboardRepository.get_admin_top_joki()
-            
+                top_joki = DashboardRepository.get_admin_top_joki()
+
             if include_review:
-                latest_review = PortalJokiDashboardRepository.get_admin_latest_review()
-            
+                latest_review = DashboardRepository.get_admin_latest_review()
+
             # Additional stats
             additional_data = {
                 "total_joki": summary.get("total_joki", 0),
@@ -264,9 +264,9 @@ class PortalJokiDashboardService:
                 "total_today": len(today),
                 "total_uploads": len(recent_uploads),
             }
-            
+
             log.debug(f"Admin dashboard: summary={summary.get('total_penugasan', 0)}, today={len(today)}")
-            
+
             return DashboardResult(
                 summary=summary,
                 today=today,
@@ -277,7 +277,7 @@ class PortalJokiDashboardService:
                 latest_review=latest_review,
                 additional_data=additional_data,
             )
-            
+
         except Exception as e:
             log.error(f"Failed to execute admin dashboard: {e}")
             return DashboardResult({}, [], [], [], {})
@@ -292,24 +292,24 @@ class PortalJokiDashboardService:
     ) -> Dict[str, Any]:
         """
         Execute detailed dashboard untuk admin.
-        
+
         Args:
             days: Jumlah hari untuk calendar
-            
+
         Returns:
             dict: Detailed dashboard data
         """
         log.info(f"Execute detailed admin dashboard: days={days}")
-        
+
         try:
-            result = PortalJokiDashboardService.execute_admin()
-            
+            result = DashboardService.execute_admin()
+
             # Get detailed calendar
-            calendar_detail = PortalJokiDashboardRepository.get_admin_calendar()
-            
+            calendar_detail = DashboardRepository.get_admin_calendar()
+
             # Get top joki with more details
-            top_joki = PortalJokiDashboardRepository.get_admin_top_joki(limit=10)
-            
+            top_joki = DashboardRepository.get_admin_top_joki(limit=10)
+
             return {
                 "summary": result.summary,
                 "today": result.today,
@@ -320,7 +320,7 @@ class PortalJokiDashboardService:
                 "latest_review": result.latest_review,
                 "additional_data": result.additional_data,
             }
-            
+
         except Exception as e:
             log.error(f"Failed to execute detailed admin dashboard: {e}")
             return {}
@@ -333,28 +333,28 @@ class PortalJokiDashboardService:
     def get_quick_stats(joki_id: int) -> Dict[str, Any]:
         """
         Mendapatkan quick stats untuk joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             dict: Quick stats
         """
         log.debug(f"Get quick stats for joki: {joki_id}")
-        
+
         try:
-            summary = PortalJokiDashboardRepository.get_summary(joki_id)
-            progress = PortalJokiDashboardRepository.get_progress(joki_id)
-            
+            summary = DashboardRepository.get_summary(joki_id)
+            progress = DashboardRepository.get_progress(joki_id)
+
             return {
                 "total_tasks": summary.get("total", 0),
                 "completed": summary.get("selesai", 0),
                 "pending": summary.get("pending", 0),
                 "revision": summary.get("revisi", 0),
                 "completion_rate": progress.get("persen", 0.0),
-                "today_tasks": len(PortalJokiDashboardRepository.get_today_tasks(joki_id)),
+                "today_tasks": len(DashboardRepository.get_today_tasks(joki_id)),
             }
-            
+
         except Exception as e:
             log.error(f"Failed to get quick stats for joki {joki_id}: {e}")
             return {}
@@ -363,17 +363,17 @@ class PortalJokiDashboardService:
     def get_admin_quick_stats() -> Dict[str, Any]:
         """
         Mendapatkan quick stats untuk admin.
-        
+
         Returns:
             dict: Quick stats admin
         """
         log.debug("Get admin quick stats")
-        
+
         try:
-            summary = PortalJokiDashboardRepository.get_admin_summary()
-            progress = PortalJokiDashboardRepository.get_admin_progress()
-            today = PortalJokiDashboardRepository.get_admin_today_tasks()
-            
+            summary = DashboardRepository.get_admin_summary()
+            progress = DashboardRepository.get_admin_progress()
+            today = DashboardRepository.get_admin_today_tasks()
+
             return {
                 "total_joki": summary.get("total_joki", 0),
                 "total_tasks": summary.get("total_penugasan", 0),
@@ -383,7 +383,7 @@ class PortalJokiDashboardService:
                 "completion_rate": progress.get("persen", 0.0),
                 "today_tasks": len(today),
             }
-            
+
         except Exception as e:
             log.error(f"Failed to get admin quick stats: {e}")
             return {}
@@ -399,34 +399,34 @@ class PortalJokiDashboardService:
     ) -> Dict[str, Any]:
         """
         Mendapatkan data untuk chart.
-        
+
         Args:
             joki_id: ID joki (opsional, untuk admin jika None)
             days: Jumlah hari
-            
+
         Returns:
             dict: Data chart
         """
         log.info(f"Get chart data: joki_id={joki_id}, days={days}")
-        
+
         try:
             if joki_id:
-                calendar = PortalJokiDashboardRepository.get_calendar(joki_id, days)
+                calendar = DashboardRepository.get_calendar(joki_id, days)
             else:
-                calendar = PortalJokiDashboardRepository.get_admin_calendar()
-            
+                calendar = DashboardRepository.get_admin_calendar()
+
             # Prepare chart data
             dates = []
             totals = []
             completed = []
             pending = []
-            
+
             for day in calendar:
                 dates.append(day.get("tanggal").isoformat() if day.get("tanggal") else "")
                 totals.append(day.get("total", 0))
                 completed.append(day.get("selesai", 0))
                 pending.append(day.get("pending", 0))
-            
+
             return {
                 "labels": dates,
                 "datasets": {
@@ -441,7 +441,7 @@ class PortalJokiDashboardService:
                     "days": len(dates),
                 }
             }
-            
+
         except Exception as e:
             log.error(f"Failed to get chart data: {e}")
             return {
@@ -454,4 +454,4 @@ class PortalJokiDashboardService:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-dashboard_service = PortalJokiDashboardService()
+dashboard_service = DashboardService()

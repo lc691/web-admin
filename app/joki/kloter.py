@@ -3,7 +3,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from typing import Optional
 import logging
 
-from .repositories.master.kloter_repo import KloterRepository
+from ..portal_joki.repositories.master.kloter_repo import KloterRepository
 from app.templates import templates
 
 logger = logging.getLogger(__name__)
@@ -32,11 +32,11 @@ def index(
             page=page,
             per_page=per_page
         )
-        
+
         data = result["data"]
         total = result["total"]
         total_pages = result["total_pages"]
-        
+
     except Exception as e:
         logger.error(f"Error fetching kloter data: {str(e)}")
         raise HTTPException(500, f"Gagal mengambil data kloter: {str(e)}")
@@ -90,10 +90,10 @@ def add(
     try:
         if KloterRepository.exists_kode(kode):
             raise HTTPException(400, "Kode sudah digunakan.")
-        
+
         if KloterRepository.exists_nama(nama):
             raise HTTPException(400, "Nama sudah digunakan.")
-        
+
         KloterRepository.create(
             kode=kode,
             nama=nama,
@@ -101,7 +101,7 @@ def add(
             urutan=urutan,
             aktif=aktif,
         )
-        
+
     except HTTPException:
         raise
     except Exception as e:
@@ -121,7 +121,7 @@ def edit_form(request: Request, kloter_id: int):
         item = KloterRepository.get_by_id(kloter_id)
         if not item:
             raise HTTPException(404, f"Data kloter dengan ID {kloter_id} tidak ditemukan.")
-            
+
     except HTTPException:
         raise
     except Exception as e:
@@ -156,13 +156,13 @@ def edit(
         existing_item = KloterRepository.get_by_id(kloter_id)
         if not existing_item:
             raise HTTPException(404, f"Data kloter dengan ID {kloter_id} tidak ditemukan.")
-        
+
         if KloterRepository.exists_kode(kode, exclude_id=kloter_id):
             raise HTTPException(400, "Kode sudah digunakan.")
-        
+
         if KloterRepository.exists_nama(nama, exclude_id=kloter_id):
             raise HTTPException(400, "Nama sudah digunakan.")
-        
+
         KloterRepository.update(
             kloter_id=kloter_id,
             kode=kode,
@@ -171,7 +171,7 @@ def edit(
             urutan=urutan,
             aktif=aktif,
         )
-        
+
     except HTTPException:
         raise
     except Exception as e:
@@ -191,9 +191,9 @@ def toggle(kloter_id: int):
         existing_item = KloterRepository.get_by_id(kloter_id)
         if not existing_item:
             raise HTTPException(404, f"Data kloter dengan ID {kloter_id} tidak ditemukan.")
-        
+
         KloterRepository.toggle_status(kloter_id)
-        
+
     except HTTPException:
         raise
     except Exception as e:
@@ -213,9 +213,9 @@ def delete(kloter_id: int):
         existing_item = KloterRepository.get_by_id(kloter_id)
         if not existing_item:
             raise HTTPException(404, f"Data kloter dengan ID {kloter_id} tidak ditemukan.")
-        
+
         KloterRepository.delete(kloter_id)
-        
+
     except HTTPException:
         raise
     except Exception as e:

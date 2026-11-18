@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiKloterRepository:
+class KloterRepository:
     """
     Repository Kloter Portal Joki.
-    
+
     Table: kloter
     """
 
@@ -30,12 +30,12 @@ class PortalJokiKloterRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan semua data kloter.
-        
+
         Args:
             aktif_only: Hanya kloter aktif
             limit: Jumlah data per page
             offset: Offset untuk pagination
-            
+
         Returns:
             List[dict]: List kloter
         """
@@ -51,16 +51,16 @@ class PortalJokiKloterRepository:
                 WHERE 1=1
             """
             params = []
-            
+
             if aktif_only:
                 query += " AND aktif = TRUE"
-            
+
             query += " ORDER BY nama"
-            
+
             if limit is not None:
                 query += " LIMIT %s OFFSET %s"
                 params.extend([limit, offset])
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get all kloter: rows={len(result)}")
@@ -70,7 +70,7 @@ class PortalJokiKloterRepository:
     def get_active() -> List[Dict[str, Any]]:
         """
         Mendapatkan semua kloter aktif.
-        
+
         Returns:
             List[dict]: List kloter aktif
         """
@@ -93,7 +93,7 @@ class PortalJokiKloterRepository:
     def get_simple_list() -> List[Dict[str, Any]]:
         """
         Mendapatkan daftar kloter (id, nama) untuk dropdown/select.
-        
+
         Returns:
             List[dict]: List kloter (id, nama)
         """
@@ -120,10 +120,10 @@ class PortalJokiKloterRepository:
     def get_by_id(kloter_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan detail kloter berdasarkan ID.
-        
+
         Args:
             kloter_id: ID kloter
-            
+
         Returns:
             dict: Detail kloter atau None jika tidak ditemukan
         """
@@ -150,10 +150,10 @@ class PortalJokiKloterRepository:
     def get_by_nama(nama: str) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan kloter berdasarkan nama.
-        
+
         Args:
             nama: Nama kloter
-            
+
         Returns:
             dict: Detail kloter atau None
         """
@@ -187,19 +187,19 @@ class PortalJokiKloterRepository:
     ) -> Optional[int]:
         """
         Membuat kloter baru.
-        
+
         Args:
             nama: Nama kloter
             aktif: Status aktif (default True)
-            
+
         Returns:
             int: ID kloter baru atau None jika gagal
         """
         # Cek duplikat nama
-        if PortalJokiKloterRepository.exists_nama(nama):
+        if KloterRepository.exists_nama(nama):
             log.warning(f"Kloter already exists with nama: {nama}")
             return None
-        
+
         try:
             with get_clean_dict_cursor(commit=True) as cur:
                 cur.execute(
@@ -228,19 +228,19 @@ class PortalJokiKloterRepository:
     def create_bulk(nama_list: List[str]) -> int:
         """
         Bulk create multiple kloter.
-        
+
         Args:
             nama_list: List nama kloter
-            
+
         Returns:
             int: Jumlah kloter yang berhasil dibuat
         """
         success_count = 0
-        
+
         for nama in nama_list:
-            if PortalJokiKloterRepository.create(nama):
+            if KloterRepository.create(nama):
                 success_count += 1
-        
+
         log.info(f"Bulk create kloter: {success_count}/{len(nama_list)} created")
         return success_count
 
@@ -256,12 +256,12 @@ class PortalJokiKloterRepository:
     ) -> bool:
         """
         Update kloter.
-        
+
         Args:
             kloter_id: ID kloter
             nama: Nama baru
             aktif: Status aktif (opsional)
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -301,11 +301,11 @@ class PortalJokiKloterRepository:
     def update_status(kloter_id: int, aktif: bool) -> bool:
         """
         Update status aktif kloter.
-        
+
         Args:
             kloter_id: ID kloter
             aktif: Status aktif (True/False)
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -332,11 +332,11 @@ class PortalJokiKloterRepository:
     def update_nama(kloter_id: int, nama: str) -> bool:
         """
         Update nama kloter.
-        
+
         Args:
             kloter_id: ID kloter
             nama: Nama baru
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -367,10 +367,10 @@ class PortalJokiKloterRepository:
     def delete(kloter_id: int) -> bool:
         """
         Menghapus kloter.
-        
+
         Args:
             kloter_id: ID kloter
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -394,7 +394,7 @@ class PortalJokiKloterRepository:
     def delete_inactive() -> int:
         """
         Menghapus semua kloter non-aktif.
-        
+
         Returns:
             int: Jumlah kloter yang dihapus
         """
@@ -421,10 +421,10 @@ class PortalJokiKloterRepository:
     def exists(kloter_id: int) -> bool:
         """
         Cek apakah kloter ada.
-        
+
         Args:
             kloter_id: ID kloter
-            
+
         Returns:
             bool: True jika ada
         """
@@ -446,10 +446,10 @@ class PortalJokiKloterRepository:
     def exists_nama(nama: str) -> bool:
         """
         Cek apakah nama kloter sudah digunakan.
-        
+
         Args:
             nama: Nama kloter
-            
+
         Returns:
             bool: True jika nama sudah digunakan
         """
@@ -471,10 +471,10 @@ class PortalJokiKloterRepository:
     def exists_active(kloter_id: int) -> bool:
         """
         Cek apakah kloter aktif.
-        
+
         Args:
             kloter_id: ID kloter
-            
+
         Returns:
             bool: True jika aktif
         """
@@ -496,14 +496,14 @@ class PortalJokiKloterRepository:
     def is_active(kloter_id: int) -> bool:
         """
         Cek apakah kloter aktif (alias untuk exists_active).
-        
+
         Args:
             kloter_id: ID kloter
-            
+
         Returns:
             bool: True jika aktif
         """
-        return PortalJokiKloterRepository.exists_active(kloter_id)
+        return KloterRepository.exists_active(kloter_id)
 
     # ==========================================================
     # COUNT / STATISTICS
@@ -513,10 +513,10 @@ class PortalJokiKloterRepository:
     def count(aktif_only: bool = False) -> int:
         """
         Menghitung total kloter.
-        
+
         Args:
             aktif_only: Hanya kloter aktif
-            
+
         Returns:
             int: Total count
         """
@@ -524,7 +524,7 @@ class PortalJokiKloterRepository:
             query = "SELECT COUNT(*) AS total FROM kloter"
             if aktif_only:
                 query += " WHERE aktif = TRUE"
-            
+
             cur.execute(query)
             result = cur.fetchone()
             total = result["total"] if result else 0
@@ -535,10 +535,10 @@ class PortalJokiKloterRepository:
     def count_penugasan(kloter_id: int) -> int:
         """
         Menghitung total penugasan untuk kloter.
-        
+
         Args:
             kloter_id: ID kloter
-            
+
         Returns:
             int: Total penugasan
         """
@@ -560,7 +560,7 @@ class PortalJokiKloterRepository:
     def get_stats() -> Dict[str, Any]:
         """
         Mendapatkan statistik kloter.
-        
+
         Returns:
             dict: Statistik kloter
         """
@@ -590,16 +590,16 @@ class PortalJokiKloterRepository:
     def get_today(tanggal: Optional[date] = None) -> List[Dict[str, Any]]:
         """
         Mendapatkan kloter dengan jumlah penugasan hari ini.
-        
+
         Args:
             tanggal: Tanggal yang dicek (default: hari ini)
-            
+
         Returns:
             List[dict]: List kloter dengan count penugasan
         """
         if tanggal is None:
             tanggal = date.today()
-        
+
         with get_clean_dict_cursor() as cur:
             cur.execute(
                 """
@@ -629,7 +629,7 @@ class PortalJokiKloterRepository:
     def get_with_penugasan_count() -> List[Dict[str, Any]]:
         """
         Mendapatkan kloter dengan jumlah total penugasan.
-        
+
         Returns:
             List[dict]: List kloter dengan count penugasan
         """
@@ -665,11 +665,11 @@ class PortalJokiKloterRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan statistik bulanan per kloter.
-        
+
         Args:
             tahun: Tahun (YYYY)
             bulan: Bulan (1-12)
-            
+
         Returns:
             List[dict]: Statistik per kloter
         """
@@ -703,4 +703,4 @@ class PortalJokiKloterRepository:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-kloter_repo = PortalJokiKloterRepository()
+kloter_repo = KloterRepository()

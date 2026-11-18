@@ -4,7 +4,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.portal_joki.services.auth.login import (
-    PortalJokiLoginService,
+    LoginService,
 )
 
 
@@ -63,7 +63,7 @@ async def login_process(
     password: str = Form(...),
 ):
 
-    result = PortalJokiLoginService.execute(
+    result = LoginService.execute(
         kode=kode,
         password=password,
     )

@@ -13,28 +13,28 @@ from app.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.penugasan.list import (
-    PortalJokiListService,
+    ListService,
 )
 from app.portal_joki.services.penugasan.create import (
-    PortalJokiCreateService,
+    CreateService,
 )
 from app.portal_joki.services.penugasan.update import (
-    PortalJokiUpdateService,
+    UpdateService,
 )
 from app.portal_joki.services.penugasan.delete import (
-    PortalJokiDeleteService,
+    DeleteService,
 )
 from app.portal_joki.services.penugasan.detail import (
-    PortalJokiDetailService,
+    DetailService,
 )
 from app.portal_joki.services.penugasan.progress import (
-    PortalJokiProgressService,
+    ProgressService,
 )
 from app.portal_joki.repositories.auth.auth_repo import (
-    PortalJokiAuthRepository,
+    AuthRepository,
 )
 from app.portal_joki.repositories.penugasan.kloter_repo import (
-    PortalJokiKloterRepository,
+    KloterRepository,
 )
 from app.utils.logger import log
 
@@ -99,7 +99,7 @@ async def penugasan_list(
                 pass
 
         # Get data
-        result = PortalJokiListService.all(
+        result = ListService.all(
             limit=limit,
             offset=offset,
             status=status,
@@ -109,7 +109,7 @@ async def penugasan_list(
         )
 
         # Get joki list for filter
-        joki_list = PortalJokiAuthRepository.get_active()
+        joki_list = AuthRepository.get_active()
 
         # Calculate pagination
         total_pages = (result.total + limit - 1) // limit if result.total > 0 else 1
@@ -173,8 +173,8 @@ async def penugasan_create_page(
         admin = require_admin(request)
 
         # Get active joki and kloter for dropdown
-        joki_list = PortalJokiAuthRepository.get_active()
-        kloter_list = PortalJokiKloterRepository.get_active()
+        joki_list = AuthRepository.get_active()
+        kloter_list = KloterRepository.get_active()
 
         return templates.TemplateResponse(
             "portal_joki/admin/penugasan_form.html",
@@ -215,7 +215,7 @@ async def penugasan_detail(
     try:
         admin = require_admin(request)
 
-        result = PortalJokiDetailService.execute(
+        result = DetailService.execute(
             penugasan_id=penugasan_id,
             include_related=True,
         )
@@ -284,7 +284,7 @@ async def penugasan_edit_page(
         admin = require_admin(request)
 
         # Get penugasan detail
-        result = PortalJokiDetailService.execute(
+        result = DetailService.execute(
             penugasan_id=penugasan_id,
             include_related=False,
         )
@@ -296,8 +296,8 @@ async def penugasan_edit_page(
             )
 
         # Get active joki and kloter for dropdown
-        joki_list = PortalJokiAuthRepository.get_active()
-        kloter_list = PortalJokiKloterRepository.get_active()
+        joki_list = AuthRepository.get_active()
+        kloter_list = KloterRepository.get_active()
 
         return templates.TemplateResponse(
             "portal_joki/admin/penugasan_form.html",
@@ -365,7 +365,7 @@ async def penugasan_create(
                 pass
 
         # Create
-        result = PortalJokiCreateService.execute(
+        result = CreateService.execute(
             tanggal=tanggal_date,
             joki_id=joki_id,
             kloter_id=kloter_id,
@@ -441,7 +441,7 @@ async def penugasan_update(
                 pass
 
         # Update
-        result = PortalJokiUpdateService.execute(
+        result = UpdateService.execute(
             penugasan_id=penugasan_id,
             tanggal=tanggal_date,
             joki_id=joki_id,
@@ -492,7 +492,7 @@ async def penugasan_delete(
     try:
         require_admin(request)
 
-        result = PortalJokiDeleteService.execute(
+        result = DeleteService.execute(
             penugasan_id=penugasan_id,
             force=True,
             delete_related=True,
@@ -537,7 +537,7 @@ async def penugasan_update_status(
     try:
         admin = require_admin(request)
 
-        result = PortalJokiProgressService.execute(
+        result = ProgressService.execute(
             penugasan_id=penugasan_id,
             status=status,
             updated_by=admin.get("username", "admin"),

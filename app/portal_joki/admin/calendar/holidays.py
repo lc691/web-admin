@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.calendar.holiday_service import (
-    PortalJokiHolidayService,
+    HolidayService,
 )
 from app.utils.logger import log
 
@@ -33,7 +33,7 @@ async def holiday_list(
     try:
         require_admin(request)
 
-        result = PortalJokiHolidayService.month(
+        result = HolidayService.month(
             tahun=year,
             bulan=month,
         )

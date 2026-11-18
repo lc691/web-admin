@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiProgressRepository:
+class ProgressRepository:
     """
     Repository Progress Portal Joki.
-    
+
     Menyediakan data progress untuk penugasan termasuk upload, review, dan statistik.
     """
 
@@ -34,10 +34,10 @@ class PortalJokiProgressRepository:
     def get(penugasan_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan detail penugasan untuk progress tracking.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Detail penugasan atau None jika tidak ditemukan
         """
@@ -79,11 +79,11 @@ class PortalJokiProgressRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan progress penugasan joki pada tanggal tertentu.
-        
+
         Args:
             joki_id: ID joki
             tanggal: Tanggal penugasan
-            
+
         Returns:
             List[dict]: List penugasan dengan progress
         """
@@ -126,11 +126,11 @@ class PortalJokiProgressRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan progress penugasan kloter pada tanggal tertentu.
-        
+
         Args:
             kloter_id: ID kloter
             tanggal: Tanggal penugasan
-            
+
         Returns:
             List[dict]: List penugasan dengan progress
         """
@@ -175,10 +175,10 @@ class PortalJokiProgressRepository:
     def get_uploads(penugasan_id: int) -> List[Dict[str, Any]]:
         """
         Mendapatkan semua upload untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             List[dict]: List upload
         """
@@ -208,10 +208,10 @@ class PortalJokiProgressRepository:
     def get_latest_upload(penugasan_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan upload terbaru untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Upload terbaru atau None
         """
@@ -242,10 +242,10 @@ class PortalJokiProgressRepository:
     def get_upload_count(penugasan_id: int) -> int:
         """
         Mendapatkan jumlah upload untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             int: Jumlah upload
         """
@@ -271,10 +271,10 @@ class PortalJokiProgressRepository:
     def get_reviews(penugasan_id: int) -> List[Dict[str, Any]]:
         """
         Mendapatkan semua review untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             List[dict]: List review
         """
@@ -301,10 +301,10 @@ class PortalJokiProgressRepository:
     def get_latest_review(penugasan_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan review terbaru untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Review terbaru atau None
         """
@@ -332,10 +332,10 @@ class PortalJokiProgressRepository:
     def get_review_count(penugasan_id: int) -> int:
         """
         Mendapatkan jumlah review untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             int: Jumlah review
         """
@@ -361,10 +361,10 @@ class PortalJokiProgressRepository:
     def get_counter(penugasan_id: int) -> Dict[str, Any]:
         """
         Mendapatkan counter status review.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Counter upload, revisi, approve
         """
@@ -388,10 +388,10 @@ class PortalJokiProgressRepository:
     def get_progress_stats(penugasan_id: int) -> Dict[str, Any]:
         """
         Mendapatkan statistik progress lengkap.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Statistik progress
         """
@@ -446,16 +446,16 @@ class PortalJokiProgressRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan progress untuk multiple penugasan.
-        
+
         Args:
             penugasan_ids: List ID penugasan
-            
+
         Returns:
             List[dict]: List progress
         """
         if not penugasan_ids:
             return []
-        
+
         with get_clean_dict_cursor() as cur:
             cur.execute(
                 """
@@ -502,13 +502,13 @@ class PortalJokiProgressRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan progress dalam periode tertentu.
-        
+
         Args:
             start_date: Tanggal awal
             end_date: Tanggal akhir
             joki_id: Filter by joki (opsional)
             kloter_id: Filter by kloter (opsional)
-            
+
         Returns:
             List[dict]: List progress
         """
@@ -538,17 +538,17 @@ class PortalJokiProgressRepository:
                 WHERE p.tanggal BETWEEN %s AND %s
             """
             params = [start_date, end_date]
-            
+
             if joki_id is not None:
                 query += " AND p.joki_id = %s"
                 params.append(joki_id)
-            
+
             if kloter_id is not None:
                 query += " AND p.kloter_id = %s"
                 params.append(kloter_id)
-            
+
             query += " ORDER BY p.tanggal DESC, j.nama"
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get progress by period: {start_date} - {end_date}, rows={len(result)}")
@@ -566,12 +566,12 @@ class PortalJokiProgressRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan summary progress untuk joki.
-        
+
         Args:
             joki_id: ID joki
             bulan: Bulan (opsional, default: bulan ini)
             tahun: Tahun (opsional, default: tahun ini)
-            
+
         Returns:
             dict: Summary progress
         """
@@ -579,7 +579,7 @@ class PortalJokiProgressRepository:
             bulan = datetime.now().month
         if tahun is None:
             tahun = datetime.now().year
-        
+
         with get_clean_dict_cursor() as cur:
             cur.execute(
                 """
@@ -615,11 +615,11 @@ class PortalJokiProgressRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan summary progress admin untuk semua joki.
-        
+
         Args:
             bulan: Bulan (opsional, default: bulan ini)
             tahun: Tahun (opsional, default: tahun ini)
-            
+
         Returns:
             dict: Summary progress admin
         """
@@ -627,7 +627,7 @@ class PortalJokiProgressRepository:
             bulan = datetime.now().month
         if tahun is None:
             tahun = datetime.now().year
-        
+
         with get_clean_dict_cursor() as cur:
             cur.execute(
                 """
@@ -665,10 +665,10 @@ class PortalJokiProgressRepository:
     def exists(penugasan_id: int) -> bool:
         """
         Cek apakah penugasan ada.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             bool: True jika ada
         """
@@ -690,10 +690,10 @@ class PortalJokiProgressRepository:
     def has_upload(penugasan_id: int) -> bool:
         """
         Cek apakah penugasan sudah memiliki upload.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             bool: True jika ada upload
         """
@@ -715,10 +715,10 @@ class PortalJokiProgressRepository:
     def has_review(penugasan_id: int) -> bool:
         """
         Cek apakah penugasan sudah memiliki review.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             bool: True jika ada review
         """
@@ -740,4 +740,4 @@ class PortalJokiProgressRepository:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-progress_repo = PortalJokiProgressRepository()
+progress_repo = ProgressRepository()

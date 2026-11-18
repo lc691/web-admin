@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Master Joki{% endblock %}
+
+{% block extra_styles %}
+{% include "portal_joki/admin/master_joki/_styles.html" %}
+{% endblock %}
+
+{% block content %}
+{% include "portal_joki/admin/master_joki/_header.html" %}
+{% include "portal_joki/admin/master_joki/_filter.html" %}
+{% include "portal_joki/admin/master_joki/_table.html" %}
+{% include "portal_joki/admin/master_joki/_modal_create.html" %}
+{% include "portal_joki/admin/master_joki/_modal_edit.html" %}
+{% include "portal_joki/admin/master_joki/_modal_reset_password.html" %}
+{% include "portal_joki/admin/master_joki/_modal_deactivate.html" %}
+{% endblock %}
+
+{% block scripts %}
+{% include "portal_joki/admin/master_joki/_scripts.html" %}
+{% endblock %}

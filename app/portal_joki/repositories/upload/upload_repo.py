@@ -11,10 +11,10 @@ from app.core.database import get_clean_dict_cursor
 from app.utils.logger import log
 
 
-class PortalJokiUploadRepository:
+class UploadRepository:
     """
     Repository Upload Portal Joki.
-    
+
     Table: portal_joki_upload
     """
 
@@ -35,7 +35,7 @@ class PortalJokiUploadRepository:
     ) -> Optional[int]:
         """
         Membuat upload baru.
-        
+
         Args:
             penugasan_id: ID penugasan
             file_path: Path file yang diupload
@@ -44,7 +44,7 @@ class PortalJokiUploadRepository:
             file_size: Ukuran file dalam bytes
             nomor: Nomor urut upload
             catatan: Catatan tambahan (opsional)
-            
+
         Returns:
             int: ID upload baru atau None jika gagal
         """
@@ -89,19 +89,19 @@ class PortalJokiUploadRepository:
     def create_bulk(uploads: List[Dict[str, Any]]) -> int:
         """
         Bulk create multiple uploads.
-        
+
         Args:
             uploads: List data upload
-            
+
         Returns:
             int: Jumlah upload yang berhasil dibuat
         """
         success_count = 0
-        
+
         for data in uploads:
-            if PortalJokiUploadRepository.create(**data):
+            if UploadRepository.create(**data):
                 success_count += 1
-        
+
         log.info(f"Bulk create uploads: {success_count}/{len(uploads)} created")
         return success_count
 
@@ -113,10 +113,10 @@ class PortalJokiUploadRepository:
     def get(upload_id: int) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan detail upload berdasarkan ID.
-        
+
         Args:
             upload_id: ID upload
-            
+
         Returns:
             dict: Detail upload atau None jika tidak ditemukan
         """
@@ -142,12 +142,12 @@ class PortalJokiUploadRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan semua upload untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
             limit: Jumlah data per page
             offset: Offset untuk pagination
-            
+
         Returns:
             List[dict]: List upload
         """
@@ -159,11 +159,11 @@ class PortalJokiUploadRepository:
                 ORDER BY nomor, uploaded_at DESC
             """
             params = [penugasan_id]
-            
+
             if limit is not None:
                 query += " LIMIT %s OFFSET %s"
                 params.extend([limit, offset])
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get by penugasan: penugasan_id={penugasan_id}, rows={len(result)}")
@@ -175,10 +175,10 @@ class PortalJokiUploadRepository:
     ) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan upload terbaru untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             dict: Upload terbaru atau None
         """
@@ -205,12 +205,12 @@ class PortalJokiUploadRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan semua upload untuk joki.
-        
+
         Args:
             joki_id: ID joki
             limit: Jumlah data per page
             offset: Offset untuk pagination
-            
+
         Returns:
             List[dict]: List upload dengan detail penugasan
         """
@@ -232,11 +232,11 @@ class PortalJokiUploadRepository:
                     u.uploaded_at DESC
             """
             params = [joki_id]
-            
+
             if limit is not None:
                 query += " LIMIT %s OFFSET %s"
                 params.extend([limit, offset])
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get by joki: joki_id={joki_id}, rows={len(result)}")
@@ -249,11 +249,11 @@ class PortalJokiUploadRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan upload berdasarkan kloter.
-        
+
         Args:
             kloter_id: ID kloter
             tanggal: Filter tanggal (opsional)
-            
+
         Returns:
             List[dict]: List upload
         """
@@ -270,11 +270,11 @@ class PortalJokiUploadRepository:
                 WHERE p.kloter_id = %s
             """
             params = [kloter_id]
-            
+
             if tanggal is not None:
                 query += " AND p.tanggal = %s"
                 params.append(tanggal)
-            
+
             query += """
                 ORDER BY
                     p.tanggal DESC,
@@ -282,7 +282,7 @@ class PortalJokiUploadRepository:
                     u.nomor,
                     u.uploaded_at DESC
             """
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get by kloter: kloter_id={kloter_id}, rows={len(result)}")
@@ -295,11 +295,11 @@ class PortalJokiUploadRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan upload berdasarkan tanggal.
-        
+
         Args:
             tanggal: Tanggal upload
             joki_id: Filter by joki (opsional)
-            
+
         Returns:
             List[dict]: List upload
         """
@@ -318,18 +318,18 @@ class PortalJokiUploadRepository:
                 WHERE p.tanggal = %s
             """
             params = [tanggal]
-            
+
             if joki_id is not None:
                 query += " AND p.joki_id = %s"
                 params.append(joki_id)
-            
+
             query += """
                 ORDER BY
                     j.nama,
                     u.nomor,
                     u.uploaded_at DESC
             """
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get by date: tanggal={tanggal}, rows={len(result)}")
@@ -345,14 +345,14 @@ class PortalJokiUploadRepository:
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan semua upload dengan filter.
-        
+
         Args:
             limit: Jumlah data per page
             offset: Offset untuk pagination
             start_date: Filter tanggal mulai
             end_date: Filter tanggal akhir
             joki_id: Filter by joki
-            
+
         Returns:
             List[dict]: List upload dengan detail
         """
@@ -372,19 +372,19 @@ class PortalJokiUploadRepository:
                 WHERE 1=1
             """
             params = []
-            
+
             if start_date is not None:
                 query += " AND p.tanggal >= %s"
                 params.append(start_date)
-            
+
             if end_date is not None:
                 query += " AND p.tanggal <= %s"
                 params.append(end_date)
-            
+
             if joki_id is not None:
                 query += " AND p.joki_id = %s"
                 params.append(joki_id)
-            
+
             query += """
                 ORDER BY
                     p.tanggal DESC,
@@ -392,11 +392,11 @@ class PortalJokiUploadRepository:
                     u.nomor,
                     u.uploaded_at DESC
             """
-            
+
             if limit is not None:
                 query += " LIMIT %s OFFSET %s"
                 params.extend([limit, offset])
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchall()
             log.debug(f"Get all uploads: rows={len(result)}")
@@ -406,10 +406,10 @@ class PortalJokiUploadRepository:
     def get_recent(limit: int = 20) -> List[Dict[str, Any]]:
         """
         Mendapatkan upload terbaru.
-        
+
         Args:
             limit: Jumlah data yang diambil
-            
+
         Returns:
             List[dict]: List upload terbaru
         """
@@ -439,10 +439,10 @@ class PortalJokiUploadRepository:
     def get_by_file_path(file_path: str) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan upload berdasarkan file path.
-        
+
         Args:
             file_path: Path file
-            
+
         Returns:
             dict: Data upload atau None
         """
@@ -468,10 +468,10 @@ class PortalJokiUploadRepository:
     def delete(upload_id: int) -> bool:
         """
         Menghapus upload.
-        
+
         Args:
             upload_id: ID upload
-            
+
         Returns:
             bool: True jika berhasil
         """
@@ -495,10 +495,10 @@ class PortalJokiUploadRepository:
     def delete_by_penugasan(penugasan_id: int) -> int:
         """
         Menghapus semua upload untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             int: Jumlah upload yang dihapus
         """
@@ -522,10 +522,10 @@ class PortalJokiUploadRepository:
     def delete_by_joki(joki_id: int) -> int:
         """
         Menghapus semua upload untuk joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             int: Jumlah upload yang dihapus
         """
@@ -555,10 +555,10 @@ class PortalJokiUploadRepository:
     def count_by_penugasan(penugasan_id: int) -> int:
         """
         Menghitung total upload untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             int: Total upload
         """
@@ -580,10 +580,10 @@ class PortalJokiUploadRepository:
     def count_by_joki(joki_id: int) -> int:
         """
         Menghitung total upload untuk joki.
-        
+
         Args:
             joki_id: ID joki
-            
+
         Returns:
             int: Total upload
         """
@@ -609,11 +609,11 @@ class PortalJokiUploadRepository:
     ) -> Dict[str, Any]:
         """
         Mendapatkan statistik upload.
-        
+
         Args:
             start_date: Filter tanggal mulai
             end_date: Filter tanggal akhir
-            
+
         Returns:
             dict: Statistik upload
         """
@@ -631,15 +631,15 @@ class PortalJokiUploadRepository:
                 WHERE 1=1
             """
             params = []
-            
+
             if start_date is not None:
                 query += " AND p.tanggal >= %s"
                 params.append(start_date)
-            
+
             if end_date is not None:
                 query += " AND p.tanggal <= %s"
                 params.append(end_date)
-            
+
             cur.execute(query, tuple(params))
             result = cur.fetchone()
             log.debug("Get upload stats")
@@ -649,10 +649,10 @@ class PortalJokiUploadRepository:
     def get_daily_stats(days: int = 7) -> List[Dict[str, Any]]:
         """
         Mendapatkan statistik upload harian.
-        
+
         Args:
             days: Jumlah hari ke belakang
-            
+
         Returns:
             List[dict]: Statistik per hari
         """
@@ -683,10 +683,10 @@ class PortalJokiUploadRepository:
     def exists(upload_id: int) -> bool:
         """
         Cek apakah upload ada.
-        
+
         Args:
             upload_id: ID upload
-            
+
         Returns:
             bool: True jika ada
         """
@@ -707,10 +707,10 @@ class PortalJokiUploadRepository:
     def has_upload(penugasan_id: int) -> bool:
         """
         Cek apakah penugasan sudah memiliki upload.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             bool: True jika ada upload
         """
@@ -735,11 +735,11 @@ class PortalJokiUploadRepository:
     ) -> bool:
         """
         Cek apakah penugasan sudah memiliki upload dengan nomor tertentu.
-        
+
         Args:
             penugasan_id: ID penugasan
             nomor: Nomor upload
-            
+
         Returns:
             bool: True jika ada upload
         """
@@ -761,10 +761,10 @@ class PortalJokiUploadRepository:
     def get_next_nomor(penugasan_id: int) -> int:
         """
         Mendapatkan nomor upload berikutnya untuk penugasan.
-        
+
         Args:
             penugasan_id: ID penugasan
-            
+
         Returns:
             int: Nomor berikutnya
         """
@@ -786,4 +786,4 @@ class PortalJokiUploadRepository:
 # ==========================================================
 # SINGLETON INSTANCE
 # ==========================================================
-upload_repo = PortalJokiUploadRepository()
+upload_repo = UploadRepository()
