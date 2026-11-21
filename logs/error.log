@@ -1,4 +1,6 @@
-[2026-11-18 10:19:25] [ERROR] [soundon] Unhandled exception: 'kloter/partials/_styles.html' not found in search path: 'templates'
+[2026-11-19 08:47:22] [ERROR] [soundon] Unhandled exception: invalid input syntax for type integer: "live"
+LINE 15:                       AND recent.day BETWEEN 'live' - 5 AND ...
+                                                      ^
 Traceback (most recent call last):
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
     await self.app(scope, receive, _send)
@@ -50,26 +52,23 @@ Traceback (most recent call last):
     return await future
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
     result = context.run(func, *args)
-  File "/opt/web-admin/app/portal_joki/admin/master_kloter/page.py", line 35, in index
-    return templates.TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
-    return _TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
-    content = template.render(context)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "templates/portal_joki/admin/master_kloter/index.html", line 1, in top-level template code
-    {% extends "base.html" %}
-  File "templates/base.html", line 58, in top-level template code
-    {% block extra_styles %}{% endblock %}
-  File "templates/portal_joki/admin/master_kloter/index.html", line 4, in block 'extra_styles'
-    {% include "kloter/partials/_styles.html" %}
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
-    raise TemplateNotFound(
-jinja2.exceptions.TemplateNotFound: 'kloter/partials/_styles.html' not found in search path: 'templates'
-[2026-11-18 10:21:27] [ERROR] [soundon] Unhandled exception: 'master_kloter/partials/_styles.html' not found in search path: 'templates'
+  File "/opt/web-admin/app/music/songs/routers/export.py", line 193, in export_playlist
+    text = export(
+  File "/opt/web-admin/app/music/services/export/service.py", line 146, in export
+    songs = create_new_batch(
+  File "/opt/web-admin/app/music/services/export/service.py", line 329, in create_new_batch
+    songs = get_available_songs(
+  File "/opt/web-admin/app/music/repositories/export/songs.py", line 107, in get_available_songs
+    cursor.execute(sql, params)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/psycopg2/extras.py", line 146, in execute
+    return super().execute(query, vars)
+psycopg2.errors.InvalidTextRepresentation: invalid input syntax for type integer: "live"
+LINE 15:                       AND recent.day BETWEEN 'live' - 5 AND ...
+                                                      ^
+
+[2026-11-19 08:50:13] [ERROR] [soundon] Unhandled exception: invalid input syntax for type integer: "live"
+LINE 15:                       AND recent.day BETWEEN 'live' - 5 AND ...
+                                                      ^
 Traceback (most recent call last):
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
     await self.app(scope, receive, _send)
@@ -121,377 +120,17 @@ Traceback (most recent call last):
     return await future
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
     result = context.run(func, *args)
-  File "/opt/web-admin/app/portal_joki/admin/master_kloter/page.py", line 35, in index
-    return templates.TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
-    return _TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
-    content = template.render(context)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "templates/portal_joki/admin/master_kloter/index.html", line 1, in top-level template code
-    {% extends "base.html" %}
-  File "templates/base.html", line 58, in top-level template code
-    {% block extra_styles %}{% endblock %}
-  File "templates/portal_joki/admin/master_kloter/index.html", line 4, in block 'extra_styles'
-    {% include "master_kloter/partials/_styles.html" %}
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
-    raise TemplateNotFound(
-jinja2.exceptions.TemplateNotFound: 'master_kloter/partials/_styles.html' not found in search path: 'templates'
-[2026-11-18 10:23:10] [ERROR] [soundon] Unhandled exception: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-Traceback (most recent call last):
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
-    await self.app(scope, receive, _send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
-    with recv_stream, send_stream, collapse_excgroups():
-  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
-    self.gen.throw(typ, value, traceback)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
-    response = await self.dispatch_func(request, call_next)
-  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
-    response = await call_next(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
-    raise app_exc from app_exc.__cause__ or app_exc.__context__
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
-    await self.app(scope, receive_or_disconnect, send_no_error)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
-    await route.handle(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
-    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
-    response = await f(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
-    raw_response = await run_endpoint_function(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
-    return await run_in_threadpool(dependant.call, **values)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
-    return await anyio.to_thread.run_sync(func)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
-    return await get_async_backend().run_sync_in_worker_thread(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
-    return await future
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
-    result = context.run(func, *args)
-  File "/opt/web-admin/app/portal_joki/admin/master_kloter/page.py", line 35, in index
-    return templates.TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
-    return _TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
-    content = template.render(context)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "templates/portal_joki/admin/master_kloter/index.html", line 1, in top-level template code
-    {% extends "base.html" %}
-  File "templates/base.html", line 58, in top-level template code
-    {% block extra_styles %}{% endblock %}
-  File "templates/portal_joki/admin/master_kloter/index.html", line 4, in block 'extra_styles'
-    {% include "portal_joki/master_kloter/partials/_styles.html" %}
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
-    raise TemplateNotFound(
-jinja2.exceptions.TemplateNotFound: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-[2026-11-18 10:23:43] [ERROR] [soundon] Unhandled exception: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-Traceback (most recent call last):
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
-    await self.app(scope, receive, _send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
-    with recv_stream, send_stream, collapse_excgroups():
-  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
-    self.gen.throw(typ, value, traceback)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
-    response = await self.dispatch_func(request, call_next)
-  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
-    response = await call_next(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
-    raise app_exc from app_exc.__cause__ or app_exc.__context__
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
-    await self.app(scope, receive_or_disconnect, send_no_error)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
-    await route.handle(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
-    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
-    response = await f(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
-    raw_response = await run_endpoint_function(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
-    return await run_in_threadpool(dependant.call, **values)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
-    return await anyio.to_thread.run_sync(func)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
-    return await get_async_backend().run_sync_in_worker_thread(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
-    return await future
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
-    result = context.run(func, *args)
-  File "/opt/web-admin/app/portal_joki/admin/master_kloter/page.py", line 35, in index
-    return templates.TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
-    return _TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
-    content = template.render(context)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "templates/portal_joki/admin/master_kloter/index.html", line 1, in top-level template code
-    {% extends "base.html" %}
-  File "templates/base.html", line 58, in top-level template code
-    {% block extra_styles %}{% endblock %}
-  File "templates/portal_joki/admin/master_kloter/index.html", line 4, in block 'extra_styles'
-    {% include "portal_joki/master_kloter/partials/_styles.html" %}
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
-    raise TemplateNotFound(
-jinja2.exceptions.TemplateNotFound: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-[2026-11-18 10:26:44] [ERROR] [soundon] Unhandled exception: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-Traceback (most recent call last):
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
-    await self.app(scope, receive, _send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
-    with recv_stream, send_stream, collapse_excgroups():
-  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
-    self.gen.throw(typ, value, traceback)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
-    response = await self.dispatch_func(request, call_next)
-  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
-    response = await call_next(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
-    raise app_exc from app_exc.__cause__ or app_exc.__context__
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
-    await self.app(scope, receive_or_disconnect, send_no_error)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
-    await route.handle(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
-    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
-    response = await f(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
-    raw_response = await run_endpoint_function(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
-    return await run_in_threadpool(dependant.call, **values)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
-    return await anyio.to_thread.run_sync(func)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
-    return await get_async_backend().run_sync_in_worker_thread(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
-    return await future
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
-    result = context.run(func, *args)
-  File "/opt/web-admin/app/portal_joki/admin/master_kloter/page.py", line 35, in index
-    return templates.TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
-    return _TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
-    content = template.render(context)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "templates/portal_joki/admin/master_kloter/index.html", line 1, in top-level template code
-    {% extends "base.html" %}
-  File "templates/base.html", line 58, in top-level template code
-    {% block extra_styles %}{% endblock %}
-  File "templates/portal_joki/admin/master_kloter/index.html", line 6, in block 'extra_styles'
-    {% include "portal_joki/master_kloter/partials/_styles.html" %}
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
-    raise TemplateNotFound(
-jinja2.exceptions.TemplateNotFound: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-[2026-11-18 10:27:48] [ERROR] [soundon] Unhandled exception: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-Traceback (most recent call last):
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
-    await self.app(scope, receive, _send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
-    with recv_stream, send_stream, collapse_excgroups():
-  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
-    self.gen.throw(typ, value, traceback)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
-    response = await self.dispatch_func(request, call_next)
-  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
-    response = await call_next(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
-    raise app_exc from app_exc.__cause__ or app_exc.__context__
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
-    await self.app(scope, receive_or_disconnect, send_no_error)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
-    await route.handle(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
-    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
-    response = await f(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
-    raw_response = await run_endpoint_function(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
-    return await run_in_threadpool(dependant.call, **values)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
-    return await anyio.to_thread.run_sync(func)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
-    return await get_async_backend().run_sync_in_worker_thread(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
-    return await future
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
-    result = context.run(func, *args)
-  File "/opt/web-admin/app/portal_joki/admin/master_kloter/page.py", line 35, in index
-    return templates.TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
-    return _TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
-    content = template.render(context)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "templates/portal_joki/admin/master_kloter/index.html", line 1, in top-level template code
-    {% extends "base.html" %}
-  File "templates/base.html", line 58, in top-level template code
-    {% block extra_styles %}{% endblock %}
-  File "templates/portal_joki/admin/master_kloter/index.html", line 6, in block 'extra_styles'
-    {% include "portal_joki/master_kloter/partials/_styles.html" %}
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
-    raise TemplateNotFound(
-jinja2.exceptions.TemplateNotFound: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-[2026-11-18 10:30:00] [ERROR] [soundon] Unhandled exception: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
-Traceback (most recent call last):
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
-    await self.app(scope, receive, _send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 191, in __call__
-    with recv_stream, send_stream, collapse_excgroups():
-  File "/usr/lib/python3.10/contextlib.py", line 153, in __exit__
-    self.gen.throw(typ, value, traceback)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
-    response = await self.dispatch_func(request, call_next)
-  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
-    response = await call_next(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
-    raise app_exc from app_exc.__cause__ or app_exc.__context__
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
-    await self.app(scope, receive_or_disconnect, send_no_error)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 716, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 736, in app
-    await route.handle(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 290, in handle
-    await self.app(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 119, in app
-    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 105, in app
-    response = await f(request)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 385, in app
-    raw_response = await run_endpoint_function(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 286, in run_endpoint_function
-    return await run_in_threadpool(dependant.call, **values)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/concurrency.py", line 32, in run_in_threadpool
-    return await anyio.to_thread.run_sync(func)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/to_thread.py", line 61, in run_sync
-    return await get_async_backend().run_sync_in_worker_thread(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2525, in run_sync_in_worker_thread
-    return await future
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 986, in run
-    result = context.run(func, *args)
-  File "/opt/web-admin/app/portal_joki/admin/master_kloter/page.py", line 35, in index
-    return templates.TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
-    return _TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
-    content = template.render(context)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "templates/portal_joki/admin/master_kloter/index.html", line 1, in top-level template code
-    {% extends "base.html" %}
-  File "templates/base.html", line 58, in top-level template code
-    {% block extra_styles %}{% endblock %}
-  File "templates/portal_joki/admin/master_kloter/index.html", line 6, in block 'extra_styles'
-    {% include "portal_joki/master_kloter/partials/_styles.html" %}
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/loaders.py", line 209, in get_source
-    raise TemplateNotFound(
-jinja2.exceptions.TemplateNotFound: 'portal_joki/master_kloter/partials/_styles.html' not found in search path: 'templates'
+  File "/opt/web-admin/app/music/songs/routers/export.py", line 193, in export_playlist
+    text = export(
+  File "/opt/web-admin/app/music/services/export/service.py", line 146, in export
+    songs = create_new_batch(
+  File "/opt/web-admin/app/music/services/export/service.py", line 329, in create_new_batch
+    songs = get_available_songs(
+  File "/opt/web-admin/app/music/repositories/export/songs.py", line 107, in get_available_songs
+    cursor.execute(sql, params)
+  File "/opt/web-admin/.venv/lib/python3.10/site-packages/psycopg2/extras.py", line 146, in execute
+    return super().execute(query, vars)
+psycopg2.errors.InvalidTextRepresentation: invalid input syntax for type integer: "live"
+LINE 15:                       AND recent.day BETWEEN 'live' - 5 AND ...
+                                                      ^
+

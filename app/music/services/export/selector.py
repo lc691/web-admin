@@ -79,15 +79,14 @@ def fill_remaining(
     return selected
 
 
-def select_songs(
+def _select_from_pool(
     songs: list[SongRow],
     *,
     target: int,
     preferred_channel_limit: int,
 ) -> list[SongRow]:
-    if target < 1:
-        raise ValueError("Target lagu harus lebih besar dari 0.")
-
+    if not songs or target <= 0:
+        return []
     grouped = group_by_channel(songs)
     selected = select_round_robin(
         grouped,
@@ -95,3 +94,40 @@ def select_songs(
         preferred_channel_limit=preferred_channel_limit,
     )
     return fill_remaining(grouped, selected, target=target)
+
+
+def select_songs(
+    songs: list[SongRow],
+    *,
+    target: int,
+    preferred_channel_limit: int,
+) -> list[SongRow]:
+    """Pilih stok fresh lebih dahulu, baru fallback cooldown terlama."""
+    if target < 1:
+        raise ValueError("Target lagu harus lebih besar dari 0.")
+
+    fresh_songs = [
+        song for song in songs
+        if int(song.get("cooldown_priority", 0) or 0) == 0
+    ]
+    fallback_songs = [
+        song for song in songs
+        if int(song.get("cooldown_priority", 0) or 0) > 0
+    ]
+
+    selected = _select_from_pool(
+        fresh_songs,
+        target=target,
+        preferred_channel_limit=preferred_channel_limit,
+    )
+
+    if len(selected) < target:
+        selected.extend(
+            _select_from_pool(
+                fallback_songs,
+                target=target - len(selected),
+                preferred_channel_limit=preferred_channel_limit,
+            )
+        )
+
+    return selected[:target]

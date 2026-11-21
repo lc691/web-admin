@@ -31,15 +31,9 @@ from app.music.repositories.export.songs import (
     get_available_songs,
     get_exported_songs,
 )
-from app.music.repositories.export.statistics import (
-    export_exists,
-    get_remaining_song_count,
-)
+from app.music.repositories.export.statistics import export_exists
 from app.music.repositories.export.types import ExportMode
-from app.music.repositories.export.usage import (
-    reset_song_usage,
-    save_song_usage,
-)
+from app.music.repositories.export.usage import save_song_usage
 
 
 
@@ -264,6 +258,7 @@ def load_existing_batch(
 
         stock_songs = get_available_songs(
             mode=mode,
+            day=day,
             exclude_channel_ids=(
                 batch.get("excluded_channels") or []
             ),
@@ -329,15 +324,11 @@ def create_new_batch(
     Create batch baru berdasarkan alokasi lagu per joki.
     """
 
-    remaining = get_remaining_song_count(
-        mode,
-    )
-
-    if remaining < target_unique:
-        reset_song_usage(mode)
-
+    # Ambil stok fresh terlebih dahulu. Jika belum cukup, selector akan
+    # melanjutkan dengan fallback cooldown terlama. Tidak ada reset riwayat.
     songs = get_available_songs(
         mode=mode,
+        day=day,
         exclude_channel_ids=excluded_channels,
     )
 
