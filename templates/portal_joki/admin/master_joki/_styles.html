@@ -1,146 +1,42 @@
 <style>
-    .master-joki-container {
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-    }
-
-    .master-joki-card {
-        background: var(--tblr-bg-surface);
-        border: 1px solid var(--tblr-border-color);
-        border-radius: var(--tblr-border-radius);
-        overflow: hidden;
-    }
-
-    .master-joki-card .card-header {
-        padding: 1rem 1.25rem;
-        border-bottom: 1px solid var(--tblr-border-color);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-
-    .master-joki-card .card-body {
-        padding: 1.25rem;
-    }
-
-    .joki-avatar {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--tblr-primary-lt);
-        color: var(--tblr-primary);
-        font-weight: 700;
-        flex-shrink: 0;
-    }
-
-    .joki-name {
-        font-weight: 600;
-        color: var(--tblr-body-color);
-    }
-
-    .joki-code {
-        font-size: 12px;
-        color: var(--tblr-muted);
-    }
-
-    .joki-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 4px 9px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    .joki-status.active {
-        background: #e6f7ed;
-        color: #16834a;
-    }
-
-    .joki-status.inactive {
-        background: #feecec;
-        color: #c0392b;
-    }
-
-    .joki-actions {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 5px;
-    }
-
-    .joki-actions .btn {
-        padding: 5px 8px;
-    }
-
-    .joki-filter {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
-    .joki-filter .form-control,
-    .joki-filter .form-select {
-        min-width: 150px;
-    }
-
-    .joki-empty {
-        text-align: center;
-        padding: 3rem 1rem;
-        color: var(--tblr-muted);
-    }
-
-    .joki-empty .icon {
-        font-size: 2.5rem;
-        margin-bottom: 0.75rem;
-    }
-
-    .form-label {
-        font-weight: 600;
-    }
-
-    .required {
-        color: var(--tblr-danger);
-    }
-
-    .modal .form-hint {
-        font-size: 12px;
-    }
-
-    @media (max-width: 768px) {
-        .master-joki-card .card-header {
-            align-items: stretch;
-        }
-
-        .joki-filter {
-            width: 100%;
-        }
-
-        .joki-filter form {
-            width: 100%;
-            flex-wrap: wrap;
-        }
-
-        .joki-filter .form-control,
-        .joki-filter .form-select {
-            flex: 1;
-            min-width: 120px;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-        }
-
-        .joki-actions {
-            min-width: 120px;
-        }
-    }
+.master-joki-container{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.joki-page-header{padding:.25rem 0 .15rem}
+.joki-heading-icon,.joki-section-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;border-radius:14px;background:var(--tblr-primary-lt);color:var(--tblr-primary)}
+.joki-heading-icon{width:48px;height:48px;font-size:1.5rem}
+.joki-section-icon{width:36px;height:36px;font-size:1.1rem;border-radius:11px}
+.joki-primary-btn{min-height:40px;padding-inline:1rem;border-radius:9px;box-shadow:0 3px 10px rgba(var(--tblr-primary-rgb),.16)}
+.master-joki-card{background:var(--tblr-bg-surface);border:1px solid var(--tblr-border-color);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(20,36,60,.035)}
+.master-joki-card .card-body{padding:1.15rem 1.25rem}
+.master-joki-card .card-header{padding:1rem 1.25rem;border-bottom:1px solid var(--tblr-border-color);background:transparent}
+.joki-filter-form{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.joki-search-field{position:relative;flex:1 1 300px;min-width:220px}
+.joki-search-field>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--tblr-muted);pointer-events:none}
+.joki-search-field .form-control{padding-left:2.25rem}
+.joki-status-filter{width:auto;min-width:155px}
+.joki-filter-form .form-control,.joki-filter-form .form-select,.joki-filter-form .btn{min-height:39px;border-radius:8px}
+.joki-table-header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.joki-data-table{margin:0;white-space:nowrap}
+.joki-data-table thead th{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.045em;color:var(--tblr-muted);background:var(--tblr-bg-surface-secondary);padding:.85rem 1rem}
+.joki-data-table tbody td{padding:.85rem 1rem;vertical-align:middle}
+.joki-avatar{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--tblr-primary-lt);color:var(--tblr-primary);font-weight:700;flex-shrink:0}
+.joki-name{font-weight:650;color:var(--tblr-body-color)}
+.joki-code{font-size:.75rem;color:var(--tblr-muted);margin-top:2px}
+.joki-status{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;font-size:.75rem;font-weight:650}
+.joki-status.active{background:rgba(47,179,68,.12);color:#218838}
+.joki-status.inactive{background:rgba(214,57,57,.11);color:#c0392b}
+.joki-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}
+.joki-actions .btn{width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.joki-actions form{display:inline-flex;margin:0}
+.joki-empty{text-align:center;padding:3.5rem 1rem;color:var(--tblr-muted)}
+.joki-empty .icon{font-size:2.6rem;margin-bottom:.75rem;color:var(--tblr-secondary)}
+.joki-table-card .card-footer{padding:.85rem 1.15rem;background:transparent;border-top:1px solid var(--tblr-border-color)}
+.form-label{font-weight:600;margin-bottom:.4rem}
+.required{color:var(--tblr-danger)}
+.modal .form-hint{font-size:.75rem;color:var(--tblr-muted)}
+.modal-content{border:0;border-radius:14px;box-shadow:0 16px 50px rgba(20,36,60,.18)}
+.modal-header,.modal-footer{padding:1rem 1.25rem}
+.modal-body{padding:1.25rem}
+.modal .form-control,.modal .form-select,.modal .input-group-text{border-radius:8px}
+.modal .input-group>.form-control{border-top-left-radius:0;border-bottom-left-radius:0}
+@media(max-width:767.98px){.joki-page-header .d-flex{align-items:flex-start!important}.joki-page-header .joki-primary-btn{width:100%}.master-joki-card .card-body{padding:1rem}.joki-filter-form{display:grid;grid-template-columns:1fr 1fr}.joki-search-field{grid-column:1/-1;min-width:0}.joki-status-filter{width:100%;min-width:0}.joki-filter-form .btn{width:100%}.joki-table-header{align-items:flex-start}.joki-data-table thead th,.joki-data-table tbody td{padding:.75rem .8rem}.joki-actions{min-width:112px}}
 </style>

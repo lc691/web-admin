@@ -59,6 +59,9 @@ class SongUpdateService:
             data,
         )
 
+        data = dict(data)
+        data["isrc"] = SongValidator.normalize_isrc(data.get("isrc"))
+
         if not SongRepository.exists(
             song_id,
         ):
@@ -76,6 +79,10 @@ class SongUpdateService:
         SongDuplicateService.check(
             artist_id=data["artist_id"],
             title=data["title"],
+            exclude_song_id=song_id,
+        )
+        SongDuplicateService.check_isrc(
+            data.get("isrc"),
             exclude_song_id=song_id,
         )
 

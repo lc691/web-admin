@@ -66,14 +66,22 @@ class SongStatisticsRepository:
 
                 COUNT(*) FILTER (
                     WHERE s.status = 'no_ads'
-                ) AS no_ads
+                ) AS no_ads,
+
+                COUNT(*) FILTER (
+                    WHERE NULLIF(TRIM(s.isrc), '') IS NOT NULL
+                ) AS with_isrc,
+
+                COUNT(*) FILTER (
+                    WHERE NULLIF(TRIM(s.isrc), '') IS NULL
+                ) AS without_isrc
 
             FROM songs s
 
             JOIN artists a
                 ON a.id = s.artist_id
 
-            JOIN channels c   -- 🔥 TAMBAHKAN INI!
+            JOIN channels c
                 ON c.id = a.channel_id
 
             {where_sql}
@@ -156,9 +164,7 @@ class SongStatisticsRepository:
         Statistics using filters.
         """
 
-        where_sql, params = SongFilterRepository.build(
-            filters,
-        )
+        where_sql, params = SongFilterRepository.build(filters)
 
         return cls._statistics(
             where_sql=where_sql,
@@ -185,10 +191,7 @@ class SongStatisticsRepository:
         """
 
         with get_dict_cursor() as (cursor, _):
-
-            cursor.execute(
-                sql,
-            )
+            cursor.execute(sql)
 
             return [
                 dict(row)

@@ -50,8 +50,10 @@ class PenugasanRepository:
         offset: int = 0,
         status: Optional[int] = None,
         joki_id: Optional[int] = None,
+        kloter_id: Optional[int] = None,
         start_date: Optional[date] = None,
         end_date: Optional[date] = None,
+        search: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
         Mendapatkan data penugasan untuk datatable dengan filter.
@@ -61,8 +63,10 @@ class PenugasanRepository:
             offset: Offset untuk pagination
             status: Filter by status
             joki_id: Filter by joki
+            kloter_id: Filter by kloter
             start_date: Filter tanggal mulai
             end_date: Filter tanggal akhir
+            search: Pencarian nama/kode Joki, Kloter, instruksi, atau ID
 
         Returns:
             List[dict]: List penugasan
@@ -96,6 +100,15 @@ class PenugasanRepository:
             if joki_id is not None:
                 query += " AND p.joki_id = %s"
                 params.append(joki_id)
+
+            if kloter_id is not None:
+                query += " AND p.kloter_id = %s"
+                params.append(kloter_id)
+
+            if search:
+                query += " AND (j.nama ILIKE %s OR COALESCE(j.kode, '') ILIKE %s OR k.nama ILIKE %s OR COALESCE(p.instruksi, '') ILIKE %s OR CAST(p.id AS TEXT) = %s)"
+                term = f"%{search.strip()}%"
+                params.extend([term, term, term, term, search.strip()])
 
             if start_date is not None:
                 query += " AND p.tanggal >= %s"
@@ -888,8 +901,10 @@ class PenugasanRepository:
     def count(
         status: Optional[int] = None,
         joki_id: Optional[int] = None,
+        kloter_id: Optional[int] = None,
         start_date: Optional[date] = None,
         end_date: Optional[date] = None,
+        search: Optional[str] = None,
     ) -> int:
         """
         Menghitung total penugasan dengan filter.
@@ -897,30 +912,47 @@ class PenugasanRepository:
         Args:
             status: Filter by status
             joki_id: Filter by joki
+            kloter_id: Filter by kloter
             start_date: Filter tanggal mulai
             end_date: Filter tanggal akhir
+            search: Kata pencarian yang sama dengan get_datatable
 
         Returns:
             int: Total count
         """
         with get_clean_dict_cursor() as cur:
-            query = "SELECT COUNT(*) AS total FROM portal_joki_penugasan WHERE 1=1"
+            query = """
+                SELECT COUNT(*) AS total
+                FROM portal_joki_penugasan p
+                JOIN joki j ON j.id = p.joki_id
+                JOIN kloter k ON k.id = p.kloter_id
+                WHERE 1=1
+            """
             params = []
 
             if status is not None:
-                query += " AND status = %s"
+                query += " AND p.status = %s"
                 params.append(status)
 
             if joki_id is not None:
-                query += " AND joki_id = %s"
+                query += " AND p.joki_id = %s"
                 params.append(joki_id)
 
+            if kloter_id is not None:
+                query += " AND p.kloter_id = %s"
+                params.append(kloter_id)
+
+            if search:
+                query += " AND (j.nama ILIKE %s OR COALESCE(j.kode, '') ILIKE %s OR k.nama ILIKE %s OR COALESCE(p.instruksi, '') ILIKE %s OR CAST(p.id AS TEXT) = %s)"
+                term = f"%{search.strip()}%"
+                params.extend([term, term, term, term, search.strip()])
+
             if start_date is not None:
-                query += " AND tanggal >= %s"
+                query += " AND p.tanggal >= %s"
                 params.append(start_date)
 
             if end_date is not None:
-                query += " AND tanggal <= %s"
+                query += " AND p.tanggal <= %s"
                 params.append(end_date)
 
             cur.execute(query, tuple(params))

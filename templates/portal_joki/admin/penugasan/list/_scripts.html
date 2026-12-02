@@ -1,0 +1,17 @@
+<script>
+(function () {
+    'use strict';
+    // Filter dikirim ke backend melalui GET agar URL dapat disimpan/dibagikan.
+    // Debounce pencarian hanya membantu submit setelah pengguna berhenti mengetik.
+    var search = document.getElementById('assignmentSearch');
+    if (search) {
+        var timer;
+        search.addEventListener('input', function () {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(function () {
+                search.form.requestSubmit();
+            }, 550);
+        });
+    }
+})();
+</script>

@@ -1,0 +1,86 @@
+{% extends "base/base.html" %}
+{% block title %}Auto Name Generator{% endblock %}
+{% block extra_styles %}
+{{ super() }}
+{% include "music/auto_name_generator/partials/_head.html" %}
+{% endblock %}
+{% block content %}
+<div class="page-wrapper auto-name-page">
+  <div class="page-header d-print-none">
+    <div class="container-xl">
+      <div class="row align-items-center g-3">
+        <div class="col">
+          <div class="page-pretitle">SoundON · Music Tools</div>
+          <h2 class="page-title">Auto Name Generator</h2>
+          <div class="text-secondary">Buat judul dan nama artis berdasarkan genre dengan pemeriksaan duplikasi database.</div>
+        </div>
+        <div class="col-auto d-none d-md-block">
+          <span class="badge bg-blue-lt"><i class="ti ti-shield-check me-1"></i> Global duplicate check</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="container-xl">
+      <div class="row row-cards">
+        <div class="col-12 col-xl-4">
+          <section class="card ang-panel h-100">
+            <div class="card-header"><div><h3 class="card-title">Pengaturan Generator</h3><div class="text-secondary small">Atur jumlah dan gender artis.</div></div><span class="ang-icon"><i class="ti ti-wand"></i></span></div>
+            <div class="card-body">
+              <label class="form-label" for="ang-count">Jumlah hasil</label>
+              <select class="form-select mb-3" id="ang-count">
+                <option value="10">10 nama</option><option value="50" selected>50 nama</option><option value="100">100 nama</option><option value="500">500 nama</option>
+              </select>
+              <label class="form-label" for="ang-genre">Kategori / Genre Musik</label>
+              <select class="form-select mb-3" id="ang-genre">
+                <option value="ALL">Semua Genre (Campuran)</option>
+                <option value="POP">Pop</option><option value="ROMANTIC">Romantic</option>
+                <option value="HEARTBREAK">Heartbreak</option><option value="EMOTIONAL">Emotional</option>
+                <option value="MELANCHOLIC">Melancholic</option><option value="INSPIRATIONAL">Inspirational</option>
+                <option value="EDM">EDM</option><option value="DANCE">Dance</option>
+                <option value="REGGAE">Reggae</option><option value="CINEMATIC">Cinematic</option>
+                <option value="DARK">Dark</option><option value="NATURE">Nature</option>
+              </select>
+              <label class="form-label">Gender artis</label>
+              <div class="ang-gender-group mb-4" role="group" aria-label="Gender artis">
+                <label><input type="radio" name="ang-gender" value="ALL" checked><span>Semua</span></label>
+                <label><input type="radio" name="ang-gender" value="P"><span>Perempuan</span></label>
+                <label><input type="radio" name="ang-gender" value="L"><span>Laki-laki</span></label>
+              </div>
+              <button class="btn btn-primary w-100" id="ang-generate"><i class="ti ti-sparkles me-2"></i>Generate Nama</button>
+              <div class="ang-note mt-3"><i class="ti ti-info-circle"></i><div><strong>Aturan generator</strong><br>Judul terdiri dari tepat 2 kata. Nama artis minimal 3 kata. Pasangan kata dikurasi per genre, diberi skor kualitas heuristik, lalu diperiksa terhadap database global dan batch.</div></div>
+            </div>
+          </section>
+        </div>
+        <div class="col-12 col-xl-8">
+          <section class="card ang-panel">
+            <div class="card-header flex-wrap gap-2">
+              <div><h3 class="card-title">Hasil Generator</h3><div class="text-secondary small" id="ang-summary">Belum ada hasil yang dibuat.</div></div>
+              <div class="card-actions d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm" id="ang-regenerate" disabled><i class="ti ti-refresh me-1"></i>Generate Ulang</button>
+                <button class="btn btn-outline-primary btn-sm" id="ang-copy" disabled><i class="ti ti-copy me-1"></i>Salin</button>
+                <button class="btn btn-primary btn-sm" id="ang-download" disabled><i class="ti ti-download me-1"></i>TXT</button>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="ang-status d-none" id="ang-status" role="status"></div>
+              <div class="ang-empty" id="ang-empty"><span class="ang-empty-icon"><i class="ti ti-music"></i></span><strong>Belum ada nama</strong><span>Tekan tombol Generate Nama untuk membuat daftar judul dan artis.</span></div>
+              <div class="table-responsive d-none" id="ang-result-wrap">
+                <table class="table table-vcenter card-table ang-table">
+                  <thead><tr><th style="width:56px">No.</th><th>Judul Lagu</th><th>Nama Artis</th><th>Genre</th><th style="width:105px">Skor</th><th style="width:105px">Gender</th></tr></thead>
+                  <tbody id="ang-result-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card-footer text-secondary small d-flex justify-content-between flex-wrap gap-2"><span><i class="ti ti-database me-1"></i>Database hanya dibaca untuk pengecekan duplikasi.</span><span><i class="ti ti-file-text me-1"></i>Hasil tidak otomatis disimpan.</span></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+{% include "music/auto_name_generator/partials/_scripts.html" %}
+{% endblock %}

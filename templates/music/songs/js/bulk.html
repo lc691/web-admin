@@ -135,6 +135,29 @@
         }
 
         // ==========================================================
+        // UPDATE ISRC
+        // ==========================================================
+
+        static async updateISRC(isrc) {
+            const ids = SongSelection.ids();
+            if (!ids.length) return;
+
+            try {
+                const normalized = SongsAPI.normalizeISRC(isrc);
+                await SongsAPI.bulkUpdateISRC(ids, normalized);
+
+                SongSelection.clear();
+                window.songTable.reload();
+                $("#bulk-isrc-modal").modal("hide");
+
+                showToast("ISRC berhasil diperbarui.", "success");
+            } catch (error) {
+                console.error(error);
+                showToast(error.message, "error");
+            }
+        }
+
+        // ==========================================================
         // DELETE
         // ==========================================================
 
@@ -182,5 +205,10 @@
         }
 
     }
+
+    // Tombol dan modal disediakan pada template HTML utama.
+    $(document).on("click", "#btn-bulk-isrc-save", function () {
+        SongBulk.updateISRC($("#bulk-isrc-value").val());
+    });
 
 </script>

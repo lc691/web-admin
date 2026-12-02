@@ -1,37 +1,24 @@
-<div class="page-header d-print-none mb-3">
-    <div class="row align-items-center">
-        <div class="col">
-            <div class="page-pretitle">
-                Portal Joki
-            </div>
-            <h2 class="page-title">
-                <i class="ti ti-users me-2"></i>
-                Master Joki
-            </h2>
-            <div class="text-muted mt-1">
-                Kelola akun, informasi, harga, dan akses joki.
-            </div>
-        </div>
-
-        <div class="col-auto ms-auto">
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCreateJoki">
-                <i class="ti ti-plus me-1"></i>
-                Tambah Joki
-            </button>
-        </div>
+<section class="joki-page-header mb-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-start gap-3">
+      <div class="joki-heading-icon"><i class="ti ti-users"></i></div>
+      <div>
+        <div class="page-pretitle">PORTAL JOKI / DATA MASTER</div>
+        <h2 class="page-title mb-1">Master Joki</h2>
+        <p class="text-muted mb-0">Kelola akun, informasi, tarif per judul, dan akses joki.</p>
+      </div>
     </div>
-</div>
-
+    <button type="button" class="btn btn-primary joki-primary-btn" data-bs-toggle="modal" data-bs-target="#modalCreateJoki">
+      <i class="ti ti-plus me-1"></i> Tambah Joki
+    </button>
+  </div>
+</section>
 
 <div class="master-joki-container">
-
-    <!-- FLASH / NOTIFICATION -->
-    {% if error %}
-    <div class="alert alert-danger alert-dismissible" role="alert">
-        <i class="ti ti-alert-circle me-2"></i>
-        {{ error }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-    </div>
-    {% endif %}
-
-    <div id="notificationArea" aria-live="polite" aria-atomic="true"></div>
+  {% if error %}
+  <div class="alert alert-danger alert-dismissible" role="alert">
+    <i class="ti ti-alert-circle me-2"></i>{{ error }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+  </div>
+  {% endif %}
+  <div id="notificationArea" aria-live="polite" aria-atomic="true"></div>

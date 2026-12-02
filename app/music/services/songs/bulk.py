@@ -114,6 +114,21 @@ class SongBulkService:
         )
 
     # ==========================================================
+    # UPDATE ISRC
+    # ==========================================================
+
+    @classmethod
+    def update_isrc(
+        cls,
+        song_ids: list[int],
+        isrc: str | None,
+    ) -> int:
+        """Update ISRC for multiple songs after validation."""
+        SongValidator.bulk(song_ids)
+        normalized = SongValidator.normalize_isrc(isrc)
+        return SongBulkRepository.update_isrc(song_ids, normalized)
+
+    # ==========================================================
     # DELETE
     # ==========================================================
 

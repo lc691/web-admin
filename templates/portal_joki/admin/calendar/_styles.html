@@ -921,4 +921,77 @@
 .day-cell:nth-child(2) { animation-delay: 0.02s; }
 .day-cell:nth-child(3) { animation-delay: 0.03s; }
 /* ... continues for all cells */
+
+
+/* ==========================================================
+   REFINED PORTAL JOKI VISUAL LAYER
+   Scoped to calendar module; does not override global layout.
+   ========================================================== */
+.calendar-page {
+    --calendar-radius: 14px;
+}
+.calendar-page .calendar-main-card {
+    border: 1px solid var(--tblr-border-color);
+    border-radius: var(--calendar-radius);
+    box-shadow: 0 2px 12px rgba(24, 36, 51, .045);
+    overflow: hidden;
+}
+.calendar-page .calendar-container {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+}
+.calendar-page .calendar-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--tblr-border-color);
+}
+.calendar-page .month-title {
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    letter-spacing: -.025em;
+}
+.calendar-page .day-cell {
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(24, 36, 51, .035);
+}
+.calendar-page .day-cell:hover {
+    border-color: var(--tblr-primary);
+    box-shadow: 0 5px 16px rgba(24, 36, 51, .08);
+    transform: translateY(-2px);
+}
+.calendar-page .day-header {
+    padding: .65rem .35rem;
+    font-size: .75rem;
+    letter-spacing: .06em;
+}
+.calendar-page .calendar-legend {
+    border-radius: 12px;
+    background: var(--tblr-bg-surface-secondary);
+}
+#dayDetailModal .modal-content {
+    border: 1px solid var(--tblr-border-color);
+    border-radius: 16px;
+    box-shadow: 0 18px 55px rgba(24, 36, 51, .16);
+}
+#dayDetailModal .modal-header,
+#dayDetailModal .modal-footer {
+    border-color: var(--tblr-border-color);
+}
+#dayDetailModal .table thead th {
+    background: var(--tblr-bg-surface-secondary);
+    color: var(--tblr-secondary);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .055em;
+    white-space: nowrap;
+}
+@media (max-width: 767.98px) {
+    .calendar-page .calendar-container { padding: 0; }
+    .calendar-page .calendar-header { align-items: flex-start; }
+    .calendar-page .month-stats { gap: .75rem; flex-wrap: wrap; }
+    .calendar-page .calendar-grid { gap: .3rem; }
+    .calendar-page .day-cell { min-height: 105px; padding: .45rem; }
+    .calendar-page .day-header { font-size: .65rem; padding: .35rem .1rem; }
+}
+
 </style>

@@ -1,0 +1,60 @@
+<section class="card catatan-card catatan-history-card">
+    <div class="card-header">
+        <div class="section-heading">
+            <span class="section-icon section-icon-muted"><i class="ti ti-history"></i></span>
+            <div><h2>Riwayat Catatan</h2><p>Transaksi pada tanggal terpilih</p></div>
+        </div>
+        <span class="badge bg-primary-lt"><i class="ti ti-calendar-event me-1"></i>{{ tanggal }}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-vcenter table-hover catatan-table mb-0">
+            <thead>
+                <tr>
+                    <th class="text-center">No</th><th>Joki</th><th>Kloter</th>
+                    <th class="text-center">Judul</th><th class="text-end">Harga</th>
+                    <th class="text-end">Total</th><th>Keterangan</th><th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td class="text-center text-muted">{{ ((pagination.page - 1) * pagination.per_page) + loop.index }}</td>
+                    <td><span class="fw-semibold">{{ item.nama_joki }}</span></td>
+                    <td><span class="badge bg-azure-lt">{{ item.nama_kloter }}</span></td>
+                    <td class="text-center"><span class="badge bg-secondary-lt">{{ item.jumlah_judul }}</span></td>
+                    <td class="text-end text-nowrap">Rp {{ "{:,.0f}".format(item.harga_per_judul) }}</td>
+                    <td class="text-end text-nowrap fw-bold text-success">Rp {{ "{:,.0f}".format(item.total) }}</td>
+                    <td class="catatan-keterangan">
+                        {% if item.keterangan %}<span title="{{ item.keterangan }}">{{ item.keterangan|truncate(24) }}</span>{% else %}<span class="text-muted">—</span>{% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex justify-content-center gap-1">
+                            <a href="/admin/portal-joki/catatan/edit/{{ item.id }}" class="btn btn-icon btn-sm btn-outline-secondary" title="Edit catatan" aria-label="Edit"><i class="ti ti-edit"></i></a>
+                            <form action="/admin/portal-joki/catatan/delete/{{ item.id }}" method="post" class="delete-form">
+                                <button type="submit" class="btn btn-icon btn-sm btn-outline-danger" title="Hapus catatan" aria-label="Hapus"><i class="ti ti-trash"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8">
+                    <div class="catatan-empty-state">
+                        <span class="empty-icon"><i class="ti ti-folder-open"></i></span>
+                        <h3>Belum ada catatan</h3>
+                        <p>Belum ada transaksi untuk tanggal ini. Tambahkan catatan melalui form di samping.</p>
+                    </div>
+                </td></tr>
+                {% endfor %}
+            </tbody>
+            {% if data %}
+            <tfoot><tr>
+                <td colspan="3" class="text-end fw-semibold">TOTAL</td>
+                <td class="text-center fw-bold">{{ summary.total_judul or 0 }}</td>
+                <td></td>
+                <td class="text-end fw-bold text-success text-nowrap">Rp {{ "{:,.0f}".format(summary.total_pendapatan or 0) }}</td>
+                <td colspan="2"></td>
+            </tr></tfoot>
+            {% endif %}
+        </table>
+    </div>
+</section>

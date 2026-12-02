@@ -1,0 +1,17 @@
+<div class="row g-3">
+  <div class="col-12 col-xl-6"><div class="card laporan-card"><div class="card-header"><h3 class="card-title">Ringkasan Status</h3></div><div class="card-body">
+    {% set s = statistik|default({}) %}
+    {% for label,key,color in [('Pending','pending','warning'),('Upload','upload','info'),('Revisi','revisi','danger'),('Selesai','selesai','success')] %}
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom"><span>{{ label }}</span><span class="badge bg-{{ color }}-lt">{{ s.get(key,0) if s is mapping else 0 }}</span></div>
+    {% endfor %}
+  </div></div></div>
+  <div class="col-12 col-xl-6"><div class="card laporan-card"><div class="card-header"><h3 class="card-title">Filter Joki</h3></div><div class="card-body">
+    <label class="form-label" for="laporan-joki-filter">Pilih Joki untuk analisis tren</label>
+    <select class="form-select" id="laporan-joki-filter"><option value="">Semua Joki</option>
+      {% for joki in joki_list|default([]) %}<option value="{{ joki.id }}">{{ joki.nama|default(joki.username|default('Joki')) }}</option>{% endfor %}
+    </select>
+    <label class="form-label mt-3" for="laporan-trend-months">Rentang tren</label>
+    <select class="form-select" id="laporan-trend-months"><option value="6">6 bulan</option><option value="12">12 bulan</option><option value="24">24 bulan</option></select>
+    <div class="small text-secondary mt-2" id="laporan-trend-feedback">Pilih parameter untuk memuat data tren.</div>
+  </div></div></div>
+</div>

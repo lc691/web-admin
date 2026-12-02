@@ -38,6 +38,10 @@
                     song.youtube_url || "",
                 );
 
+                $("#edit-song-isrc").val(
+                    song.isrc || "",
+                );
+
                 // ==================================================
                 // WAIT CHANNEL FILTER
                 // ==================================================
@@ -94,6 +98,8 @@
                 youtube_url:
                     $("#edit-youtube-url").val().trim() || null,
 
+                isrc: $("#edit-song-isrc").val().trim() || null,
+
             };
 
             // ======================================================
@@ -125,6 +131,8 @@
             const $button = $("#btn-update");
 
             try {
+
+                payload.isrc = SongsAPI.normalizeISRC(payload.isrc);
 
                 $button
                     .prop("disabled", true)

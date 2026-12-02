@@ -77,12 +77,38 @@
         },
 
 
+        getCopyList(params) {
+            const query = new URLSearchParams(params).toString();
+            return this.request(`/copy-list?${query}`);
+        },
+
         getStatistics() {
 
             return this.request(
                 "/statistics",
             );
 
+        },
+
+        // ==========================================================
+        // ISRC HELPERS
+        // ==========================================================
+
+        normalizeISRC(value) {
+            const normalized = String(value ?? "")
+                .trim()
+                .replace(/-/g, "")
+                .replace(/\\s+/g, "")
+                .toUpperCase();
+
+            if (!normalized) return null;
+
+            // ISRC: 2 country letters + 3 registrant characters + 7 digits.
+            if (!/^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$/.test(normalized)) {
+                throw new Error("ISRC harus 12 karakter (contoh: USABC2612345).");
+            }
+
+            return normalized;
         },
 
         // ==========================================================
@@ -183,6 +209,19 @@
                 },
             );
 
+        },
+
+        bulkUpdateISRC(songIds, isrc) {
+            return this.request(
+                "/bulk/isrc",
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        song_ids: songIds,
+                        isrc: this.normalizeISRC(isrc),
+                    }),
+                },
+            );
         },
 
         bulkUpdateReleaseDate(

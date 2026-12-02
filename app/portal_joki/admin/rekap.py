@@ -3,9 +3,9 @@ from datetime import date
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
-from app.templates import templates
+from app.core.templates import templates
 
-from app.portal_joki.repositories.laporan.rekap_repo import RekapRepository
+from app.portal_joki.repositories.rekap.rekap_repo import RekapRepository
 
 
 router = APIRouter(

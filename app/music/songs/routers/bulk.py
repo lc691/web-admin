@@ -69,6 +69,60 @@ def update_release_date(
         )
     }
 
+
+
+# ==========================================================
+# BULK UPDATE ISRC
+# ==========================================================
+
+@router.patch("/bulk/isrc")
+def update_isrc(
+    payload: dict,
+):
+    """
+    Bulk update ISRC untuk lagu terpilih.
+
+    Request JSON:
+    {
+        "song_ids": [1, 2, 3],
+        "isrc": "USABC2612345"
+    }
+
+    Validasi format, normalisasi, dan pemeriksaan duplikat
+    ditangani oleh SongService.
+    """
+
+    from fastapi import HTTPException
+
+    song_ids = payload.get("song_ids")
+    if not isinstance(song_ids, list) or not song_ids:
+        raise HTTPException(
+            status_code=422,
+            detail="song_ids wajib berupa daftar ID lagu yang tidak kosong.",
+        )
+
+    if "isrc" not in payload:
+        raise HTTPException(
+            status_code=422,
+            detail="Field isrc wajib disertakan. Gunakan null atau string kosong untuk menghapus ISRC.",
+        )
+
+    try:
+        updated = SongService.bulk_update_isrc(
+            song_ids,
+            payload.get("isrc"),
+        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc),
+        ) from exc
+
+    return {
+        "updated": updated,
+        "song_ids": song_ids,
+    }
+
 # ==========================================================
 # BULK DELETE
 # ==========================================================

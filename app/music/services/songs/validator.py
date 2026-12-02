@@ -10,6 +10,8 @@ mengandung query SQL.
 
 from __future__ import annotations
 
+import re
+
 from app.music.repositories.songs.types import (
     CreateSong,
     SongStatus,
@@ -23,6 +25,7 @@ class SongValidator:
     """
 
     MAX_TITLE_LENGTH = 255
+    ISRC_PATTERN = re.compile(r"^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$")
 
     VALID_STATUSES: tuple[SongStatus, ...] = (
         "draft",
@@ -57,6 +60,30 @@ class SongValidator:
             raise ValueError(
                 f"Title must not exceed {cls.MAX_TITLE_LENGTH} characters."
             )
+
+    # ==========================================================
+    # ISRC
+    # ==========================================================
+
+    @classmethod
+    def normalize_isrc(
+        cls,
+        isrc: str | None,
+    ) -> str | None:
+        """Normalize ISRC to 12 uppercase characters without separators."""
+        if isrc is None:
+            return None
+
+        normalized = str(isrc).strip().upper().replace("-", "").replace(" ", "")
+        if not normalized:
+            return None
+
+        if not cls.ISRC_PATTERN.fullmatch(normalized):
+            raise ValueError(
+                "ISRC tidak valid. Format harus 12 karakter, contoh: USABC2612345."
+            )
+
+        return normalized
 
     # ==========================================================
     # ARTIST
@@ -119,6 +146,8 @@ class SongValidator:
             data["status"],
         )
 
+        cls.normalize_isrc(data.get("isrc"))
+
     # ==========================================================
     # UPDATE
     # ==========================================================
@@ -144,6 +173,8 @@ class SongValidator:
         cls.status(
             data["status"],
         )
+
+        cls.normalize_isrc(data.get("isrc"))
 
     # ==========================================================
     # DELETE

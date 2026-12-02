@@ -1,0 +1,9 @@
+<div class="dashboard-quick-actions mb-4">
+    <div class="quick-actions-heading"><span class="quick-actions-icon"><i class="ti ti-bolt"></i></span><div><h2>Akses Cepat</h2><p>Pintasan ke aktivitas Portal Joki.</p></div></div>
+    <div class="quick-actions-list">
+        <a class="quick-action" href="/admin/portal-joki/catatan"><span class="quick-action-icon blue"><i class="ti ti-notebook"></i></span><span><strong>Catatan Harian</strong><small>Input dan rekap transaksi</small></span><i class="ti ti-chevron-right ms-auto"></i></a>
+        <a class="quick-action" href="{{ url_for('portal_joki_admin_penugasan') }}"><span class="quick-action-icon green"><i class="ti ti-clipboard-list"></i></span><span><strong>Penugasan</strong><small>Kelola pekerjaan joki</small></span><i class="ti ti-chevron-right ms-auto"></i></a>
+        <a class="quick-action" href="{{ url_for('portal_joki_admin_calendar') }}"><span class="quick-action-icon amber"><i class="ti ti-calendar-event"></i></span><span><strong>Kalender</strong><small>Lihat jadwal kegiatan</small></span><i class="ti ti-chevron-right ms-auto"></i></a>
+        <a class="quick-action" href="{{ url_for('portal_joki_admin_review') }}"><span class="quick-action-icon purple"><i class="ti ti-message-check"></i></span><span><strong>Review</strong><small>Pantau hasil review</small></span><i class="ti ti-chevron-right ms-auto"></i></a>
+    </div>
+</div>

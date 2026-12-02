@@ -1,17 +1,17 @@
     <!-- TABLE -->
-    <div class="master-joki-card">
+    <section class="master-joki-card joki-table-card">
 
-        <div class="card-header">
+        <div class="card-header joki-table-header">
             <div>
-                <h3 class="card-title mb-1">Daftar Master Joki</h3>
+                <div class="d-flex align-items-center gap-2"><span class="joki-section-icon"><i class="ti ti-list-details"></i></span><div><h3 class="card-title mb-1">Daftar Master Joki</h3>
                 <div class="text-muted small">
-                    {{ joki_list|length }} data ditampilkan
+                    {{ joki_list|length }} data pada halaman ini</div></div>
                 </div>
             </div>
         </div>
 
         <div class="table-responsive">
-            <table class="table table-vcenter card-table table-hover">
+            <table class="table table-vcenter card-table table-hover joki-data-table">
                 <thead>
                     <tr>
                         <th style="width: 55px;">No.</th>
@@ -205,4 +205,4 @@
 
     </div>
 
-</div>
+</section>

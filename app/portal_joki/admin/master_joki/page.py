@@ -2,7 +2,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Request, Query
 
-from app.templates import templates
+from app.core.templates import templates
 from app.dependencies.auth import require_admin
 from app.portal_joki.repositories.auth.auth_repo import AuthRepository
 from app.utils.logger import log

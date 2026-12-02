@@ -47,6 +47,8 @@
                 youtube_url:
                     $("#create-youtube-url").val().trim() || null,
 
+                isrc: $("#create-song-isrc").val().trim() || null,
+
             };
 
             // ======================================================
@@ -78,6 +80,8 @@
             const $button = $("#btn-create-save");
 
             try {
+
+                payload.isrc = SongsAPI.normalizeISRC(payload.isrc);
 
                 $button
                     .prop("disabled", true)
@@ -294,6 +298,8 @@
 
                 youtube_url:
                     $("#create-youtube-url").val().trim() || null,
+
+                isrc: $("#create-song-isrc").val().trim() || null,
 
             };
 

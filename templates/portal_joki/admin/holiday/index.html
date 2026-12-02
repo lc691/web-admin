@@ -1,0 +1,202 @@
+{% extends "base/base.html" %}
+
+{% block title %}Kelola Hari Libur{% endblock %}
+
+{% block extra_styles %}
+    {% include "portal_joki/admin/holiday/_styles.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="holiday-page">
+
+    {# =====================================================
+       PAGE HEADER
+    ====================================================== #}
+    {% include "portal_joki/admin/holiday/_page_header.html" %}
+
+
+    {# =====================================================
+       SUMMARY STATISTICS
+    ====================================================== #}
+    <div class="holiday-summary row row-cards mb-3">
+
+        <!-- Total Hari Libur -->
+        <div class="col-sm-6 col-xl-4">
+            <div class="card holiday-stat">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-secondary small fw-semibold">
+                                TOTAL HARI LIBUR
+                            </div>
+
+                            <div class="h1 mb-0 mt-2">
+                                {{ holidays|length }}
+                            </div>
+
+                            <div class="text-secondary small mt-1">
+                                {{ month_name }} {{ year }}
+                            </div>
+                        </div>
+
+                        <span class="holiday-stat-icon bg-primary-lt text-primary">
+                            <i class="ti ti-calendar-event"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulan Aktif -->
+        <div class="col-sm-6 col-xl-4">
+            <div class="card holiday-stat">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-secondary small fw-semibold">
+                                BULAN AKTIF
+                            </div>
+
+                            <div class="h2 mb-0 mt-2">
+                                {{ month_name }}
+                            </div>
+
+                            <div class="text-secondary small mt-1">
+                                Tahun {{ year }}
+                            </div>
+                        </div>
+
+                        <span class="holiday-stat-icon bg-azure-lt text-azure">
+                            <i class="ti ti-calendar-month"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pengelolaan -->
+        <div class="col-sm-6 col-xl-4">
+            <div class="card holiday-stat">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="text-secondary small fw-semibold">
+                                PENGELOLAAN
+                            </div>
+
+                            <div class="h2 mb-0 mt-2">
+                                Hari Libur
+                            </div>
+
+                            <div class="text-secondary small mt-1">
+                                Atur tanggal operasional
+                            </div>
+                        </div>
+
+                        <span class="holiday-stat-icon bg-success-lt text-success">
+                            <i class="ti ti-calendar-check"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    {# =====================================================
+       MAIN HOLIDAY CARD
+    ====================================================== #}
+    <div class="card holiday-main-card">
+
+        <!-- Toolbar -->
+        <div class="card-header holiday-toolbar">
+
+            <div>
+                <h3 class="card-title">
+                    Daftar Hari Libur
+                </h3>
+
+                <div class="text-secondary small">
+                    Kelola hari libur pada bulan yang dipilih.
+                </div>
+            </div>
+
+            <div class="holiday-toolbar-actions">
+
+                <!-- Search -->
+                <div class="input-icon">
+                    <span class="input-icon-addon">
+                        <i class="ti ti-search"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        id="holidaySearch"
+                        class="form-control"
+                        placeholder="Cari nama atau keterangan..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <!-- Add Button -->
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="openAddModal()"
+                >
+                    <i class="ti ti-plus me-1"></i>
+                    Tambah Libur
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- Holiday List -->
+        <div class="card-body p-0">
+
+            {% include "portal_joki/admin/holiday/_month_navigation.html" %}
+
+            {% include "portal_joki/admin/holiday/_holiday_list.html" %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{# =====================================================
+   API CONFIGURATION
+
+   Endpoint dipisahkan dari JavaScript agar VS Code
+   tidak membaca sintaks Jinja2 sebagai JavaScript.
+====================================================== #}
+<div
+    id="holidayConfig"
+    data-detail="{{ url_for('portal_joki_admin_holiday_detail') }}"
+    data-create="{{ url_for('portal_joki_admin_holiday_create') }}"
+    data-update="{{ url_for('portal_joki_admin_holiday_update') }}"
+    data-remove="{{ url_for('portal_joki_admin_holiday_delete') }}"
+    data-bulk="{{ url_for('portal_joki_admin_holiday_bulk_delete') }}"
+    hidden
+></div>
+
+
+{# =====================================================
+   MODALS
+====================================================== #}
+{% include "portal_joki/admin/holiday/_holiday_modal.html" %}
+
+{% include "portal_joki/admin/holiday/_delete_modal.html" %}
+
+{% endblock %}
+
+
+{# =====================================================
+   PAGE SCRIPTS
+====================================================== #}
+{% block scripts %}
+    {% include "portal_joki/admin/holiday/_scripts.html" %}
+{% endblock %}

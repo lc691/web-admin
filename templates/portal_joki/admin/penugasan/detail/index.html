@@ -1,0 +1,109 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ title|default('Detail Penugasan') }}{% endblock %}
+
+{% block extra_styles %}
+    {% include "portal_joki/admin/penugasan/detail/_styles.html" %}
+{% endblock %}
+
+{% block content %}
+{% set p = penugasan|default(none) %}
+<div class="pj-detail-page">
+    <div class="pj-detail-header">
+        <div>
+            <div class="text-secondary small mb-1">PORTAL JOKI / PENUGASAN</div>
+            <h1 class="h2 mb-1">Detail Penugasan</h1>
+            <p class="text-secondary mb-0">Informasi pekerjaan, penanggung jawab, dan progres.</p>
+        </div>
+        <div class="btn-list">
+            <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>Kembali</a>
+            {% if p %}<a href="{{ url_for('portal_joki_admin_penugasan_edit', penugasan_id=p.id|default(p.penugasan_id)) }}" class="btn btn-primary"><i class="ti ti-edit me-1"></i>Edit</a>{% endif %}
+        </div>
+    </div>
+
+    {% if request.query_params.get('success') %}<div class="alert alert-success"><i class="ti ti-circle-check me-2"></i>{{ request.query_params.get('success') }}</div>{% endif %}
+    {% if request.query_params.get('error') or error %}<div class="alert alert-danger"><i class="ti ti-alert-circle me-2"></i>{{ request.query_params.get('error') or error }}</div>{% endif %}
+
+    {% if p %}
+    {% set pid = p.id|default(p.penugasan_id) %}
+    {% set status_value = p.status|default(0)|int %}
+    <div class="row row-cards">
+        <div class="col-lg-8">
+            <div class="card pj-detail-card mb-3">
+                <div class="card-header"><div><h3 class="card-title mb-1">Informasi Pekerjaan</h3><div class="text-secondary small">Ringkasan penugasan yang diberikan.</div></div><span class="badge bg-{{ get_status_color(status_value) }}-lt text-{{ get_status_color(status_value) }}">{{ get_status_label(status_value) }}</span></div>
+                <div class="card-body">
+                    <div class="pj-detail-grid">
+                        <div><div class="text-secondary small">Tanggal Penugasan</div><div class="fw-semibold">{{ p.tanggal.strftime('%d %B %Y') if p.tanggal and p.tanggal.strftime is defined else p.tanggal|default('-') }}</div></div>
+                        <div><div class="text-secondary small">Deadline</div><div class="fw-semibold">{{ p.deadline.strftime('%d %B %Y') if p.deadline and p.deadline.strftime is defined else p.deadline|default('Tidak ditentukan') }}</div></div>
+                        <div><div class="text-secondary small">Joki</div><div class="fw-semibold">{{ p.nama_joki|default(p.joki_nama|default(p.username|default('-'))) }}</div></div>
+                        <div><div class="text-secondary small">Kloter</div><div class="fw-semibold">{{ p.nama_kloter|default(p.kloter_nama|default(p.kode_kloter|default('-'))) }}</div></div>
+                        <div><div class="text-secondary small">Rentang Absen</div><div class="fw-semibold">{{ p.absen_awal|default('-') }} – {{ p.absen_akhir|default('-') }}</div></div>
+                        <div><div class="text-secondary small">Target Judul</div><div class="fw-semibold">{{ p.target_judul|default(0) }} judul</div></div>
+                    </div>
+                    <hr>
+                    <div class="text-secondary small mb-2">Instruksi</div>
+                    <div class="pj-instruction">{{ p.instruksi|default('Tidak ada instruksi.') }}</div>
+                </div>
+            </div>
+
+            {% if related %}
+            <div class="card pj-detail-card">
+                <div class="card-header"><h3 class="card-title">Informasi Terkait</h3></div>
+                <div class="card-body">
+                    {% if related is mapping %}
+                        {% for key, value in related.items() %}
+                        <div class="d-flex justify-content-between gap-3 py-2 border-bottom">
+                            <span class="text-secondary">{{ key|replace('_', ' ')|title }}</span>
+                            <span class="fw-semibold text-end">{{ value if value is not none else '-' }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <pre class="mb-0">{{ related }}</pre>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card pj-detail-card mb-3">
+                <div class="card-header"><h3 class="card-title">Perbarui Status</h3></div>
+                <div class="card-body">
+                    <form id="penugasanStatusForm" data-url="{{ url_for('portal_joki_admin_penugasan_status', penugasan_id=pid) }}">
+                        <label class="form-label" for="statusPenugasan">Status pekerjaan</label>
+                        <select class="form-select mb-3" id="statusPenugasan" name="status">
+                            {% for value, label in [(0, 'Pending'), (1, 'Upload'), (2, 'Revisi'), (3, 'Selesai')] %}
+                            <option value="{{ value }}" {% if status_value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-primary w-100" id="updateStatusBtn"><i class="ti ti-refresh me-1"></i>Perbarui Status</button>
+                        <div id="statusFeedback" class="small mt-3" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card pj-detail-card border-danger-lt">
+                <div class="card-header"><h3 class="card-title text-danger">Zona Berbahaya</h3></div>
+                <div class="card-body">
+                    <p class="text-secondary small">Menghapus penugasan dapat turut menghapus data terkait sesuai aturan backend.</p>
+                    <form method="post" action="{{ url_for('portal_joki_admin_penugasan_delete_post', penugasan_id=pid) }}" onsubmit="return confirm('Yakin ingin menghapus penugasan ini? Tindakan ini tidak dapat dibatalkan.');">
+                        <button type="submit" class="btn btn-outline-danger w-100"><i class="ti ti-trash me-1"></i>Hapus Penugasan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="card"><div class="card-body py-5 text-center">
+        <span class="avatar avatar-xl bg-danger-lt text-danger mb-3"><i class="ti ti-alert-circle"></i></span>
+        <h3>Data penugasan tidak tersedia</h3>
+        <p class="text-secondary">Penugasan tidak ditemukan atau gagal dimuat.</p>
+        <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-primary">Kembali ke daftar</a>
+    </div></div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+    {% include "portal_joki/admin/penugasan/detail/_scripts.html" %}
+{% endblock %}

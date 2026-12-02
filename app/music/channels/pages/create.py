@@ -8,7 +8,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
 from app.music.channels.presenter import ChannelPresenter
-from app.templates import templates
+from app.core.templates import templates
 
 router = APIRouter(tags=["Channels Pages"])
 

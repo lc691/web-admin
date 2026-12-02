@@ -1,0 +1,48 @@
+<div class="col-md-5">
+        <div class="card dashboard-card h-100">
+            <div class="card-header dashboard-card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-calendar me-2"></i>
+                    {{ now.strftime('%B %Y') }}
+                </h3>
+                <div class="card-actions">
+                    <a href="{{ url_for('portal_joki_admin_calendar') }}" class="btn btn-sm btn-outline-primary dashboard-outline-btn">
+                        <i class="ti ti-arrow-right me-1"></i> Lihat Semua
+                    </a>
+                </div>
+            </div>
+            <div class="card-body dashboard-card-body">
+                {% if calendar %}
+                <div class="mini-calendar-grid">
+                    <!-- Day headers -->
+                    {% for day in ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] %}
+                    <div class="mini-day-header">{{ day }}</div>
+                    {% endfor %}
+
+                    <!-- Calendar cells -->
+                    {% for day in calendar %}
+                        {% if day %}
+                        <div class="mini-day-cell {% if day.is_today %}mini-today{% endif %} {% if day.total > 0 %}has-task{% endif %}"
+                            title="{{ day.tanggal }} - {{ day.total }} tugas">
+                            <span class="mini-day-number">{{ day.day }}</span>  <!-- ← Ganti ke day.day -->
+                            {% if day.total > 0 %}
+                            <span class="mini-dot"></span>
+                            {% endif %}
+                            {% if day.is_holiday %}
+                            <span class="mini-holiday-dot"></span>
+                            {% endif %}
+                        </div>
+                        {% else %}
+                        <div class="mini-day-cell empty"></div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-3 text-muted">
+                    <i class="ti ti-calendar-off" style="font-size: 24px; display: block; margin-bottom: 4px;"></i>
+                    <small>Tidak ada data</small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>

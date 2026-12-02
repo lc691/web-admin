@@ -18,7 +18,7 @@ from app.core.auth import (
     read_session,
 )
 from app.core.config import settings
-from app.templates import templates
+from app.core.templates import templates
 from app.utils.logger import log
 
 from app.portal_joki.services.auth.login import LoginService
@@ -232,7 +232,7 @@ async def login_page(
             )
 
     return templates.TemplateResponse(
-        "login.html",
+        "auth/login.html",
         {
             "request": request,
             "error": request.query_params.get(

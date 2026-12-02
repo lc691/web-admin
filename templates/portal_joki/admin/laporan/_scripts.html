@@ -1,0 +1,22 @@
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const joki = document.getElementById('laporan-joki-filter');
+  const months = document.getElementById('laporan-trend-months');
+  const feedback = document.getElementById('laporan-trend-feedback');
+  if (!joki || !months || !feedback) return;
+  async function loadTrend() {
+    const params = new URLSearchParams({months: months.value});
+    if (joki.value) params.set('joki_id', joki.value);
+    feedback.textContent = 'Memuat data tren...';
+    try {
+      const response = await fetch(`{{ url_for('portal_joki_admin_laporan_trend') }}?${params}`);
+      const result = await response.json();
+      if (!response.ok || result.success === false) throw new Error(result.error || 'Gagal memuat tren.');
+      feedback.textContent = 'Data tren berhasil dimuat. Integrasikan hasil JSON ke komponen grafik bila diperlukan.';
+      document.dispatchEvent(new CustomEvent('laporan:trend-loaded', {detail: result}));
+    } catch (error) { feedback.textContent = error.message; }
+  }
+  joki.addEventListener('change', loadTrend);
+  months.addEventListener('change', loadTrend);
+});
+</script>

@@ -7,7 +7,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Query, Request
 
-from app.templates import templates
+from app.core.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.repositories.auth.auth_repo import (
@@ -199,7 +199,7 @@ async def laporan_page(
                 "tahun": tahun or today.year,
                 "bulan": bulan,
                 "tanggal": tanggal,
-                "month_name": get_month_name(bulan),
+                "month_name": get_month_name(normalize_month(bulan, today.month)),
 
                 # Data kosong
                 "statistik": {},

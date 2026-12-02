@@ -2,7 +2,7 @@ from fastapi import APIRouter, Form, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from starlette.status import HTTP_302_FOUND
 
-from app.templates import templates
+from app.core.templates import templates
 from app.utils.logger import log
 
 from ..portal_joki.repositories.master.joki_repo import JokiRepository

@@ -18,11 +18,11 @@ from .constants import (
 # MONTH
 # ==========================================================
 
-def get_month_name(month: int) -> str:
+def get_month_name(month: int | None) -> str:
     """
     Mendapatkan nama bulan dalam Bahasa Indonesia.
     """
-    return MONTH_NAMES[month - 1] if 1 <= month <= 12 else ""
+    return MONTH_NAMES[month - 1] if isinstance(month, int) and 1 <= month <= 12 else ""
 
 
 def get_days_in_month(year: int, month: int) -> int:

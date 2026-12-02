@@ -123,7 +123,7 @@ class ListService:
             kloter_id: Filter by kloter
             start_date: Filter tanggal mulai
             end_date: Filter tanggal akhir
-            search: Search by joki nama/kode
+            search: Search by nama/kode Joki, nama Kloter, instruksi, atau ID
 
         Returns:
             ListPenugasanResult: List penugasan
@@ -137,6 +137,10 @@ class ListService:
                 filters["status"] = status
             if joki_id is not None:
                 filters["joki_id"] = joki_id
+            if kloter_id is not None:
+                filters["kloter_id"] = kloter_id
+            if search:
+                filters["search"] = search
             if start_date:
                 filters["start_date"] = start_date
             if end_date:
@@ -148,8 +152,10 @@ class ListService:
                 offset=offset,
                 status=status,
                 joki_id=joki_id,
+                kloter_id=kloter_id,
                 start_date=start_date,
                 end_date=end_date,
+                search=search,
             )
 
             # Add status labels
@@ -172,8 +178,10 @@ class ListService:
             total = PenugasanRepository.count(
                 status=status,
                 joki_id=joki_id,
+                kloter_id=kloter_id,
                 start_date=start_date,
                 end_date=end_date,
+                search=search,
             )
 
             log.debug(f"List all: {len(data)} rows, total={total}")

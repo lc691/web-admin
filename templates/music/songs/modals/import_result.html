@@ -1,166 +1,185 @@
-<div class="modal modal-blur fade" id="modal-import-result" tabindex="-1">
+<div class="modal modal-blur fade songs-modal songs-import-result-modal"
+     id="modal-import-result"
+     tabindex="-1">
 
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
 
+            <!-- HEADER -->
             <div class="modal-header">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="songs-modal-icon songs-result-header-icon">
+                        <i class="ti ti-clipboard-check"></i>
+                    </div>
 
-                <h3 class="modal-title">
+                    <div>
+                        <h3 class="modal-title mb-1">Import Result</h3>
+                        <div class="text-secondary small">
+                            Summary of your song import operation.
+                        </div>
+                    </div>
+                </div>
 
-                    <i class="ti ti-checklist me-2"></i>
-
-                    Import Result
-
-                </h3>
-
-                <button class="btn-close" data-bs-dismiss="modal">
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
                 </button>
-
             </div>
 
-            <div class="modal-body">
+            <!-- BODY -->
+            <div class="modal-body songs-result-body">
 
-                <!-- Summary -->
-
-                <div class="row g-3 mb-4">
-
-                    <div class="col-md-3">
-
-                        <div class="card">
-
-                            <div class="card-body text-center">
-
-                                <div class="text-secondary">
-                                    Total
-                                </div>
-
-                                <div id="import-result-total" class="h2 mb-0">
-                                    0
-                                </div>
-
-                            </div>
-
+                <!-- RESULT OVERVIEW -->
+                <div class="songs-result-heading">
+                    <div>
+                        <div class="songs-result-title">Import Summary</div>
+                        <div class="text-secondary small">
+                            Overview of processed records
                         </div>
-
                     </div>
 
-                    <div class="col-md-3">
+                    <span class="badge bg-blue-lt">
+                        <i class="ti ti-chart-bar me-1"></i>
+                        Statistics
+                    </span>
+                </div>
 
-                        <div class="card">
+                <!-- STATISTICS -->
+                <div class="songs-result-stats">
 
-                            <div class="card-body text-center">
-
-                                <div class="text-success">
-                                    Inserted
-                                </div>
-
-                                <div id="import-result-inserted" class="h2 mb-0 text-success">
-                                    0
-                                </div>
-
+                    <!-- TOTAL -->
+                    <div class="songs-result-card">
+                        <div class="songs-result-card-top">
+                            <div class="songs-result-card-icon total">
+                                <i class="ti ti-music"></i>
                             </div>
-
+                            <span class="songs-result-card-label">Total</span>
                         </div>
 
+                        <div id="import-result-total"
+                             class="songs-result-number">
+                            0
+                        </div>
+
+                        <div class="songs-result-card-caption">
+                            Processed records
+                        </div>
                     </div>
 
-                    <div class="col-md-3">
-
-                        <div class="card">
-
-                            <div class="card-body text-center">
-
-                                <div class="text-primary">
-                                    Updated
-                                </div>
-
-                                <div id="import-result-updated" class="h2 mb-0 text-primary">
-                                    0
-                                </div>
-
+                    <!-- INSERTED -->
+                    <div class="songs-result-card">
+                        <div class="songs-result-card-top">
+                            <div class="songs-result-card-icon inserted">
+                                <i class="ti ti-circle-plus"></i>
                             </div>
-
+                            <span class="songs-result-card-label">Inserted</span>
                         </div>
 
+                        <div id="import-result-inserted"
+                             class="songs-result-number text-success">
+                            0
+                        </div>
+
+                        <div class="songs-result-card-caption">
+                            New songs added
+                        </div>
                     </div>
 
-                    <div class="col-md-3">
-
-                        <div class="card">
-
-                            <div class="card-body text-center">
-
-                                <div class="text-danger">
-                                    Failed
-                                </div>
-
-                                <div id="import-result-failed" class="h2 mb-0 text-danger">
-                                    0
-                                </div>
-
+                    <!-- UPDATED -->
+                    <div class="songs-result-card">
+                        <div class="songs-result-card-top">
+                            <div class="songs-result-card-icon updated">
+                                <i class="ti ti-refresh"></i>
                             </div>
-
+                            <span class="songs-result-card-label">Updated</span>
                         </div>
 
+                        <div id="import-result-updated"
+                             class="songs-result-number text-primary">
+                            0
+                        </div>
+
+                        <div class="songs-result-card-caption">
+                            Existing songs updated
+                        </div>
+                    </div>
+
+                    <!-- FAILED -->
+                    <div class="songs-result-card">
+                        <div class="songs-result-card-top">
+                            <div class="songs-result-card-icon failed">
+                                <i class="ti ti-alert-circle"></i>
+                            </div>
+                            <span class="songs-result-card-label">Failed</span>
+                        </div>
+
+                        <div id="import-result-failed"
+                             class="songs-result-number text-danger">
+                            0
+                        </div>
+
+                        <div class="songs-result-card-caption">
+                            Failed records
+                        </div>
                     </div>
 
                 </div>
 
-                <!-- Errors -->
+                <!-- ERRORS -->
+                <div id="import-errors-wrapper"
+                     class="songs-result-errors"
+                     style="display:none;">
 
-                <div id="import-errors-wrapper" style="display:none;">
+                    <div class="songs-result-error-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="songs-result-error-icon">
+                                <i class="ti ti-alert-triangle"></i>
+                            </div>
 
-                    <div class="alert alert-danger">
+                            <div>
+                                <div class="fw-semibold">
+                                    Import Errors
+                                </div>
+                                <div class="text-secondary small">
+                                    Some rows could not be imported.
+                                </div>
+                            </div>
+                        </div>
 
-                        Some rows could not be imported.
-
+                        <span class="badge bg-danger-lt">
+                            Failed Records
+                        </span>
                     </div>
 
                     <div class="table-responsive">
-
-                        <table class="table table-sm">
-
+                        <table class="table songs-result-error-table mb-0">
                             <thead>
-
                                 <tr>
-
-                                    <th width="80">
-                                        Row
-                                    </th>
-
-                                    <th>
-                                        Message
-                                    </th>
-
+                                    <th width="90">Row</th>
+                                    <th>Message</th>
                                 </tr>
-
                             </thead>
 
                             <tbody id="import-errors-table">
-
                             </tbody>
-
                         </table>
-
                     </div>
 
                 </div>
 
             </div>
 
-            <div class="modal-footer">
-
-                <button class="btn btn-primary" data-bs-dismiss="modal">
-
+            <!-- FOOTER -->
+            <div class="modal-footer songs-modal-footer">
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+                    <i class="ti ti-check me-1"></i>
                     Close
-
                 </button>
-
             </div>
 
         </div>
-
     </div>
-
 </div>

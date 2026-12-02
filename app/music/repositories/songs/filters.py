@@ -36,6 +36,7 @@ class SongFilterRepository:
                     s.title ILIKE %s
                     OR a.name ILIKE %s
                     OR c.name ILIKE %s
+                    OR s.isrc ILIKE %s
                 )
                 """
             )
@@ -45,36 +46,25 @@ class SongFilterRepository:
                     like,
                     like,
                     like,
+                    like,
                 ]
             )
-
 
         channel_id = filters.get("channel_id")
 
         if channel_id is not None:
-            where.append(
-                "c.id = %s"
-            )
-
+            where.append("c.id = %s")
             params.append(channel_id)
-
 
         artist_id = filters.get("artist_id")
 
         if artist_id is not None:
-            where.append(
-                "a.id = %s"
-            )
-
+            where.append("a.id = %s")
             params.append(artist_id)
 
-
-        duplicate_artist = filters.get(
-            "duplicate_artist"
-        )
+        duplicate_artist = filters.get("duplicate_artist")
 
         if duplicate_artist == DuplicateArtistFilter.DUPLICATE:
-
             where.append(
                 """
                 EXISTS (
@@ -86,9 +76,7 @@ class SongFilterRepository:
                 """
             )
 
-
         elif duplicate_artist == DuplicateArtistFilter.UNIQUE:
-
             where.append(
                 """
                 NOT EXISTS (
@@ -100,30 +88,20 @@ class SongFilterRepository:
                 """
             )
 
-
         status = filters.get("status")
 
         if status is not None:
-            where.append(
-                "s.status = %s"
-            )
-
+            where.append("s.status = %s")
             params.append(status)
-
 
         release_date = filters.get("release_date")
 
         if release_date is not None:
-            where.append(
-                "s.release_date = %s"
-            )
-
+            where.append("s.release_date = %s")
             params.append(release_date)
-
 
         if not where:
             return "", params
-
 
         return (
             "WHERE " + " AND ".join(where),

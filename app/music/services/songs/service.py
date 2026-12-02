@@ -110,6 +110,11 @@ class SongService:
         )
 
     @staticmethod
+    def copy_list(*, filters: SongFilters) -> list[dict]:
+        """Ambil seluruh lagu sesuai filter untuk fitur Copy List."""
+        return SongSearchService.fetch_all(filters=filters)
+
+    @staticmethod
     def datatable(
         *,
         draw: int,
@@ -201,6 +206,16 @@ class SongService:
         return SongBulkService.update_release_date(
             song_ids,
             release_date,
+        )
+
+    @staticmethod
+    def bulk_update_isrc(
+        song_ids: list[int],
+        isrc: str | None,
+    ) -> int:
+        return SongBulkService.update_isrc(
+            song_ids,
+            isrc,
         )
 
     @staticmethod

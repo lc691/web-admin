@@ -1,0 +1,56 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const joki = document.getElementById("joki_id");
+    const jumlah = document.getElementById("jumlah_judul");
+    const harga = document.getElementById("harga_per_judul");
+    const total = document.getElementById("total_pendapatan");
+    const form = document.getElementById("catatanForm");
+    const rupiah = value => "Rp " + Number(value || 0).toLocaleString("id-ID", {maximumFractionDigits: 0});
+
+    function hitungTotal() {
+        const qty = Math.max(0, Number.parseInt(jumlah?.value || "0", 10) || 0);
+        const price = Math.max(0, Number.parseFloat(harga?.value || "0") || 0);
+        if (total) total.textContent = rupiah(qty * price);
+    }
+    function updateHarga() {
+        const selected = joki?.selectedOptions?.[0];
+        if (harga) harga.value = selected?.dataset?.harga || "0";
+        hitungTotal();
+    }
+    joki?.addEventListener("change", updateHarga);
+    jumlah?.addEventListener("input", hitungTotal);
+    updateHarga();
+
+    form?.addEventListener("submit", function (event) {
+        let valid = true;
+        form.querySelectorAll(".is-invalid").forEach(el => el.classList.remove("is-invalid"));
+        ["tanggal", "joki_id", "kloter_id", "jumlah_judul"].forEach(id => {
+            const field = document.getElementById(id);
+            const invalid = !field?.value || (id === "jumlah_judul" && (!Number.isInteger(Number(field.value)) || Number(field.value) < 1));
+            if (invalid) { field?.classList.add("is-invalid"); valid = false; }
+        });
+        if (!valid) {
+            event.preventDefault();
+            form.querySelector(".is-invalid")?.focus();
+        }
+    });
+
+    document.querySelectorAll(".delete-form").forEach(deleteForm => {
+        deleteForm.addEventListener("submit", function (event) {
+            if (typeof Swal === "undefined") {
+                if (!window.confirm("Yakin ingin menghapus catatan ini?")) event.preventDefault();
+                return;
+            }
+            event.preventDefault();
+            const name = this.closest("tr")?.querySelector("td:nth-child(2)")?.textContent?.trim() || "catatan ini";
+            Swal.fire({
+                title: "Hapus catatan?",
+                text: `Catatan untuk ${name} akan dihapus.`,
+                icon: "warning", showCancelButton: true,
+                confirmButtonText: "Ya, hapus", cancelButtonText: "Batal",
+                confirmButtonColor: "#d63939"
+            }).then(result => { if (result.isConfirmed) this.submit(); });
+        });
+    });
+});
+</script>

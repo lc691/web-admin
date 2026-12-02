@@ -1,104 +1,92 @@
-<div class="modal modal-blur fade" id="delete-modal" tabindex="-1" aria-hidden="true">
+<!-- music/songs/modals/delete.html -->
+
+<div class="modal modal-blur fade songs-modal" id="delete-modal"
+     tabindex="-1" aria-hidden="true">
 
     <div class="modal-dialog modal-sm modal-dialog-centered">
 
         <div class="modal-content">
 
-            <!-- ========================================= -->
-            <!-- HEADER -->
-            <!-- ========================================= -->
+            <!-- Header -->
+            <div class="modal-header songs-delete-header">
 
-            <div class="modal-header">
+                <div class="d-flex align-items-center gap-2">
 
-                <h3 class="modal-title">
+                    <div class="songs-delete-header-icon">
+                        <i class="ti ti-trash"></i>
+                    </div>
 
-                    <i class="ti ti-trash text-danger me-2"></i>
+                    <div>
+                        <h3 class="modal-title mb-0">
+                            Delete Song
+                        </h3>
+                        <div class="text-secondary small">
+                            Permanent removal
+                        </div>
+                    </div>
 
-                    Delete Song
+                </div>
 
-                </h3>
-
-                <button type="button" class="btn-close" data-bs-dismiss="modal">
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
                 </button>
 
             </div>
 
-            <!-- ========================================= -->
-            <!-- BODY -->
-            <!-- ========================================= -->
-
-            <div class="modal-body text-center">
+            <!-- Body -->
+            <div class="modal-body songs-delete-body text-center">
 
                 <input id="delete-song-id" type="hidden">
 
-                <div class="avatar avatar-xl bg-red-lt text-danger mb-3 mx-auto">
-
-                    <i class="ti ti-trash fs-1"></i>
-
+                <div class="songs-delete-icon">
+                    <i class="ti ti-trash"></i>
                 </div>
 
-                <h3 class="mb-2">
-
+                <h3 class="songs-delete-title">
                     Delete this song?
-
                 </h3>
 
-                <p class="text-secondary mb-3">
-
-                    You are about to permanently delete
-
+                <p class="songs-delete-description">
+                    You are about to permanently delete this song:
                 </p>
 
-                <div class="fw-bold fs-5 mb-4">
-
-                    <span id="delete-song-title">
-
-                        -
-
-                    </span>
-
+                <div class="songs-delete-song-name">
+                    <span id="delete-song-title">-</span>
                 </div>
 
-                <div class="alert alert-danger mb-0">
+                <div class="songs-delete-warning">
 
-                    <div class="d-flex">
+                    <i class="ti ti-alert-triangle"></i>
 
-                        <i class="ti ti-alert-triangle me-2 mt-1"></i>
-
-                        <div class="text-start">
-
-                            <strong>Warning</strong>
-
-                            <div>
-
-                                This action cannot be undone.
-
-                            </div>
-
-                        </div>
-
+                    <div class="text-start">
+                        <strong>Warning</strong>
+                        <p>
+                            This action cannot be undone. The song will be permanently removed.
+                        </p>
                     </div>
 
                 </div>
 
             </div>
 
-            <!-- ========================================= -->
-            <!-- FOOTER -->
-            <!-- ========================================= -->
+            <!-- Footer -->
+            <div class="modal-footer songs-modal-footer songs-delete-footer">
 
-            <div class="modal-footer">
-
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
 
                     Cancel
 
                 </button>
 
-                <button id="btn-delete-confirm" type="button" class="btn btn-danger ms-auto">
+                <button id="btn-delete-confirm"
+                        type="button"
+                        class="btn btn-danger">
 
                     <i class="ti ti-trash me-1"></i>
-
                     Delete Song
 
                 </button>

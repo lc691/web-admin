@@ -11,7 +11,7 @@ from app.dependencies.auth import require_admin
 from app.portal_joki.services.calendar.calendar_service import (
     CalendarService,
 )
-from app.templates import templates
+from app.core.templates import templates
 from app.utils.logger import log
 
 router = APIRouter()

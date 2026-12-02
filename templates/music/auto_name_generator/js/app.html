@@ -1,0 +1,48 @@
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const state = {items: []};
+  const status = (message, type = 'success') => {
+    const el = $('ang-status'); el.textContent = message; el.className = `ang-status ${type}`; el.classList.remove('d-none');
+  };
+  const clearStatus = () => $('ang-status').classList.add('d-none');
+  const setBusy = (busy) => {
+    $('ang-generate').disabled = busy; $('ang-regenerate').disabled = busy || !state.items.length;
+    $('ang-generate').innerHTML = busy ? '<span class="spinner-border spinner-border-sm me-2"></span>Memproses...' : '<i class="ti ti-sparkles me-2"></i>Generate Nama';
+  };
+  const render = (items) => {
+    state.items = items;
+    $('ang-result-body').innerHTML = items.map((item, index) => `<tr><td class="text-secondary">${index + 1}</td><td><span class="ang-title">${escapeHtml(item.title)}</span></td><td><span class="ang-artist">${escapeHtml(item.artist)}</span></td><td><span class="badge bg-azure-lt">${escapeHtml(item.genre || 'Mixed')}</span></td><td><span class="badge bg-green-lt">${Number(item.score || 0)}/100</span></td><td><span class="ang-gender-badge ${item.gender === 'P' ? 'ang-gender-p' : 'ang-gender-l'}">${item.gender}</span></td></tr>`).join('');
+    $('ang-empty').classList.toggle('d-none', items.length > 0);
+    $('ang-result-wrap').classList.toggle('d-none', !items.length);
+    $('ang-summary').textContent = items.length ? `${items.length} kombinasi unik berhasil dibuat.` : 'Belum ada hasil yang dibuat.';
+    $('ang-regenerate').disabled = !items.length; $('ang-copy').disabled = !items.length; $('ang-download').disabled = !items.length;
+  };
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const generate = async () => {
+    clearStatus(); setBusy(true);
+    const gender = document.querySelector('input[name="ang-gender"]:checked').value;
+    const genre = $('ang-genre').value;
+    try {
+      const data = await window.AutoNameGeneratorAPI.generate({count: Number($('ang-count').value), gender, genre});
+      render(data.items || []);
+      status(`Berhasil membuat ${data.count} nama. Pemeriksaan database: ${data.existing_titles_checked} judul dan ${data.existing_artists_checked} artis.`, 'success');
+    } catch (error) { status(error.message || 'Terjadi kesalahan saat membuat nama.', 'error'); }
+    finally { setBusy(false); }
+  };
+  $('ang-generate').addEventListener('click', generate);
+  $('ang-regenerate').addEventListener('click', generate);
+  $('ang-copy').addEventListener('click', async () => {
+    const text = state.items.map(x => x.formatted).join('\n');
+    try { await navigator.clipboard.writeText(text); status('Semua hasil berhasil disalin.', 'success'); }
+    catch (_) { status('Clipboard tidak tersedia pada browser ini.', 'error'); }
+  });
+  $('ang-download').addEventListener('click', () => {
+    const blob = new Blob([state.items.map(x => x.formatted).join('\r\n')], {type: 'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = `auto-name-generator-${new Date().toISOString().slice(0,10)}.txt`;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
+})();
+</script>

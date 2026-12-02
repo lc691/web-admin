@@ -1,0 +1,17 @@
+<div class="catatan-heading">
+    <div class="catatan-heading-copy">
+        <div class="catatan-title-icon"><i class="ti ti-notes"></i></div>
+        <div>
+            <h1>Catatan Harian</h1>
+            <p><i class="ti ti-info-circle"></i> Input transaksi pekerjaan joki dan rekap harian.</p>
+        </div>
+    </div>
+    <form method="get" class="catatan-date-filter">
+        <label for="filter-tanggal" class="visually-hidden">Pilih tanggal</label>
+        <input id="filter-tanggal" type="date" name="tanggal" class="form-control" value="{{ tanggal }}">
+        <button type="submit" class="btn btn-primary"><i class="ti ti-search me-1"></i> Tampilkan</button>
+        {% if tanggal %}
+        <a href="/admin/portal-joki/catatan" class="btn btn-outline-secondary" title="Reset tanggal" aria-label="Reset tanggal"><i class="ti ti-x"></i></a>
+        {% endif %}
+    </form>
+</div>

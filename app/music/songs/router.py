@@ -16,6 +16,7 @@ from .routers.filters import (router as filters_router)
 from .routers.importer import (router as import_router)
 from .routers.bulk import (router as bulk_router)
 from .routers.export import (router as export_router)
+from .routers.daily_rotation import router as daily_rotation_router
 from .routers.usage import (router as usage_router)
 from .routers.crud import (router as crud_router)
 
@@ -54,6 +55,10 @@ router.include_router(
 
 router.include_router(
     export_router,
+)
+
+router.include_router(
+    daily_rotation_router,
 )
 
 router.include_router(

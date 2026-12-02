@@ -1,0 +1,25 @@
+<div class="modal fade" id="copy-list-modal" tabindex="-1" aria-labelledby="copy-list-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="copy-list-modal-title"><i class="fas fa-copy me-2"></i>Copy Song List</h5>
+                    <div class="small text-secondary" id="copy-list-summary">Memuat daftar lagu...</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button type="button" class="btn btn-primary" id="copy-list-title"><i class="fas fa-heading me-1"></i> Copy Title</button>
+                    <button type="button" class="btn btn-outline-primary" id="copy-list-isrc"><i class="fas fa-barcode me-1"></i> Copy ISRC</button>
+                    <button type="button" class="btn btn-outline-success" id="copy-list-both"><i class="fas fa-list me-1"></i> Copy Title + ISRC</button>
+                </div>
+                <textarea id="copy-list-preview" class="form-control font-monospace" rows="16" readonly placeholder="Daftar lagu akan ditampilkan di sini..."></textarea>
+                <div class="form-text">Preview menampilkan Title dan ISRC. Tombol salin akan menyalin seluruh hasil filter, bukan hanya halaman DataTables yang aktif.</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

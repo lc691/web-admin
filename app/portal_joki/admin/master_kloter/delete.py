@@ -26,4 +26,4 @@ def delete(kloter_id: int):
             detail=f"Gagal menghapus data kloter: {str(exc)}",
         ) from exc
 
-    return RedirectResponse("/kloter?deleted=1", status_code=303)
+    return RedirectResponse("/admin/portal-joki/kloter/?deleted=1", status_code=303)

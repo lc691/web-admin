@@ -1,0 +1,12 @@
+{% if request.query_params.get('success') %}
+<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-check me-2"></i>{{ 'Data kloter berhasil disimpan.' }}<a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a></div>
+{% endif %}
+{% if request.query_params.get('deleted') %}
+<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-trash me-2"></i>{{ 'Data kloter berhasil dihapus (' ~ request.query_params.get('deleted') ~ ').' }}<a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a></div>
+{% endif %}
+{% if request.query_params.get('updated') %}
+<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-checks me-2"></i>{{ 'Status ' ~ request.query_params.get('updated') ~ ' kloter berhasil diperbarui.' }}<a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a></div>
+{% endif %}
+{% if request.query_params.get('toggled') %}
+<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-toggle-right me-2"></i>Status kloter berhasil diubah.<a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a></div>
+{% endif %}

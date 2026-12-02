@@ -26,4 +26,4 @@ def toggle(kloter_id: int):
             detail=f"Gagal mengubah status kloter: {str(exc)}",
         ) from exc
 
-    return RedirectResponse("/kloter?toggled=1", status_code=303)
+    return RedirectResponse("/admin/portal-joki/kloter/?toggled=1", status_code=303)

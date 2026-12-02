@@ -82,6 +82,12 @@ async def laporan_export(
                 status_code=400,
             )
 
+        if format.lower() not in {"csv", "json"}:
+            return JSONResponse(
+                {"success": False, "error": "Format export hanya mendukung csv atau json."},
+                status_code=400,
+            )
+
         # ==========================================================
         # AMBIL DATA
         # ==========================================================

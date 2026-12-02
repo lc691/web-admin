@@ -1,0 +1,34 @@
+<div class="row g-3 mb-4 catatan-stats">
+    <div class="col-6 col-xl-3">
+        <div class="card catatan-stat-card stat-blue">
+            <div class="card-body">
+                <div><span class="stat-label">Total Transaksi</span><div class="stat-value">{{ summary.total_transaksi or 0 }}</div></div>
+                <span class="stat-icon"><i class="ti ti-receipt"></i></span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card catatan-stat-card stat-green">
+            <div class="card-body">
+                <div><span class="stat-label">Total Judul</span><div class="stat-value">{{ summary.total_judul or 0 }}</div></div>
+                <span class="stat-icon"><i class="ti ti-book-2"></i></span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card catatan-stat-card stat-amber">
+            <div class="card-body">
+                <div><span class="stat-label">Pendapatan</span><div class="stat-value stat-money">Rp {{ "{:,.0f}".format(summary.total_pendapatan or 0) }}</div></div>
+                <span class="stat-icon"><i class="ti ti-wallet"></i></span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card catatan-stat-card stat-cyan">
+            <div class="card-body">
+                <div><span class="stat-label">Joki Aktif</span><div class="stat-value">{{ summary.total_joki or 0 }}</div></div>
+                <span class="stat-icon"><i class="ti ti-users"></i></span>
+            </div>
+        </div>
+    </div>
+</div>

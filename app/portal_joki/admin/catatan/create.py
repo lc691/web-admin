@@ -1,9 +1,11 @@
 from fastapi import APIRouter, Form, HTTPException
 from fastapi.responses import RedirectResponse
-from .dependencies import CatatanRepository, log
+from .dependencies import CatatanRepository, JokiRepository, KloterRepository, log
 from .helpers import validate_tanggal
 
 router = APIRouter()
+BASE_URL = "/admin/portal-joki/catatan"
+
 
 @router.post("/add")
 def add(
@@ -14,17 +16,21 @@ def add(
     keterangan: str = Form(""),
 ):
     validate_tanggal(tanggal)
-    if jumlah_judul <= 0:
-        raise HTTPException(400, "Jumlah judul harus lebih dari 0.")
-    if joki_id <= 0:
-        raise HTTPException(400, "Joki harus dipilih.")
-    if kloter_id <= 0:
-        raise HTTPException(400, "Kloter harus dipilih.")
+    if jumlah_judul < 1:
+        raise HTTPException(400, "Jumlah judul minimal 1.")
+    if not JokiRepository.get_by_id(joki_id):
+        raise HTTPException(400, "Joki tidak ditemukan.")
+    if not KloterRepository.get_by_id(kloter_id):
+        raise HTTPException(400, "Kloter tidak ditemukan.")
 
-    log.info(f"[CATATAN] tambah: joki_id={joki_id}, kloter_id={kloter_id}, jumlah={jumlah_judul}")
+    # Harga tidak diterima dari browser. Repository mengambil harga terkini
+    # dari Master Joki dan menyimpannya sebagai snapshot transaksi.
     CatatanRepository.create(
-        tanggal=tanggal, joki_id=joki_id, kloter_id=kloter_id,
-        jumlah_judul=jumlah_judul, keterangan=keterangan,
+        tanggal=tanggal,
+        joki_id=joki_id,
+        kloter_id=kloter_id,
+        jumlah_judul=jumlah_judul,
+        keterangan=keterangan.strip(),
     )
     log.info(f"[CATATAN] berhasil tambah untuk tanggal {tanggal}")
-    return RedirectResponse(f"/catatan?tanggal={tanggal}&success=1", status_code=303)
+    return RedirectResponse(f"{BASE_URL}?tanggal={tanggal}&success=1", status_code=303)

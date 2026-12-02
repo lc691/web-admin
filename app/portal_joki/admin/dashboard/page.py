@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Optional
 
 from fastapi import APIRouter, Request, Query
-from app.templates import templates
+from app.core.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.dashboard.dashboard_service import (

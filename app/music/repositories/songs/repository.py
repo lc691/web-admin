@@ -56,6 +56,7 @@ class SongRepository:
                     s.status,
                     s.release_date,
                     s.youtube_url,
+                    s.isrc,
 
                     s.created_at,
                     s.updated_at
@@ -101,6 +102,7 @@ class SongRepository:
                     status,
                     release_date,
                     youtube_url,
+                    isrc,
                     created_at,
                     updated_at
                 FROM songs
@@ -141,6 +143,7 @@ class SongRepository:
                     status,
                     release_date,
                     youtube_url,
+                    isrc,
                     created_at,
                     updated_at
                 FROM songs
@@ -175,10 +178,12 @@ class SongRepository:
                     title,
                     status,
                     release_date,
-                    youtube_url
+                    youtube_url,
+                    isrc
                 )
                 VALUES
                 (
+                    %s,
                     %s,
                     %s,
                     %s,
@@ -193,6 +198,7 @@ class SongRepository:
                     data["status"],
                     data["release_date"],
                     data["youtube_url"],
+                    data.get("isrc"),
                 ),
             )
 
@@ -225,6 +231,7 @@ class SongRepository:
                     status = %s,
                     release_date = %s,
                     youtube_url = %s,
+                    isrc = %s,
                     updated_at = NOW()
                 WHERE id = %s
                 """,
@@ -234,6 +241,7 @@ class SongRepository:
                     data["status"],
                     data["release_date"],
                     data["youtube_url"],
+                    data.get("isrc"),
                     song_id,
                 ),
             )

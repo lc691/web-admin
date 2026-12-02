@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Form, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from app.templates import templates
+from app.core.templates import templates
 
 from .service import delete_file, get_file, list_files, update_file
 

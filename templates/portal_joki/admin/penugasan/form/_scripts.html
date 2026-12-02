@@ -1,0 +1,40 @@
+<script>
+(function () {
+    'use strict';
+    var form = document.getElementById('penugasanForm');
+    var button = document.getElementById('submitPenugasan');
+    var awal = document.getElementById('absen_awal');
+    var akhir = document.getElementById('absen_akhir');
+    var deadline = document.getElementById('deadline');
+
+    if (form) {
+        form.addEventListener('submit', function (event) {
+            if (awal && akhir && Number(akhir.value) < Number(awal.value)) {
+                event.preventDefault();
+                akhir.setCustomValidity('Nomor absen akhir tidak boleh lebih kecil dari nomor absen awal.');
+                akhir.reportValidity();
+                akhir.addEventListener('input', function clearValidity() {
+                    akhir.setCustomValidity('');
+                    akhir.removeEventListener('input', clearValidity);
+                });
+                return;
+            }
+            if (akhir) akhir.setCustomValidity('');
+            if (deadline && document.getElementById('tanggal').value && deadline.value && deadline.value < document.getElementById('tanggal').value) {
+                event.preventDefault();
+                deadline.setCustomValidity('Deadline tidak boleh sebelum tanggal penugasan.');
+                deadline.reportValidity();
+                deadline.addEventListener('input', function clearDeadline() {
+                    deadline.setCustomValidity('');
+                    deadline.removeEventListener('input', clearDeadline);
+                });
+                return;
+            }
+            if (button) {
+                button.disabled = true;
+                button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
+            }
+        });
+    }
+})();
+</script>

@@ -13,6 +13,7 @@ from .trend import router as trend_router
 from .tahunan import router as tahunan_router
 from .perbandingan import router as perbandingan_router
 from .export import router as export_router
+from .range_report import router as range_report_router
 
 router = APIRouter(
     prefix="/laporan",
@@ -28,3 +29,4 @@ router.include_router(trend_router)
 router.include_router(tahunan_router)
 router.include_router(perbandingan_router)
 router.include_router(export_router)
+router.include_router(range_report_router)

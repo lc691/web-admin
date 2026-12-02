@@ -7,11 +7,19 @@ from .bulk import router as bulk_router
 from .export import router as export_router
 from .api import router as api_router
 
-router = APIRouter(prefix="/catatan", tags=["Catatan"])
-for child_router in (
-    page_router, create_router, update_router, delete_router,
-    bulk_router, export_router, api_router,
-):
-    router.include_router(child_router)
+router = APIRouter(
+    prefix="/catatan",
+    tags=["Catatan"])
+
+
+router.include_router(page_router)
+router.include_router(create_router)
+router.include_router(update_router)
+router.include_router(delete_router)
+router.include_router(bulk_router)
+router.include_router(export_router)
+router.include_router(api_router)
+
+
 
 __all__ = ["router"]

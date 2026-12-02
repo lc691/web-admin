@@ -61,15 +61,57 @@ class SongDuplicateRepository:
         """
 
         with get_dict_cursor() as (cursor, _):
-            cursor.execute(
-                sql,
-                params,
-            )
-
+            cursor.execute(sql, params)
             return cursor.fetchone()["exists"]
 
     # ==========================================================
-    # GET
+    # ISRC EXISTS
+    # ==========================================================
+
+    @staticmethod
+    def isrc_exists(
+        *,
+        isrc: str,
+        exclude_song_id: int | None = None,
+    ) -> bool:
+        """
+        Return True if ISRC is already assigned
+        to another song.
+
+        Empty or NULL ISRC is not treated as a duplicate.
+        """
+
+        normalized_isrc = isrc.strip().upper()
+
+        if not normalized_isrc:
+            return False
+
+        sql = """
+            SELECT EXISTS
+            (
+                SELECT 1
+                FROM songs
+                WHERE UPPER(TRIM(isrc)) = %s
+        """
+
+        params: list[object] = [normalized_isrc]
+
+        if exclude_song_id is not None:
+            sql += """
+                AND id <> %s
+            """
+            params.append(exclude_song_id)
+
+        sql += """
+            ) AS exists
+        """
+
+        with get_dict_cursor() as (cursor, _):
+            cursor.execute(sql, params)
+            return cursor.fetchone()["exists"]
+
+    # ==========================================================
+    # GET DUPLICATE BY TITLE
     # ==========================================================
 
     @staticmethod
@@ -81,6 +123,7 @@ class SongDuplicateRepository:
     ) -> dict | None:
         """
         Return duplicate song if exists.
+        Includes ISRC in the returned song data.
         """
 
         sql = """
@@ -90,7 +133,8 @@ class SongDuplicateRepository:
                 title,
                 status,
                 release_date,
-                youtube_url
+                youtube_url,
+                isrc
             FROM songs
             WHERE
                 artist_id = %s
@@ -114,17 +158,12 @@ class SongDuplicateRepository:
         """
 
         with get_dict_cursor() as (cursor, _):
-            cursor.execute(
-                sql,
-                params,
-            )
-
+            cursor.execute(sql, params)
             row = cursor.fetchone()
-
             return dict(row) if row else None
 
     # ==========================================================
-    # ALL
+    # ALL TITLE DUPLICATES
     # ==========================================================
 
     @staticmethod

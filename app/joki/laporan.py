@@ -3,7 +3,7 @@ from datetime import date
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
-from app.templates import templates
+from app.core.templates import templates
 
 from .repositories.laporan.rekap_repo import RekapRepository
 

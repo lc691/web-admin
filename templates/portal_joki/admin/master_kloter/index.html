@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base/base.html" %}
 
 {% block title %}Master Kloter{% endblock %}
 
@@ -7,11 +7,14 @@
 {% endblock %}
 
 {% block content %}
+<div class="kloter-page">
     {% include "portal_joki/admin/master_kloter/partials/_header.html" %}
+    {% include "portal_joki/admin/master_kloter/partials/_alerts.html" %}
     {% include "portal_joki/admin/master_kloter/partials/_stats.html" %}
     {% include "portal_joki/admin/master_kloter/partials/_toolbar.html" %}
     {% include "portal_joki/admin/master_kloter/partials/_table.html" %}
     {% include "portal_joki/admin/master_kloter/partials/_pagination.html" %}
+</div>
 {% endblock %}
 
 {% block scripts %}

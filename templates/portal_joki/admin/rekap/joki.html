@@ -1,0 +1,140 @@
+{% extends "base/base.html" %}
+
+{% block title %}Rekap Joki{% endblock %}
+
+{% block extra_styles %}
+    {% include "portal_joki/admin/rekap/_styles.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="rekap-page py-3">
+
+    {# Page Header #}
+    {% include "portal_joki/admin/rekap/_header.html" %}
+
+    {# Summary Statistics #}
+    {% include "portal_joki/admin/rekap/_summary.html" %}
+
+    {# Date Filter #}
+    <div class="card rk-card mb-3">
+        <div class="card-body">
+            <div class="rk-toolbar">
+
+                <div>
+                    <h3 class="rk-section-title">
+                        Filter Laporan Joki
+                    </h3>
+
+                    <p class="text-secondary small mb-0">
+                        Lihat kontribusi masing-masing joki pada tanggal tertentu.
+                    </p>
+                </div>
+
+                {% include "portal_joki/admin/rekap/_date_filter.html" %}
+
+            </div>
+        </div>
+    </div>
+
+    {# Joki Ranking #}
+    <div class="card rk-card">
+
+        <div class="card-header border-0">
+            <div>
+                <h3 class="card-title mb-1">
+                    Peringkat Joki
+                </h3>
+
+                <div class="text-secondary small">
+                    Diurutkan berdasarkan pendapatan tertinggi.
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-vcenter rk-table card-table">
+
+                <thead>
+                    <tr>
+                        <th class="ps-3">#</th>
+                        <th>Nama Joki</th>
+                        <th class="text-end">Harga/Judul</th>
+                        <th class="text-end">Transaksi</th>
+                        <th class="text-end">Kloter</th>
+                        <th class="text-end">Jumlah Judul</th>
+                        <th class="text-end pe-3">Pendapatan</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td class="ps-3">
+                            <span class="rk-rank">
+                                {{ loop.index }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="rk-name">
+                                {{ row.nama|default('—') }}
+                            </div>
+
+                            <div class="rk-code">
+                                {{ row.kode|default('') }}
+                            </div>
+                        </td>
+
+                        <td class="text-end">
+                            Rp {{ '{:,.0f}'.format(
+                                row.harga_per_judul|default(0)|float
+                            ).replace(',', '.') }}
+                        </td>
+
+                        <td class="text-end">
+                            {{ row.total_transaksi|default(0) }}
+                        </td>
+
+                        <td class="text-end">
+                            {{ row.total_kloter|default(0) }}
+                        </td>
+
+                        <td class="text-end fw-semibold">
+                            {{ row.jumlah_judul|default(0) }}
+                        </td>
+
+                        <td class="text-end pe-3 rk-money">
+                            Rp {{ '{:,.0f}'.format(
+                                row.total_pendapatan|default(0)|float
+                            ).replace(',', '.') }}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="rk-empty">
+
+                                <i class="ti ti-users-minus"></i>
+
+                                <div class="fw-semibold text-body">
+                                    Belum ada data joki
+                                </div>
+
+                                <div class="small">
+                                    Tidak ada aktivitas pada tanggal yang dipilih.
+                                </div>
+
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

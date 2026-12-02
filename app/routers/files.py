@@ -13,7 +13,7 @@ from app.services.files_service import (
     sync_show_files_service,
     update_file_service,
 )
-from app.templates import templates
+from app.core.templates import templates
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/files", tags=["Files"])

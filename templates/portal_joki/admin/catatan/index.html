@@ -1,23 +1,32 @@
-{% extends "base.html" %}
+{% extends "base/base.html" %}
 
 {% block title %}{{ title }}{% endblock %}
 
-{% block content %}
-<div class="container-fluid px-4">
-    {% include "portal_joki/admin/catatan/partials/_header.html" %}
-    {% include "portal_joki/admin/catatan/partials/_alerts.html" %}
-    {% include "portal_joki/admin/catatan/partials/_stats.html" %}
+{% block extra_styles %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% include "portal_joki/admin/catatan/_styles.html" %}
+{% endblock %}
 
-    <div class="row g-4">
-        {% include "portal_joki/admin/catatan/partials/_toolbar.html" %}
-        <div class="col-lg-7">
-            {% include "portal_joki/admin/catatan/partials/_table.html" %}
-            {% include "portal_joki/admin/catatan/partials/_pagination.html" %}
+{% block content %}
+<div class="catatan-page">
+    {% include "portal_joki/admin/catatan/_header.html" %}
+    {% include "portal_joki/admin/catatan/_alerts.html" %}
+    {% include "portal_joki/admin/catatan/_stats.html" %}
+
+    <div class="row g-4 align-items-start catatan-main">
+        <div class="col-12 col-xl-4 col-lg-5">
+            {% include "portal_joki/admin/catatan/_toolbar.html" %}
+        </div>
+        <div class="col-12 col-xl-8 col-lg-7">
+            {% include "portal_joki/admin/catatan/_table.html" %}
+            {% include "portal_joki/admin/catatan/_pagination.html" %}
         </div>
     </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
-    {% include "portal_joki/admin/catatan/partials/_scripts.html" %}
+{% include "portal_joki/admin/catatan/_scripts.html" %}
 {% endblock %}

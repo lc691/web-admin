@@ -1,0 +1,163 @@
+{% extends "base/base_auth.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block meta_description %}
+Login to DramaStream Admin Dashboard
+{% endblock %}
+
+{% block body_class %}auth-page login-page{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <!-- BRAND -->
+        <div class="login-brand">
+
+            <div class="logo-icon">
+                <span class="material-symbols-rounded" style="font-size: 36px;">
+                    dashboard
+                </span>
+            </div>
+
+            <h1>DramaStream Admin</h1>
+            <p>Sign in to your account</p>
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+        {% if error %}
+        <div class="login-alert error">
+            <span class="alert-icon material-symbols-rounded">error</span>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+
+        <!-- SUCCESS MESSAGE -->
+        {% if message %}
+        <div class="login-alert success">
+            <span class="alert-icon material-symbols-rounded">check_circle</span>
+            <span>{{ message }}</span>
+        </div>
+        {% endif %}
+
+
+        <!-- LOGIN FORM -->
+        <form
+            class="login-form"
+            method="POST"
+            action="/login"
+            id="loginForm"
+            autocomplete="off"
+        >
+
+            <!-- Username -->
+            <div class="form-group">
+
+                <label for="username">Username</label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                        autofocus
+                        value="{{ username or '' }}"
+                    >
+
+                    <span class="input-icon material-symbols-rounded">
+                        person
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <span class="input-icon material-symbols-rounded">
+                        lock
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- OPTIONS -->
+            <div class="form-options">
+
+                <label class="remember-me">
+
+                    <input
+                        type="checkbox"
+                        name="remember"
+                        value="true"
+                        {% if remember %}checked{% endif %}
+                    >
+
+                    <span>Remember me</span>
+
+                </label>
+
+                <a href="#" class="forgot-link">
+                    Forgot password?
+                </a>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+            <button type="submit" class="btn-login" id="loginBtn">
+
+                <span class="btn-text">Sign In</span>
+
+                <div class="spinner"></div>
+
+            </button>
+
+        </form>
+
+
+        <!-- FOOTER -->
+        <div class="login-footer">
+
+            <span>&copy; 2026 DramaStream</span>
+
+            <span class="separator">•</span>
+
+            <a href="#">Privacy Policy</a>
+
+            <span class="separator">•</span>
+
+            <a href="#">Terms of Service</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

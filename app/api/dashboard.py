@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 
 from app.utils.logger import log
 from app.core.database import get_db_cursor
-from app.templates import templates
+from app.core.templates import templates
 from app.base.routes import get_dashboard_stats
 
 router = APIRouter(

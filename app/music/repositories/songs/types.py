@@ -112,6 +112,7 @@ class SongRow(TypedDict):
     release_date: date | None
 
     youtube_url: str | None
+    isrc: str | None
 
 
 # ==========================================================
@@ -137,6 +138,7 @@ class SongDetail(TypedDict):
     release_date: date | None
 
     youtube_url: str | None
+    isrc: str | None
 
     created_at: datetime
     updated_at: datetime | None
@@ -156,6 +158,7 @@ class CreateSong(TypedDict):
     status: SongStatus
     release_date: date | None
     youtube_url: str | None
+    isrc: str | None
 
 
 # ==========================================================
@@ -172,6 +175,7 @@ class UpdateSong(TypedDict):
     status: SongStatus
     release_date: date | None
     youtube_url: str | None
+    isrc: str | None
 
 
 # ==========================================================

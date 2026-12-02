@@ -1,0 +1,506 @@
+<script>
+(function () {
+    'use strict';
+
+    // =====================================================
+    // STATE & MODAL
+    // =====================================================
+
+    var deleteTargetId = null;
+
+    var holidayModalEl = document.getElementById('holidayModal');
+    var deleteModalEl = document.getElementById('deleteModal');
+
+    var holidayModal = holidayModalEl
+        ? bootstrap.Modal.getOrCreateInstance(holidayModalEl)
+        : null;
+
+    var deleteModal = deleteModalEl
+        ? bootstrap.Modal.getOrCreateInstance(deleteModalEl)
+        : null;
+
+
+    // =====================================================
+    // API CONFIGURATION
+    // =====================================================
+
+    var config = document.getElementById('holidayConfig');
+
+    if (!config) {
+        console.error('[Holiday] Konfigurasi endpoint tidak ditemukan.');
+        return;
+    }
+
+    var endpoints = {
+        detail: config.dataset.detail,
+        create: config.dataset.create,
+        update: config.dataset.update,
+        remove: config.dataset.remove,
+        bulk: config.dataset.bulk
+    };
+
+
+    // =====================================================
+    // HELPER FUNCTIONS
+    // =====================================================
+
+    function notify(icon, title, message) {
+        if (window.Swal) {
+            Swal.fire({
+                icon: icon,
+                title: title,
+                text: message
+            });
+        } else {
+            alert(title + ': ' + message);
+        }
+    }
+
+
+    function request(url, options) {
+        return fetch(url, options || {})
+            .then(function (response) {
+                return response.json().catch(function () {
+                    throw new Error(
+                        'Server mengembalikan respons yang tidak valid.'
+                    );
+                }).then(function (data) {
+                    if (!response.ok) {
+                        throw new Error(
+                            data.error ||
+                            'Server merespons HTTP ' + response.status
+                        );
+                    }
+
+                    return data;
+                });
+            });
+    }
+
+
+    function reloadWithSuccess(title, message) {
+        if (window.Swal) {
+            return Swal.fire({
+                icon: 'success',
+                title: title,
+                text: message
+            }).then(function () {
+                location.reload();
+            });
+        }
+
+        location.reload();
+    }
+
+
+    function setButtonLoading(button, loadingText) {
+        if (!button) return;
+
+        button.disabled = true;
+        button.dataset.originalContent = button.innerHTML;
+
+        button.innerHTML =
+            '<span class="spinner-border spinner-border-sm me-2"></span>' +
+            loadingText;
+    }
+
+
+    function resetButton(button) {
+        if (!button) return;
+
+        button.disabled = false;
+
+        if (button.dataset.originalContent) {
+            button.innerHTML = button.dataset.originalContent;
+            delete button.dataset.originalContent;
+        }
+    }
+
+
+    // =====================================================
+    // TAMBAH HARI LIBUR
+    // =====================================================
+
+    window.openAddModal = function () {
+        if (!holidayModal) return;
+
+        var form = document.getElementById('holidayForm');
+
+        form.reset();
+
+        document.getElementById('holidayId').value = '';
+
+        document.getElementById('holidayModalTitle').innerHTML =
+            '<i class="ti ti-calendar-plus me-2"></i>Tambah Hari Libur';
+
+        document.getElementById('saveBtn').innerHTML =
+            '<i class="ti ti-device-floppy me-1"></i>Simpan Hari Libur';
+
+        holidayModal.show();
+    };
+
+
+    // =====================================================
+    // EDIT HARI LIBUR
+    // =====================================================
+
+    window.editHoliday = function (id) {
+        var button = document.querySelector(
+            '[onclick="editHoliday(' + id + ')"]'
+        );
+
+        if (button) {
+            button.disabled = true;
+        }
+
+        request(
+            endpoints.detail + '?holiday_id=' + encodeURIComponent(id)
+        )
+            .then(function (data) {
+                if (!data.success) {
+                    throw new Error(
+                        data.error || 'Gagal mengambil data hari libur.'
+                    );
+                }
+
+                var item = data.data || {};
+
+                document.getElementById('holidayId').value = id;
+                document.getElementById('tanggal').value = item.tanggal || '';
+                document.getElementById('nama').value = item.nama || '';
+                document.getElementById('keterangan').value =
+                    item.keterangan || '';
+
+                document.getElementById('holidayModalTitle').innerHTML =
+                    '<i class="ti ti-edit me-2"></i>Edit Hari Libur';
+
+                document.getElementById('saveBtn').innerHTML =
+                    '<i class="ti ti-device-floppy me-1"></i>Simpan Perubahan';
+
+                holidayModal.show();
+            })
+            .catch(function (error) {
+                notify('error', 'Gagal', error.message);
+            })
+            .finally(function () {
+                if (button) {
+                    button.disabled = false;
+                }
+            });
+    };
+
+
+    // =====================================================
+    // SIMPAN HARI LIBUR
+    // =====================================================
+
+    window.saveHoliday = function (event) {
+        event.preventDefault();
+
+        var form = document.getElementById('holidayForm');
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        var id = document.getElementById('holidayId').value;
+        var formData = new FormData(form);
+        var button = document.getElementById('saveBtn');
+
+        if (button.disabled) return;
+
+        setButtonLoading(button, 'Menyimpan...');
+
+        request(
+            id ? endpoints.update : endpoints.create,
+            {
+                method: 'POST',
+                body: formData
+            }
+        )
+            .then(function (data) {
+                if (!data.success) {
+                    throw new Error(
+                        data.error || 'Gagal menyimpan data.'
+                    );
+                }
+
+                holidayModal.hide();
+
+                reloadWithSuccess(
+                    'Berhasil',
+                    data.message || 'Data hari libur tersimpan.'
+                );
+            })
+            .catch(function (error) {
+                notify('error', 'Gagal menyimpan', error.message);
+            })
+            .finally(function () {
+                resetButton(button);
+            });
+    };
+
+
+    // =====================================================
+    // HAPUS SATU HARI LIBUR
+    // =====================================================
+
+    window.deleteHoliday = function (id) {
+        deleteTargetId = id;
+
+        document.getElementById('deleteMessage').textContent =
+            'Hari libur yang dipilih akan dihapus secara permanen.';
+
+        deleteModal.show();
+    };
+
+
+    // =====================================================
+    // SELEKSI DATA
+    // =====================================================
+
+    function selectedIds() {
+        return Array.from(
+            document.querySelectorAll('.holiday-checkbox:checked')
+        ).map(function (checkbox) {
+            return checkbox.value;
+        });
+    }
+
+
+    function refreshSelection() {
+        var checkboxes = Array.from(
+            document.querySelectorAll('.holiday-checkbox')
+        );
+
+        var count = selectedIds().length;
+
+        var label = document.getElementById('selectedCount');
+        var bulkButton = document.getElementById('bulkDeleteBtn');
+        var selectAll = document.getElementById('selectAll');
+
+        if (label) {
+            label.textContent = count + ' dipilih';
+        }
+
+        if (bulkButton) {
+            bulkButton.disabled = count === 0;
+        }
+
+        if (selectAll) {
+            selectAll.checked =
+                checkboxes.length > 0 &&
+                count === checkboxes.length;
+
+            selectAll.indeterminate =
+                count > 0 &&
+                count < checkboxes.length;
+        }
+    }
+
+
+    // Pilih Semua
+    var selectAll = document.getElementById('selectAll');
+
+    if (selectAll) {
+        selectAll.addEventListener('change', function () {
+            document.querySelectorAll('.holiday-checkbox')
+                .forEach(function (checkbox) {
+                    checkbox.checked = selectAll.checked;
+                });
+
+            refreshSelection();
+        });
+    }
+
+
+    // Perubahan Checkbox
+    document.addEventListener('change', function (event) {
+        if (event.target.matches('.holiday-checkbox')) {
+            refreshSelection();
+        }
+    });
+
+
+    // =====================================================
+    // PROSES PENGHAPUSAN
+    // =====================================================
+
+    function performDelete(url, formData, button) {
+        if (!button || button.disabled) return;
+
+        setButtonLoading(button, 'Memproses...');
+
+        request(url, {
+            method: 'POST',
+            body: formData
+        })
+            .then(function (data) {
+                if (!data.success) {
+                    throw new Error(
+                        data.error || 'Penghapusan gagal.'
+                    );
+                }
+
+                deleteModal.hide();
+
+                reloadWithSuccess(
+                    'Berhasil',
+                    data.message || 'Data berhasil dihapus.'
+                );
+            })
+            .catch(function (error) {
+                notify('error', 'Gagal menghapus', error.message);
+            })
+            .finally(function () {
+                resetButton(button);
+            });
+    }
+
+
+    // =====================================================
+    // KONFIRMASI HAPUS SATU DATA
+    // =====================================================
+
+    var confirmButton = document.getElementById('confirmDeleteBtn');
+
+    if (confirmButton) {
+        confirmButton.addEventListener('click', function () {
+            if (!deleteTargetId || this.disabled) {
+                return;
+            }
+
+            var formData = new FormData();
+
+            formData.append('holiday_id', deleteTargetId);
+
+            performDelete(
+                endpoints.remove,
+                formData,
+                this
+            );
+        });
+    }
+
+
+    // =====================================================
+    // HAPUS DATA TERPILIH
+    // =====================================================
+
+    window.bulkDelete = function () {
+        var ids = selectedIds();
+
+        if (!ids.length) {
+            notify(
+                'info',
+                'Belum ada pilihan',
+                'Pilih minimal satu hari libur.'
+            );
+
+            return;
+        }
+
+        var confirmation = window.Swal
+            ? Swal.fire({
+                title: 'Hapus ' + ids.length + ' hari libur?',
+                text: 'Data yang dipilih akan dihapus permanen.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, hapus',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#d63939'
+            }).then(function (result) {
+                return result.isConfirmed;
+            })
+            : Promise.resolve(
+                confirm('Hapus ' + ids.length + ' hari libur?')
+            );
+
+        confirmation.then(function (proceed) {
+            if (!proceed) return;
+
+            var formData = new FormData();
+
+            formData.append('holiday_ids', ids.join(','));
+
+            var button = document.getElementById('bulkDeleteBtn');
+
+            if (!button || button.disabled) return;
+
+            setButtonLoading(button, 'Menghapus...');
+
+            request(endpoints.bulk, {
+                method: 'POST',
+                body: formData
+            })
+                .then(function (data) {
+                    if (!data.success) {
+                        throw new Error(
+                            data.error || 'Penghapusan gagal.'
+                        );
+                    }
+
+                    reloadWithSuccess(
+                        'Berhasil',
+                        data.message || 'Data terpilih dihapus.'
+                    );
+                })
+                .catch(function (error) {
+                    notify('error', 'Gagal menghapus', error.message);
+                })
+                .finally(function () {
+                    resetButton(button);
+                });
+        });
+    };
+
+
+    // =====================================================
+    // PENCARIAN HARI LIBUR
+    // =====================================================
+
+    var search = document.getElementById('holidaySearch');
+
+    if (search) {
+        search.addEventListener('input', function () {
+            var keyword = this.value
+                .trim()
+                .toLocaleLowerCase('id');
+
+            var visible = 0;
+
+            document.querySelectorAll('.holiday-row')
+                .forEach(function (row) {
+                    var match = row.textContent
+                        .toLocaleLowerCase('id')
+                        .includes(keyword);
+
+                    row.classList.toggle('d-none', !match);
+
+                    if (match) {
+                        visible++;
+                    }
+                });
+
+            var emptyState = document.getElementById('holidayNoSearch');
+
+            if (emptyState) {
+                emptyState.classList.toggle(
+                    'd-none',
+                    visible !== 0
+                );
+            }
+        });
+    }
+
+
+    // =====================================================
+    // INITIALIZATION
+    // =====================================================
+
+    refreshSelection();
+
+    console.info('[Holiday] Modul berhasil diinisialisasi.');
+
+})();
+</script>

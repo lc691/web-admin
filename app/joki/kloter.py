@@ -4,7 +4,7 @@ from typing import Optional
 import logging
 
 from ..portal_joki.repositories.master.kloter_repo import KloterRepository
-from app.templates import templates
+from app.core.templates import templates
 
 logger = logging.getLogger(__name__)
 

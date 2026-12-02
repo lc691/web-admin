@@ -1,5 +1,5 @@
-<div class="kloter-card">
-    <div class="card-header">
+<div class="card kloter-panel kloter-table-card">
+    <div class="card-header kloter-table-header">
         <div>
             <h3 class="card-title mb-1">Daftar Kloter</h3>
             <div class="text-secondary small">
@@ -25,7 +25,7 @@
     </div>
 
     <div class="table-responsive">
-        <table class="table table-vcenter table-hover card-table">
+        <table class="table table-vcenter table-hover card-table mb-0">
             <thead>
                 <tr>
                     <th class="w-1">
@@ -63,7 +63,7 @@
                         <span class="kloter-code">{{ item.kode }}</span>
                     </td>
 
-                    <td class="fw-semibold">{{ item.nama }}</td>
+                    <td><div class="fw-semibold">{{ item.nama }}</div></td>
 
                     <td class="text-secondary">
                         {{ item.keterangan or '—' }}
@@ -90,7 +90,7 @@
 
                             <!-- EDIT -->
                             <a href="/admin/portal-joki/kloter/edit/{{ item.id }}"
-                               class="btn btn-sm btn-outline-primary"
+                               class="btn btn-icon btn-sm btn-outline-primary"
                                title="Edit">
                                 <i class="ti ti-edit"></i>
                             </a>
@@ -101,7 +101,7 @@
                                   class="d-inline">
 
                                 <button type="submit"
-                                        class="btn btn-sm btn-outline-warning"
+                                        class="btn btn-icon btn-sm btn-outline-warning"
                                         title="Ubah status">
 
                                     <i class="ti ti-toggle-{{ 'right' if item.aktif else 'left' }}"></i>
@@ -115,7 +115,7 @@
                                   onsubmit="return confirm('Yakin ingin menghapus kloter {{ item.nama|e }}?')">
 
                                 <button type="submit"
-                                        class="btn btn-sm btn-outline-danger"
+                                        class="btn btn-icon btn-sm btn-outline-danger"
                                         title="Hapus">
                                     <i class="ti ti-trash"></i>
                                 </button>

@@ -55,9 +55,7 @@ class SongBulkRepository:
             )
 
             affected = cursor.rowcount
-
             conn.commit()
-
             return affected
 
     # ==========================================================
@@ -87,9 +85,7 @@ class SongBulkRepository:
             )
 
             affected = cursor.rowcount
-
             conn.commit()
-
             return affected
 
     # ==========================================================
@@ -125,9 +121,7 @@ class SongBulkRepository:
             )
 
             affected = cursor.rowcount
-
             conn.commit()
-
             return affected
 
     # ==========================================================
@@ -163,9 +157,7 @@ class SongBulkRepository:
             )
 
             affected = cursor.rowcount
-
             conn.commit()
-
             return affected
 
     # ==========================================================
@@ -201,7 +193,51 @@ class SongBulkRepository:
             )
 
             affected = cursor.rowcount
-
             conn.commit()
+            return affected
 
+    # ==========================================================
+    # UPDATE ISRC
+    # ==========================================================
+
+    @staticmethod
+    def update_isrc(
+        song_ids: list[int],
+        isrc: str | None,
+    ) -> int:
+        """
+        Update ISRC for multiple songs.
+
+        ISRC normalization is applied before saving.
+        Pass None or an empty string to clear ISRC.
+        Unique violations are enforced by the database index.
+        """
+
+        if not song_ids:
+            return 0
+
+        normalized_isrc = (
+            isrc.strip().upper()
+            if isrc and isrc.strip()
+            else None
+        )
+
+        with get_dict_cursor() as (cursor, conn):
+            cursor.execute(
+                """
+                UPDATE songs
+                SET
+                    isrc = %s,
+                    updated_at = NOW()
+                WHERE
+                    id = ANY(%s)
+                """,
+                (
+                    normalized_isrc,
+                    song_ids,
+                ),
+            )
+
+            affected = cursor.rowcount
+            conn.commit()
             return affected

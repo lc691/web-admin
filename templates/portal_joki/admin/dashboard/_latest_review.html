@@ -1,0 +1,53 @@
+<div class="col-md-6">
+        <div class="card dashboard-card h-100">
+            <div class="card-header dashboard-card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-message-circle me-2"></i>
+                    Review Terbaru
+                </h3>
+                <div class="card-actions">
+                    <a href="{{ url_for('portal_joki_admin_review') }}" class="btn btn-sm btn-outline-primary dashboard-outline-btn">
+                        Lihat Semua
+                    </a>
+                </div>
+            </div>
+            <div class="card-body dashboard-card-body scrollable-body">
+                {% if latest_review %}
+                    {% for review in latest_review[:10] %}
+                    <div class="task-item">
+                        <div class="task-info">
+                            <div class="task-title">
+                                <span class="fw-bold">{{ review.joki_nama|default(review.nama)|default('-') }}</span>
+                                <span class="badge bg-secondary text-white">{{ review.kloter_nama|default(review.kloter)|default('-') }}</span>
+                            </div>
+                            <div class="task-meta">
+                                <span>{{ review.tanggal }}</span>
+                                {% if review.komentar %}
+                                <span class="text-muted">"{{ review.komentar|truncate(50) }}"</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="task-status">
+                            {% set review_status_map = {1: 'Approved', 2: 'Revisi', 3: 'Rejected'} %}
+                            {% set review_color_map = {1: 'success', 2: 'warning', 3: 'danger'} %}
+                            <span class="badge bg-{{ review_color_map[review.status|default(1)] }}">
+                                {{ review_status_map[review.status|default(1)] }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    {% if latest_review|length > 10 %}
+                    <div class="text-center mt-2">
+                        <small class="text-muted">+ {{ latest_review|length - 10 }} review lainnya</small>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="ti ti-message-circle-off" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
+                        Belum ada review.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>

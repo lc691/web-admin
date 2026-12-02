@@ -1,192 +1,157 @@
-<div class="modal fade" id="modal-export" tabindex="-1" aria-labelledby="modal-export-title" aria-hidden="true">
-    <div class="modal-dialog modal-xl">
+<div class="modal fade songs-export-modal" id="modal-export" tabindex="-1"
+    aria-labelledby="modal-export-title" aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
 
-            <!-- ================================================= -->
             <!-- HEADER -->
-            <!-- ================================================= -->
-            <div class="modal-header modal-export-header text-white border-0">
-                <div>
-                    <h3 class="modal-title text-white fw-bold" id="modal-export-title">
-                        <i class="ti ti-file-export me-2"></i>
-                        Export Playlist
-                    </h3>
-                    <div class="text-white-50">
-                        <i class="ti ti-info-circle me-1"></i>
-                        Ekspor playlist TXT atau workbook Excel berdasarkan channel
+            <div class="modal-header export-header">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="export-header-icon">
+                        <i class="ti ti-file-export"></i>
+                    </div>
+
+                    <div>
+                        <h3 class="modal-title" id="modal-export-title">
+                            Export Playlist
+                        </h3>
+                        <p class="export-header-description mb-0">
+                            <i class="ti ti-info-circle me-1"></i>
+                            Ekspor playlist TXT atau workbook Excel berdasarkan channel
+                        </p>
                     </div>
                 </div>
 
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                    aria-label="Close"></button>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
-            <!-- ================================================= -->
             <!-- BODY -->
-            <!-- ================================================= -->
-            <div class="modal-body modal-export-body">
+            <div class="modal-body export-body">
 
-                <!-- ============================================= -->
-                <!-- ROW PERTAMA: STATISTIK CEPAT -->
-                <!-- ============================================= -->
-                <div class="row g-3 mb-4">
-                    <div class="col-12">
-                        <div class="d-flex align-items-center gap-3 flex-wrap">
-                            <div class="bg-white p-3 rounded-3 shadow-sm flex-fill modal-export-stat-card">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-primary-lt modal-export-icon-circle">
-                                        <i class="ti ti-music text-primary"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-muted small text-uppercase fw-semibold">Total Songs</div>
-                                        <div class="h3 fw-bold mb-0" id="selected-target">240</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="bg-white p-3 rounded-3 shadow-sm flex-fill modal-export-stat-card">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-success-lt modal-export-icon-circle">
-                                        <i class="ti ti-check text-success"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-muted small text-uppercase fw-semibold">Exported</div>
-                                        <div class="h3 fw-bold mb-0" id="selected-exported">80</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="bg-white p-3 rounded-3 shadow-sm flex-fill modal-export-stat-card">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-danger-lt modal-export-icon-circle">
-                                        <i class="ti ti-clock text-danger"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-muted small text-uppercase fw-semibold">Remaining</div>
-                                        <div class="h3 fw-bold mb-0" id="selected-remaining">0</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="bg-white p-3 rounded-3 shadow-sm flex-fill modal-export-stat-card">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-info-lt modal-export-icon-circle">
-                                        <i class="ti ti-users text-info"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-muted small text-uppercase fw-semibold">Channels</div>
-                                        <div class="h3 fw-bold mb-0" id="selected-channel-limit">2</div>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- STATISTICS -->
+                <div class="export-statistics">
+
+                    <div class="export-stat-card">
+                        <div class="export-stat-icon stat-primary">
+                            <i class="ti ti-music"></i>
+                        </div>
+                        <div class="export-stat-content">
+                            <div class="export-stat-label">Total Songs</div>
+                            <div class="export-stat-value" id="selected-target">240</div>
                         </div>
                     </div>
+
+                    <div class="export-stat-card">
+                        <div class="export-stat-icon stat-success">
+                            <i class="ti ti-check"></i>
+                        </div>
+                        <div class="export-stat-content">
+                            <div class="export-stat-label">Exported</div>
+                            <div class="export-stat-value" id="selected-exported">80</div>
+                        </div>
+                    </div>
+
+                    <div class="export-stat-card">
+                        <div class="export-stat-icon stat-danger">
+                            <i class="ti ti-clock"></i>
+                        </div>
+                        <div class="export-stat-content">
+                            <div class="export-stat-label">Remaining</div>
+                            <div class="export-stat-value" id="selected-remaining">0</div>
+                        </div>
+                    </div>
+
+                    <div class="export-stat-card">
+                        <div class="export-stat-icon stat-info">
+                            <i class="ti ti-users"></i>
+                        </div>
+                        <div class="export-stat-content">
+                            <div class="export-stat-label">Channels</div>
+                            <div class="export-stat-value" id="selected-channel-limit">2</div>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- ============================================= -->
-                <!-- ROW KEDUA: SETTINGS + DAYS -->
-                <!-- ============================================= -->
+                <!-- MAIN CONTENT -->
                 <div class="row g-3">
 
-                    <!-- ============================================= -->
-                    <!-- KOLOM KIRI: SETTINGS -->
-                    <!-- ============================================= -->
+                    <!-- LEFT: SETTINGS -->
                     <div class="col-lg-4">
 
-                        <!-- Alert -->
-                        <div class="alert modal-export-alert d-flex align-items-start gap-3 mb-3 shadow-sm"
-                            role="alert">
-                            <i class="ti ti-info-circle fs-1 text-info"></i>
+                        <!-- INFO -->
+                        <div class="export-info-card">
+                            <div class="export-info-icon">
+                                <i class="ti ti-info-circle"></i>
+                            </div>
                             <div>
-                                <strong class="d-block">Multi Export</strong>
-                                <span class="small">Bisa export mode berbeda di hari yang sama</span>
+                                <div class="export-info-title">Multi Export</div>
+                                <div class="export-info-description">
+                                    Bisa export mode berbeda di hari yang sama.
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Card Settings -->
-                        <div class="card shadow-sm border-0 mb-3 modal-export-glass">
-                            <div class="card-header bg-transparent border-0 pt-3">
-                                <h4 class="card-title">
-                                    <i class="ti ti-settings me-2 text-primary"></i>
-                                    Pengaturan
-                                </h4>
+                        <!-- SETTINGS -->
+                        <div class="export-panel">
+
+                            <div class="export-panel-header">
+                                <div class="export-panel-icon">
+                                    <i class="ti ti-settings"></i>
+                                </div>
+                                <div>
+                                    <h4 class="export-panel-title">Pengaturan Export</h4>
+                                    <p class="export-panel-subtitle">
+                                        Konfigurasi playlist dan alokasi lagu.
+                                    </p>
+                                </div>
                             </div>
-                            <div class="card-body pt-0">
+
+                            <div class="export-panel-body">
+
                                 <input id="export-day" name="day" type="hidden" value="1">
-                                <!-- Export Type -->
 
-                                <div class="mb-3">
-
-                                    <label class="form-label fw-semibold">
-
-                                        <i class="ti ti-file-export me-1 text-primary"></i>
+                                <!-- EXPORT TYPE -->
+                                <div class="export-field">
+                                    <label class="form-label" for="export-type">
+                                        <i class="ti ti-file-export"></i>
                                         Export Type
-
                                     </label>
 
-
-                                    <select id="export-type" class="form-select modal-export-rounded">
-
-
-                                        <option value="playlist">
-                                            🎵 Export Playlist
-                                        </option>
-
-
-                                        <option value="channel">
-                                            📊 Export Excel By Channel
-                                        </option>
-
-
+                                    <select id="export-type" class="form-select export-input">
+                                        <option value="playlist">🎵 Export Playlist</option>
+                                        <option value="channel">📊 Export Excel By Channel</option>
                                     </select>
-
                                 </div>
 
-
-                                <!-- Channel Export -->
-
-                                <div id="channel-export-box" class="mb-3 d-none">
-
-
-                                    <label class="form-label fw-semibold">
-
-                                        <i class="ti ti-broadcast me-1 text-info"></i>
+                                <!-- CHANNEL EXPORT -->
+                                <div id="channel-export-box" class="export-field d-none">
+                                    <label class="form-label" for="export-channel">
+                                        <i class="ti ti-broadcast"></i>
                                         Channel
-
                                     </label>
 
-
-                                    <select id="export-channel" class="form-select modal-export-rounded">
-
-
-                                        <option value="">
-                                            Select Channel
-                                        </option>
-
-
-                                        <option value="all">
-                                            🌎 All Channels
-                                        </option>
-
+                                    <select id="export-channel" class="form-select export-input">
+                                        <option value="">Select Channel</option>
+                                        <option value="all">🌎 All Channels</option>
 
                                         {% for channel in channels %}
-
                                         <option value="{{ channel.id }}">
                                             {{ channel.name }}
                                         </option>
-
-
                                         {% endfor %}
-
-
                                     </select>
-
-
                                 </div>
 
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold">
-                                        <i class="ti ti-flag me-1 text-primary"></i>
+                                <!-- EXPORT MODE -->
+                                <div class="export-field">
+                                    <label class="form-label" for="export-mode">
+                                        <i class="ti ti-flag"></i>
                                         Mode Export
                                     </label>
-                                    <select id="export-mode" class="form-select modal-export-rounded">
+
+                                    <select id="export-mode" class="form-select export-input">
                                         <option value="normal">📁 Normal</option>
                                         <option value="clean">🧹 Clean</option>
                                         <option value="blacklist">🚫 Blacklist</option>
@@ -195,162 +160,233 @@
                                     </select>
                                 </div>
 
-                                <div class="mb-3">
-                                    <div class="d-flex align-items-center justify-content-between mb-2">
-                                        <label class="form-label fw-semibold mb-0">
-                                            <i class="ti ti-users me-1 text-primary"></i>
+                                <!-- JOKI ALLOCATION -->
+                                <div class="export-field">
+
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                        <label class="form-label mb-0">
+                                            <i class="ti ti-users"></i>
                                             Alokasi Lagu per Joki
                                         </label>
-                                        <div class="btn-group btn-group-sm" role="group" aria-label="Alokasi joki">
+
+                                        <div class="btn-group btn-group-sm" role="group"
+                                            aria-label="Alokasi joki">
+
                                             <button type="button" id="export-joki-select-all"
-                                                class="btn btn-outline-primary">Isi 10 Semua</button>
+                                                class="btn btn-outline-primary">
+                                                Isi 10 Semua
+                                            </button>
+
                                             <button type="button" id="export-joki-clear"
-                                                class="btn btn-outline-secondary">Hapus</button>
+                                                class="btn btn-outline-secondary">
+                                                Hapus
+                                            </button>
                                         </div>
                                     </div>
-                                    <div class="row g-2" id="export-joki-allocations">
-                                        <div class="col-12 text-muted small">Memuat daftar joki...</div>
+
+                                    <div class="row g-2 export-joki-container" id="export-joki-allocations">
+                                        <div class="text-muted small">
+                                            Memuat daftar joki...
+                                        </div>
                                     </div>
-                                    <div class="form-hint mt-2">
-                                        Isi jumlah lagu untuk setiap joki. Setiap 10 lagu otomatis menjadi satu grup.
+
+                                    <div class="export-field-hint">
+                                        Isi jumlah lagu untuk setiap joki. Setiap 10 lagu otomatis
+                                        menjadi satu grup.
+                                        <br>
                                         Contoh: AMR 15 menghasilkan AMR 1 (10 lagu) dan AMR 2 (5 lagu).
                                     </div>
+
                                 </div>
 
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold">
-                                        <i class="ti ti-crosshair me-1 text-primary"></i>
+                                <!-- TOTAL PLAYLIST -->
+                                <div class="export-field">
+                                    <label class="form-label" for="export-target">
+                                        <i class="ti ti-crosshair"></i>
                                         Total Playlist (otomatis)
                                     </label>
-                                    <input id="export-target" class="form-control modal-export-rounded" type="number"
-                                        min="0" step="1" value="0" readonly>
+
+                                    <input id="export-target"
+                                        class="form-control export-input"
+                                        type="number" min="0" step="1"
+                                        value="0" readonly>
                                 </div>
 
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold">
-                                        <i class="ti ti-copy me-1 text-warning"></i>
+                                <!-- DUPLICATE -->
+                                <div class="export-field">
+                                    <label class="form-label" for="export-duplicate">
+                                        <i class="ti ti-copy"></i>
                                         Duplicate
                                     </label>
-                                    <input id="export-duplicate" class="form-control modal-export-rounded" type="number"
-                                        min="1" step="1" value="2">
+
+                                    <input id="export-duplicate"
+                                        class="form-control export-input"
+                                        type="number" min="1" step="1"
+                                        value="2">
                                 </div>
 
-                                <div class="mb-0">
-                                    <label class="form-label fw-semibold">
-                                        <i class="ti ti-users me-1 text-info"></i>
+                                <!-- CHANNEL LIMIT -->
+                                <div class="export-field mb-0">
+                                    <label class="form-label" for="export-channel-limit">
+                                        <i class="ti ti-users"></i>
                                         Channel Limit
                                     </label>
-                                    <input id="export-channel-limit" class="form-control modal-export-rounded"
-                                        type="number" min="1" step="1" value="2">
+
+                                    <input id="export-channel-limit"
+                                        class="form-control export-input"
+                                        type="number" min="1" step="1"
+                                        value="2">
                                 </div>
+
                             </div>
                         </div>
 
-                        <!-- Card Selected Day -->
-                        <div class="card shadow-sm border-0 modal-export-glass">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
+                        <!-- SELECTED DAY -->
+                        <div class="export-panel export-day-summary">
+
+                            <div class="export-panel-body">
+
+                                <div class="d-flex align-items-start justify-content-between gap-2">
+
                                     <div>
-                                        <div class="text-muted small text-uppercase fw-semibold">Hari Terpilih</div>
+                                        <div class="export-summary-label">Hari Terpilih</div>
                                         <h1 id="selected-day-title"
-                                            class="display-4 fw-bold modal-export-gradient-text mb-0">Day 1</h1>
+                                            class="export-selected-day mb-0">
+                                            Day 1
+                                        </h1>
                                     </div>
+
                                     <span id="selected-status">
                                         <span class="badge bg-success rounded-pill px-3 py-2">
                                             <i class="ti ti-check me-1"></i>
                                             Ready
                                         </span>
                                     </span>
+
                                 </div>
 
-                                <!-- Progress -->
-                                <div class="progress mb-3" style="height: 8px; background: #e9ecef;">
-                                    <div id="selected-progress" class="progress-bar modal-export-progress"
-                                        role="progressbar" style="width:50%">
+                                <!-- PROGRESS -->
+                                <div class="export-progress">
+                                    <div id="selected-progress"
+                                        class="progress-bar"
+                                        role="progressbar"
+                                        style="width:50%">
                                     </div>
                                 </div>
 
-                                <!-- Estimated Output -->
-                                <div class="bg-light p-3 rounded-3">
-                                    <div class="row g-2">
-                                        <div class="col-4 text-center">
-                                            <div class="text-muted small text-uppercase fw-semibold">Unique</div>
-                                            <div id="estimated-unique" class="h4 fw-bold text-success mb-0">80</div>
-                                        </div>
-                                        <div class="col-4 text-center">
-                                            <div class="text-muted small text-uppercase fw-semibold">Playlist</div>
-                                            <div id="estimated-playlist" class="h4 fw-bold text-primary mb-0">240</div>
-                                        </div>
-                                        <div class="col-4 text-center">
-                                            <div class="text-muted small text-uppercase fw-semibold">Duplicate</div>
-                                            <div id="estimated-duplicate" class="h4 fw-bold text-warning mb-0">×2</div>
+                                <!-- ESTIMATED OUTPUT -->
+                                <div class="export-estimates">
+
+                                    <div class="export-estimate-item">
+                                        <div class="export-estimate-label">Unique</div>
+                                        <div id="estimated-unique"
+                                            class="export-estimate-value text-success">
+                                            80
                                         </div>
                                     </div>
+
+                                    <div class="export-estimate-item">
+                                        <div class="export-estimate-label">Playlist</div>
+                                        <div id="estimated-playlist"
+                                            class="export-estimate-value text-primary">
+                                            240
+                                        </div>
+                                    </div>
+
+                                    <div class="export-estimate-item">
+                                        <div class="export-estimate-label">Duplicate</div>
+                                        <div id="estimated-duplicate"
+                                            class="export-estimate-value text-warning">
+                                            ×2
+                                        </div>
+                                    </div>
+
                                 </div>
+
                             </div>
                         </div>
 
                     </div>
 
-                    <!-- ============================================= -->
-                    <!-- KOLOM KANAN: DAYS -->
-                    <!-- ============================================= -->
+                    <!-- RIGHT: EXPORT DAYS -->
                     <div class="col-lg-8">
 
-                        <!-- Card Days - Ukuran Small -->
-                        <div class="card card-sm shadow-sm border-0 modal-export-glass">
-                            <div
-                                class="card-header bg-transparent border-0 py-2 d-flex justify-content-between align-items-center">
-                                <h5 class="card-title mb-0">
-                                    <i class="ti ti-calendar me-2 text-primary"></i>
-                                    Hari Export
-                                </h5>
-                                <span class="badge bg-primary text-white px-2 py-1" id="export-total-days">7 Days</span>
+                        <div class="export-panel export-days-panel">
+
+                            <div class="export-panel-header export-days-header">
+
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="export-panel-icon">
+                                        <i class="ti ti-calendar"></i>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="export-panel-title">Hari Export</h4>
+                                        <p class="export-panel-subtitle">
+                                            Pilih hari untuk mengatur playlist.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <span class="export-days-badge" id="export-total-days">
+                                    7 Days
+                                </span>
+
                             </div>
-                            <div class="card-body pt-0 pb-2">
+
+                            <div class="export-panel-body">
                                 <div id="export-days" class="row g-2 export-days">
                                     <!-- JavaScript render -->
                                 </div>
                             </div>
+
                         </div>
 
                     </div>
 
                 </div>
+
             </div>
 
-            <!-- ================================================= -->
             <!-- FOOTER -->
-            <!-- ================================================= -->
-            <div class="modal-footer modal-export-footer border-0">
-                <div class="me-auto text-muted small">
-                    <i class="ti ti-info-circle me-1 text-info"></i>
-                    Playlist diekspor sebagai <strong>TXT</strong>; opsi Export Excel By Channel menghasilkan workbook
-                    <strong>.xlsx</strong>.
+            <div class="modal-footer export-footer">
+
+                <div class="export-footer-info">
+                    <i class="ti ti-info-circle"></i>
+                    <span>
+                        Playlist diekspor sebagai <strong>TXT</strong>;
+                        Export Excel By Channel menghasilkan workbook <strong>.xlsx</strong>.
+                    </span>
                 </div>
 
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
-                    <i class="ti ti-x me-1"></i>
-                    Batal
-                </button>
+                <div class="export-footer-actions">
 
-                <div class="d-flex gap-2">
+                    <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                        <i class="ti ti-x me-1"></i>
+                        Batal
+                    </button>
+
                     <button type="button" id="btn-export-run" class="btn btn-primary">
                         <i class="ti ti-file-export me-1"></i>
                         Export Playlist
                     </button>
 
-                    <button type="button" id="btn-export-whatsapp" class="btn btn-success" disabled
+                    <button type="button" id="btn-export-whatsapp"
+                        class="btn btn-success" disabled
                         title="Export Playlist terlebih dahulu">
                         <i class="ti ti-brand-whatsapp me-1"></i>
                         Kirim WhatsApp
                     </button>
 
-                    <button type="button" id="btn-export-testing" class="btn btn-outline-info" disabled
+                    <button type="button" id="btn-export-testing"
+                        class="btn btn-outline-info" disabled
                         title="Export Playlist terlebih dahulu">
                         <i class="ti ti-test-pipe me-1"></i>
                         Export Testing
                     </button>
+
                 </div>
 
             </div>

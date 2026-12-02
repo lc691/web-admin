@@ -1,0 +1,14 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.progress-circle').forEach(function (wrapper) {
+        var circle = wrapper.querySelector('.progress');
+        if (!circle) return;
+        var radius = Number(circle.getAttribute('r')) || 42;
+        var circumference = 2 * Math.PI * radius;
+        var raw = parseFloat((wrapper.querySelector('.progress-text') || {}).textContent) || 0;
+        var percent = Math.max(0, Math.min(100, raw));
+        circle.style.strokeDasharray = circumference;
+        circle.style.strokeDashoffset = circumference * (1 - percent / 100);
+    });
+});
+</script>

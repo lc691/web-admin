@@ -237,9 +237,14 @@ class Settings(BaseSettings):
     CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:8000", "http://127.0.0.1:8080"]
 
     # ================================
-    # Static
+    # Templates & Assets
     # ================================
     BASE_DIR: Path = Path(__file__).resolve().parent.parent.parent
+
+    TEMPLATES_DIR: Path = BASE_DIR / "templates"
+    ASSETS_DIR: Path = TEMPLATES_DIR / "assets"
+
+    # Legacy - pertahankan sementara untuk kompatibilitas
     STATIC_DIR: Path = BASE_DIR / "static"
 
     # ================================

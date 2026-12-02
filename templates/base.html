@@ -1,138 +1,167 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <meta name="description" content="{% block meta_description %}DramaStream Admin{% endblock %}">
     <meta name="author" content="DramaStream">
 
     <title>{% block title %}Dashboard{% endblock %} • DramaStream Admin</title>
 
-    <!-- ===================================================== -->
-    <!-- Favicon -->
-    <!-- ===================================================== -->
-    <link rel="icon" href="{{ url_for('static', path='favicon.ico') }}">
+    <!-- =====================================================
+         FAVICON
+    ====================================================== -->
+    <link rel="icon" href="/assets/favicon.ico">
 
-    <!-- ===================================================== -->
-    <!-- Material Symbols - for Nepal Sidebar Icons            -->
-    <!-- ===================================================== -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- =====================================================
+         FONTS
+    ====================================================== -->
+    <link rel="stylesheet" href="/assets/vendor/fonts/poppins/poppins.css">
+    <link rel="stylesheet" href="/assets/vendor/fonts/material-symbols/material-symbols.css">
 
-    <!-- ===================================================== -->
-    <!-- Google Fonts (Poppins) - for Nepal Sidebar            -->
-    <!-- ===================================================== -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- =====================================================
+         VENDOR CSS
+    ====================================================== -->
 
-    <!-- ===================================================== -->
-    <!-- Tabler UI (untuk konten utama)                       -->
-    <!-- ===================================================== -->
-    <link rel="stylesheet" href="{{ url_for('static', path='tabler/css/tabler.min.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', path='vendor/datatables/css/dataTables.dataTables.min.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', path='tabler/icons/tabler-icons.min.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', path='fontawesome/css/all.min.css') }}">
+    <!-- Tabler -->
+    <link rel="stylesheet" href="/assets/vendor/tabler/css/tabler.min.css">
+    <link rel="stylesheet" href="/assets/vendor/tabler/icons/tabler-icons.min.css">
 
-    <!-- ===================================================== -->
-    <!-- Plugins                                               -->
-    <!-- ===================================================== -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+    <!-- DataTables -->
+    <link rel="stylesheet" href="/assets/vendor/datatables/css/dataTables.dataTables.min.css">
 
-    <!-- ===================================================== -->
-    <!-- Custom CSS                                            -->
-    <!-- ===================================================== -->
-    <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', path='css/layout.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', path='css/navbar.css') }}">
-    
-    <!-- ===================================================== -->
-    <!-- SIDEBAR NEPAL - CSS (NEW!)                           -->
-    <!-- ===================================================== -->
-    <link rel="stylesheet" href="{{ url_for('static', path='css/sidebar.css') }}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 
-    <!-- ===================================================== -->
-    <!-- Custom Dashboard CSS (opsional)                       -->
-    <!-- ===================================================== -->
-    <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard.css') }}">
+    <!-- Select2 -->
+    <link rel="stylesheet" href="/assets/vendor/select2/css/select2.min.css">
 
+    <!-- =====================================================
+         CORE CSS
+    ====================================================== -->
+    <link rel="stylesheet" href="/assets/css/core/base.css">
+    <link rel="stylesheet" href="/assets/css/core/components.css">
+    <link rel="stylesheet" href="/assets/css/core/layout.css">
+
+    <!-- =====================================================
+         THEME CSS
+    ====================================================== -->
+    <link rel="stylesheet" href="/assets/css/themes/nepal/sidebar.css">
+    <link rel="stylesheet" href="/assets/css/themes/tabler/navbar.css">
+
+    <!-- =====================================================
+         PAGE CSS
+    ====================================================== -->
     {% block extra_styles %}{% endblock %}
+
+    {% block head %}{% endblock %}
+
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
-    <!-- ===================================================== -->
-    <!-- MOBILE NAVBAR (hanya muncul di mobile)                -->
-    <!-- ===================================================== -->
+    <!-- =====================================================
+         MOBILE NAVBAR
+    ====================================================== -->
+    {% block mobile_navbar %}
     <nav class="site-nav" aria-label="Mobile Navigation">
-        <button class="sidebar-toggle" aria-label="Toggle Sidebar">
+        <button
+            type="button"
+            class="sidebar-toggle"
+            aria-label="Toggle Sidebar"
+        >
             <span class="material-symbols-rounded">menu</span>
         </button>
     </nav>
+    {% endblock %}
 
-    <!-- ===================================================== -->
-    <!-- MAIN CONTAINER                                        -->
-    <!-- ===================================================== -->
+    <!-- =====================================================
+         MAIN CONTAINER
+    ====================================================== -->
     <div class="sidebar-container">
 
-        <!-- ===================================================== -->
-        <!-- SIDEBAR - Nepal Style (NEW!)                         -->
-        <!-- ===================================================== -->
-        {% include "partials/sidebar.html" %}
+        <!-- SIDEBAR -->
+        {% block sidebar %}
+            {% include "templates/partials/nepal/sidebar.html" %}
+        {% endblock %}
 
-        <!-- ===================================================== -->
-        <!-- PAGE WRAPPER                                         -->
-        <!-- ===================================================== -->
-        <div class="page-wrapper" style="flex: 1; display: flex; flex-direction: column; min-height: 100vh;">
+        <!-- PAGE WRAPPER -->
+        <div class="page-wrapper">
 
-            <!-- Navbar (Tabler style - untuk user profile, notifications, dll) -->
-            {% include "partials/navbar.html" %}
+            <!-- NAVBAR -->
+            {% block navbar %}
+                {% include "templates/partials/navbar.html" %}
+            {% endblock %}
 
-            <!-- Page Body -->
-            <div class="page-body" style="flex: 1; padding: 20px 0;">
+            <!-- PAGE BODY -->
+            <main class="page-body">
 
                 <div class="container-xl">
 
-                    {% block content %}
-                    {% endblock %}
+                    {% block content %}{% endblock %}
 
                 </div>
 
-            </div>
+            </main>
 
-            <!-- Footer -->
-            {% include "partials/footer.html" %}
+            <!-- FOOTER -->
+            {% block footer %}
+                {% include "partials/footer.html" %}
+            {% endblock %}
 
         </div>
 
     </div>
 
-    <!-- ========================================================= -->
-    <!-- VENDOR SCRIPTS                                           -->
-    <!-- ========================================================= -->
-    <script src="{{ url_for('static', path='bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ url_for('static', path='fontawesome/js/all.min.js') }}"></script>
-    <script src="{{ url_for('static', path='vendor/htmx/htmx.min.js') }}"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="{{ url_for('static', path='vendor/datatables/js/dataTables.min.js') }}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script> -->
+    <!-- =====================================================
+         VENDOR JAVASCRIPT
+    ====================================================== -->
 
-    <!-- ========================================================= -->
-    <!-- SIDEBAR NEPAL - JavaScript (NEW!)                        -->
-    <!-- ========================================================= -->
-    <script src="{{ url_for('static', path='js/sidebar.js') }}"></script>
+    <!-- jQuery -->
+    <script src="/assets/vendor/jquery/jquery.min.js"></script>
 
-    <!-- ========================================================= -->
-    <!-- CUSTOM SCRIPTS                                           -->
-    <!-- ========================================================= -->
-    <script src="/static/js/dashboard.js"></script>
-    <script src="/static/js/navbar.js"></script>
-    <script src="/static/js/charts.js"></script>
+    <!-- Bootstrap -->
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
+    <!-- Font Awesome -->
+    <script src="/assets/vendor/fontawesome/js/all.min.js"></script>
+
+    <!-- HTMX -->
+    <script src="/assets/vendor/htmx/htmx.min.js"></script>
+
+    <!-- DataTables -->
+    <script src="/assets/vendor/datatables/js/dataTables.min.js"></script>
+
+    <!-- Select2 -->
+    <script src="/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="/assets/vendor/chartjs/chart.umd.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="/assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
+
+    <!-- =====================================================
+         CORE JAVASCRIPT
+    ====================================================== -->
+    <script src="/assets/js/core/app.js"></script>
+    <script src="/assets/js/core/sidebar.js"></script>
+    <script src="/assets/js/core/navbar.js"></script>
+    <script src="/assets/js/core/helpers.js"></script>
+
+    <!-- =====================================================
+         THEME JAVASCRIPT
+    ====================================================== -->
+    {% block theme_scripts %}{% endblock %}
+
+    <!-- =====================================================
+         PAGE JAVASCRIPT
+    ====================================================== -->
     {% block scripts %}{% endblock %}
 
-</body>
+    {% block extra_scripts %}{% endblock %}
 
+</body>
 </html>

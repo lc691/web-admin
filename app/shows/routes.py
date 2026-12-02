@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 from fastapi import APIRouter, Form, HTTPException, Request, status, Query
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from app.templates import templates
+from app.core.templates import templates
 from app.core.database import get_dict_cursor
 
 from .file_import import import_show_files

@@ -1,0 +1,35 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ title|default('Daftar Penugasan') }}{% endblock %}
+
+{% block extra_styles %}
+    {% include "portal_joki/admin/penugasan/list/_styles.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="pj-assignment-page">
+    {% include "portal_joki/admin/penugasan/list/_header.html" %}
+    {% include "portal_joki/admin/penugasan/list/_alerts.html" %}
+    {% include "portal_joki/admin/penugasan/list/_stats.html" %}
+
+    <div class="card pj-assignment-card">
+        <div class="card-header pj-assignment-toolbar">
+            <div>
+                <h3 class="card-title mb-1">Daftar Penugasan</h3>
+                <div class="text-secondary small">Pantau dan kelola seluruh penugasan Joki.</div>
+            </div>
+            <a href="{{ url_for('portal_joki_admin_penugasan_create') }}" class="btn btn-primary">
+                <i class="ti ti-plus me-1"></i>Tambah Penugasan
+            </a>
+        </div>
+
+        {% include "portal_joki/admin/penugasan/list/_filters.html" %}
+        {% include "portal_joki/admin/penugasan/list/_table.html" %}
+        {% include "portal_joki/admin/penugasan/list/_pagination.html" %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+    {% include "portal_joki/admin/penugasan/list/_scripts.html" %}
+{% endblock %}

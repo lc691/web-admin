@@ -1,0 +1,126 @@
+<script>
+class SongCopyList {
+    constructor() {
+        this.songs = [];
+        this.modal = null;
+    }
+
+    init() {
+        const modalElement = document.getElementById("copy-list-modal");
+        if (modalElement && window.bootstrap) {
+            this.modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+        }
+
+        $("#filter-channel").on("change.copyList", () => this.updateButton());
+        $("#btn-copy-list").on("click", () => this.open());
+        $("#copy-list-title").on("click", () => this.copy("title"));
+        $("#copy-list-isrc").on("click", () => this.copy("isrc"));
+        $("#copy-list-both").on("click", () => this.copy("both"));
+        this.updateButton();
+    }
+
+    updateButton() {
+        $("#btn-copy-list").prop("disabled", !$("#filter-channel").val());
+    }
+
+    currentFilters() {
+        const params = {
+            channel_id: $("#filter-channel").val(),
+            keyword: $("#filter-keyword").val(),
+            artist_id: $("#filter-artist").val(),
+            status: $("#filter-status").val(),
+            duplicate_artist: $("#filter-duplicate").val(),
+        };
+        Object.keys(params).forEach(key => {
+            if (params[key] === "" || params[key] == null) delete params[key];
+        });
+        return params;
+    }
+
+    async open() {
+        const channelId = $("#filter-channel").val();
+        if (!channelId) {
+            if (window.showToast) showToast("Pilih Channel terlebih dahulu.", "warning");
+            return;
+        }
+
+        const $button = $("#btn-copy-list");
+        $button.prop("disabled", true).html('<span class="spinner-border spinner-border-sm"></span>');
+        $("#copy-list-summary").text("Memuat semua lagu berdasarkan filter...");
+        $("#copy-list-preview").val("");
+        if (this.modal) this.modal.show();
+
+        try {
+            const params = new URLSearchParams(this.currentFilters()).toString();
+            const result = await SongsAPI.request(`/copy-list?${params}`);
+
+            console.log("COPY LIST API RESPONSE:", result);
+            console.log("COPY LIST SONGS:", result.songs);
+
+            this.songs = Array.isArray(result.songs) ? result.songs : [];
+
+            console.table(this.songs);
+            $("#copy-list-summary").text(`${result.total ?? this.songs.length} lagu ditemukan.`);
+            $("#copy-list-preview").val(this.format("both"));
+            const hasSongs = this.songs.length > 0;
+            $("#copy-list-title, #copy-list-isrc, #copy-list-both").prop("disabled", !hasSongs);
+            if (!hasSongs) $("#copy-list-preview").val("Tidak ada lagu yang sesuai filter.");
+        } catch (error) {
+            $("#copy-list-summary").text("Gagal memuat daftar lagu.");
+            $("#copy-list-preview").val(error.message || "Terjadi kesalahan.");
+        } finally {
+            $button.prop("disabled", !$("#filter-channel").val()).html('<i class="fas fa-copy"></i>');
+        }
+    }
+
+
+    format(mode) {
+        return this.songs.map(song => {
+            const title = String(song.title ?? "").trim();
+            const isrc = String(song.isrc ?? "").trim();
+            const artists = String(song.artist_name ?? "").trim();
+
+            if (mode === "title") {
+                return `•	${title} `;
+            }
+
+            if (mode === "isrc") {
+                return `•	${isrc} `;
+            }
+
+            if (mode === "artists") {
+                return `ARTISTS: ${artists}`;
+            }
+
+            return `•	Judul: ${title} | Artis: ${artists} | ISRC: ${isrc} `;
+        }).filter(line => line.trim() !== "").join("\n\n");
+    }
+
+
+    async copy(mode) {
+        const text = this.format(mode);
+        if (!text) return;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.select();
+                const copied = document.execCommand("copy");
+                textarea.remove();
+                if (!copied) throw new Error("Clipboard tidak diizinkan browser.");
+            }
+            $("#copy-list-summary").text(`${this.songs.length} lagu berhasil disalin.`);
+        } catch (error) {
+            $("#copy-list-summary").text(`Gagal menyalin: ${error.message}`);
+        }
+    }
+}
+
+window.songCopyList = new SongCopyList();
+$(function () { window.songCopyList.init(); });
+</script>

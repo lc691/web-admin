@@ -7,12 +7,7 @@ Shared type definitions untuk feature Usage.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing import TypedDict
-
-# ==========================================================
-# MODE
-# ==========================================================
+from typing import Literal, TypedDict
 
 UsageMode = Literal[
     "normal",
@@ -22,36 +17,27 @@ UsageMode = Literal[
     "no_ads",
 ]
 
-# ==========================================================
-# SONG
-# ==========================================================
 
+class UsageSong(TypedDict):
+    """Song inside export batch or replacement history."""
 
-class UsageSong(
-    TypedDict,
-):
-    """
-    Song inside export batch.
-    """
-
-    song_id: int
+    song_id: int | None
     title: str
-    artist: str
-    channel: str
-    order_index: int
+    youtube_url: str | None
+    artist_name: str
+    channel_name: str
+    status: str
+    order: int
+    display_type: str
+    refill_number: int
+    is_active: bool
+    is_latest_refill: bool
+    replaced_at: str | None
+    replacement_reason: str | None
 
 
-# ==========================================================
-# BATCH
-# ==========================================================
-
-
-class UsageBatch(
-    TypedDict,
-):
-    """
-    Export batch information.
-    """
+class UsageBatch(TypedDict):
+    """Export batch information."""
 
     id: int
     day: int
@@ -64,17 +50,8 @@ class UsageBatch(
     completed_at: str | None
 
 
-# ==========================================================
-# STATISTICS
-# ==========================================================
-
-
-class UsageStatistics(
-    TypedDict,
-):
-    """
-    Usage statistics.
-    """
+class UsageStatistics(TypedDict):
+    """Usage statistics."""
 
     total_songs: int
     total_channels: int
@@ -82,17 +59,8 @@ class UsageStatistics(
     total_unique: int
 
 
-# ==========================================================
-# RESULT
-# ==========================================================
-
-
-class UsageResult(
-    TypedDict,
-):
-    """
-    Usage response.
-    """
+class UsageResult(TypedDict):
+    """Usage response."""
 
     batch: UsageBatch
     statistics: UsageStatistics

@@ -16,7 +16,7 @@ from app.public.services.homepage_service import HomepageService
 from app.public.services.show_service import ShowService
 from app.public.services.vip_service import VIPService
 from app.public.exceptions import ShowNotFoundError, DatabaseError
-from app.templates import templates
+from app.core.templates import templates
 from app.utils.logger import log
 
 
@@ -559,7 +559,7 @@ async def terms_page(request: Request):
 
 from fastapi import Request, Form
 from fastapi.responses import HTMLResponse
-from app.templates import templates
+from app.core.templates import templates
 from app.utils.logger import log
 
 # ==========================================================

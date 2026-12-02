@@ -20,62 +20,78 @@ from app.core.exceptions import (
 )
 from app.utils.logger import log
 
-# ================================
-# TEMPLATE CONFIGURATION
-# ================================
-# Import templates untuk register semua filter dan global functions
-# Harus di-import sebelum aplikasi digunakan
+
+# ============================================================
+# DIRECTORY CONFIGURATION
+# ============================================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+TEMPLATES_DIR = BASE_DIR / "templates"
+ASSETS_DIR = TEMPLATES_DIR / "assets"
 
 
+# ============================================================
+# LIFESPAN
+# ============================================================
 
-# ================================
-# Siklus Hidup (Startup / Shutdown)
-# ================================
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Menangani event saat aplikasi mulai dan berhenti."""
+    """Menangani event startup dan shutdown aplikasi."""
+
     log.info(f"🚀 Menjalankan {settings.APP_NAME} v{settings.APP_VERSION}")
     log.info(f"Mode debug: {settings.DEBUG}")
     log.info(f"Environment: {settings.ENVIRONMENT}")
     log.info(f"Cookie autentikasi: {settings.AUTH_COOKIE_NAME}")
-    
+
     # Test database connection
     try:
         from app.core.database import test_connection
+
         if test_connection():
             log.info("✅ Database connected successfully")
         else:
             log.warning("⚠️ Database connection failed")
+
     except ImportError:
         log.warning("⚠️ Database module not found")
+
     except Exception as e:
         log.error(f"❌ Database error: {e}")
-    
+
     yield
-    
+
     log.info(f"🛑 Mematikan {settings.APP_NAME}")
 
 
-# ================================
-# Pengaturan File Statis
-# ================================
-def setup_static_files(app: FastAPI):
-    """Memasang direktori file statis."""
-    static_dir = settings.STATIC_DIR
+# ============================================================
+# ASSET CONFIGURATION
+# ============================================================
 
-    if not static_dir.exists():
-        log.warning(f"⚠️ Direktori statis tidak ditemukan: {static_dir}")
+def setup_assets(app: FastAPI):
+    """Memasang direktori aset dari templates/assets."""
+
+    if not ASSETS_DIR.is_dir():
+        log.warning(f"⚠️ Direktori assets tidak ditemukan: {ASSETS_DIR}")
         return
 
-    app.mount("/static", StaticFiles(directory=static_dir), name="static")
-    log.info(f"📦 File statis dipasang di: {static_dir}")
+    app.mount(
+        "/assets",
+        StaticFiles(directory=str(ASSETS_DIR)),
+        name="assets",
+    )
+
+    log.info(f"📦 Assets directory: {ASSETS_DIR}")
+    log.info("🌐 Assets URL: /assets/")
 
 
-# ================================
-# Pabrik Aplikasi
-# ================================
+# ============================================================
+# APPLICATION FACTORY
+# ============================================================
+
 def create_app() -> FastAPI:
     """Membuat dan mengkonfigurasi aplikasi FastAPI."""
+
     app = FastAPI(
         title=settings.APP_NAME,
         version=settings.APP_VERSION,
@@ -86,28 +102,45 @@ def create_app() -> FastAPI:
         openapi_url="/openapi.json" if settings.DEBUG else None,
     )
 
-    # Register exception handlers
-    app.add_exception_handler(RequestValidationError, validation_exception_handler)
-    app.add_exception_handler(BusinessError, business_exception_handler)
-    app.add_exception_handler(Exception, general_exception_handler)
+    # Exception handlers
+    app.add_exception_handler(
+        RequestValidationError,
+        validation_exception_handler,
+    )
 
-    # Setup middleware, routes, dan static files
+    app.add_exception_handler(
+        BusinessError,
+        business_exception_handler,
+    )
+
+    app.add_exception_handler(
+        Exception,
+        general_exception_handler,
+    )
+
+    # Middleware
     setup_middleware(app)
+
+    # Assets
+    setup_assets(app)
+
+    # Application routers
     register_routers(app)
-    setup_static_files(app)
 
     return app
 
 
-# ================================
-# Instance Aplikasi
-# ================================
+# ============================================================
+# APPLICATION INSTANCE
+# ============================================================
+
 app = create_app()
 
 
-# ================================
-# Menjalankan (Hanya untuk Pengembangan)
-# ================================
+# ============================================================
+# DEVELOPMENT SERVER
+# ============================================================
+
 if __name__ == "__main__":
     import uvicorn
 

@@ -122,6 +122,9 @@ def get_routers() -> list:
     from app.music.blacklists.page import router as blacklist_page_router
     from app.music.blacklists.router import router as blacklist_api_router
 
+    from app.music.auto_name_generator.page import router as auto_name_page_router
+    from app.music.auto_name_generator.router import router as auto_name_api_router
+
     # ================================
     # 8. JOKI
     # ================================
@@ -183,6 +186,9 @@ def get_routers() -> list:
 
         (blacklist_page_router, None, ["soundon", "blacklist"]),
         (blacklist_api_router, "/api", ["soundon", "blacklist"]),
+
+        (auto_name_page_router, None, ["soundon", "auto-name-generator"]),
+        (auto_name_api_router, "/api", ["soundon", "auto-name-generator"]),
 
 
         # ===== JOKI =====

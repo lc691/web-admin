@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base/base.html" %}
 
 {% block title %}
 Songs
@@ -90,6 +90,7 @@ Songs
 
 {% include "music/songs/modals/bulk.html" %}
 {% include "music/songs/modals/release.html" %}
+{% include "music/songs/modals/copy_list.html" %}
 
 {# ========================================================== #}
 {# IMPORT / EXPORT #}
@@ -98,6 +99,7 @@ Songs
 {% include "music/songs/import/index.html" %}
 {% include "music/songs/modals/import_result.html" %}
 {% include "music/songs/modals/export.html" %}
+{% include "music/songs/modals/daily_rotation.html" %}
 
 {# ========================================================== #}
 {# USAGE #}

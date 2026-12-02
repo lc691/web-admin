@@ -7,7 +7,7 @@ Halaman error untuk module channel.
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
-from app.templates import templates
+from app.core.templates import templates
 
 router = APIRouter(tags=["Channels Pages"])
 

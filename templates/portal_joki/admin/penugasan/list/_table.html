@@ -1,0 +1,53 @@
+<div class="table-responsive">
+    <table class="table table-vcenter table-hover pj-assignment-table">
+        <thead>
+            <tr>
+                <th class="text-nowrap">Tanggal</th>
+                <th>Joki</th>
+                <th>Kloter</th>
+                <th class="text-center">Rentang Absen</th>
+                <th class="text-center">Target</th>
+                <th>Status</th>
+                <th class="text-nowrap">Deadline</th>
+                <th class="text-end">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in penugasan|default([]) %}
+            {% set item_id = item.id|default(item.penugasan_id|default(0)) %}
+            {% set status_value = item.status|default(0)|int %}
+            <tr>
+                <td class="text-nowrap">
+                    <div class="fw-semibold">{{ item.tanggal.strftime('%d/%m/%Y') if item.tanggal and item.tanggal.strftime is defined else item.tanggal|default('-') }}</div>
+                </td>
+                <td>
+                    <div class="fw-semibold">{{ item.nama_joki|default(item.joki_nama|default(item.username|default('-'))) }}</div>
+                    {% if item.joki_id is defined %}<div class="text-secondary small">ID: {{ item.joki_id }}</div>{% endif %}
+                </td>
+                <td>{{ item.nama_kloter|default(item.kloter_nama|default(item.kode_kloter|default('-'))) }}</td>
+                <td class="text-center">{{ item.absen_awal|default('-') }} – {{ item.absen_akhir|default('-') }}</td>
+                <td class="text-center"><span class="badge bg-primary-lt text-primary">{{ item.target_judul|default(0) }} judul</span></td>
+                <td>
+                    <span class="badge bg-{{ get_status_color(status_value) }}-lt text-{{ get_status_color(status_value) }}">{{ get_status_label(status_value) }}</span>
+                </td>
+                <td class="text-nowrap">{{ item.deadline.strftime('%d/%m/%Y') if item.deadline and item.deadline.strftime is defined else item.deadline|default('-') }}</td>
+                <td>
+                    <div class="btn-list justify-content-end flex-nowrap">
+                        <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=item_id) }}" class="btn btn-sm btn-icon btn-outline-primary" title="Detail"><i class="ti ti-eye"></i></a>
+                        <a href="{{ url_for('portal_joki_admin_penugasan_edit', penugasan_id=item_id) }}" class="btn btn-sm btn-icon btn-outline-secondary" title="Edit"><i class="ti ti-edit"></i></a>
+                    </div>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="py-5 text-center">
+                <div class="empty">
+                    <div class="empty-icon"><i class="ti ti-clipboard-off"></i></div>
+                    <p class="empty-title">Belum ada penugasan</p>
+                    <p class="empty-subtitle text-secondary">Belum ada data yang sesuai dengan filter. Tambahkan penugasan baru atau ubah filter.</p>
+                    <div class="empty-action"><a href="{{ url_for('portal_joki_admin_penugasan_create') }}" class="btn btn-primary"><i class="ti ti-plus me-1"></i>Tambah Penugasan</a></div>
+                </div>
+            </td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

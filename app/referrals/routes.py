@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from app.referrals import crud
-from app.templates import templates
+from app.core.templates import templates
 
 router = APIRouter(prefix="/referrals", tags=["Referrals"])
 

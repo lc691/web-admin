@@ -10,7 +10,7 @@ from app.affiliate import (
     crud_leaderboard,
     crud_withdraw_requests,
 )
-from app.templates import templates
+from app.core.templates import templates
 
 router = APIRouter(
     prefix="/affiliate",

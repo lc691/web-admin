@@ -10,7 +10,7 @@ from app.services.show_files_service import (
     update_show_file_service,
     update_show_files_bulk_service,
 )
-from app.templates import templates
+from app.core.templates import templates
 
 router = APIRouter()
 

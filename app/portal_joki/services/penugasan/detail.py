@@ -152,6 +152,10 @@ class DetailService:
             log.warning(f"Penugasan not found: ID={penugasan_id}")
             return DetailPenugasanResult.error("Penugasan tidak ditemukan.")
 
+        # Konversi DictRow PostgreSQL menjadi dictionary Python biasa.
+        # Diperlukan agar computed fields bisa ditambahkan.
+        penugasan = dict(penugasan.items())
+
         # ==========================================================
         # 2. GET RELATED DATA
         # ==========================================================

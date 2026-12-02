@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from starlette.status import HTTP_302_FOUND
 
-from app.templates import templates
+from app.core.templates import templates
 from app.utils.flash import get_flash, set_flash
 from app.core.database import get_dict_cursor, get_dict_cursor_dep
 

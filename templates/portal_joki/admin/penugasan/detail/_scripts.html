@@ -1,0 +1,52 @@
+<script>
+(function () {
+    'use strict';
+    var form = document.getElementById('penugasanStatusForm');
+    if (!form) return;
+
+    var button = document.getElementById('updateStatusBtn');
+    var feedback = document.getElementById('statusFeedback');
+    var originalButton = button.innerHTML;
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (button.disabled) return;
+
+        button.disabled = true;
+        button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Memperbarui...';
+        feedback.textContent = '';
+
+        var body = new FormData();
+        body.append('status', document.getElementById('statusPenugasan').value);
+
+        fetch(form.dataset.url, {
+            method: 'POST',
+            body: body,
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+            .then(function (response) {
+                return response.json().catch(function () {
+                    throw new Error('Respons server tidak valid.');
+                }).then(function (data) {
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.error || 'Status gagal diperbarui.');
+                    }
+                    return data;
+                });
+            })
+            .then(function (data) {
+                feedback.className = 'small mt-3 text-success';
+                feedback.textContent = data.message || 'Status berhasil diperbarui.';
+                window.setTimeout(function () { window.location.reload(); }, 700);
+            })
+            .catch(function (error) {
+                feedback.className = 'small mt-3 text-danger';
+                feedback.textContent = error.message;
+            })
+            .finally(function () {
+                button.disabled = false;
+                button.innerHTML = originalButton;
+            });
+    });
+})();
+</script>

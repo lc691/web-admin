@@ -2,7 +2,7 @@ import logging
 from fastapi import APIRouter, Form, HTTPException, Request, status, Query
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from app.templates import templates
+from app.core.templates import templates
 from app.core.database import get_dict_cursor
 
 from .file_import import import_show_files
@@ -30,16 +30,16 @@ def validate_show_data(data: dict) -> bool:
     title = data.get("title", "").strip()
     if not title:
         raise HTTPException(400, "Judul wajib diisi")
-    
+
     if len(title) < 3:
         raise HTTPException(400, "Judul minimal 3 karakter")
-    
+
     if len(title) > 255:
         raise HTTPException(400, "Judul maksimal 255 karakter")
-    
+
     if data.get("source_id") and not isinstance(data["source_id"], int):
         raise HTTPException(400, "Source ID tidak valid")
-    
+
     return True
 
 
@@ -71,7 +71,7 @@ async def show_list(
         search=search,
         include_stats=True,  # Set False untuk lebih cepat
     )
-    
+
     return templates.TemplateResponse(
         "shows/list.html",
         {
@@ -368,7 +368,7 @@ async def bulk_delete_shows(
 
     if errors and not deleted:
         raise HTTPException(
-            status_code=400, 
+            status_code=400,
             detail=f"Gagal menghapus semua show: {', '.join(errors[:3])}"
         )
 

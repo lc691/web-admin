@@ -1,0 +1,13 @@
+<script>
+window.AutoNameGeneratorAPI = {
+  async generate(payload) {
+    const response = await fetch('/api/auto-name-generator/generate', {
+      method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload), credentials: 'same-origin'
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || `Request gagal (${response.status})`);
+    return data;
+  }
+};
+</script>

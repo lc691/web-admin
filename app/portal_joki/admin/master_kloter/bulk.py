@@ -10,11 +10,12 @@ def _parse_ids(ids: str) -> list[int]:
     if not ids:
         raise HTTPException(status_code=400, detail="IDs tidak boleh kosong")
 
-    id_list = [int(value) for value in ids.split(",") if value.strip().isdigit()]
-    if not id_list:
+    parts = [value.strip() for value in ids.split(",") if value.strip()]
+    if not parts or any(not value.isdigit() for value in parts):
         raise HTTPException(status_code=400, detail="IDs tidak valid")
 
-    return id_list
+    # Hindari pemrosesan ID ganda dari payload form.
+    return list(dict.fromkeys(int(value) for value in parts))
 
 
 @router.post("/bulk-delete")
@@ -29,7 +30,7 @@ def bulk_delete(ids: str = Form(...)):
         except Exception:
             logger.exception("Error deleting kloter %s", kloter_id)
 
-    return RedirectResponse(f"/kloter?deleted={deleted}", status_code=303)
+    return RedirectResponse(f"/admin/portal-joki/kloter/?deleted={deleted}", status_code=303)
 
 
 @router.post("/bulk-status")
@@ -40,4 +41,4 @@ def bulk_status(
     id_list = _parse_ids(ids)
     updated = KloterRepository.bulk_update_status(id_list, aktif)
 
-    return RedirectResponse(f"/kloter?updated={updated}", status_code=303)
+    return RedirectResponse(f"/admin/portal-joki/kloter/?updated={updated}", status_code=303)

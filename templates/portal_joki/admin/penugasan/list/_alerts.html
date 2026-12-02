@@ -1,0 +1,14 @@
+{% set success_message = request.query_params.get('success') %}
+{% set error_message = request.query_params.get('error') or error %}
+{% if success_message %}
+<div class="alert alert-success alert-dismissible" role="alert">
+    <i class="ti ti-circle-check me-2"></i>{{ success_message }}
+    <a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a>
+</div>
+{% endif %}
+{% if error_message %}
+<div class="alert alert-danger alert-dismissible" role="alert">
+    <i class="ti ti-alert-circle me-2"></i>{{ error_message }}
+    <a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a>
+</div>
+{% endif %}

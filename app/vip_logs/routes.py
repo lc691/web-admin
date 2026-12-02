@@ -4,7 +4,7 @@ from fastapi import APIRouter, Form, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from app.templates import templates
+from app.core.templates import templates
 
 from .crud import delete_vip_log, get_all_vip_logs, get_log_by_id, update_vip_log
 

@@ -1,94 +1,140 @@
-<div class="d-flex flex-wrap gap-2 mb-4 align-items-center">
+<div class="songs-toolbar mb-4">
 
-    <!-- ================================================== -->
-    <!-- Left -->
-    <!-- ================================================== -->
+    <!-- LEFT: PRIMARY ACTIONS -->
+    <div class="songs-toolbar-left">
 
-    <div class="d-flex flex-wrap gap-2">
-
-        <button id="btn-create" class="btn btn-success btn-sm">
-            <i class="fas fa-plus me-1"></i>
+        <button
+            id="btn-create"
+            class="btn btn-primary"
+            type="button"
+        >
+            <i class="fas fa-plus me-2"></i>
             Add Song
         </button>
 
-
-        <button id="btn-import" class="btn btn-info btn-sm">
-            <i class="fas fa-file-import me-1"></i>
+        <button
+            id="btn-import"
+            class="btn btn-outline-secondary"
+            type="button"
+        >
+            <i class="fas fa-file-import me-2"></i>
             Import
         </button>
 
-
-        <button id="btn-export" class="btn btn-primary btn-sm">
-            <i class="fas fa-file-export me-1"></i>
+        <button
+            id="btn-export"
+            class="btn btn-outline-secondary"
+            type="button"
+        >
+            <i class="fas fa-file-export me-2"></i>
             Export
         </button>
 
+        <button
+            id="btn-daily-rotation"
+            class="btn btn-outline-secondary"
+            type="button"
+        >
+            <i class="ti ti-repeat me-2"></i>
+            Daily Rotation
+        </button>
 
-        <button id="btn-usage" class="btn btn-warning btn-sm">
-            <i class="fas fa-file-invoice me-1"></i>
+        <button
+            id="btn-usage"
+            class="btn btn-outline-secondary"
+            type="button"
+        >
+            <i class="fas fa-file-invoice me-2"></i>
             Usage
         </button>
 
     </div>
 
-    <!-- ================================================== -->
-    <!-- Right -->
-    <!-- ================================================== -->
-    <div class="d-flex flex-wrap gap-2 ms-auto">
+
+    <!-- RIGHT: MANAGEMENT ACTIONS -->
+    <div class="songs-toolbar-right">
 
         <div class="btn-group">
 
-            <button id="btn-bulk" class="btn btn-outline-primary btn-sm dropdown-toggle" type="button"
-                data-bs-toggle="dropdown" disabled>
-
-                <i class="ti ti-list-check me-1"></i>
+            <button
+                id="btn-bulk"
+                class="btn btn-outline-secondary dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                disabled
+            >
+                <i class="ti ti-list-check me-2"></i>
                 Bulk Actions
-
             </button>
 
-            <div class="dropdown-menu dropdown-menu-end">
+            <div class="dropdown-menu dropdown-menu-end songs-bulk-menu">
 
-                <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#bulk-status-modal">
-
+                <button
+                    class="dropdown-item"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#bulk-status-modal"
+                >
                     <i class="ti ti-edit me-2"></i>
                     Update Status
-
                 </button>
 
-                <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#bulk-artist-modal">
-
+                <button
+                    class="dropdown-item"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#bulk-artist-modal"
+                >
                     <i class="ti ti-user me-2"></i>
                     Change Artist
-
                 </button>
 
-                <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#bulk-release-modal">
-
+                <button
+                    class="dropdown-item"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#bulk-release-modal"
+                >
                     <i class="ti ti-calendar me-2"></i>
                     Update Release Date
+                </button>
 
+                <button
+                    class="dropdown-item"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#bulk-isrc-modal"
+                >
+                    <i class="ti ti-barcode me-2"></i>
+                    Update ISRC
                 </button>
 
                 <div class="dropdown-divider"></div>
 
-                <button class="dropdown-item text-danger" type="button" data-bs-toggle="modal"
-                    data-bs-target="#bulk-delete-modal">
-
+                <button
+                    class="dropdown-item text-danger"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#bulk-delete-modal"
+                >
                     <i class="ti ti-trash me-2"></i>
                     Delete Songs
-
                 </button>
 
             </div>
 
         </div>
 
-        <button id="btn-refresh" class="btn btn-outline-secondary btn-sm" type="button">
 
-            <i class="ti ti-refresh me-1"></i>
+        <button
+            id="btn-refresh"
+            class="btn btn-outline-secondary"
+            type="button"
+        >
+            <i class="ti ti-refresh me-2"></i>
             Refresh
-
         </button>
 
     </div>
+
 </div>

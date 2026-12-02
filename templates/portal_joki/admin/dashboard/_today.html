@@ -1,0 +1,57 @@
+<div class="col-md-8">
+        <div class="card dashboard-card h-100">
+            <div class="card-header dashboard-card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-calendar-event me-2"></i>
+                    Tugas Hari Ini
+                    <span class="badge bg-primary text-white ms-2">{{ today|length }}</span>
+                </h3>
+                <div class="card-actions">
+                    <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-sm btn-outline-primary dashboard-outline-btn">
+                        Lihat Semua
+                    </a>
+                </div>
+            </div>
+            <div class="card-body dashboard-card-body">
+                {% if today %}
+                    {% for task in today[:10] %}
+                    <div class="task-item">
+                        <div class="task-info">
+                            <div class="task-title">
+                                <span class="fw-bold">{{ task.joki_nama|default(task.nama)|default('-') }}</span>
+                                <span class="badge bg-secondary text-white">{{ task.kloter_nama|default(task.kloter)|default('-') }}</span>
+                                <span class="text-muted" style="font-weight: 400; font-size: 13px;">
+                                    Absen {{ task.absen_awal|default('-') }}-{{ task.absen_akhir|default('-') }}
+                                </span>
+                            </div>
+                            <div class="task-meta">
+                                <span>Target: {{ task.target_judul|default(0) }} judul</span>
+                                {% if task.deadline %}
+                                <span>Deadline: {{ task.deadline.strftime('%Y-%m-%d') if task.deadline is not string else task.deadline }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="task-status">
+                            {% set status_map = {0: 'Pending', 1: 'Upload', 2: 'Revisi', 3: 'Selesai'} %}
+                            {% set color_map = {0: 'warning', 1: 'info', 2: 'danger', 3: 'success'} %}
+                            <span class="badge bg-{{ color_map[task.status|default(0)] }}">
+                                {{ status_map[task.status|default(0)] }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    {% if today|length > 10 %}
+                    <div class="text-center mt-2">
+                        <small class="text-muted">+ {{ today|length - 10 }} tugas lainnya</small>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="ti ti-calendar-off" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
+                        Tidak ada tugas untuk hari ini.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>

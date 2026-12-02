@@ -1,0 +1,44 @@
+<form method="get" action="{{ url_for('portal_joki_admin_penugasan') }}" class="pj-filter-bar">
+    <div class="pj-filter-search">
+        <label class="form-label" for="assignmentSearch">Pencarian</label>
+        <div class="input-icon">
+            <span class="input-icon-addon"><i class="ti ti-search"></i></span>
+            <input id="assignmentSearch" type="search" name="search" value="{{ search or '' }}" class="form-control" placeholder="Cari instruksi, Joki, atau Kloter...">
+        </div>
+    </div>
+    <div>
+        <label class="form-label" for="filterStatus">Status</label>
+        <select id="filterStatus" name="status" class="form-select">
+            <option value="">Semua status</option>
+            {% for value, label in [(0, 'Pending'), (1, 'Upload'), (2, 'Revisi'), (3, 'Selesai')] %}
+            <option value="{{ value }}" {% if status is not none and status|string == value|string %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="form-label" for="filterJoki">Joki</label>
+        <select id="filterJoki" name="joki_id" class="form-select">
+            <option value="">Semua Joki</option>
+            {% for joki in joki_list|default([]) %}
+            <option value="{{ joki.id }}" {% if joki_id and joki_id|string == joki.id|string %}selected{% endif %}>{{ joki.nama|default(joki.username|default('Joki')) }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="form-label" for="filterKloter">Kloter</label>
+        <select id="filterKloter" name="kloter_id" class="form-select">
+            <option value="">Semua Kloter</option>
+            {% for kloter in kloter_list|default([]) %}
+            <option value="{{ kloter.id }}" {% if kloter_id and kloter_id|string == kloter.id|string %}selected{% endif %}>{{ kloter.nama|default(kloter.kode|default(kloter.kode_kloter|default('Kloter'))) }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="form-label" for="filterTanggal">Tanggal</label>
+        <input id="filterTanggal" type="date" name="tanggal" value="{{ tanggal or '' }}" class="form-control">
+    </div>
+    <div class="pj-filter-actions">
+        <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>Filter</button>
+        <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary" title="Reset filter"><i class="ti ti-refresh"></i></a>
+    </div>
+</form>

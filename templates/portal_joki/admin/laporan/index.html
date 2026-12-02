@@ -1,53 +1,32 @@
-{% extends "base.html" %}
-
-{% block title %}
-Laporan
-{% endblock %}
-
-
-{# ==========================================================
-   STYLES
-   ========================================================== #}
-
+{% extends "base/base.html" %}
+{% block title %}{{ title|default('Laporan') }}{% endblock %}
 {% block extra_styles %}
-    {% include "portal_joki/admin/laporan/partials/styles.html" %}
+{% include "portal_joki/admin/laporan/_styles.html" %}
 {% endblock %}
-
-
-{# ==========================================================
-   CONTENT
-   ========================================================== #}
-
 {% block content %}
-
-    {% include "portal_joki/admin/laporan/partials/header.html" %}
-
-    {% include "portal_joki/admin/laporan/partials/filter.html" %}
-
-    {% include "portal_joki/admin/laporan/partials/tabs.html" %}
-
-
-    {% if view == "statistik" %}
-
-        {% include "portal_joki/admin/laporan/partials/statistik.html" %}
-
-    {% elif view == "bulanan" %}
-
-        {% include "portal_joki/admin/laporan/partials/bulanan.html" %}
-
-    {% elif view == "harian" %}
-
-        {% include "portal_joki/admin/laporan/partials/harian.html" %}
-
-    {% endif %}
-
+<div class="container-xl laporan-page">
+  {% include "portal_joki/admin/laporan/_header.html" %}
+  {% if error %}
+    <div class="alert alert-danger alert-dismissible" role="alert">
+      <div class="d-flex"><div><i class="ti ti-alert-circle me-2"></i></div><div>{{ error }}</div></div>
+    </div>
+  {% endif %}
+  {% include "portal_joki/admin/laporan/_filters.html" %}
+  {% include "portal_joki/admin/laporan/_summary.html" %}
+  {% include "portal_joki/admin/laporan/_navigation.html" %}
+  <div class="tab-content pt-3">
+    <div class="tab-pane {% if view|default('bulanan') == 'bulanan' %}active show{% endif %}" id="view-bulanan">
+      {% include "portal_joki/admin/laporan/_monthly.html" %}
+    </div>
+    <div class="tab-pane {% if view == 'harian' %}active show{% endif %}" id="view-harian">
+      {% include "portal_joki/admin/laporan/_daily.html" %}
+    </div>
+    <div class="tab-pane {% if view == 'statistik' %}active show{% endif %}" id="view-statistik">
+      {% include "portal_joki/admin/laporan/_statistics.html" %}
+    </div>
+  </div>
+</div>
 {% endblock %}
-
-
-{# ==========================================================
-   SCRIPTS
-   ========================================================== #}
-
-{% block scripts %}
-    {% include "portal_joki/admin/laporan/partials/scripts.html" %}
+{% block extra_scripts %}
+{% include "portal_joki/admin/laporan/_scripts.html" %}
 {% endblock %}

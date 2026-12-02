@@ -46,4 +46,4 @@ def edit(
             detail=f"Gagal mengupdate data kloter: {str(exc)}",
         ) from exc
 
-    return RedirectResponse("/kloter?success=1", status_code=303)
+    return RedirectResponse("/admin/portal-joki/kloter/?success=1", status_code=303)

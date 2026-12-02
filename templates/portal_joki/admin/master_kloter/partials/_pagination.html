@@ -12,7 +12,7 @@
         <!-- HALAMAN SEBELUMNYA -->
         <li class="page-item {% if page <= 1 %}disabled{% endif %}">
             <a class="page-link"
-               href="/admin/portal-joki/kloter/?keyword={{ keyword|urlencode }}&page={{ page - 1 }}&per_page={{ per_page }}">
+               href="/admin/portal-joki/kloter/?keyword={{ keyword|urlencode }}&page={{ [page - 1, 1]|max }}&per_page={{ per_page }}">
                 ‹
             </a>
         </li>
@@ -42,7 +42,7 @@
         <!-- HALAMAN BERIKUTNYA -->
         <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
             <a class="page-link"
-               href="/admin/portal-joki/kloter/?keyword={{ keyword|urlencode }}&page={{ page + 1 }}&per_page={{ per_page }}">
+               href="/admin/portal-joki/kloter/?keyword={{ keyword|urlencode }}&page={{ [page + 1, total_pages]|min }}&per_page={{ per_page }}">
                 ›
             </a>
         </li>

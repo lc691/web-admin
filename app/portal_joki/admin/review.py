@@ -9,7 +9,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Request, Form, Query
 from fastapi.responses import JSONResponse, RedirectResponse
-from app.templates import templates
+from app.core.templates import templates
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.review.approve import (

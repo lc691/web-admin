@@ -4,7 +4,7 @@ from typing import Optional
 from fastapi import APIRouter, Form, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
 
-from app.templates import templates
+from app.core.templates import templates
 
 from .repository import RequiredChannelRepository
 
@@ -100,15 +100,15 @@ def create_required_channel(
     # Validasi
     username = validate_username(username)
     bot_username = validate_bot_username(bot_username)
-    
+
     # Cek duplikat
     existing = repo.get_by_username(username, bot_username)
     if existing:
         raise HTTPException(
-            400, 
+            400,
             f"Channel {username} sudah terdaftar untuk bot {bot_username}"
         )
-    
+
     try:
         logger.info(f"Creating required channel: {username} for bot {bot_username}")
         repo.create(
@@ -139,7 +139,7 @@ def toggle_required_channel(channel_id: int):
 
     new_status = not channel["is_active"]
     logger.info(f"Toggling channel {channel_id} to {new_status}")
-    
+
     repo.update(
         channel_id,
         is_active=new_status,
@@ -187,12 +187,12 @@ def update_required_channel(
 
     # Validasi username
     username = validate_username(username)
-    
+
     # Cek duplikat (kecuali dirinya sendiri)
     existing = repo.get_by_username(username)
     if existing and existing["id"] != channel_id:
         raise HTTPException(
-            400, 
+            400,
             f"Username {username} sudah digunakan oleh channel lain"
         )
 
@@ -217,10 +217,10 @@ def delete_required_channel(channel_id: int):
     channel = repo.get_by_id(channel_id)
     if not channel:
         raise HTTPException(status_code=404, detail="Channel not found")
-    
+
     logger.info(f"Deleting required channel {channel_id}: {channel.get('username')}")
     deleted = repo.delete(channel_id)
-    
+
     if not deleted:
         raise HTTPException(status_code=404, detail="Channel not found")
 
@@ -238,25 +238,25 @@ def bulk_create_required_channels(
     request: Request,
 ):
     import json
-    
+
     try:
         body = request.body()
         data = json.loads(body)
-        
+
         if not isinstance(data, list):
             raise HTTPException(400, "Data harus berupa array")
-        
+
         if len(data) > 100:
             raise HTTPException(400, "Maksimal 100 channel per request")
-        
+
         results = repo.bulk_create(data)
-        
+
         return {
             "success": True,
             "created": len(results),
             "data": results,
         }
-        
+
     except json.JSONDecodeError:
         raise HTTPException(400, "Invalid JSON format")
     except Exception as e:
@@ -273,7 +273,7 @@ def get_required_channels_stats(
 ):
     total = len(repo.list_all())
     active = repo.get_active_count(bot_username)
-    
+
     return {
         "total": total,
         "active": active,

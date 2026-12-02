@@ -1,0 +1,773 @@
+<script>
+$(document).ready(function () {
+
+    // =========================================================
+    // CONFIGURATION
+    // =========================================================
+
+    const baseUrl = '/api/songs/daily-rotation';
+
+    const $modal = $('#modal-daily-rotation');
+    const $history = $('#daily-rotation-history');
+    const $detail = $('#daily-rotation-detail');
+    const $exportButton = $('#btn-daily-rotation-export');
+
+    // =========================================================
+    // UTILITY FUNCTIONS
+    // =========================================================
+
+    function escapeHtml(value) {
+        return $('<div>').text(value ?? '').html();
+    }
+
+    function formatDate(value) {
+        if (!value) return '-';
+
+        const date = new Date(value);
+
+        return Number.isNaN(date.getTime())
+            ? value
+            : date.toLocaleString('id-ID');
+    }
+
+    async function readError(response) {
+        try {
+            const data = await response.json();
+
+            return (
+                data.detail ||
+                data.message ||
+                `HTTP ${response.status}`
+            );
+
+        } catch (_) {
+            return `HTTP ${response.status}`;
+        }
+    }
+
+    function setFeedback(message, type = 'muted') {
+        const $status = $('.rotation-status-text');
+
+        if ($status.length) {
+            $status
+                .removeClass(
+                    'text-muted text-success text-danger text-warning'
+                )
+                .addClass(`text-${type}`)
+                .text(message);
+
+            return;
+        }
+
+        // Fallback jika HTML belum menggunakan struktur status-text.
+        $('#daily-rotation-feedback')
+            .removeClass(
+                'text-muted text-success text-danger text-warning'
+            )
+            .addClass(`text-${type}`)
+            .text(message);
+    }
+
+    // =========================================================
+    // LOAD AVAILABLE STOCK
+    // =========================================================
+
+    async function loadDailyRotationStock() {
+
+        const $stock = $('.rotation-stock-text');
+
+        if (!$stock.length) return;
+
+        $stock.text('Memperbarui stok...');
+
+        try {
+
+            const response = await fetch(
+                `${baseUrl}/stock`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    cache: 'no-store'
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(await readError(response));
+            }
+
+            const data = await response.json();
+
+            const total = Number(data.available_songs);
+
+            if (!Number.isFinite(total)) {
+                throw new Error('Format jumlah stok tidak valid.');
+            }
+
+            $stock.text(
+                `${total.toLocaleString('id-ID')} lagu tersedia`
+            );
+
+            $stock.removeClass('text-danger text-warning')
+                  .addClass('text-muted');
+
+        } catch (error) {
+
+            console.error(
+                'Gagal mengambil stok Daily Rotation:',
+                error
+            );
+
+            $stock
+                .text('Stok tidak dapat dimuat')
+                .removeClass('text-muted text-success')
+                .addClass('text-danger');
+        }
+    }
+
+    // =========================================================
+    // LOAD BATCH HISTORY
+    // =========================================================
+
+    async function loadHistory() {
+
+        $history.html(`
+            <tr>
+                <td colspan="5" class="text-muted text-center">
+                    <i class="ti ti-loader ti-spin me-1"></i>
+                    Memuat riwayat...
+                </td>
+            </tr>
+        `);
+
+        try {
+
+            const response = await fetch(
+                `${baseUrl}/history?limit=30`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    cache: 'no-store'
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(await readError(response));
+            }
+
+            const data = await response.json();
+
+            const items = Array.isArray(data.items)
+                ? data.items
+                : [];
+
+            if (!items.length) {
+
+                $history.html(`
+                    <tr>
+                        <td colspan="5"
+                            class="text-muted text-center py-4">
+
+                            <i class="ti ti-inbox fs-2 d-block mb-2"></i>
+
+                            Belum ada batch Daily Rotation.
+
+                        </td>
+                    </tr>
+                `);
+
+                return;
+            }
+
+            $history.html(
+                items.map(item => {
+
+                    const batchId = Number(item.id);
+
+                    return `
+                        <tr>
+
+                            <td>
+                                <strong>#${batchId}</strong>
+                            </td>
+
+                            <td>
+                                ${escapeHtml(
+                                    formatDate(item.created_at)
+                                )}
+                            </td>
+
+                            <td>
+                                ${Number(
+                                    item.total_songs || 0
+                                ).toLocaleString('id-ID')}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    <i class="ti ti-check me-1"></i>
+                                    Tersimpan
+                                </span>
+                            </td>
+
+                            <td class="text-end">
+
+                                <div class="btn-list justify-content-end">
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-outline-primary btn-daily-rotation-detail"
+                                        data-batch-id="${batchId}">
+
+                                        <i class="ti ti-eye me-1"></i>
+                                        Detail
+
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-outline-danger btn-daily-rotation-delete"
+                                        data-batch-id="${batchId}">
+
+                                        <i class="ti ti-trash me-1"></i>
+                                        Hapus
+
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    `;
+
+                }).join('')
+            );
+
+        } catch (error) {
+
+            console.error(
+                'Gagal memuat Daily Rotation history:',
+                error
+            );
+
+            $history.html(`
+                <tr>
+                    <td colspan="5"
+                        class="text-danger text-center py-3">
+
+                        ${escapeHtml(error.message)}
+
+                    </td>
+                </tr>
+            `);
+        }
+    }
+
+    // =========================================================
+    // REFRESH DATA
+    // =========================================================
+
+    async function refreshDailyRotation() {
+        await Promise.all([
+            loadHistory(),
+            loadDailyRotationStock()
+        ]);
+    }
+
+    // =========================================================
+    // OPEN MODAL
+    // =========================================================
+
+    $('#btn-daily-rotation').on('click', function () {
+
+        $modal.modal('show');
+
+        refreshDailyRotation();
+    });
+
+    // =========================================================
+    // REFRESH HISTORY BUTTON
+    // =========================================================
+
+    $('#btn-daily-rotation-refresh').on('click', function () {
+        refreshDailyRotation();
+    });
+
+    // =========================================================
+    // EXPORT DAILY ROTATION
+    // =========================================================
+
+    $exportButton.on('click', async function () {
+
+        const $button = $(this);
+
+        const rawTarget = String(
+            $('#daily-rotation-target').val() || ''
+        ).trim();
+
+        const target = rawTarget
+            ? Number(rawTarget)
+            : null;
+
+        // Validasi target
+        if (
+            target !== null &&
+            (
+                !Number.isInteger(target) ||
+                target < 1 ||
+                target > 10000
+            )
+        ) {
+
+            setFeedback(
+                'Jumlah lagu harus bilangan bulat 1–10.000.',
+                'warning'
+            );
+
+            return;
+        }
+
+        try {
+
+            $button
+                .prop('disabled', true)
+                .html(`
+                    <i class="ti ti-loader ti-spin me-1"></i>
+                    Memproses...
+                `);
+
+            setFeedback(
+                'Memilih lagu, membuat TXT, dan menyimpan riwayat batch...',
+                'muted'
+            );
+
+            const url = target === null
+                ? `${baseUrl}/export`
+                : `${baseUrl}/export?target=${encodeURIComponent(target)}`;
+
+            const response = await fetch(
+                url,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'text/plain'
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(await readError(response));
+            }
+
+            // -------------------------------------------------
+            // DOWNLOAD TXT
+            // -------------------------------------------------
+
+            const blob = await response.blob();
+
+            const disposition =
+                response.headers.get('Content-Disposition') || '';
+
+            const match = disposition.match(
+                /filename="?([^"]+)"?/i
+            );
+
+            const batchId =
+                response.headers.get(
+                    'X-Daily-Rotation-Batch-ID'
+                ) || 'export';
+
+            const filename = match
+                ? match[1]
+                : `daily_rotation_batch_${batchId}.txt`;
+
+            const objectUrl = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+
+            link.href = objectUrl;
+            link.download = filename;
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+            // Beri kesempatan browser memulai download.
+            setTimeout(() => {
+                URL.revokeObjectURL(objectUrl);
+            }, 1000);
+
+            // -------------------------------------------------
+            // EXPORT RESULT
+            // -------------------------------------------------
+
+            const total =
+                response.headers.get(
+                    'X-Daily-Rotation-Total'
+                ) || '—';
+
+            setFeedback(
+                `Berhasil! Batch #${batchId}, ${total} lagu.`,
+                'success'
+            );
+
+            // Perbarui riwayat dan stok setelah export.
+            await refreshDailyRotation();
+
+        } catch (error) {
+
+            console.error(
+                'Daily Rotation export gagal:',
+                error
+            );
+
+            setFeedback(
+                error.message || 'Daily Rotation export gagal.',
+                'danger'
+            );
+
+        } finally {
+
+            $button
+                .prop('disabled', false)
+                .html(`
+                    <i class="ti ti-file-download me-1"></i>
+                    Export Daily Rotation
+                `);
+        }
+    });
+
+    // =========================================================
+    // DELETE BATCH
+    // =========================================================
+
+    async function deleteDailyRotationBatch(batchId, $button) {
+
+        const confirmed = confirm(
+            `Yakin ingin menghapus batch #${batchId}?\n\n` +
+            `Data batch, detail lagu, dan riwayat penggunaan ` +
+            `yang terkait akan dihapus sesuai proses backend.\n\n` +
+            `Tindakan ini tidak dapat dibatalkan.`
+        );
+
+        if (!confirmed) return;
+
+        const originalHtml = $button.html();
+
+        try {
+
+            $button
+                .prop('disabled', true)
+                .html(`
+                    <i class="ti ti-loader ti-spin"></i>
+                `);
+
+            const response = await fetch(
+                `${baseUrl}/batches/${batchId}`,
+                {
+                    method: 'DELETE',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(await readError(response));
+            }
+
+            setFeedback(
+                `Batch #${batchId} berhasil dihapus.`,
+                'success'
+            );
+
+            // Perbarui riwayat dan stok.
+            await refreshDailyRotation();
+
+            // Kosongkan detail jika sedang menampilkan batch tersebut.
+            $detail.empty();
+
+        } catch (error) {
+
+            console.error(
+                'Gagal menghapus Daily Rotation batch:',
+                error
+            );
+
+            alert(error.message);
+
+            $button
+                .prop('disabled', false)
+                .html(originalHtml);
+        }
+    }
+
+    // Event tombol hapus
+    $(document).on(
+        'click',
+        '.btn-daily-rotation-delete',
+        function () {
+
+            const batchId = Number(
+                this.dataset.batchId
+            );
+
+            if (
+                !Number.isInteger(batchId) ||
+                batchId < 1
+            ) {
+                return;
+            }
+
+            deleteDailyRotationBatch(
+                batchId,
+                $(this)
+            );
+        }
+    );
+
+    // =========================================================
+    // YOUTUBE LINK RENDERER
+    // =========================================================
+
+    function renderYoutubeLink(value) {
+
+        if (!value) {
+            return `
+                <span class="text-muted">
+                    Tidak tersedia
+                </span>
+            `;
+        }
+
+        try {
+
+            const url = new URL(value);
+
+            if (
+                !['http:', 'https:'].includes(url.protocol)
+            ) {
+                throw new Error('Invalid protocol');
+            }
+
+            return `
+                <a
+                    href="${escapeHtml(url.href)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-sm btn-outline-danger">
+
+                    <i class="ti ti-brand-youtube me-1"></i>
+                    Buka YouTube
+
+                </a>
+            `;
+
+        } catch (_) {
+
+            return `
+                <span class="text-muted">
+                    Link tidak valid
+                </span>
+            `;
+        }
+    }
+
+    // =========================================================
+    // BATCH DETAIL
+    // =========================================================
+
+    $(document).on(
+        'click',
+        '.btn-daily-rotation-detail',
+        async function () {
+
+            const batchId = Number(
+                this.dataset.batchId
+            );
+
+            if (
+                !Number.isInteger(batchId) ||
+                batchId < 1
+            ) {
+                return;
+            }
+
+            $detail.html(`
+                <div class="text-muted py-3">
+                    <i class="ti ti-loader ti-spin me-1"></i>
+                    Memuat detail batch...
+                </div>
+            `);
+
+            try {
+
+                const response = await fetch(
+                    `${baseUrl}/batches/${batchId}`,
+                    {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(await readError(response));
+                }
+
+                const data = await response.json();
+
+                const songs = Array.isArray(data.items)
+                    ? data.items
+                    : [];
+
+                // -------------------------------------------------
+                // RENDER DETAIL
+                // -------------------------------------------------
+
+                $detail.html(`
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <h4 class="card-title mb-0">
+
+                                <i class="ti ti-list-details me-1"></i>
+
+                                Detail Batch #${batchId}
+
+                                <span class="text-muted">
+                                    (${songs.length.toLocaleString('id-ID')} lagu)
+                                </span>
+
+                            </h4>
+
+                        </div>
+
+                        <div
+                            class="table-responsive"
+                            style="max-height: 360px; overflow-y: auto;">
+
+                            <table class="
+                                table
+                                table-sm
+                                table-vcenter
+                                table-striped
+                                mb-0
+                            ">
+
+                                <thead>
+                                    <tr>
+                                        <th style="width: 45px;">#</th>
+                                        <th>Judul</th>
+                                        <th>Artis</th>
+                                        <th>Channel</th>
+                                        <th>YouTube</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    ${
+                                        songs.length
+
+                                        ? songs.map((song, index) => `
+
+                                            <tr>
+
+                                                <td>
+                                                    ${index + 1}
+                                                </td>
+
+                                                <td>
+                                                    ${escapeHtml(
+                                                        song.title || '-'
+                                                    )}
+                                                </td>
+
+                                                <td>
+                                                    ${escapeHtml(
+                                                        song.artist || '-'
+                                                    )}
+                                                </td>
+
+                                                <td>
+                                                    ${escapeHtml(
+                                                        song.channel_name || '-'
+                                                    )}
+                                                </td>
+
+                                                <td>
+                                                    ${renderYoutubeLink(
+                                                        song.youtube_url
+                                                    )}
+                                                </td>
+
+                                                <td>
+                                                    <span class="badge bg-secondary-lt">
+                                                        ${escapeHtml(
+                                                            song.song_status ?? 'NULL'
+                                                        )}
+                                                    </span>
+                                                </td>
+
+                                            </tr>
+
+                                        `).join('')
+
+                                        : `
+                                            <tr>
+                                                <td
+                                                    colspan="6"
+                                                    class="text-center text-muted py-4">
+
+                                                    Tidak ada lagu dalam batch ini.
+
+                                                </td>
+                                            </tr>
+                                        `
+                                    }
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                `);
+
+            } catch (error) {
+
+                console.error(
+                    'Gagal memuat detail batch:',
+                    error
+                );
+
+                $detail.html(`
+                    <div class="alert alert-danger">
+                        ${escapeHtml(error.message)}
+                    </div>
+                `);
+            }
+        }
+    );
+
+    // =========================================================
+    // INITIAL STATE
+    // =========================================================
+
+    $('.rotation-stock-text').text('Stok belum dimuat');
+
+});
+</script>

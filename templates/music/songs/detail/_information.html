@@ -1,4 +1,45 @@
 <!-- ================================================= -->
+<!-- ISRC -->
+<!-- ================================================= -->
+
+<tr>
+
+    <th>
+
+        ISRC
+
+    </th>
+
+    <td>
+
+        {% if song.isrc %}
+
+        <span class="font-monospace fw-semibold text-uppercase">
+            {{ song.isrc }}
+        </span>
+
+        <button type="button" class="btn btn-sm btn-outline-secondary ms-2"
+            onclick="navigator.clipboard.writeText('{{ song.isrc }}')"
+            title="Copy ISRC">
+
+            <i class="ti ti-copy"></i>
+
+        </button>
+
+        {% else %}
+
+        <span class="text-muted">
+            -
+        </span>
+
+        {% endif %}
+
+    </td>
+
+</tr>
+
+
+<!-- ================================================= -->
 <!-- YOUTUBE -->
 <!-- ================================================= -->
 

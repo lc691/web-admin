@@ -1,97 +1,152 @@
-<div class="card shadow-sm mb-4">
+<div class="card songs-filter-card mb-4">
+
     <div class="card-body">
-        <div class="row g-3 align-items-end">
 
-            <!-- ================================================== -->
-            <!-- Search -->
-            <!-- ================================================== -->
-            <div class="col-lg-3">
-                <label class="form-label fw-bold" for="filter-keyword">
-                    <i class="fas fa-search me-1"></i> Search
+        <!-- FILTER HEADER -->
+        <div class="d-flex align-items-center justify-content-between mb-3">
+
+            <div>
+                <h3 class="card-title mb-1">
+                    <i class="fas fa-sliders-h me-2"></i>
+                    Filter Songs
+                </h3>
+
+                <div class="text-secondary small">
+                    Find and filter songs by keyword, channel, artist, and status.
+                </div>
+            </div>
+
+            <button
+                id="btn-reset-filter"
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+            >
+                <i class="fas fa-undo me-1"></i>
+                Reset Filter
+            </button>
+
+        </div>
+
+
+        <!-- FILTER FIELDS -->
+        <div class="row g-3">
+
+            <!-- SEARCH -->
+            <div class="col-12 col-xl-3">
+
+                <label class="form-label" for="filter-keyword">
+                    <i class="fas fa-search me-1"></i>
+                    Search
                 </label>
 
-                <input id="filter-keyword" class="form-control" type="text" placeholder="Title, Artist, Channel...">
+                <input
+                    id="filter-keyword"
+                    class="form-control"
+                    type="text"
+                    placeholder="Title, Artist, ISRC, Channel..."
+                >
+
             </div>
 
 
-            <!-- ================================================== -->
-            <!-- Channel -->
-            <!-- ================================================== -->
-            <div class="col-lg-2">
-                <label class="form-label fw-bold" for="filter-channel">
-                    <i class="fas fa-broadcast-tower me-1"></i> Channel
+            <!-- CHANNEL -->
+            <div class="col-12 col-xl-3">
+
+                <label class="form-label" for="filter-channel">
+                    <i class="fas fa-broadcast-tower me-1"></i>
+                    Channel
                 </label>
 
-                <select id="filter-channel" class="form-select">
-                    <option value="">
-                        All Channels
-                    </option>
+                <div class="input-group">
 
-                    {% for channel in channels %}
-                    <option value="{{ channel.id }}">
-                        {{ channel.name }}
-                    </option>
-                    {% endfor %}
-                </select>
+                    <select id="filter-channel" class="form-select">
+
+                        <option value="">All Channels</option>
+
+                        {% for channel in channels %}
+                        <option value="{{ channel.id }}">
+                            {{ channel.name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                    <button
+                        id="btn-copy-list"
+                        type="button"
+                        class="btn btn-outline-primary"
+                        title="Copy Song List"
+                        aria-label="Copy Song List"
+                        disabled
+                    >
+                        <i class="fas fa-copy"></i>
+                    </button>
+
+                </div>
+
             </div>
 
 
-            <!-- ================================================== -->
-            <!-- Artist -->
-            <!-- ================================================== -->
-            <div class="col-lg-2">
-                <label class="form-label fw-bold" for="filter-artist">
-                    <i class="fas fa-user me-1"></i> Artist
+            <!-- ARTIST -->
+            <div class="col-12 col-xl-2">
+
+                <label class="form-label" for="filter-artist">
+                    <i class="fas fa-user me-1"></i>
+                    Artist
                 </label>
 
                 <select id="filter-artist" class="form-select">
-                    <option value="">
-                        All Artists
-                    </option>
+
+                    <option value="">All Artists</option>
 
                     {% for artist in artists %}
-                    <option value="{{ artist.id }}" data-channel="{{ artist.channel_id }}">
+                    <option
+                        value="{{ artist.id }}"
+                        data-channel="{{ artist.channel_id }}"
+                    >
                         {{ artist.name }}
                     </option>
                     {% endfor %}
+
                 </select>
+
             </div>
 
 
-            <!-- ================================================== -->
-            <!-- Status -->
-            <!-- ================================================== -->
-            <div class="col-lg-2">
-                <label class="form-label fw-bold" for="filter-status">
-                    <i class="fas fa-tag me-1"></i> Status
+            <!-- STATUS -->
+            <div class="col-12 col-xl-2">
+
+                <label class="form-label" for="filter-status">
+                    <i class="fas fa-tag me-1"></i>
+                    Status
                 </label>
 
                 <select id="filter-status" class="form-select">
-                    <option value="">
-                        All Status
-                    </option>
+
+                    <option value="">All Status</option>
 
                     {% for status in statuses %}
                     <option value="{{ status.value }}">
                         {{ status.label }}
                     </option>
                     {% endfor %}
+
                 </select>
+
             </div>
 
 
-            <!-- ================================================== -->
-            <!-- Duplicate -->
-            <!-- ================================================== -->
-            <div class="col-lg-2">
-                <label class="form-label fw-bold" for="filter-duplicate">
-                    <i class="fas fa-copy me-1"></i> Duplicate
+            <!-- DUPLICATE -->
+            <div class="col-12 col-xl-2">
+
+                <label class="form-label" for="filter-duplicate">
+                    <i class="fas fa-copy me-1"></i>
+                    Duplicate
                 </label>
 
                 <select id="filter-duplicate" class="form-select">
-                    <option value="">
-                        All
-                    </option>
+
+                    <option value="">All</option>
 
                     <option value="artist">
                         Duplicate Artist
@@ -100,20 +155,13 @@
                     <option value="clean">
                         Unique Artist
                     </option>
+
                 </select>
+
             </div>
-
-
-            <!-- ================================================== -->
-            <!-- Reset -->
-            <!-- ================================================== -->
-            <div class="col-lg-1">
-                <button id="btn-reset-filter" type="button" class="btn btn-outline-secondary w-100">
-                    <i class="fas fa-undo"></i>
-                </button>
-            </div>
-
 
         </div>
+
     </div>
+
 </div>

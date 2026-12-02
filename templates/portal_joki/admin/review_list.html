@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base/base.html" %}
 
 {% block title %}Daftar Review{% endblock %}
 
@@ -11,7 +11,7 @@
         margin-bottom: 1.5rem;
         border: 1px solid var(--tblr-border-color);
     }
-    
+
     .filter-section .form-control,
     .filter-section .form-select {
         border-radius: var(--tblr-border-radius);
@@ -21,14 +21,14 @@
         background: var(--tblr-bg-surface);
         color: var(--tblr-body-color);
     }
-    
+
     .filter-section .form-control:focus,
     .filter-section .form-select:focus {
         border-color: var(--tblr-primary);
         outline: none;
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     }
-    
+
     .review-card {
         background: var(--tblr-bg-surface);
         border-radius: var(--tblr-border-radius);
@@ -37,12 +37,12 @@
         margin-bottom: 0.75rem;
         transition: all 0.2s ease;
     }
-    
+
     .review-card:hover {
         border-color: var(--tblr-primary);
         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
     }
-    
+
     .review-card .review-header {
         display: flex;
         align-items: center;
@@ -51,28 +51,28 @@
         gap: 8px;
         margin-bottom: 6px;
     }
-    
+
     .review-card .review-header .review-info {
         display: flex;
         align-items: center;
         gap: 12px;
         flex-wrap: wrap;
     }
-    
+
     .review-card .review-header .review-info .reviewer {
         font-weight: 600;
         font-size: 14px;
     }
-    
+
     .review-card .review-header .review-info .review-meta {
         font-size: 12px;
         color: var(--tblr-muted);
     }
-    
+
     .review-card .review-body {
         padding-left: 0;
     }
-    
+
     .review-card .review-body .review-comment {
         font-size: 14px;
         margin: 4px 0;
@@ -81,7 +81,7 @@
         border-radius: var(--tblr-border-radius);
         border-left: 3px solid var(--tblr-primary);
     }
-    
+
     .review-card .review-body .task-info {
         font-size: 13px;
         color: var(--tblr-muted);
@@ -90,54 +90,54 @@
         flex-wrap: wrap;
         margin-top: 4px;
     }
-    
+
     .review-card .review-body .task-info .task-link {
         color: var(--tblr-primary);
         text-decoration: none;
     }
-    
+
     .review-card .review-body .task-info .task-link:hover {
         text-decoration: underline;
     }
-    
+
     .review-card .review-actions {
         display: flex;
         gap: 6px;
         flex-wrap: wrap;
         margin-top: 8px;
     }
-    
+
     .review-card .review-actions .btn-sm {
         padding: 4px 12px;
         font-size: 12px;
     }
-    
+
     .empty-state {
         text-align: center;
         padding: 3rem 1.5rem;
         color: var(--tblr-muted);
     }
-    
+
     .empty-state i {
         font-size: 48px;
         display: block;
         margin-bottom: 12px;
         opacity: 0.3;
     }
-    
+
     .status-badge {
         font-size: 12px;
         padding: 3px 12px;
         border-radius: 20px;
     }
-    
+
     .pagination-custom {
         display: flex;
         gap: 4px;
         align-items: center;
         flex-wrap: wrap;
     }
-    
+
     .pagination-custom .page-link {
         padding: 6px 12px;
         border-radius: var(--tblr-border-radius);
@@ -147,19 +147,19 @@
         text-decoration: none;
         transition: all 0.2s ease;
     }
-    
+
     .pagination-custom .page-link:hover {
         background: var(--tblr-primary);
         color: white;
         border-color: var(--tblr-primary);
     }
-    
+
     .pagination-custom .page-link.active {
         background: var(--tblr-primary);
         color: white;
         border-color: var(--tblr-primary);
     }
-    
+
     .pagination-custom .page-link.disabled {
         opacity: 0.5;
         cursor: not-allowed;
@@ -207,7 +207,7 @@
         </div>
         <div class="col-md-4">
             <label class="form-label small text-muted">Penugasan ID</label>
-            <input type="number" name="penugasan_id" class="form-control" 
+            <input type="number" name="penugasan_id" class="form-control"
                    placeholder="ID Penugasan" value="{{ penugasan_id or '' }}">
         </div>
         <div class="col-md-4">
@@ -257,12 +257,12 @@
                         <span class="text-muted small">#{{ review.id }}</span>
                     </div>
                 </div>
-                
+
                 <div class="review-body">
                     {% if review.komentar %}
                     <div class="review-comment">{{ review.komentar }}</div>
                     {% endif %}
-                    
+
                     <div class="task-info">
                         <span>
                             <i class="ti ti-calendar me-1"></i>
@@ -280,28 +280,28 @@
                             <i class="ti ti-file me-1"></i>
                             Absen {{ review.absen_awal|default('-') }}-{{ review.absen_akhir|default('-') }}
                         </span>
-                        <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=review.penugasan_id) }}" 
+                        <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=review.penugasan_id) }}"
                            class="task-link" target="_blank">
                             <i class="ti ti-eye me-1"></i> Lihat Penugasan
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="review-actions">
-                    <a href="{{ url_for('portal_joki_admin_review_detail', review_id=review.id) }}" 
+                    <a href="{{ url_for('portal_joki_admin_review_detail', review_id=review.id) }}"
                        class="btn btn-sm btn-outline-primary">
                         <i class="ti ti-eye me-1"></i> Detail
                     </a>
-                    
+
                     {% if review.status == 2 or review.status == 3 %}
-                    <button class="btn btn-sm btn-outline-success" 
+                    <button class="btn btn-sm btn-outline-success"
                             onclick="approveReview({{ review.id }})">
                         <i class="ti ti-check me-1"></i> Approve
                     </button>
                     {% endif %}
-                    
+
                     {% if review.status == 1 %}
-                    <button class="btn btn-sm btn-outline-danger" 
+                    <button class="btn btn-sm btn-outline-danger"
                             onclick="rejectReview({{ review.id }})">
                         <i class="ti ti-rotate me-1"></i> Revisi
                     </button>
@@ -317,7 +317,7 @@
         </div>
         {% endif %}
     </div>
-    
+
     <!-- Pagination -->
     {% if total_pages and total_pages > 1 %}
     <div class="card-footer d-flex align-items-center justify-content-between flex-wrap gap-2">
@@ -325,20 +325,20 @@
             Halaman {{ page }} dari {{ total_pages }} ({{ total }} total)
         </div>
         <div class="pagination-custom">
-            <a href="?page=1&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}" 
+            <a href="?page=1&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}"
                class="page-link {% if page == 1 %}disabled{% endif %}">
                 <i class="ti ti-chevrons-left"></i>
             </a>
-            <a href="?page={{ page - 1 }}&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}" 
+            <a href="?page={{ page - 1 }}&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}"
                class="page-link {% if page == 1 %}disabled{% endif %}">
                 <i class="ti ti-chevron-left"></i>
             </a>
-            
+
             {% for p in range(1, total_pages + 1) %}
                 {% if p == page %}
                 <span class="page-link active">{{ p }}</span>
                 {% elif p <= 3 or p > total_pages - 3 or p >= page - 2 and p <= page + 2 %}
-                <a href="?page={{ p }}&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}" 
+                <a href="?page={{ p }}&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}"
                    class="page-link">
                     {{ p }}
                 </a>
@@ -348,12 +348,12 @@
                 <span class="page-link disabled">...</span>
                 {% endif %}
             {% endfor %}
-            
-            <a href="?page={{ page + 1 }}&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}" 
+
+            <a href="?page={{ page + 1 }}&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}"
                class="page-link {% if page == total_pages %}disabled{% endif %}">
                 <i class="ti ti-chevron-right"></i>
             </a>
-            <a href="?page={{ total_pages }}&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}" 
+            <a href="?page={{ total_pages }}&limit={{ limit }}{% if status %}&status={{ status }}{% endif %}{% if penugasan_id %}&penugasan_id={{ penugasan_id }}{% endif %}"
                class="page-link {% if page == total_pages %}disabled{% endif %}">
                 <i class="ti ti-chevrons-right"></i>
             </a>
@@ -377,7 +377,7 @@
             </div>
             <div class="modal-body">
                 <p>Masukkan komentar revisi untuk penugasan ini.</p>
-                <textarea class="form-control" id="rejectComment" rows="4" 
+                <textarea class="form-control" id="rejectComment" rows="4"
                           placeholder="Masukkan komentar revisi..." required></textarea>
                 <div class="text-muted small mt-1">Komentar revisi wajib diisi.</div>
             </div>
@@ -399,7 +399,7 @@
     // STATE
     // ==========================================================
     var currentReviewId = null;
-    
+
     // ==========================================================
     // APPROVE REVIEW
     // ==========================================================
@@ -424,7 +424,7 @@
                 if (result.value) {
                     formData.append('komentar', result.value);
                 }
-                
+
                 fetch('/admin/portal-joki/review/' + reviewId + '/approve', {
                     method: 'POST',
                     body: formData
@@ -445,7 +445,7 @@
             }
         });
     }
-    
+
     // ==========================================================
     // REJECT REVIEW
     // ==========================================================
@@ -455,22 +455,22 @@
         var modal = new bootstrap.Modal(document.getElementById('rejectModal'));
         modal.show();
     }
-    
+
     document.getElementById('confirmRejectBtn').addEventListener('click', function() {
         var comment = document.getElementById('rejectComment').value.trim();
-        
+
         if (!comment) {
             Swal.fire('Error', 'Komentar revisi wajib diisi.', 'error');
             return;
         }
-        
+
         var btn = this;
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Mengirim...';
-        
+
         var formData = new FormData();
         formData.append('komentar', comment);
-        
+
         fetch('/admin/portal-joki/review/' + currentReviewId + '/reject', {
             method: 'POST',
             body: formData
@@ -495,7 +495,7 @@
             btn.innerHTML = '<i class="ti ti-rotate me-1"></i> Kirim Revisi';
         });
     });
-    
+
     // ==========================================================
     // AUTO SUBMIT FILTER
     // ==========================================================
@@ -506,20 +506,20 @@
             }
         });
     });
-    
+
     // ==========================================================
     // SHOW SUCCESS/ERROR MESSAGES
     // ==========================================================
     var urlParams = new URLSearchParams(window.location.search);
     var success = urlParams.get('success');
     var error = urlParams.get('error');
-    
+
     if (success) {
         Swal.fire('Sukses', success, 'success');
         var newUrl = window.location.pathname + window.location.search.replace(/[?&]success=[^&]*/, '');
         window.history.replaceState({}, document.title, newUrl);
     }
-    
+
     if (error) {
         Swal.fire('Error', error, 'error');
         var newUrl = window.location.pathname + window.location.search.replace(/[?&]error=[^&]*/, '');

@@ -1,0 +1,12 @@
+<div class="laporan-heading">
+  <div>
+    <div class="page-pretitle">PORTAL JOKI / ANALITIK</div>
+    <h2 class="page-title">Laporan & Analitik</h2>
+    <p>Pantau aktivitas, progres pekerjaan, dan performa Joki.</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-outline-secondary" href="{{ url_for('portal_joki_admin_laporan_export') }}?start_date={{ tahun }}-{{ '%02d'|format(bulan) }}-01&end_date={{ now.strftime('%Y-%m-%d') if now else '' }}&format=csv">
+      <i class="ti ti-download me-1"></i> Export CSV
+    </a>
+  </div>
+</div>

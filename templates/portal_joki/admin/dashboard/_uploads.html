@@ -1,0 +1,48 @@
+<div class="col-md-7">
+        <div class="card dashboard-card h-100">
+            <div class="card-header dashboard-card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-upload me-2"></i>
+                    Upload Terbaru
+                </h3>
+                <div class="card-actions">
+                    <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-sm btn-outline-primary dashboard-outline-btn">
+                        <i class="ti ti-arrow-right me-1"></i> Lihat Semua
+                    </a>
+                </div>
+            </div>
+            <div class="card-body dashboard-card-body scrollable-body">
+                {% if recent_uploads %}
+                    {% for upload in recent_uploads[:5] %}
+                    <div class="upload-card mb-2">
+                        <div class="upload-icon">
+                            <i class="ti ti-file-image"></i>
+                        </div>
+                        <div class="upload-info">
+                            <div class="filename">{{ upload.original_filename|default(upload.file_path)|default('file') }}</div>
+                            <div class="upload-meta">
+                                <span>{{ upload.joki_nama|default(upload.nama)|default('-') }}</span>
+                                <span class="mx-1">•</span>
+                                <span>{{ upload.tanggal }}</span>
+                            </div>
+                        </div>
+                        <span class="btn btn-sm btn-outline-secondary disabled" aria-disabled="true" title="Pratinjau belum tersedia">
+                            <i class="ti ti-eye-off"></i>
+                        </span>
+                    </div>
+                    {% endfor %}
+
+                    {% if recent_uploads|length > 5 %}
+                    <div class="text-center mt-2">
+                        <small class="text-muted">+ {{ recent_uploads|length - 5 }} upload lainnya</small>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="ti ti-photo-off" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
+                        Belum ada upload.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>

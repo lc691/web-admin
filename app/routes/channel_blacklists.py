@@ -9,7 +9,7 @@ from fastapi.responses import RedirectResponse
 from fastapi import Request
 from starlette.templating import _TemplateResponse
 
-from app.templates import templates
+from app.core.templates import templates
 from app.core.database import get_dict_cursor
 from app.core.database import get_dict_cursor_dep
 

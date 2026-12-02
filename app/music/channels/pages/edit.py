@@ -10,7 +10,7 @@ from fastapi.responses import HTMLResponse
 from app.core.database import get_dict_cursor_dep
 from app.music.channels.presenter import ChannelPresenter
 from app.music.services.channels.exceptions import ChannelNotFoundError
-from app.templates import templates
+from app.core.templates import templates
 
 router = APIRouter(tags=["Channels Pages"])
 

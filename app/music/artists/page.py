@@ -13,7 +13,7 @@ from fastapi.responses import HTMLResponse
 from app.core.database import get_dict_cursor_dep
 from app.music.artists.presenter import ArtistPresenter
 from app.music.services.artists.service import ArtistService
-from app.templates import templates
+from app.core.templates import templates
 
 router = APIRouter(
     tags=["Artists Pages"],

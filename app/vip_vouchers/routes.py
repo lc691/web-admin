@@ -2,7 +2,7 @@ from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from starlette import status
 
-from app.templates import templates
+from app.core.templates import templates
 from app.core.database import get_dict_cursor
 
 router = APIRouter(prefix="/vip_vouchers", tags=["VIP Vouchers"])

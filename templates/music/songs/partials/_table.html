@@ -1,16 +1,32 @@
-<div class="card">
+<div class="card songs-table-card mb-4">
 
-    <!-- Header -->
-    <div class="card-header">
+    <!-- TABLE HEADER -->
+    <div class="card-header songs-table-header">
 
         <div class="d-flex justify-content-between align-items-center w-100">
 
-            <h3 class="card-title mb-0">
-                <i class="fas fa-music me-2"></i>
-                Songs
-            </h3>
+            <div class="d-flex align-items-center gap-3">
 
-            <span id="selected-counter" class="badge bg-secondary-lt">
+                <div class="songs-table-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+
+                <div>
+                    <h3 class="card-title mb-1">
+                        Songs Library
+                    </h3>
+
+                    <div class="text-secondary small">
+                        Manage and monitor your music catalog
+                    </div>
+                </div>
+
+            </div>
+
+            <span
+                id="selected-counter"
+                class="badge bg-secondary-lt songs-selected-badge"
+            >
                 0 selected
             </span>
 
@@ -18,42 +34,43 @@
 
     </div>
 
-    <!-- Table -->
-    <div class="table-responsive">
 
-        <table id="songs-table" class="table table-vcenter table-hover card-table w-100">
+    <!-- TABLE CONTENT -->
+    <div class="table-responsive songs-table-wrapper">
+
+        <table
+            id="songs-table"
+            class="table table-vcenter table-hover card-table w-100 songs-data-table"
+        >
 
             <thead>
 
                 <tr>
 
                     <th width="40">
-                        <input id="check-all" type="checkbox" class="form-check-input">
+                        <input
+                            id="check-all"
+                            type="checkbox"
+                            class="form-check-input"
+                            aria-label="Select all songs"
+                        >
                     </th>
 
-                    <th width="70">
-                        ID
-                    </th>
+                    <th width="70">ID</th>
 
-                    <th>
-                        Title
-                    </th>
+                    <th>Title</th>
 
-                    <th width="220">
-                        Artist
-                    </th>
+                    <th width="220">Artist</th>
 
-                    <th width="180">
-                        Channel
-                    </th>
+                    <th width="150">ISRC</th>
+
+                    <th width="180">Channel</th>
 
                     <th width="120" class="text-center">
                         Status
                     </th>
 
-                    <th width="140">
-                        Release Date
-                    </th>
+                    <th width="140">Release Date</th>
 
                     <th width="90" class="text-center">
                         YouTube

@@ -114,25 +114,65 @@
             songs.forEach((s, i) => {
 
                 const status = s.status || "";
+                const displayType = s.display_type || "original";
 
-                const label = status
+                const statusLabel = status
                     ? status.replaceAll("_", " ")
                         .replace(/\b\w/g, c => c.toUpperCase())
                     : "-";
 
+                const youtubeUrl = escapeHtml(s.youtube_url || "");
+
+                const refillNumber = Number(s.refill_number || 0);
+                const activeAttr = s.is_active ? "true" : "false";
+
+                let statusHtml;
+                if (displayType === "replaced") {
+                    statusHtml = `<span class="badge bg-danger text-white"
+                        data-usage-type="replaced"
+                        data-usage-active="false"
+                        data-latest-refill="false"
+                        title="${escapeHtml(s.replacement_reason || "Lagu ini sudah digantikan")}">
+                        Replaced · Refill #${refillNumber}
+                    </span>`;
+                } else if (displayType === "replacement") {
+                    statusHtml = `<span class="badge bg-success text-white"
+                        data-usage-type="replacement"
+                        data-usage-active="${activeAttr}"
+                        data-latest-refill="${s.is_latest_refill ? "true" : "false"}">
+                        Replacement · Refill #${refillNumber}
+                    </span> <span class="badge ${badges[status] || "bg-secondary text-white"}">${escapeHtml(statusLabel)}</span>`;
+                } else {
+                    statusHtml = `<span class="badge bg-secondary text-white"
+                        data-usage-type="original"
+                        data-usage-active="${activeAttr}"
+                        data-latest-refill="false">Original</span>
+                        <span class="badge ${badges[status] || "bg-secondary text-white"}">${escapeHtml(statusLabel)}</span>`;
+                }
+
                 usageTable.row.add([
                     i + 1,
-                    `<span class="badge bg-${getColor(s.channel_name)}">${s.channel_name || "-"}</span>`,
-                    s.artist_name || "-",
-                    `<strong>${s.title || "-"}</strong>`,
+                    `<span class="badge bg-${getColor(s.channel_name)}">${escapeHtml(s.channel_name || "-")}</span>`,
+                    escapeHtml(s.artist_name || "-"),
+                    `<strong data-youtube-url="${youtubeUrl}">${escapeHtml(s.title || "-")}</strong>`,
                     s.order || i + 1,
-                    `<span class="badge ${badges[status] || "bg-secondary text-white"}">${label}</span>`,
+                    statusHtml,
                 ]);
 
             });
 
             usageTable.draw();
 
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+            })[char]);
         }
 
         function getColor(name) {
@@ -231,23 +271,69 @@
             });
         });
 
-        $('#usage-export').on('click', function () {
-            const rows = [['No', 'Channel', 'Artist', 'Title', 'Order', 'Status']];
-            $('#usage-table tbody tr:visible').each(function () {
-                const cols = $(this).find('td');
-                if (cols.length === 6) {
-                    rows.push(cols.map((i, el) => $(el).text().trim()).get());
-                }
+        function exportUsage(onlyReplacements = false) {
+            const lines = [];
+            let no = 1;
+
+            // Mengikuti filter/search dan urutan DataTables yang sedang aktif.
+            usageTable.rows({
+                search: 'applied',
+                order: 'applied',
+                page: 'current'
+            }).nodes().to$().filter(':visible').each(function () {
+                const $row = $(this);
+                const cols = $row.find('td');
+                if (cols.length !== 6) return;
+
+                const statusCell = $(cols[5]);
+                const activeBadge = statusCell.find('[data-usage-active="true"]');
+                const latestRefillBadge = statusCell.find(
+                    '[data-usage-type="replacement"][data-latest-refill="true"]'
+                );
+
+                // Semua export hanya mengambil lagu aktif.
+                if (activeBadge.length === 0) return;
+
+                // Export Replacement hanya mengambil lagu dari refill run terbaru.
+                if (onlyReplacements && latestRefillBadge.length === 0) return;
+
+                const artist = $(cols[2]).text().trim();
+                const titleCell = $(cols[3]);
+                const title = titleCell.text().trim();
+                const youtubeUrl = titleCell.find('[data-youtube-url]').attr('data-youtube-url') || '';
+                if (!artist || !title) return;
+
+                lines.push(`${no}. ${artist} - ${title}`);
+                lines.push(youtubeUrl);
+                lines.push('');
+                no++;
             });
-            if (rows.length <= 1) { showToast('No data', 'warning'); return; }
-            const csv = rows.map(r => r.join(',')).join('\n');
-            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv' });
+
+            if (lines.length === 0) {
+                showToast(onlyReplacements ? 'Tidak ada lagu dari proses Refill terbaru untuk diekspor' : 'No data', 'warning');
+                return;
+            }
+
+            const content = lines.join('\n').trimEnd() + '\n';
+            const blob = new Blob(['\uFEFF' + content], { type: 'text/plain;charset=utf-8' });
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `usage_${selectedDay || 'all'}_${selectedMode}_${new Date().toISOString().slice(0, 10)}.csv`;
+            const url = URL.createObjectURL(blob);
+            a.href = url;
+            const suffix = onlyReplacements ? '_replacement' : '';
+            a.download = `usage_${selectedDay || 'all'}_${selectedMode}${suffix}_${new Date().toISOString().slice(0, 10)}.txt`;
+            document.body.appendChild(a);
             a.click();
-            URL.revokeObjectURL(a.href);
-            showToast('CSV exported', 'success');
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(onlyReplacements ? 'TXT Replacement exported' : 'TXT exported', 'success');
+        }
+
+        $('#usage-export').on('click', function () {
+            exportUsage(false);
+        });
+
+        $('#usage-export-replacements').on('click', function () {
+            exportUsage(true);
         });
     });
 

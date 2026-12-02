@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="{% block meta_description %}DramaStream Admin{% endblock %}">
+    <meta name="author" content="DramaStream">
+
+    <title>{% block title %}Dashboard{% endblock %} • DramaStream Admin</title>
+
+    <!-- =====================================================
+         FAVICON
+    ====================================================== -->
+    <link rel="icon" href="/assets/favicon.ico">
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- =====================================================
+         VENDOR CSS
+    ====================================================== -->
+
+    <!-- Tabler -->
+    <link rel="stylesheet" href="/assets/vendor/tabler/css/tabler.min.css">
+    <link rel="stylesheet" href="/assets/vendor/tabler/icons/tabler-icons.min.css">
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="/assets/vendor/datatables/css/dataTables.dataTables.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+
+    <!-- Select2 -->
+    <link rel="stylesheet" href="/assets/vendor/select2/select2.min.css">
+
+    <!-- =====================================================
+         CORE CSS
+    ====================================================== -->
+    <link rel="stylesheet" href="/assets/css/core/base.css">
+    <link rel="stylesheet" href="/assets/css/core/components.css">
+    <link rel="stylesheet" href="/assets/css/core/layout.css">
+
+    <!-- =====================================================
+         THEME CSS
+         Tema yang digunakan oleh layout ini
+    ====================================================== -->
+    <link rel="stylesheet" href="/assets/css/themes/nepal/sidebar.css">
+    <link rel="stylesheet" href="/assets/css/themes/tabler/navbar.css">
+
+    <!-- =====================================================
+         PAGE CSS
+    ====================================================== -->
+    {% block extra_styles %}{% endblock %}
+
+    {% block head %}{% endblock %}
+
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- =====================================================
+         MOBILE NAVBAR
+    ====================================================== -->
+    {% block mobile_navbar %}
+    <nav class="site-nav" aria-label="Mobile Navigation">
+        <button
+            type="button"
+            class="sidebar-toggle"
+            aria-label="Toggle Sidebar"
+        >
+            <span class="material-symbols-rounded">menu</span>
+        </button>
+    </nav>
+    {% endblock %}
+
+    <!-- =====================================================
+         APPLICATION LAYOUT
+    ====================================================== -->
+    <div class="sidebar-container">
+
+        <!-- SIDEBAR -->
+        {% block sidebar %}
+            {% include "partials/nepal/sidebar.html" %}
+        {% endblock %}
+
+        <!-- =================================================
+             PAGE WRAPPER
+        ================================================== -->
+        <div class="page-wrapper">
+
+            <!-- NAVBAR -->
+            {% block navbar %}
+                {% include "partials/navbar.html" %}
+            {% endblock %}
+
+            <!-- =================================================
+                 MAIN CONTENT
+            ================================================== -->
+            <main class="page-body">
+
+                <div class="container-xl">
+
+                    {% block content %}{% endblock %}
+
+                </div>
+
+            </main>
+
+            <!-- FOOTER -->
+            {% block footer %}
+                {% include "partials/footer.html" %}
+            {% endblock %}
+
+        </div>
+
+    </div>
+
+    <!-- =====================================================
+         VENDOR JAVASCRIPT
+    ====================================================== -->
+
+    <!-- Bootstrap -->
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="/assets/vendor/jquery/jquery.min.js"></script>
+
+    <!-- Font Awesome -->
+    <script src="/assets/vendor/fontawesome/js/all.min.js"></script>
+
+    <!-- HTMX -->
+    <script src="/assets/vendor/htmx/htmx.min.js"></script>
+
+    <!-- DataTables -->
+    <script src="/assets/vendor/datatables/js/dataTables.min.js"></script>
+
+    <!-- Select2 -->
+    <script src="/assets/vendor/select2/select2.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="/assets/vendor/chartjs/chart.umd.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="/assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
+
+    <!-- =====================================================
+         CORE JAVASCRIPT
+    ====================================================== -->
+    <script src="/assets/js/core/app.js"></script>
+    <script src="/assets/js/core/sidebar.js"></script>
+    <script src="/assets/js/core/navbar.js"></script>
+    <script src="/assets/js/core/helpers.js"></script>
+
+    <!-- =====================================================
+         THEME JAVASCRIPT
+    ====================================================== -->
+    {% block theme_scripts %}{% endblock %}
+
+    <!-- =====================================================
+         PAGE JAVASCRIPT
+    ====================================================== -->
+    {% block scripts %}{% endblock %}
+
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

@@ -4,26 +4,17 @@ from fastapi.responses import RedirectResponse
 from .dependencies import CatatanRepository, log
 
 router = APIRouter()
+BASE_URL = "/admin/portal-joki/catatan"
+
 
 @router.post("/bulk-delete")
 def bulk_delete(ids: str = Form(...)):
-    if not ids:
-        raise HTTPException(400, "IDs tidak boleh kosong")
-    id_list = [int(value) for value in ids.split(",") if value.isdigit()]
-    if not id_list:
-        raise HTTPException(400, "IDs tidak valid")
-
+    raw_ids = [value.strip() for value in ids.split(",") if value.strip()]
+    if not raw_ids or any(not value.isdigit() or int(value) <= 0 for value in raw_ids):
+        raise HTTPException(400, "Daftar ID tidak valid.")
+    id_list = list(dict.fromkeys(int(value) for value in raw_ids))
     first_item = CatatanRepository.get_by_id(id_list[0])
-    deleted = 0
-    for catatan_id in id_list:
-        try:
-            CatatanRepository.delete(catatan_id)
-            deleted += 1
-        except Exception as exc:
-            log.error(f"[CATATAN] gagal delete id={catatan_id}: {str(exc)}")
-
+    deleted = CatatanRepository.bulk_delete(id_list)
     log.info(f"[CATATAN] bulk delete: {deleted} catatan dihapus")
     tanggal = first_item["tanggal"] if first_item else date.today().isoformat()
-    return RedirectResponse(
-        f"/catatan?tanggal={tanggal}&deleted={deleted}", status_code=303
-    )
+    return RedirectResponse(f"{BASE_URL}?tanggal={tanggal}&deleted={deleted}", status_code=303)

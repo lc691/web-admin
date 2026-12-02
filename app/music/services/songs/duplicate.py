@@ -42,6 +42,42 @@ class SongDuplicateService:
             )
 
     # ==========================================================
+    # CHECK ISRC
+    # ==========================================================
+
+    @staticmethod
+    def check_isrc(
+        isrc: str | None,
+        *,
+        exclude_song_id: int | None = None,
+    ) -> None:
+        """Raise ValueError when an ISRC is already assigned to another song."""
+        normalized = (isrc or "").strip().upper().replace("-", "").replace(" ", "")
+        if not normalized:
+            return
+
+        if SongDuplicateRepository.isrc_exists(
+            isrc=normalized,
+            exclude_song_id=exclude_song_id,
+        ):
+            raise ValueError(f"ISRC {normalized} sudah digunakan oleh lagu lain.")
+
+    @staticmethod
+    def exists_isrc(
+        isrc: str | None,
+        *,
+        exclude_song_id: int | None = None,
+    ) -> bool:
+        """Return whether a normalized ISRC is already assigned."""
+        normalized = (isrc or "").strip().upper().replace("-", "").replace(" ", "")
+        if not normalized:
+            return False
+        return SongDuplicateRepository.isrc_exists(
+            isrc=normalized,
+            exclude_song_id=exclude_song_id,
+        )
+
+    # ==========================================================
     # EXISTS
     # ==========================================================
 

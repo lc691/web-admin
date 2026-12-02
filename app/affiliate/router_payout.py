@@ -5,7 +5,7 @@ from app.affiliate import crud_payout
 from app.affiliate.crud_admin_audit_logs import log_admin_action
 
 # from app.auth.dependencies import admin_required
-from app.templates import templates
+from app.core.templates import templates
 
 router = APIRouter(
     prefix="/affiliate/payouts",

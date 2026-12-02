@@ -1,311 +1,3695 @@
 <style>
-    /* ================================================================
-       MODAL EXPORT - TABLER CUSTOM STYLES
-       ================================================================ */
+/* ================================================================
+   SOUNDON · SONGS MANAGEMENT
+   Clean, accessible and theme-aware component styling
+   ================================================================ */
 
-    /* 1. GRADIENT HEADER */
-    .modal-export-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
+/* ------------------------------------------------
+   1. DESIGN TOKENS
+   ------------------------------------------------ */
+:root {
+    --songs-accent: #2563eb;
+    --songs-accent-hover: #1d4ed8;
+    --songs-accent-soft: rgba(37, 99, 235, .10);
+    --songs-success: #0f9f6e;
+    --songs-danger: #dc5353;
+    --songs-warning: #d98a16;
 
-    /* 2. GLASS EFFECT CARDS */
-    .modal-export-glass {
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-    }
+    --songs-surface: var(--tblr-bg-surface, #ffffff);
+    --songs-surface-muted: var(--tblr-bg-surface-secondary, #f8fafc);
+    --songs-page: var(--tblr-bg-forms, #f4f6fa);
+    --songs-text: var(--tblr-body-color, #263445);
+    --songs-muted: var(--tblr-secondary-color, #66758a);
+    --songs-border: var(--tblr-border-color, #e5eaf1);
+    --songs-input: var(--tblr-bg-forms, #ffffff);
 
-    /* 3. GRADIENT TEXT */
-    .modal-export-gradient-text {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
+    --songs-radius-sm: 8px;
+    --songs-radius: 12px;
+    --songs-radius-lg: 16px;
+    --songs-shadow: 0 1px 3px rgba(16, 24, 40, .05),
+                    0 6px 18px rgba(16, 24, 40, .035);
+    --songs-shadow-hover: 0 8px 24px rgba(16, 24, 40, .09);
+    --songs-transition: 180ms ease;
+}
 
-    /* 4. GRADIENT PROGRESS BAR */
-    .modal-export-progress {
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%) !important;
-    }
+/* Dark theme: supports Tabler/Bootstrap and common app theme attributes. */
+html[data-bs-theme="dark"],
+body[data-bs-theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
+body.dark-mode,
+.theme-dark {
+    --songs-accent: #79a8ff;
+    --songs-accent-hover: #9bbcff;
+    --songs-accent-soft: rgba(121, 168, 255, .14);
+    --songs-success: #43c99a;
+    --songs-danger: #ff7777;
+    --songs-warning: #f2b84b;
 
-    /* 5. GRADIENT BUTTON SUCCESS */
-    .modal-export-btn-success {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-        border: none !important;
-        transition: all 0.3s ease;
-    }
+    --songs-surface: var(--tblr-bg-surface, #202938);
+    --songs-surface-muted: var(--tblr-bg-surface-secondary, #182231);
+    --songs-page: var(--tblr-bg-forms, #111a27);
+    --songs-text: var(--tblr-body-color, #e6edf6);
+    --songs-muted: var(--tblr-secondary-color, #9aa9bc);
+    --songs-border: var(--tblr-border-color, #354255);
+    --songs-input: var(--tblr-bg-forms, #182231);
 
-    .modal-export-btn-success:hover {
-        background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
-    }
+    --songs-shadow: 0 1px 3px rgba(0, 0, 0, .18),
+                    0 6px 18px rgba(0, 0, 0, .12);
+    --songs-shadow-hover: 0 8px 24px rgba(0, 0, 0, .24);
+}
 
-    .modal-export-btn-success:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-        transform: none !important;
-    }
+/* ------------------------------------------------
+   2. SHARED INTERACTION & FORM ELEMENTS
+   ------------------------------------------------ */
+#filter-keyword {
+    min-width: 240px;
+}
 
-    /* 6. CLOSE BUTTON */
-    .modal-export-header .btn-close {
-        filter: brightness(0) invert(1) !important;
-        opacity: 0.7;
-        transition: all 0.3s ease;
-    }
+.modal .form-label {
+    color: var(--songs-text);
+    font-weight: 600;
+}
 
-    .modal-export-header .btn-close:hover {
-        opacity: 1;
-        transform: rotate(90deg);
-    }
+.modal .form-hint {
+    color: var(--songs-muted);
+    font-size: .8125rem;
+    line-height: 1.5;
+}
 
-    /* 7. ALERT GRADIENT */
-    .modal-export-alert {
-        background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%) !important;
-        border: none !important;
-    }
+.modal .form-control,
+.modal .form-select,
+.modal .input-group-text,
+.modal-export-rounded,
+.modal-usage-rounded {
+    color: var(--songs-text);
+    background-color: var(--songs-input);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm) !important;
+    transition: border-color var(--songs-transition),
+                box-shadow var(--songs-transition),
+                background-color var(--songs-transition);
+}
 
-    /* 8. STATISTIK CIRCLE ICON */
-    .modal-export-icon-circle {
-        width: 50px;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        flex-shrink: 0;
-    }
+.modal .form-control::placeholder {
+    color: var(--songs-muted);
+    opacity: .75;
+}
 
-    .modal-export-icon-circle i {
-        font-size: 1.8rem;
-    }
+.modal .form-control:focus,
+.modal .form-select:focus,
+.modal-export-rounded:focus,
+.modal-usage-rounded:focus {
+    color: var(--songs-text);
+    background-color: var(--songs-surface);
+    border-color: var(--songs-accent);
+    box-shadow: 0 0 0 3px var(--songs-accent-soft);
+    outline: 0;
+}
 
-    /* 9. FORM ROUNDED */
-    .modal-export-rounded {
-        border-radius: 50px !important;
-        background: #f1f5f9 !important;
-        border: none !important;
-        transition: all 0.3s ease;
-    }
+.modal-export-rounded,
+.modal-usage-rounded {
+    padding: .55rem .85rem;
+}
 
-    .modal-export-rounded:focus {
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
-        background: #ffffff !important;
-    }
+/* Keep keyboard navigation visible and consistent. */
+.modal button:focus-visible,
+.modal a:focus-visible,
+.modal input:focus-visible,
+.modal select:focus-visible,
+#songs-table button:focus-visible {
+    outline: 2px solid var(--songs-accent);
+    outline-offset: 2px;
+}
 
-    /* 10. CARD DAY HOVER */
-    .export-day {
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
+/* ------------------------------------------------
+   3. EXPORT MODAL
+   ------------------------------------------------ */
+.modal-export-header {
+    color: #fff;
+    background: linear-gradient(120deg, #315fbd 0%, #5947a8 100%);
+    border-bottom: 0;
+}
 
-    .export-day:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    }
+.modal-export-header .modal-title {
+    color: #fff;
+    font-weight: 650;
+    letter-spacing: -.015em;
+}
 
-    .export-day.border-primary {
-        border-width: 2px !important;
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.25);
-    }
+.modal-export-header .btn-close,
+.modal-usage-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: .78;
+    transition: opacity var(--songs-transition),
+                transform var(--songs-transition);
+}
 
-    /* 11. MODAL BACKGROUND */
-    .modal-export-body {
-        background: #f8fafc;
-    }
+.modal-export-header .btn-close:hover,
+.modal-usage-header .btn-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
 
-    /* 12. FOOTER */
-    .modal-export-footer {
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-top: none !important;
-    }
+.modal-export-glass {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    box-shadow: var(--songs-shadow);
+}
 
-    /* 13. STATISTICS CARDS */
-    .modal-export-stat-card {
-        transition: all 0.3s ease;
-    }
+.modal-export-gradient-text {
+    color: var(--songs-accent);
+    background: linear-gradient(120deg, #3976d7 0%, #7562c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
-    .modal-export-stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
-    }
+.modal-export-progress {
+    background: linear-gradient(90deg, #3976d7 0%, #7562c7 100%) !important;
+    border-radius: 999px;
+}
 
-    /* 14. RESPONSIVE */
-    @media (max-width: 768px) {
-        .modal-export-stat-card {
-            margin-bottom: 0.5rem;
-        }
-    }
+.modal-export-btn-success {
+    color: #fff !important;
+    background: linear-gradient(120deg, #159b70 0%, #087f63 100%) !important;
+    border: 0 !important;
+    border-radius: var(--songs-radius-sm);
+    transition: transform var(--songs-transition),
+                box-shadow var(--songs-transition),
+                filter var(--songs-transition);
+}
 
+.modal-export-btn-success:hover:not(:disabled) {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(15, 159, 110, .22);
+}
 
-    /* ================================================================
-       MODAL USAGE - TABLER CUSTOM STYLES
-       ================================================================ */
+.modal-export-btn-success:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+    transform: none !important;
+    box-shadow: none !important;
+}
 
-    /* 1. GRADIENT HEADER */
-    .modal-usage-header {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    }
+.modal-export-alert {
+    color: var(--songs-text);
+    background: var(--songs-accent-soft);
+    border: 1px solid rgba(37, 99, 235, .14);
+    border-radius: var(--songs-radius);
+}
 
-    /* 2. GLASS EFFECT CARDS */
-    .modal-usage-glass {
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-    }
+.modal-export-icon-circle {
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--songs-border);
+    border-radius: 13px;
+    background: var(--songs-surface-muted);
+    color: var(--songs-accent);
+}
 
-    /* 3. MODAL BACKGROUND */
-    .modal-usage-body {
-        background: #f8fafc;
-    }
+.modal-export-icon-circle i {
+    font-size: 1.35rem;
+}
 
-    /* 4. FOOTER */
-    .modal-usage-footer {
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-top: none !important;
-    }
+.modal-export-body {
+    color: var(--songs-text);
+    background: var(--songs-page);
+}
 
-    /* 5. FORM ROUNDED */
-    .modal-usage-rounded {
-        border-radius: 50px !important;
-        background: #f1f5f9 !important;
-        border: none !important;
-        transition: all 0.3s ease;
-    }
+.modal-export-footer {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border-top: 1px solid var(--songs-border) !important;
+}
 
-    .modal-usage-rounded:focus {
-        box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.2);
-        background: #ffffff !important;
-    }
+.export-day {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    cursor: pointer;
+    transition: border-color var(--songs-transition),
+                background-color var(--songs-transition),
+                box-shadow var(--songs-transition),
+                transform var(--songs-transition);
+}
 
-    /* 6. STATISTIK CIRCLE ICON */
-    .modal-usage-icon-circle {
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        flex-shrink: 0;
-    }
+.export-day:hover {
+    border-color: var(--songs-accent);
+    box-shadow: var(--songs-shadow-hover);
+    transform: translateY(-2px);
+}
 
-    .modal-usage-icon-circle i {
-        font-size: 1.3rem;
-    }
+.export-day.border-primary {
+    border: 2px solid var(--songs-accent) !important;
+    background: var(--songs-accent-soft);
+    box-shadow: 0 0 0 3px var(--songs-accent-soft);
+    transform: translateY(-1px);
+}
 
-    /* 7. STATISTICS CARDS */
-    .modal-usage-stat-card {
-        transition: all 0.3s ease;
-    }
+.modal-export-stat-card {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    box-shadow: var(--songs-shadow);
+    transition: border-color var(--songs-transition),
+                box-shadow var(--songs-transition),
+                transform var(--songs-transition);
+}
 
-    .modal-usage-stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
-    }
+.modal-export-stat-card:hover {
+    border-color: rgba(37, 99, 235, .3);
+    box-shadow: var(--songs-shadow-hover);
+    transform: translateY(-2px);
+}
 
-    /* 8. CLOSE BUTTON */
-    .modal-usage-header .btn-close {
-        filter: brightness(0) invert(1) !important;
-        opacity: 0.7;
-        transition: all 0.3s ease;
-    }
+/* ------------------------------------------------
+   4. USAGE MODAL
+   ------------------------------------------------ */
+.modal-usage-header {
+    color: #fff;
+    background: linear-gradient(120deg, #a64f91 0%, #c34f68 100%);
+    border-bottom: 0;
+}
 
-    .modal-usage-header .btn-close:hover {
-        opacity: 1;
-        transform: rotate(90deg);
-    }
+.modal-usage-header .modal-title {
+    color: #fff;
+    font-weight: 650;
+    letter-spacing: -.015em;
+}
 
-    /* 9. BUTTONS */
-    #usage-delete:hover,
-    #usage-reset:hover,
-    #usage-export:hover {
-        transform: translateY(-2px);
-    }
+.modal-usage-glass {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    box-shadow: var(--songs-shadow);
+}
 
-    /* 10. RESPONSIVE */
-    @media (max-width: 768px) {
-        .modal-usage-stat-card {
-            margin-bottom: 0.5rem;
-        }
+.modal-usage-body {
+    color: var(--songs-text);
+    background: var(--songs-page);
+}
 
-        .modal-usage-icon-circle {
-            width: 32px;
-            height: 32px;
-        }
+.modal-usage-footer {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border-top: 1px solid var(--songs-border) !important;
+}
 
-        .modal-usage-icon-circle i {
-            font-size: 1rem;
-        }
-    }
+.modal-usage-icon-circle {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--songs-border);
+    border-radius: 12px;
+    background: var(--songs-surface-muted);
+    color: #c05b78;
+}
 
+.modal-usage-icon-circle i {
+    font-size: 1.15rem;
+}
 
-    /* ================================================================
-       EXISTING STYLES
-       ================================================================ */
+.modal-usage-stat-card {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    box-shadow: var(--songs-shadow);
+    transition: border-color var(--songs-transition),
+                box-shadow var(--songs-transition),
+                transform var(--songs-transition);
+}
 
-    #stat-total,
-    #stat-live,
-    #stat-review,
-    #stat-approved {
-        font-weight: 700;
-    }
+.modal-usage-stat-card:hover {
+    border-color: rgba(192, 91, 120, .35);
+    box-shadow: var(--songs-shadow-hover);
+    transform: translateY(-2px);
+}
 
+#usage-delete,
+#usage-reset,
+#usage-export {
+    transition: transform var(--songs-transition),
+                box-shadow var(--songs-transition);
+}
+
+#usage-delete:hover,
+#usage-reset:hover,
+#usage-export:hover {
+    transform: translateY(-1px);
+}
+
+/* ------------------------------------------------
+   5. SONGS STATISTICS, FILTERS & TABLE
+   ------------------------------------------------ */
+#stat-total,
+#stat-live,
+#stat-review,
+#stat-approved {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+}
+
+#songs-table {
+    color: var(--songs-text);
+}
+
+#songs-table thead th {
+    color: var(--songs-muted);
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    background: var(--songs-surface-muted);
+    border-bottom-color: var(--songs-border);
+}
+
+#songs-table tbody tr {
+    cursor: pointer;
+    transition: background-color var(--songs-transition);
+}
+
+#songs-table tbody tr:hover {
+    background: var(--songs-accent-soft);
+}
+
+#songs-table td,
+#songs-table th {
+    vertical-align: middle;
+    border-color: var(--songs-border);
+}
+
+#songs-table .form-check-input {
+    cursor: pointer;
+}
+
+#selected-counter {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+#import-table th,
+#import-table td {
+    white-space: nowrap;
+}
+
+/* Shared button spacing without changing button behavior. */
+.btn-list {
+    gap: .5rem;
+}
+
+/* ------------------------------------------------
+   6. DARK THEME COMPONENT OVERRIDES
+   ------------------------------------------------ */
+html[data-bs-theme="dark"] .modal,
+body[data-bs-theme="dark"] .modal,
+html[data-theme="dark"] .modal,
+body[data-theme="dark"] .modal,
+body.dark-mode .modal,
+.theme-dark .modal {
+    --tblr-modal-bg: var(--songs-surface);
+    color: var(--songs-text);
+}
+
+html[data-bs-theme="dark"] .modal-content,
+body[data-bs-theme="dark"] .modal-content,
+html[data-theme="dark"] .modal-content,
+body[data-theme="dark"] .modal-content,
+body.dark-mode .modal-content,
+.theme-dark .modal-content {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border-color: var(--songs-border);
+}
+
+html[data-bs-theme="dark"] .modal .text-muted,
+body[data-bs-theme="dark"] .modal .text-muted,
+html[data-theme="dark"] .modal .text-muted,
+body[data-theme="dark"] .modal .text-muted,
+body.dark-mode .modal .text-muted,
+.theme-dark .modal .text-muted {
+    color: var(--songs-muted) !important;
+}
+
+html[data-bs-theme="dark"] .modal .table,
+body[data-bs-theme="dark"] .modal .table,
+html[data-theme="dark"] .modal .table,
+body[data-theme="dark"] .modal .table,
+body.dark-mode .modal .table,
+.theme-dark .modal .table {
+    --tblr-table-color: var(--songs-text);
+    --tblr-table-bg: transparent;
+    --tblr-table-border-color: var(--songs-border);
+}
+
+/* ------------------------------------------------
+   7. RESPONSIVE
+   ------------------------------------------------ */
+@media (max-width: 768px) {
     #filter-keyword {
-        min-width: 240px;
-    }
-
-    #songs-table tbody tr {
-        cursor: pointer;
-    }
-
-    #songs-table td,
-    #songs-table th {
-        vertical-align: middle;
-    }
-
-    #songs-table .form-check-input {
-        cursor: pointer;
-    }
-
-    #selected-counter {
-        font-weight: 600;
-    }
-
-    .modal .form-label {
-        font-weight: 600;
-    }
-
-    .modal .form-hint {
-        font-size: .875rem;
-    }
-
-    #import-table th,
-    #import-table td {
-        white-space: nowrap;
+        min-width: 100%;
     }
 
     .btn-list {
-        gap: .5rem;
+        width: 100%;
+        flex-wrap: wrap;
     }
 
-    /* ================================================================
-       RESPONSIVE
-       ================================================================ */
-
-    @media (max-width: 768px) {
-        #filter-keyword {
-            min-width: 100%;
-        }
-
-        .btn-list {
-            width: 100%;
-        }
+    .modal-export-stat-card,
+    .modal-usage-stat-card {
+        margin-bottom: .5rem;
     }
+
+    .modal-export-icon-circle {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    .modal-export-icon-circle i {
+        font-size: 1.15rem;
+    }
+
+    .modal-usage-icon-circle {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .modal-usage-icon-circle i {
+        font-size: 1rem;
+    }
+
+    .modal-export-header,
+    .modal-usage-header {
+        padding: .875rem 1rem;
+    }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    .modal-export-btn-success,
+    .modal-export-header .btn-close,
+    .modal-usage-header .btn-close,
+    .export-day,
+    .modal-export-stat-card,
+    .modal-usage-stat-card,
+    #usage-delete,
+    #usage-reset,
+    #usage-export,
+    #songs-table tbody tr {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* ================================================================
+   SONGS STATISTICS CARDS
+   ================================================================ */
+
+.songs-stat-card {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    box-shadow: var(--songs-shadow);
+    transition:
+        transform var(--songs-transition),
+        box-shadow var(--songs-transition),
+        border-color var(--songs-transition);
+}
+
+.songs-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--songs-shadow-hover);
+    border-color: rgba(37, 99, 235, .25);
+}
+
+.songs-stat-card .card-body {
+    padding: 1.125rem;
+}
+
+.songs-stat-label {
+    color: var(--songs-muted);
+    font-size: .75rem;
+    font-weight: 650;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+.songs-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--songs-surface-muted);
+    font-size: 1rem;
+}
+
+.songs-stat-value {
+    color: var(--songs-text);
+    font-size: 1.8rem;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+}
+
+.songs-stat-indicator {
+    width: 28px;
+    height: 3px;
+    margin-top: 1rem;
+    border-radius: 999px;
+    opacity: .75;
+}
+
+.songs-stat-card:hover .songs-stat-indicator {
+    width: 42px;
+    transition: width var(--songs-transition);
+}
+
+@media (max-width: 768px) {
+    .songs-stat-card .card-body {
+        padding: .875rem;
+    }
+
+    .songs-stat-value {
+        font-size: 1.5rem;
+    }
+
+    .songs-stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: .9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .songs-stat-card,
+    .songs-stat-indicator {
+        transition: none !important;
+    }
+
+    .songs-stat-card:hover {
+        transform: none;
+    }
+}
+
+/* ================================================================
+   SONGS PAGE - FULL WIDTH CONTENT
+   ================================================================ */
+
+.page-wrapper .container-xl {
+    width: 100%;
+    max-width: none !important;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* Header dan konten menggunakan lebar yang sama */
+.page-wrapper .page-header .container-xl,
+.page-wrapper .page-body .container-xl {
+    width: 100%;
+    max-width: none !important;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    .page-wrapper .container-xl {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* ================================================================
+   SONGS FILTER PANEL
+   ================================================================ */
+
+.songs-filter-card {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    box-shadow: var(--songs-shadow);
+}
+
+.songs-filter-card .card-body {
+    padding: 1.25rem;
+}
+
+.songs-filter-card .card-title {
+    color: var(--songs-text);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.songs-filter-card .form-label {
+    display: block;
+    margin-bottom: .45rem;
+    color: var(--songs-text);
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.songs-filter-card .form-label i {
+    color: var(--songs-muted);
+    width: 15px;
+}
+
+.songs-filter-card .form-control,
+.songs-filter-card .form-select {
+    min-height: 39px;
+    color: var(--songs-text);
+    background-color: var(--songs-input);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+    font-size: .8125rem;
+    box-shadow: none;
+    transition:
+        border-color var(--songs-transition),
+        box-shadow var(--songs-transition);
+}
+
+.songs-filter-card .form-control::placeholder {
+    color: var(--songs-muted);
+    opacity: .7;
+}
+
+.songs-filter-card .form-control:focus,
+.songs-filter-card .form-select:focus {
+    border-color: var(--songs-accent);
+    box-shadow: 0 0 0 3px var(--songs-accent-soft);
+}
+
+.songs-filter-card .input-group .form-select {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.songs-filter-card .input-group .btn {
+    min-width: 40px;
+    border-radius: 0 var(--songs-radius-sm) var(--songs-radius-sm) 0;
+}
+
+.songs-filter-card #btn-reset-filter {
+    min-height: 34px;
+    font-size: .775rem;
+    font-weight: 600;
+    border-radius: var(--songs-radius-sm);
+}
+
+.songs-filter-card #btn-reset-filter:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1199px) {
+    .songs-filter-card .card-body {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .songs-filter-card .card-body {
+        padding: .875rem;
+    }
+
+    .songs-filter-card .card-title {
+        font-size: .9rem;
+    }
+
+    .songs-filter-card .text-secondary {
+        max-width: 240px;
+        line-height: 1.5;
+    }
+}
+
+/* ================================================================
+   SONGS DATA TABLE
+   ================================================================ */
+
+.songs-table-card {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    box-shadow: var(--songs-shadow);
+    overflow: hidden;
+}
+
+/* Header */
+.songs-table-header {
+    min-height: 68px;
+    padding: .875rem 1.25rem;
+    background: var(--songs-surface);
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.songs-table-header .card-title {
+    color: var(--songs-text);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.songs-table-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--songs-accent);
+    background: var(--songs-accent-soft);
+    border-radius: 11px;
+    font-size: 1rem;
+}
+
+.songs-selected-badge {
+    padding: .4rem .7rem;
+    font-size: .72rem;
+    font-weight: 650;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+/* Table wrapper */
+.songs-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Table */
+.songs-data-table {
+    margin-bottom: 0;
+    color: var(--songs-text);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.songs-data-table thead th {
+    padding: .8rem .75rem;
+    color: var(--songs-muted);
+    background: var(--songs-surface-muted);
+    border-bottom: 1px solid var(--songs-border);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.songs-data-table tbody td {
+    padding: .75rem;
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border-bottom: 1px solid var(--songs-border);
+    font-size: .8rem;
+    vertical-align: middle;
+}
+
+.songs-data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.songs-data-table tbody tr {
+    transition: background-color var(--songs-transition);
+}
+
+.songs-data-table tbody tr:hover td {
+    background: var(--songs-accent-soft);
+}
+
+/* Checkbox */
+.songs-data-table .form-check-input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    border-color: var(--songs-border);
+}
+
+.songs-data-table .form-check-input:checked {
+    background-color: var(--songs-accent);
+    border-color: var(--songs-accent);
+}
+
+/* Text and identifiers */
+.songs-data-table td {
+    font-variant-numeric: tabular-nums;
+}
+
+.songs-data-table td:nth-child(2),
+.songs-data-table td:nth-child(5) {
+    color: var(--songs-muted);
+    font-size: .75rem;
+}
+
+/* Sorting indicators */
+.songs-data-table thead th.sorting,
+.songs-data-table thead th.sorting_asc,
+.songs-data-table thead th.sorting_desc {
+    cursor: pointer;
+}
+
+/* DataTables pagination and information */
+.songs-table-card .dataTables_wrapper {
+    color: var(--songs-text);
+}
+
+.songs-table-card .dataTables_wrapper .dataTables_info,
+.songs-table-card .dataTables_wrapper .dataTables_length,
+.songs-table-card .dataTables_wrapper .dataTables_filter {
+    color: var(--songs-muted);
+    font-size: .78rem;
+}
+
+.songs-table-card .dataTables_wrapper .dataTables_filter input,
+.songs-table-card .dataTables_wrapper .dataTables_length select {
+    color: var(--songs-text);
+    background: var(--songs-input);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+    padding: .35rem .55rem;
+}
+
+.songs-table-card .dataTables_wrapper .dataTables_filter input:focus,
+.songs-table-card .dataTables_wrapper .dataTables_length select:focus {
+    border-color: var(--songs-accent);
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--songs-accent-soft);
+}
+
+/* Pagination */
+.songs-table-card .dataTables_wrapper .pagination {
+    gap: 3px;
+}
+
+.songs-table-card .dataTables_wrapper .page-link {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border-color: var(--songs-border);
+    border-radius: 6px;
+}
+
+.songs-table-card .dataTables_wrapper .page-item.active .page-link {
+    color: #fff;
+    background: var(--songs-accent);
+    border-color: var(--songs-accent);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .songs-table-header {
+        padding: .75rem;
+    }
+
+    .songs-table-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .songs-data-table {
+        min-width: 1050px;
+    }
+
+    .songs-data-table thead th {
+        padding: .7rem;
+    }
+
+    .songs-data-table tbody td {
+        padding: .65rem;
+    }
+
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .songs-data-table tbody tr {
+        transition: none !important;
+    }
+}
+
+/* ================================================================
+   SONGS ACTION TOOLBAR
+   ================================================================ */
+
+.songs-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.songs-toolbar-left,
+.songs-toolbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Consistent button sizing */
+.songs-toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: .45rem .8rem;
+    border-radius: 7px;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+        background-color var(--songs-transition),
+        border-color var(--songs-transition),
+        color var(--songs-transition),
+        box-shadow var(--songs-transition),
+        transform var(--songs-transition);
+}
+
+.songs-toolbar .btn i {
+    font-size: .95rem;
+}
+
+/* Primary action */
+.songs-toolbar #btn-create {
+    color: #fff;
+    background: var(--songs-accent);
+    border-color: var(--songs-accent);
+}
+
+.songs-toolbar #btn-create:hover {
+    color: #fff;
+    background: var(--songs-accent-hover);
+    border-color: var(--songs-accent-hover);
+    box-shadow: 0 3px 10px var(--songs-accent-soft);
+}
+
+/* Secondary actions */
+.songs-toolbar .btn-outline-secondary {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border-color: var(--songs-border);
+}
+
+.songs-toolbar .btn-outline-secondary:hover:not(:disabled) {
+    color: var(--songs-accent);
+    background: var(--songs-accent-soft);
+    border-color: var(--songs-accent);
+}
+
+.songs-toolbar .btn:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+    box-shadow: none;
+}
+
+/* Bulk dropdown */
+.songs-bulk-menu {
+    min-width: 205px;
+    padding: .4rem;
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    box-shadow: var(--songs-shadow-hover);
+}
+
+.songs-bulk-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: .6rem .7rem;
+    color: var(--songs-text);
+    border-radius: 6px;
+    font-size: .8rem;
+    transition:
+        background-color var(--songs-transition),
+        color var(--songs-transition);
+}
+
+.songs-bulk-menu .dropdown-item i {
+    width: 18px;
+    color: var(--songs-muted);
+    font-size: 1rem;
+}
+
+.songs-bulk-menu .dropdown-item:hover {
+    color: var(--songs-accent);
+    background: var(--songs-accent-soft);
+}
+
+.songs-bulk-menu .dropdown-item.text-danger i {
+    color: inherit;
+}
+
+.songs-bulk-menu .dropdown-divider {
+    border-color: var(--songs-border);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .songs-toolbar {
+        align-items: stretch;
+    }
+
+    .songs-toolbar-left,
+    .songs-toolbar-right {
+        width: 100%;
+    }
+
+    .songs-toolbar-left {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .songs-toolbar-right {
+        justify-content: space-between;
+    }
+
+    .songs-toolbar .btn {
+        min-height: 38px;
+    }
+}
+
+/* ================================================================
+   SONGS MODALS
+   ================================================================ */
+
+.songs-modal .modal-content {
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--songs-shadow-hover);
+}
+
+.songs-modal .modal-header {
+    padding: 1.15rem 1.35rem;
+    background: var(--songs-surface);
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.songs-modal .modal-title {
+    color: var(--songs-text);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.songs-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    color: var(--songs-accent);
+    background: var(--songs-accent-soft);
+    border-radius: 11px;
+    font-size: 1.2rem;
+}
+
+.songs-modal .modal-body {
+    padding: 1.35rem;
+    color: var(--songs-text);
+    background: var(--songs-surface);
+}
+
+.songs-modal .modal-footer {
+    padding: .9rem 1.35rem;
+    background: var(--songs-surface-muted);
+    border-top: 1px solid var(--songs-border);
+}
+
+.songs-modal .form-label {
+    margin-bottom: .45rem;
+    color: var(--songs-text);
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.songs-modal .form-control {
+    min-height: 39px;
+    color: var(--songs-text);
+    background: var(--songs-input);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+    font-size: .8125rem;
+}
+
+.songs-modal .form-control:focus {
+    border-color: var(--songs-accent);
+    box-shadow: 0 0 0 3px var(--songs-accent-soft);
+}
+
+.songs-modal .form-control[readonly] {
+    background: var(--songs-surface-muted);
+}
+
+.songs-modal .form-check-label {
+    color: var(--songs-text);
+    font-size: .8125rem;
+}
+
+.songs-modal-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: .85rem 1rem;
+    background: var(--songs-surface-muted);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+}
+
+.songs-modal .btn {
+    min-height: 36px;
+    padding: .45rem .85rem;
+    border-radius: 7px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.songs-modal .btn-primary {
+    background: var(--songs-accent);
+    border-color: var(--songs-accent);
+}
+
+.songs-modal .btn-primary:hover {
+    background: var(--songs-accent-hover);
+    border-color: var(--songs-accent-hover);
+}
+
+@media (max-width: 576px) {
+    .songs-modal .modal-header,
+    .songs-modal .modal-body {
+        padding: 1rem;
+    }
+
+    .songs-modal .modal-footer {
+        padding: .75rem 1rem;
+    }
+}
+
+/* ================================================================
+   SONGS IMPORT WORKSPACE
+   ================================================================ */
+
+.songs-import-body {
+    background: var(--songs-page);
+}
+
+.songs-import-panel {
+    overflow: hidden;
+    color: var(--songs-text);
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+}
+
+.songs-import-panel-header {
+    display: flex;
+    align-items: center;
+    padding: .8rem 1rem;
+    color: var(--songs-text);
+    background: var(--songs-surface-muted);
+    border-bottom: 1px solid var(--songs-border);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.songs-import-panel-header i {
+    color: var(--songs-accent);
+    font-size: 1rem;
+}
+
+.songs-import-panel-body {
+    padding: 1rem;
+}
+
+.songs-import-section-title {
+    margin-bottom: .7rem;
+    color: var(--songs-text);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.songs-import-format-preview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
+    color: var(--songs-text);
+    font-size: .75rem;
+}
+
+.songs-import-format-preview .badge {
+    font-size: .65rem;
+}
+
+.songs-import-format-list {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+
+.songs-import-format-item {
+    min-width: 0;
+}
+
+.songs-import-format-name {
+    margin-bottom: .3rem;
+    color: var(--songs-accent);
+    font-size: .75rem;
+    font-weight: 650;
+}
+
+.songs-import-format-item code {
+    display: block;
+    padding: .5rem .6rem;
+    overflow-wrap: anywhere;
+    color: var(--songs-text);
+    background: var(--songs-surface-muted);
+    border: 1px solid var(--songs-border);
+    border-radius: 6px;
+    font-size: .68rem;
+    line-height: 1.5;
+}
+
+.songs-import-panel hr {
+    margin: 1rem 0;
+    border-color: var(--songs-border);
+    opacity: 1;
+}
+
+.songs-import-tips {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.songs-import-tips li {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    color: var(--songs-muted);
+    font-size: .74rem;
+    line-height: 1.5;
+}
+
+.songs-import-tips li i {
+    flex-shrink: 0;
+    color: var(--songs-success);
+    font-size: .95rem;
+}
+
+
+/* Import Summary */
+
+.songs-import-summary {
+    padding: 1rem;
+    color: var(--songs-text);
+    background: var(--songs-accent-soft);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+}
+
+.songs-import-summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.songs-import-summary-label {
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.songs-import-summary-description {
+    margin-top: .2rem;
+    color: var(--songs-muted);
+    font-size: .68rem;
+}
+
+.songs-import-summary-item strong {
+    color: var(--songs-text);
+    font-size: 1.15rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.songs-import-summary-divider {
+    height: 1px;
+    margin: .8rem 0;
+    background: var(--songs-border);
+}
+
+
+/* =========================================
+   SONGS IMPORT MODAL
+========================================= */
+
+.songs-import-modal .modal-dialog {
+    max-width: 1180px;
+}
+
+.songs-import-modal .modal-content {
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-lg);
+    overflow: hidden;
+    background: var(--songs-surface);
+}
+
+.songs-import-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.songs-import-body {
+    padding: 22px 24px;
+    background: var(--songs-page);
+}
+
+/* TOP INFORMATION */
+
+.songs-import-top {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.6fr) 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.songs-import-channel,
+.songs-import-stat {
+    min-height: 78px;
+    padding: 13px 16px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+}
+
+.songs-import-channel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.songs-import-channel .form-label {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--songs-muted);
+}
+
+.songs-import-stat {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.songs-import-stat-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--songs-accent-soft);
+    color: var(--songs-accent);
+    font-size: 19px;
+}
+
+.songs-import-stat-label {
+    font-size: 11px;
+    color: var(--songs-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.songs-import-stat-value {
+    margin-top: 3px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff !important;
+    overflow-wrap: anywhere;
+}
+
+/* MAIN PANELS */
+
+.songs-import-editor,
+.songs-import-guide {
+    height: 100%;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+    overflow: hidden;
+}
+
+.songs-import-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.songs-import-section-header h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--songs-text);
+}
+
+.songs-import-section-header h4 i {
+    color: var(--songs-accent);
+}
+
+/* EDITOR */
+
+.songs-import-editor {
+    display: flex;
+    flex-direction: column;
+}
+
+.songs-import-textarea {
+    flex: 1;
+    min-height: 440px;
+    margin: 16px;
+    width: calc(100% - 32px);
+    resize: vertical;
+    padding: 16px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+    background: var(--songs-input);
+    color: var(--songs-text);
+    font-size: 12px;
+    line-height: 1.9;
+    tab-size: 4;
+}
+
+.songs-import-textarea:focus {
+    border-color: var(--songs-accent);
+    box-shadow: 0 0 0 3px var(--songs-accent-soft);
+}
+
+.songs-import-textarea::placeholder {
+    color: var(--songs-muted);
+    opacity: .7;
+}
+
+.songs-import-editor-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px 16px;
+}
+
+/* GUIDE */
+
+.songs-import-guide {
+    display: flex;
+    flex-direction: column;
+}
+
+.songs-import-guide-content {
+    padding: 8px 16px;
+}
+
+.songs-import-format {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.songs-import-format:last-child {
+    border-bottom: 0;
+}
+
+.songs-import-format-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--songs-text);
+}
+
+.songs-import-format code {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+    background: var(--songs-surface-muted);
+    color: var(--songs-muted);
+    font-size: 10px;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.songs-import-tips {
+    margin: 0 16px 16px;
+    padding: 14px;
+    border-radius: var(--songs-radius-sm);
+    background: var(--songs-accent-soft);
+}
+
+.songs-import-tips > .fw-semibold {
+    font-size: 12px;
+    color: var(--songs-text);
+}
+
+.songs-import-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--songs-muted);
+}
+
+.songs-import-tip i {
+    color: var(--songs-success);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* FOOTER */
+
+.songs-import-modal .songs-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--songs-border);
+    background: var(--songs-surface);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .songs-import-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .songs-import-channel {
+        grid-column: 1 / -1;
+    }
+
+    .songs-import-textarea {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 575px) {
+    .songs-import-header,
+    .songs-import-body,
+    .songs-import-modal .songs-modal-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .songs-import-top {
+        grid-template-columns: 1fr;
+    }
+
+    .songs-import-channel {
+        grid-column: auto;
+    }
+
+    .songs-import-editor-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   IMPORT RESULT MODAL
+========================================= */
+
+.songs-import-result-modal .modal-dialog {
+    max-width: 850px;
+}
+
+.songs-import-result-modal .modal-content {
+    background: var(--songs-surface);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-lg);
+    overflow: hidden;
+}
+
+.songs-result-header-icon {
+    background: var(--songs-accent-soft);
+    color: var(--songs-accent);
+}
+
+/* BODY */
+
+.songs-result-body {
+    padding: 24px;
+    background: var(--songs-page);
+}
+
+.songs-result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.songs-result-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--songs-text);
+}
+
+/* STATISTICS */
+
+.songs-result-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.songs-result-card {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+    transition: var(--songs-transition);
+}
+
+.songs-result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--songs-shadow-hover);
+}
+
+.songs-result-card-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.songs-result-card-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.songs-result-card-icon.total {
+    color: var(--songs-accent);
+    background: var(--songs-accent-soft);
+}
+
+.songs-result-card-icon.inserted {
+    color: var(--songs-success);
+    background: rgba(47, 179, 68, .12);
+}
+
+.songs-result-card-icon.updated {
+    color: #206bc4;
+    background: rgba(32, 107, 196, .12);
+}
+
+.songs-result-card-icon.failed {
+    color: #d63939;
+    background: rgba(214, 57, 57, .12);
+}
+
+.songs-result-card-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--songs-muted);
+}
+
+.songs-result-number {
+    margin-top: 17px;
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.1;
+    color: var(--songs-text);
+}
+
+.songs-result-card-caption {
+    margin-top: 7px;
+    font-size: 11px;
+    color: var(--songs-muted);
+}
+
+/* ERROR PANEL */
+
+.songs-result-errors {
+    margin-top: 24px;
+    border: 1px solid rgba(214, 57, 57, .25);
+    border-radius: var(--songs-radius);
+    overflow: hidden;
+    background: var(--songs-surface);
+}
+
+.songs-result-error-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.songs-result-error-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(214, 57, 57, .12);
+    color: #d63939;
+    font-size: 19px;
+}
+
+.songs-result-error-table {
+    color: var(--songs-text);
+    font-size: 12px;
+}
+
+.songs-result-error-table thead th {
+    padding: 12px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--songs-muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    background: var(--songs-surface-muted);
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.songs-result-error-table tbody td {
+    padding: 12px 18px;
+    color: var(--songs-text);
+    border-bottom: 1px solid var(--songs-border);
+    vertical-align: middle;
+}
+
+.songs-result-error-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.songs-result-error-table tbody tr:hover {
+    background: var(--songs-surface-muted);
+}
+
+/* FOOTER */
+
+.songs-import-result-modal .songs-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--songs-border);
+    background: var(--songs-surface);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+    .songs-result-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .songs-result-body {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .songs-result-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .songs-result-heading,
+    .songs-result-error-header {
+        align-items: flex-start;
+    }
+}
+
+/* =========================================
+   EDIT SONG MODAL
+========================================= */
+
+#edit-modal .modal-content {
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-lg);
+    background: var(--songs-surface);
+    color: var(--songs-text);
+    box-shadow: var(--songs-shadow);
+    overflow: hidden;
+}
+
+/* Header */
+
+#edit-modal .songs-modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--songs-border);
+    background: var(--songs-surface);
+}
+
+#edit-modal .modal-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--songs-text);
+}
+
+#edit-modal .songs-modal-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--songs-accent-soft);
+    color: var(--songs-accent);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+/* Body */
+
+#edit-modal .songs-modal-body {
+    padding: 24px;
+    background: var(--songs-surface);
+}
+
+/* Footer */
+
+#edit-modal .songs-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--songs-border);
+    background: var(--songs-surface-muted);
+    gap: 10px;
+}
+
+#edit-modal .songs-modal-footer .btn {
+    min-height: 38px;
+    padding: 8px 16px;
+    border-radius: var(--songs-radius-sm);
+    font-weight: 600;
+    transition: var(--songs-transition);
+}
+
+#edit-modal #btn-update {
+    min-width: 135px;
+}
+
+/* Close button */
+
+#edit-modal .btn-close {
+    opacity: .65;
+}
+
+#edit-modal .btn-close:hover {
+    opacity: 1;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    #edit-modal .songs-modal-header,
+    #edit-modal .songs-modal-body {
+        padding: 16px;
+    }
+
+    #edit-modal .songs-modal-footer {
+        padding: 14px 16px;
+    }
+
+    #edit-modal .songs-modal-footer .btn {
+        flex: 1;
+    }
+}
+
+/* =========================================
+   DELETE SONG MODAL
+========================================= */
+
+#delete-modal .modal-content {
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-lg);
+    background: var(--songs-surface);
+    color: var(--songs-text);
+    overflow: hidden;
+    box-shadow: var(--songs-shadow);
+}
+
+/* Header */
+
+#delete-modal .songs-delete-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--songs-border);
+}
+
+#delete-modal .modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--songs-text);
+}
+
+#delete-modal .songs-delete-header-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(214, 57, 57, .10);
+    color: #d63939;
+    font-size: 1.25rem;
+}
+
+/* Body */
+
+#delete-modal .songs-delete-body {
+    padding: 28px 24px 24px;
+}
+
+#delete-modal .songs-delete-icon {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    background: rgba(214, 57, 57, .10);
+    color: #d63939;
+    font-size: 2rem;
+}
+
+#delete-modal .songs-delete-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--songs-text);
+    margin-bottom: 8px;
+}
+
+#delete-modal .songs-delete-description {
+    font-size: .875rem;
+    color: var(--songs-muted);
+    margin-bottom: 12px;
+}
+
+#delete-modal .songs-delete-song-name {
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+    background: var(--songs-surface-muted);
+    color: var(--songs-text);
+    font-size: .95rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Warning */
+
+#delete-modal .songs-delete-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(214, 57, 57, .20);
+    border-radius: var(--songs-radius-sm);
+    background: rgba(214, 57, 57, .07);
+    color: #d63939;
+    text-align: left;
+}
+
+#delete-modal .songs-delete-warning > i {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+#delete-modal .songs-delete-warning strong {
+    display: block;
+    font-size: .85rem;
+    margin-bottom: 3px;
+}
+
+#delete-modal .songs-delete-warning p {
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--songs-muted);
+}
+
+/* Footer */
+
+#delete-modal .songs-delete-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--songs-border);
+    background: var(--songs-surface-muted);
+    gap: 10px;
+}
+
+#delete-modal .songs-delete-footer .btn {
+    min-height: 38px;
+    padding: 8px 14px;
+    border-radius: var(--songs-radius-sm);
+    font-weight: 600;
+}
+
+#delete-modal #btn-delete-confirm {
+    min-width: 125px;
+}
+
+/* Responsive */
+
+@media (max-width: 400px) {
+    #delete-modal .songs-delete-footer {
+        flex-direction: column-reverse;
+    }
+
+    #delete-modal .songs-delete-footer .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   DAILY ROTATION MODAL
+========================================================= */
+
+.daily-rotation-modal .modal-dialog {
+    max-width: 1180px;
+}
+
+.daily-rotation-modal .modal-content {
+    background: var(--songs-surface);
+    color: var(--songs-text);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--songs-shadow);
+}
+
+.daily-rotation-modal .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.daily-rotation-modal .modal-body {
+    padding: 24px;
+    background: var(--songs-page);
+}
+
+.daily-rotation-modal .modal-footer {
+    padding: 15px 24px;
+    border-top: 1px solid var(--songs-border);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.daily-rotation-header {
+    background: var(--songs-surface);
+}
+
+.daily-rotation-header .modal-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--songs-text);
+}
+
+.daily-rotation-header p {
+    font-size: .78rem;
+    color: var(--songs-muted);
+}
+
+.daily-rotation-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--songs-accent-soft);
+    color: var(--songs-accent);
+    font-size: 1.5rem;
+}
+
+
+/* =========================================================
+   INFO RULE
+========================================================= */
+
+.rotation-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 15px 17px;
+    margin-bottom: 25px;
+    border: 1px solid var(--songs-border);
+    border-left: 3px solid var(--songs-accent);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+}
+
+.rotation-info-icon {
+    flex-shrink: 0;
+    color: var(--songs-accent);
+    font-size: 1.3rem;
+}
+
+.rotation-info-title {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--songs-text);
+    margin-bottom: 5px;
+}
+
+.rotation-info-text {
+    font-size: .78rem;
+    line-height: 1.7;
+    color: var(--songs-muted);
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.rotation-section {
+    margin-bottom: 26px;
+}
+
+.rotation-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.rotation-section-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid var(--songs-border);
+    background: var(--songs-surface);
+    color: var(--songs-accent);
+    font-size: 1.2rem;
+}
+
+.rotation-section-heading h5 {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--songs-text);
+    margin: 0 0 3px;
+}
+
+.rotation-section-heading p {
+    font-size: .75rem;
+    color: var(--songs-muted);
+    margin: 0;
+}
+
+
+/* =========================================================
+   EXPORT PANEL
+========================================================= */
+
+.rotation-export-panel {
+    padding: 20px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+    box-shadow: var(--songs-shadow);
+}
+
+.rotation-export-panel .form-label {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--songs-text);
+    margin-bottom: 8px;
+}
+
+.rotation-input-group {
+    min-height: 43px;
+}
+
+.rotation-input-group .input-group-text {
+    background: var(--songs-surface-muted);
+    border-color: var(--songs-border);
+    color: var(--songs-muted);
+}
+
+.rotation-input-group .form-control {
+    min-height: 43px;
+    font-size: .8rem;
+    border-color: var(--songs-border);
+    background: var(--songs-input);
+    color: var(--songs-text);
+    box-shadow: none;
+}
+
+.rotation-input-group .form-control::placeholder {
+    color: var(--songs-muted);
+    opacity: .75;
+}
+
+.rotation-input-group .form-control:focus {
+    border-color: var(--songs-accent);
+    box-shadow: 0 0 0 3px var(--songs-accent-soft);
+}
+
+.rotation-input-group:focus-within .input-group-text {
+    border-color: var(--songs-accent);
+    color: var(--songs-accent);
+}
+
+
+/* =========================================================
+   EXPORT BUTTON
+========================================================= */
+
+.rotation-export-button {
+    min-height: 43px;
+    border-radius: var(--songs-radius-sm);
+    font-size: .8rem;
+    font-weight: 600;
+    transition: var(--songs-transition);
+}
+
+.rotation-export-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--songs-shadow-hover);
+}
+
+.rotation-export-button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+
+/* =========================================================
+   FEEDBACK
+========================================================= */
+
+.rotation-feedback {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 43px;
+    padding: 8px 12px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+    background: var(--songs-surface-muted);
+}
+
+.rotation-feedback > i {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    color: var(--songs-success);
+}
+
+.rotation-feedback-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.rotation-stock-text {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--songs-muted);
+}
+
+.rotation-status-text {
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--songs-text);
+}
+
+
+/* =========================================================
+   HISTORY
+========================================================= */
+
+.rotation-history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.rotation-refresh-button {
+    border-radius: var(--songs-radius-sm);
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--songs-transition);
+}
+
+.rotation-refresh-button:hover {
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   HISTORY TABLE
+========================================================= */
+
+.rotation-table-container {
+    overflow: hidden;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+}
+
+.rotation-table {
+    font-size: .8rem;
+    color: var(--songs-text);
+}
+
+.rotation-table thead th {
+    padding: 13px 16px;
+    background: var(--songs-surface-muted);
+    border-bottom: 1px solid var(--songs-border);
+    color: var(--songs-muted);
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+.rotation-table tbody td {
+    padding: 13px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--songs-border);
+    color: var(--songs-text);
+}
+
+.rotation-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.rotation-table tbody tr {
+    transition: var(--songs-transition);
+}
+
+.rotation-table tbody tr:hover {
+    background: var(--songs-surface-muted);
+}
+
+
+/* =========================================================
+   TABLE ACTIONS
+========================================================= */
+
+.rotation-table .btn-list {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.rotation-table .btn {
+    font-size: .72rem;
+    font-weight: 600;
+    border-radius: var(--songs-radius-sm);
+    padding: 6px 10px;
+    white-space: nowrap;
+}
+
+.rotation-table .btn i {
+    font-size: .9rem;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.rotation-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 125px;
+    text-align: left;
+}
+
+.rotation-empty-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--songs-surface-muted);
+    color: var(--songs-muted);
+    font-size: 1.5rem;
+}
+
+.rotation-empty-state strong {
+    display: block;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--songs-text);
+    margin-bottom: 4px;
+}
+
+.rotation-empty-state span {
+    display: block;
+    font-size: .73rem;
+    color: var(--songs-muted);
+}
+
+
+/* =========================================================
+   BATCH DETAIL
+========================================================= */
+
+.rotation-detail-container {
+    margin-top: 22px;
+}
+
+.rotation-detail-container .card {
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+    color: var(--songs-text);
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.rotation-detail-container .card-header {
+    padding: 15px 18px;
+    background: var(--songs-surface);
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.rotation-detail-container .card-title {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--songs-text);
+}
+
+.rotation-detail-container .table {
+    font-size: .75rem;
+    color: var(--songs-text);
+}
+
+.rotation-detail-container .table th {
+    background: var(--songs-surface-muted);
+    color: var(--songs-muted);
+    font-size: .68rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.rotation-detail-container .table td,
+.rotation-detail-container .table th {
+    padding: 11px 13px;
+    vertical-align: middle;
+    border-color: var(--songs-border);
+}
+
+.rotation-detail-container .btn {
+    font-size: .7rem;
+    border-radius: var(--songs-radius-sm);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.daily-rotation-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--songs-surface);
+}
+
+.footer-information {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--songs-muted);
+    font-size: .72rem;
+}
+
+.footer-information i {
+    font-size: .95rem;
+    color: var(--songs-success);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+    .daily-rotation-modal .modal-dialog {
+        margin: 8px;
+    }
+
+    .daily-rotation-modal .modal-header,
+    .daily-rotation-modal .modal-body {
+        padding: 16px;
+    }
+
+    .daily-rotation-modal .modal-footer {
+        padding: 13px 16px;
+    }
+
+    .daily-rotation-header .modal-title {
+        font-size: 1rem;
+    }
+
+    .daily-rotation-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.3rem;
+    }
+
+    .rotation-export-panel {
+        padding: 16px;
+    }
+
+    .rotation-history-heading {
+        align-items: flex-start;
+    }
+
+    .rotation-table {
+        min-width: 650px;
+    }
+
+    .rotation-detail-container .table {
+        min-width: 650px;
+    }
+
+    .footer-information {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .rotation-history-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .rotation-refresh-button {
+        align-self: flex-start;
+    }
+
+    .rotation-info {
+        padding: 12px;
+    }
+
+    .rotation-empty-state {
+        justify-content: flex-start;
+        padding: 15px;
+    }
+
+}
+
+/* =========================================================
+   SONGS USAGE MODAL
+========================================================= */
+
+.songs-usage-modal .modal-dialog {
+    max-width: 1280px;
+}
+
+.songs-usage-modal .modal-content {
+    background: var(--songs-surface);
+    color: var(--songs-text);
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--songs-shadow);
+}
+
+.songs-usage-modal .modal-header {
+    padding: 20px 24px;
+    background: var(--songs-surface);
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.songs-usage-modal .modal-body {
+    padding: 24px;
+    background: var(--songs-page);
+}
+
+.songs-usage-modal .modal-footer {
+    padding: 15px 24px;
+    background: var(--songs-surface);
+    border-top: 1px solid var(--songs-border);
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.usage-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.usage-header .modal-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--songs-text);
+}
+
+.usage-header p {
+    font-size: .78rem;
+    color: var(--songs-muted);
+}
+
+.usage-header-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--songs-accent-soft);
+    color: var(--songs-accent);
+    font-size: 1.5rem;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.usage-section {
+    margin-bottom: 25px;
+}
+
+.usage-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.usage-section-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid var(--songs-border);
+    background: var(--songs-surface);
+    color: var(--songs-accent);
+    font-size: 1.2rem;
+}
+
+.usage-section-heading h5,
+.usage-table-header h5 {
+    margin: 0 0 3px;
+    color: var(--songs-text);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.usage-section-heading p,
+.usage-table-header p {
+    margin: 0;
+    color: var(--songs-muted);
+    font-size: .75rem;
+}
+
+
+/* =========================================================
+   FILTER PANEL
+========================================================= */
+
+.usage-filter-panel {
+    padding: 18px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+    box-shadow: var(--songs-shadow);
+}
+
+.usage-filter-panel .form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--songs-text);
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.usage-filter-panel .form-label i {
+    color: var(--songs-muted);
+}
+
+.usage-control {
+    min-height: 40px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius-sm);
+    background-color: var(--songs-input);
+    color: var(--songs-text);
+    font-size: .78rem;
+    box-shadow: none;
+}
+
+.usage-control:focus {
+    border-color: var(--songs-accent);
+    box-shadow: 0 0 0 3px var(--songs-accent-soft);
+}
+
+.usage-control::placeholder {
+    color: var(--songs-muted);
+    opacity: .75;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.usage-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.usage-actions .btn {
+    min-height: 40px;
+    padding: 7px 11px;
+    border-radius: var(--songs-radius-sm);
+    font-size: .72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--songs-transition);
+}
+
+.usage-actions .btn:hover {
+    transform: translateY(-1px);
+}
+
+.usage-actions .btn i {
+    font-size: .95rem;
+}
+
+
+/* =========================================================
+   SUMMARY GRID
+========================================================= */
+
+.usage-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.usage-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+    transition: var(--songs-transition);
+}
+
+.usage-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--songs-shadow-hover);
+}
+
+.usage-stat-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 1.25rem;
+}
+
+.usage-stat-icon.stat-blue {
+    background: rgba(32, 107, 196, .12);
+    color: #206bc4;
+}
+
+.usage-stat-icon.stat-cyan {
+    background: rgba(23, 162, 184, .12);
+    color: #17a2b8;
+}
+
+.usage-stat-icon.stat-orange {
+    background: rgba(245, 159, 0, .12);
+    color: #d98b00;
+}
+
+.usage-stat-icon.stat-purple {
+    background: rgba(132, 94, 194, .12);
+    color: #845ec2;
+}
+
+.usage-stat-icon.stat-green {
+    background: rgba(47, 179, 68, .12);
+    color: #2fb344;
+}
+
+.usage-stat-icon.stat-pink {
+    background: rgba(214, 51, 132, .12);
+    color: #d63384;
+}
+
+.usage-stat-label {
+    margin-bottom: 4px;
+    color: var(--songs-muted);
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.usage-stat-value {
+    color: var(--songs-text);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   SONG TABLE
+========================================================= */
+
+.usage-table-card {
+    overflow: hidden;
+    border: 1px solid var(--songs-border);
+    border-radius: var(--songs-radius);
+    background: var(--songs-surface);
+    box-shadow: var(--songs-shadow);
+}
+
+.usage-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--songs-border);
+}
+
+.usage-total-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: var(--songs-accent-soft);
+    color: var(--songs-accent);
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.usage-table {
+    width: 100%;
+    margin: 0;
+    color: var(--songs-text);
+    font-size: .78rem;
+}
+
+.usage-table thead th {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--songs-border);
+    background: var(--songs-surface-muted);
+    color: var(--songs-muted);
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+.usage-table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--songs-border);
+    color: var(--songs-text);
+}
+
+.usage-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.usage-table tbody tr {
+    transition: var(--songs-transition);
+}
+
+.usage-table tbody tr:hover {
+    background: var(--songs-surface-muted);
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.usage-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.usage-empty-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    border-radius: 13px;
+    background: var(--songs-surface-muted);
+    color: var(--songs-muted);
+    font-size: 1.5rem;
+}
+
+.usage-empty-state strong {
+    color: var(--songs-text);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.usage-empty-state span {
+    color: var(--songs-muted);
+    font-size: .75rem;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.usage-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.usage-footer-information {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--songs-muted);
+    font-size: .75rem;
+}
+
+.usage-footer-information i {
+    color: var(--songs-accent);
+    font-size: 1rem;
+}
+
+.usage-footer .btn {
+    min-height: 38px;
+    padding: 7px 17px;
+    border-radius: var(--songs-radius-sm);
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1199.98px) {
+
+    .usage-summary-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .usage-actions .btn {
+        flex: 1 1 auto;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .songs-usage-modal .modal-dialog {
+        margin: 8px;
+    }
+
+    .songs-usage-modal .modal-header,
+    .songs-usage-modal .modal-body {
+        padding: 16px;
+    }
+
+    .songs-usage-modal .modal-footer {
+        padding: 13px 16px;
+    }
+
+    .usage-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .usage-stat-card {
+        padding: 11px;
+        gap: 9px;
+    }
+
+    .usage-stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 1.1rem;
+    }
+
+    .usage-stat-value {
+        font-size: .95rem;
+    }
+
+    .usage-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .usage-actions .btn {
+        width: 100%;
+    }
+
+    .usage-table {
+        min-width: 750px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .usage-summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .usage-stat-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .usage-table-header {
+        align-items: flex-start;
+    }
+
+}
+
+/* =========================================================
+   SONGS EXPORT MODAL
+========================================================= */
+
+.songs-export-modal {
+    --export-primary: var(--songs-accent, #206bc4);
+    --export-border: var(--songs-border, #e5e7eb);
+    --export-surface: var(--songs-surface, #ffffff);
+    --export-muted: var(--songs-muted, #6b7280);
+    --export-text: var(--songs-text, #1f2937);
+    --export-soft: var(--songs-surface-muted, #f8fafc);
+    --export-radius: var(--songs-radius, 12px);
+    --export-shadow: var(--songs-shadow, 0 2px 8px rgba(0,0,0,.04));
+}
+
+.songs-export-modal .modal-content {
+    background: var(--export-surface);
+    color: var(--export-text);
+    border: 1px solid var(--export-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(0,0,0,.14);
+}
+
+/* HEADER */
+
+.export-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--export-border);
+    background: var(--export-surface);
+}
+
+.export-header-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: var(--songs-accent-soft, rgba(32,107,196,.1));
+    color: var(--export-primary);
+    font-size: 23px;
+}
+
+.export-header .modal-title {
+    color: var(--export-text);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+.export-header-description {
+    color: var(--export-muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.export-header .btn-close {
+    opacity: .65;
+}
+
+.export-header .btn-close:hover {
+    opacity: 1;
+}
+
+/* BODY */
+
+.export-body {
+    padding: 22px 24px;
+    background: var(--songs-page, var(--export-surface));
+}
+
+/* STATISTICS */
+
+.export-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.export-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--export-border);
+    border-radius: var(--export-radius);
+    background: var(--export-surface);
+    box-shadow: var(--export-shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.export-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--songs-shadow-hover, 0 5px 16px rgba(0,0,0,.08));
+}
+
+.export-stat-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.export-stat-icon.stat-primary {
+    color: #206bc4;
+    background: rgba(32,107,196,.12);
+}
+
+.export-stat-icon.stat-success {
+    color: #2fb344;
+    background: rgba(47,179,68,.12);
+}
+
+.export-stat-icon.stat-danger {
+    color: #d63939;
+    background: rgba(214,57,57,.12);
+}
+
+.export-stat-icon.stat-info {
+    color: #4299e1;
+    background: rgba(66,153,225,.12);
+}
+
+.export-stat-content {
+    min-width: 0;
+}
+
+.export-stat-label {
+    color: var(--export-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.export-stat-value {
+    color: var(--export-text);
+    font-size: 23px;
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -.6px;
+}
+
+/* PANELS */
+
+.export-panel {
+    height: auto;
+    margin-bottom: 14px;
+    border: 1px solid var(--export-border);
+    border-radius: var(--export-radius);
+    background: var(--export-surface);
+    box-shadow: var(--export-shadow);
+    overflow: hidden;
+}
+
+.export-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--export-border);
+}
+
+.export-panel-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: var(--songs-accent-soft, rgba(32,107,196,.1));
+    color: var(--export-primary);
+    font-size: 19px;
+}
+
+.export-panel-title {
+    color: var(--export-text);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.export-panel-subtitle {
+    color: var(--export-muted);
+    font-size: 11px;
+    margin: 3px 0 0;
+}
+
+.export-panel-body {
+    padding: 18px;
+}
+
+/* INFO CARD */
+
+.export-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(66,153,225,.25);
+    border-radius: var(--export-radius);
+    background: rgba(66,153,225,.07);
+}
+
+.export-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(66,153,225,.14);
+    color: #4299e1;
+    font-size: 19px;
+}
+
+.export-info-title {
+    color: var(--export-text);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.export-info-description {
+    color: var(--export-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* FORM */
+
+.export-field {
+    margin-bottom: 17px;
+}
+
+.export-field .form-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--export-text);
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 7px;
+}
+
+.export-field .form-label i {
+    color: var(--export-primary);
+    font-size: 15px;
+}
+
+.export-input {
+    min-height: 40px;
+    color: var(--export-text);
+    background-color: var(--songs-input, var(--export-surface));
+    border: 1px solid var(--export-border);
+    border-radius: 9px;
+    font-size: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.export-input:focus {
+    border-color: var(--export-primary);
+    box-shadow: 0 0 0 3px var(--songs-accent-soft, rgba(32,107,196,.1));
+}
+
+.export-input[readonly] {
+    background: var(--export-soft);
+    cursor: default;
+}
+
+.export-field-hint {
+    color: var(--export-muted);
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.export-joki-container {
+    padding: 11px;
+    border: 1px solid var(--export-border);
+    border-radius: 9px;
+    background: var(--export-soft);
+}
+
+.export-joki-container .form-control,
+.export-joki-container input {
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* DAY SUMMARY */
+
+.export-day-summary .export-panel-body {
+    padding: 20px;
+}
+
+.export-summary-label {
+    color: var(--export-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.export-selected-day {
+    color: var(--export-primary);
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    margin-top: 4px;
+}
+
+.export-progress {
+    height: 8px;
+    margin: 17px 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--export-soft);
+}
+
+.export-progress .progress-bar {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--export-primary);
+    transition: width .3s ease;
+}
+
+.export-estimates {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 8px;
+    border: 1px solid var(--export-border);
+    border-radius: 11px;
+    background: var(--export-soft);
+}
+
+.export-estimate-item {
+    min-width: 0;
+    text-align: center;
+}
+
+.export-estimate-label {
+    color: var(--export-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.export-estimate-value {
+    font-size: 19px;
+    font-weight: 750;
+    margin-top: 4px;
+}
+
+/* DAYS */
+
+.export-days-panel {
+    min-height: 100%;
+}
+
+.export-days-header {
+    justify-content: space-between;
+}
+
+.export-days-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: var(--songs-accent-soft, rgba(32,107,196,.1));
+    color: var(--export-primary);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.export-days {
+    min-height: 100px;
+}
+
+/* FOOTER */
+
+.export-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--export-border);
+    background: var(--export-surface);
+}
+
+.export-footer-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--export-muted);
+    font-size: 11px;
+    line-height: 1.5;
+    max-width: 350px;
+}
+
+.export-footer-info i {
+    color: var(--export-primary);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.export-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.export-footer-actions .btn {
+    min-height: 38px;
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991.98px) {
+    .export-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .export-days-panel {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .export-header {
+        padding: 16px;
+    }
+
+    .export-body {
+        padding: 15px;
+    }
+
+    .export-footer {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .export-footer-info {
+        max-width: none;
+    }
+
+    .export-footer-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .export-footer-actions .btn {
+        width: 100%;
+    }
+
+    .export-stat-card {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .export-stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .export-stat-value {
+        font-size: 20px;
+    }
+
+    .export-panel-body {
+        padding: 14px;
+    }
+}
+
+
+
+@media (max-width: 420px) {
+    .export-statistics {
+        gap: 8px;
+    }
+
+    .export-stat-card {
+        padding: 10px;
+    }
+
+    .export-stat-label {
+        font-size: 9px;
+    }
+
+    .export-stat-value {
+        font-size: 18px;
+    }
+
+    .export-header-description {
+        max-width: 220px;
+        line-height: 1.5;
+    }
+
+    .export-footer-actions {
+        grid-template-columns: 1fr;
+    }
+}
 </style>

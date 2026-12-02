@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base/base.html" %}
 
 {% block title %}Detail Review{% endblock %}
 
@@ -10,11 +10,11 @@
         border: 1px solid var(--tblr-border-color);
         padding: 1.5rem;
     }
-    
+
     .detail-section {
         margin-bottom: 1.5rem;
     }
-    
+
     .detail-section .section-title {
         font-size: 14px;
         font-weight: 600;
@@ -25,17 +25,17 @@
         border-bottom: 1px solid var(--tblr-border-color);
         padding-bottom: 6px;
     }
-    
+
     .detail-item {
         display: flex;
         padding: 8px 0;
         border-bottom: 1px solid var(--tblr-border-color-light);
     }
-    
+
     .detail-item:last-child {
         border-bottom: none;
     }
-    
+
     .detail-item .label {
         width: 150px;
         flex-shrink: 0;
@@ -43,19 +43,19 @@
         color: var(--tblr-muted);
         font-size: 14px;
     }
-    
+
     .detail-item .value {
         flex: 1;
         font-size: 14px;
     }
-    
+
     .status-badge {
         font-size: 16px;
         padding: 6px 20px;
         border-radius: 20px;
         display: inline-block;
     }
-    
+
     .review-comment-box {
         background: var(--tblr-bg-surface-hover);
         border-radius: var(--tblr-border-radius);
@@ -63,81 +63,81 @@
         border-left: 4px solid var(--tblr-primary);
         margin-top: 8px;
     }
-    
+
     .review-comment-box .comment-text {
         font-size: 15px;
         line-height: 1.6;
         white-space: pre-wrap;
     }
-    
+
     .review-comment-box .comment-meta {
         font-size: 12px;
         color: var(--tblr-muted);
         margin-top: 8px;
     }
-    
+
     .action-buttons {
         display: flex;
         gap: 10px;
         flex-wrap: wrap;
         margin-top: 1rem;
     }
-    
+
     .action-buttons .btn {
         padding: 8px 20px;
         font-weight: 500;
     }
-    
+
     .related-penugasan {
         background: var(--tblr-bg-surface-hover);
         border-radius: var(--tblr-border-radius);
         padding: 1rem;
         border: 1px solid var(--tblr-border-color);
     }
-    
+
     .related-penugasan .penugasan-item {
         display: flex;
         align-items: center;
         gap: 16px;
         flex-wrap: wrap;
     }
-    
+
     .empty-state {
         text-align: center;
         padding: 2rem 1.5rem;
         color: var(--tblr-muted);
     }
-    
+
     .empty-state i {
         font-size: 36px;
         display: block;
         margin-bottom: 8px;
         opacity: 0.3;
     }
-    
+
     @media (max-width: 768px) {
         .detail-container {
             padding: 1rem;
         }
-        
+
         .detail-item {
             flex-direction: column;
             padding: 6px 0;
         }
-        
+
         .detail-item .label {
             width: 100%;
             font-size: 13px;
         }
-        
+
         .detail-item .value {
             font-size: 13px;
         }
-        
+
         .action-buttons {
             flex-direction: column;
         }
-        
+
         .action-buttons .btn {
             width: 100%;
         }
@@ -158,7 +158,7 @@
                     <i class="ti ti-arrow-left me-1"></i> Kembali
                 </a>
                 {% if penugasan %}
-                <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=penugasan.id) }}" 
+                <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=penugasan.id) }}"
                    class="btn btn-primary btn-sm" target="_blank">
                     <i class="ti ti-eye me-1"></i> Lihat Penugasan
                 </a>
@@ -198,13 +198,13 @@
                 <i class="ti ti-check me-1"></i> Approve
             </button>
             {% endif %}
-            
+
             {% if review.status == 1 %}
             <button class="btn btn-warning" onclick="rejectReview({{ review.id }})">
                 <i class="ti ti-rotate me-1"></i> Revisi
             </button>
             {% endif %}
-            
+
             <button class="btn btn-outline-secondary" onclick="editComment({{ review.id }})">
                 <i class="ti ti-edit me-1"></i> Edit Komentar
             </button>
@@ -216,7 +216,7 @@
          ========================================================== -->
     <div class="detail-section">
         <div class="section-title">Informasi Review</div>
-        
+
         <div class="detail-item">
             <span class="label">ID Review</span>
             <span class="value">#{{ review.id }}</span>
@@ -295,17 +295,17 @@
                 </div>
                 <div>
                     <span class="text-muted">Status:</span>
-                    <span class="badge bg-{{ 
-                        'warning' if penugasan.status == 0 else 
-                        'info' if penugasan.status == 1 else 
-                        'danger' if penugasan.status == 2 else 
-                        'success' if penugasan.status == 3 else 'secondary' 
+                    <span class="badge bg-{{
+                        'warning' if penugasan.status == 0 else
+                        'info' if penugasan.status == 1 else
+                        'danger' if penugasan.status == 2 else
+                        'success' if penugasan.status == 3 else 'secondary'
                     }}">
-                        {{ 
-                            'Pending' if penugasan.status == 0 else 
-                            'Upload' if penugasan.status == 1 else 
-                            'Revisi' if penugasan.status == 2 else 
-                            'Selesai' if penugasan.status == 3 else 'Unknown' 
+                        {{
+                            'Pending' if penugasan.status == 0 else
+                            'Upload' if penugasan.status == 1 else
+                            'Revisi' if penugasan.status == 2 else
+                            'Selesai' if penugasan.status == 3 else 'Unknown'
                         }}
                     </span>
                 </div>
@@ -332,7 +332,7 @@
             </div>
             <div class="modal-body">
                 <p>Masukkan komentar revisi untuk penugasan ini.</p>
-                <textarea class="form-control" id="rejectComment" rows="4" 
+                <textarea class="form-control" id="rejectComment" rows="4"
                           placeholder="Masukkan komentar revisi..." required></textarea>
                 <div class="text-muted small mt-1">Komentar revisi wajib diisi.</div>
             </div>
@@ -360,7 +360,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <textarea class="form-control" id="editCommentText" rows="4" 
+                <textarea class="form-control" id="editCommentText" rows="4"
                           placeholder="Masukkan komentar baru...">{{ review.komentar if review and review.komentar else '' }}</textarea>
                 <div class="text-muted small mt-1">Komentar minimal 3 karakter.</div>
             </div>
@@ -382,7 +382,7 @@
     // STATE
     // ==========================================================
     var currentReviewId = {{ review.id if review else 0 }};
-    
+
     // ==========================================================
     // APPROVE REVIEW
     // ==========================================================
@@ -407,7 +407,7 @@
                 if (result.value) {
                     formData.append('komentar', result.value);
                 }
-                
+
                 fetch('/admin/portal-joki/review/' + reviewId + '/approve', {
                     method: 'POST',
                     body: formData
@@ -428,7 +428,7 @@
             }
         });
     }
-    
+
     // ==========================================================
     // REJECT REVIEW
     // ==========================================================
@@ -437,22 +437,22 @@
         var modal = new bootstrap.Modal(document.getElementById('rejectModal'));
         modal.show();
     }
-    
+
     document.getElementById('confirmRejectBtn').addEventListener('click', function() {
         var comment = document.getElementById('rejectComment').value.trim();
-        
+
         if (!comment) {
             Swal.fire('Error', 'Komentar revisi wajib diisi.', 'error');
             return;
         }
-        
+
         var btn = this;
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Mengirim...';
-        
+
         var formData = new FormData();
         formData.append('komentar', comment);
-        
+
         fetch('/admin/portal-joki/review/' + currentReviewId + '/reject', {
             method: 'POST',
             body: formData
@@ -477,7 +477,7 @@
             btn.innerHTML = '<i class="ti ti-rotate me-1"></i> Kirim Revisi';
         });
     });
-    
+
     // ==========================================================
     // EDIT COMMENT
     // ==========================================================
@@ -485,27 +485,27 @@
         var modal = new bootstrap.Modal(document.getElementById('editCommentModal'));
         modal.show();
     }
-    
+
     document.getElementById('confirmEditCommentBtn').addEventListener('click', function() {
         var comment = document.getElementById('editCommentText').value.trim();
-        
+
         if (!comment) {
             Swal.fire('Error', 'Komentar tidak boleh kosong.', 'error');
             return;
         }
-        
+
         if (comment.length < 3) {
             Swal.fire('Error', 'Komentar minimal 3 karakter.', 'error');
             return;
         }
-        
+
         var btn = this;
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...';
-        
+
         var formData = new FormData();
         formData.append('komentar', comment);
-        
+
         fetch('/admin/portal-joki/review/' + currentReviewId + '/comment', {
             method: 'POST',
             body: formData
@@ -530,20 +530,20 @@
             btn.innerHTML = '<i class="ti ti-save me-1"></i> Simpan';
         });
     });
-    
+
     // ==========================================================
     // SHOW SUCCESS/ERROR MESSAGES
     // ==========================================================
     var urlParams = new URLSearchParams(window.location.search);
     var success = urlParams.get('success');
     var error = urlParams.get('error');
-    
+
     if (success) {
         Swal.fire('Sukses', success, 'success');
         var newUrl = window.location.pathname + window.location.search.replace(/[?&]success=[^&]*/, '');
         window.history.replaceState({}, document.title, newUrl);
     }
-    
+
     if (error) {
         Swal.fire('Error', error, 'error');
         var newUrl = window.location.pathname + window.location.search.replace(/[?&]error=[^&]*/, '');
