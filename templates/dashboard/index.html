@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base/base.html" %}
 
 {% block title %}Dashboard{% endblock %}
 
@@ -8,7 +8,7 @@
         window.__REVENUE_DATA__ = {{ revenue_distribution|tojson|safe }};
         window.__CHART_LABELS__ = {{ chart_labels|tojson|safe }};
         window.__CHART_DATA__ = {{ chart_data|tojson|safe }};
-        
+
         console.log('=== Dashboard Data Loaded ===');
         console.log('Revenue Data:', window.__REVENUE_DATA__);
         console.log('Chart Labels:', window.__CHART_LABELS__);

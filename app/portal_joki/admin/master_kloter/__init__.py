@@ -2,7 +2,8 @@
 
 Import `router` from this package in the main application.
 """
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from app.dependencies.auth import require_admin
 
 from .page import router as page_router
 from .create import router as create_router
@@ -15,6 +16,7 @@ from .api import router as api_router
 router = APIRouter(
     prefix="/kloter",
     tags=["Master Kloter"],
+    dependencies=[Depends(require_admin)],
     )
 
 router.include_router(page_router)

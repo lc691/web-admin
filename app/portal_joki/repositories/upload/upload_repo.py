@@ -60,10 +60,9 @@ class UploadRepository:
                         mime_type,
                         file_size,
                         nomor,
-                        uploaded_at,
-                        created_at
+                        uploaded_at
                     ) VALUES (
-                        %s, %s, %s, %s, %s, %s, %s, NOW(), NOW()
+                        %s, %s, %s, %s, %s, %s, %s, NOW()
                     )
                     RETURNING id
                     """,

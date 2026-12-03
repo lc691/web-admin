@@ -72,7 +72,18 @@ def get_current_joki(
             detail="Akses hanya untuk Joki.",
         )
 
-    return user
+    # Normalize the Joki identifier across old and new signed sessions.
+    # Older cookies may contain `joki_id`/`user_id` without the `id` alias.
+    normalized = dict(user)
+    joki_id = normalized.get("joki_id") or normalized.get("id") or normalized.get("user_id")
+    if joki_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Session Joki tidak memiliki identitas yang valid.",
+        )
+    normalized.setdefault("id", joki_id)
+    normalized.setdefault("joki_id", joki_id)
+    return normalized
 
 
 def get_current_joki_id(

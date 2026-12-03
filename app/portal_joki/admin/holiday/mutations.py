@@ -5,6 +5,7 @@ from typing import Optional
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import JSONResponse
 
+from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.calendar.holiday_service import HolidayService
 from app.utils.logger import log
@@ -27,8 +28,9 @@ async def holiday_create(
     keterangan: Optional[str] = Form(None),
 ):
     log.info(f"Create holiday: tanggal={tanggal}, nama={nama}")
+    require_admin(request)
+    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
     try:
-        require_admin(request)
         try:
             tanggal_date = parse_iso_date(tanggal)
         except ValueError:
@@ -60,8 +62,9 @@ async def holiday_update(
     keterangan: Optional[str] = Form(None),
 ):
     log.info(f"Update holiday: ID={holiday_id}, tanggal={tanggal}, nama={nama}")
+    require_admin(request)
+    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
     try:
-        require_admin(request)
         try:
             tanggal_date = parse_iso_date(tanggal)
         except ValueError:
@@ -88,8 +91,9 @@ async def holiday_update(
 @router.post("/delete", name="portal_joki_admin_holiday_delete")
 async def holiday_delete(request: Request, holiday_id: int = Form(...)):
     log.info(f"Delete holiday: ID={holiday_id}")
+    require_admin(request)
+    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
     try:
-        require_admin(request)
         result = HolidayService.delete(holiday_id)
         if result.success:
             log.info(f"Holiday deleted: ID={holiday_id}")
@@ -103,8 +107,9 @@ async def holiday_delete(request: Request, holiday_id: int = Form(...)):
 @router.post("/bulk-delete", name="portal_joki_admin_holiday_bulk_delete")
 async def holiday_bulk_delete(request: Request, holiday_ids: str = Form(...)):
     log.info(f"Bulk delete holidays: {holiday_ids}")
+    require_admin(request)
+    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
     try:
-        require_admin(request)
         try:
             ids = [int(value.strip()) for value in holiday_ids.split(",") if value.strip()]
         except ValueError:

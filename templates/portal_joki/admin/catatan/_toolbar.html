@@ -7,6 +7,7 @@
         <span class="badge rounded-pill bg-primary-lt">Baru</span>
     </div>
     <form method="post" action="/admin/portal-joki/catatan/add" id="catatanForm" novalidate>
+        {% include "portal_joki/admin/_csrf_field.html" %}
         <div class="card-body">
             <div class="mb-3">
                 <label for="tanggal" class="form-label">Tanggal <span class="text-danger">*</span></label>

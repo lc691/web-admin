@@ -2,9 +2,10 @@
 
 from typing import Optional
 
-from fastapi import APIRouter, Request, Form
+from fastapi import APIRouter, Form, Request
 from fastapi.responses import JSONResponse
 
+from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.review.approve import ApproveService
 from app.portal_joki.services.review.revisi import RevisiService
@@ -28,10 +29,10 @@ async def review_approve(
     Approve review.
     """
     log.info(f"Approve review: ID={review_id}")
+    admin = require_admin(request)
+    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
 
     try:
-        admin = require_admin(request)
-
         # Get review to get penugasan_id
         review = ReviewRepository.get(review_id)
 
@@ -90,10 +91,10 @@ async def review_reject(
     Reject review (send revision).
     """
     log.info(f"Reject review: ID={review_id}")
+    admin = require_admin(request)
+    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
 
     try:
-        admin = require_admin(request)
-
         if not komentar or not komentar.strip():
             return JSONResponse({
                 "success": False,
@@ -158,10 +159,10 @@ async def review_comment(
     Update review comment.
     """
     log.info(f"Update review comment: ID={review_id}")
+    admin = require_admin(request)
+    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
 
     try:
-        admin = require_admin(request)
-
         if not komentar or not komentar.strip():
             return JSONResponse({
                 "success": False,

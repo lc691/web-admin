@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
+from app.core.csrf import require_csrf_token
 from .dependencies import templates, CatatanRepository, JokiRepository, KloterRepository, log
 from .helpers import validate_tanggal
 
@@ -26,13 +27,16 @@ def edit(request: Request, catatan_id: int):
 
 @router.post("/edit/{catatan_id}")
 def update(
+    request: Request,
     catatan_id: int,
     tanggal: str = Form(...),
     joki_id: int = Form(...),
     kloter_id: int = Form(...),
     jumlah_judul: int = Form(...),
     keterangan: str = Form(""),
+    csrf_token: str = Form(""),
 ):
+    require_csrf_token(request, csrf_token)
     item = CatatanRepository.get_by_id(catatan_id)
     if item is None:
         raise HTTPException(404, "Catatan tidak ditemukan.")

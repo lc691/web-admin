@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import JSONResponse
 
+from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.penugasan.create import CreateService
 from app.portal_joki.services.penugasan.delete import DeleteService
@@ -26,12 +27,19 @@ async def penugasan_create(
     target_judul: int = Form(...),
     instruksi: str = Form(...),
     deadline: str | None = Form(None),
+    csrf_token: str = Form(""),
 ):
     """Menyimpan penugasan baru."""
+    admin = require_admin(request)
+    require_csrf_token(request, csrf_token)
     try:
-        admin = require_admin(request)
         tanggal_date = parse_date(tanggal)
         deadline_date = parse_date(deadline)
+        log.info(
+            "DEBUG CREATE PENUGASAN: deadline_raw=%r, deadline_parsed=%r",
+            deadline,
+            deadline_date,
+        )
 
         if absen_awal < 1 or absen_akhir < absen_awal:
             return redirect_with_message(
@@ -95,12 +103,14 @@ async def penugasan_update(
     target_judul: int = Form(...),
     instruksi: str = Form(...),
     deadline: str | None = Form(None),
+    csrf_token: str = Form(""),
 ):
     """Memperbarui penugasan yang sudah ada."""
+    admin = require_admin(request)
+    require_csrf_token(request, csrf_token)
     edit_url = f"/admin/portal-joki/penugasan/{penugasan_id}/edit"
 
     try:
-        admin = require_admin(request)
         tanggal_date = parse_date(tanggal)
         deadline_date = parse_date(deadline)
 
@@ -148,10 +158,15 @@ async def penugasan_update(
 
 
 @router.post("/{penugasan_id}/delete", name="portal_joki_admin_penugasan_delete_post")
-async def penugasan_delete(request: Request, penugasan_id: int):
+async def penugasan_delete(
+    request: Request,
+    penugasan_id: int,
+    csrf_token: str = Form(""),
+):
     """Menghapus penugasan dan data terkait sesuai aturan service."""
+    require_admin(request)
+    require_csrf_token(request, csrf_token)
     try:
-        require_admin(request)
         result = DeleteService.execute(
             penugasan_id=penugasan_id,
             force=True,
@@ -182,9 +197,9 @@ async def penugasan_update_status(
     status: int = Form(...),
 ):
     """Mengubah status penugasan melalui AJAX."""
+    admin = require_admin(request)
+    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
     try:
-        admin = require_admin(request)
-
         if status not in (0, 1, 2, 3):
             return JSONResponse(
                 {"success": False, "error": "Status penugasan tidak valid."},

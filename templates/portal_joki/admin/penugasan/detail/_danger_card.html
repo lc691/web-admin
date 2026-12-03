@@ -1,0 +1,10 @@
+<div class="card pj-detail-card border-danger-lt">
+                <div class="card-header"><h3 class="card-title text-danger">Zona Berbahaya</h3></div>
+                <div class="card-body">
+                    <p class="text-secondary small">Menghapus penugasan dapat turut menghapus data terkait sesuai aturan backend.</p>
+                    <form method="post" action="{{ url_for('portal_joki_admin_penugasan_delete_post', penugasan_id=pid) }}" onsubmit="return confirm('Yakin ingin menghapus penugasan ini? Tindakan ini tidak dapat dibatalkan.');">
+                        {% include "portal_joki/admin/_csrf_field.html" %}
+                        <button type="submit" class="btn btn-outline-danger w-100"><i class="ti ti-trash me-1"></i>Hapus Penugasan</button>
+                    </form>
+                </div>
+            </div>

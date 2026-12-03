@@ -2,6 +2,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Request, Form
 
+from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
 from app.portal_joki.repositories.auth.auth_repo import AuthRepository
 from app.portal_joki.services.auth.password import PasswordService
@@ -21,8 +22,10 @@ async def create_joki(
     keterangan: Optional[str] = Form(None),
     harga_per_judul: float = Form(180),
     max_absen: int = Form(4),
+    csrf_token: str = Form(""),
 ):
     require_admin(request)
+    require_csrf_token(request, csrf_token)
 
     try:
         kode = kode.strip()

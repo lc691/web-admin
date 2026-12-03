@@ -2,6 +2,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Request, Form
 
+from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.auth.password import PasswordService
 from app.utils.logger import log
@@ -18,8 +19,10 @@ async def reset_joki_password(
     request: Request,
     joki_id: int,
     new_password: Optional[str] = Form(None),
+    csrf_token: str = Form(""),
 ):
     require_admin(request)
+    require_csrf_token(request, csrf_token)
 
     try:
         result = PasswordService.reset(

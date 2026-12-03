@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import hashlib
 import bcrypt
 
+from app.core.csrf import CSRF_SESSION_KEY, generate_csrf_token, get_csrf_token
 from app.core.config import settings
 from app.utils.logger import log
 
@@ -35,8 +36,10 @@ def create_session(user_data: Dict[str, Any], expires_in: Optional[int] = None) 
 
     payload = {
         **user_data,
-        "exp": datetime.now(timezone.utc).timestamp() + expires_in,
     }
+    if get_csrf_token(payload) is None:
+        payload[CSRF_SESSION_KEY] = generate_csrf_token()
+    payload["exp"] = datetime.now(timezone.utc).timestamp() + expires_in
 
     token = serializer.dumps(payload)
     log.debug(f"✅ Session created for user: {user_data.get('username', 'unknown')}")

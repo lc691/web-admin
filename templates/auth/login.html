@@ -56,6 +56,12 @@ Login to DramaStream Admin Dashboard
             autocomplete="off"
         >
 
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token|e }}"
+            >
+
             <!-- Username -->
             <div class="form-group">
 

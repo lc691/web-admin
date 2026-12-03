@@ -6,6 +6,7 @@
         <div class="modal-content">
 
             <form method="POST" action="/admin/portal-joki/joki/create">
+                {% include "portal_joki/admin/_csrf_field.html" %}
 
                 <div class="modal-header">
                     <h5 class="modal-title">

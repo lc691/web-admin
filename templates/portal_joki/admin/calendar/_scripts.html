@@ -75,7 +75,7 @@ function showDayDetail(date) {
     modal.show();
     
     // Fetch data
-    fetch(`/admin/portal-joki/calendar/day?date_str=${date}`)
+    fetch(`/admin/portal-joki/calendar/day?${new URLSearchParams({ date_str: String(date) })}`)
         .then(response => response.json())
         .then(data => {
             if (data.success) {
@@ -95,164 +95,183 @@ function showDayDetail(date) {
         });
 }
 
+// DOM helpers keep API data in text nodes rather than HTML strings.
+function createNode(tagName, className = '', text = null) {
+    const node = document.createElement(tagName);
+    if (className) node.className = className;
+    if (text !== null && text !== undefined) node.textContent = String(text);
+    return node;
+}
+
+function numberOr(value, fallback = 0) {
+    const number = Number(value);
+    return Number.isFinite(number) ? number : fallback;
+}
+
 // Render day detail
 function renderDayDetail(data) {
     const content = document.getElementById('detailContent');
+    const tasks = Array.isArray(data.data) ? data.data : [];
+    const stats = data.stats && typeof data.stats === 'object' ? data.stats : {};
+    const date = String(data.tanggal || currentDetailDate || '');
 
-    const tasks = data.data || [];
-    const stats = data.stats || {};
-    const date = data.tanggal || currentDetailDate;
-    
-    // Update badges
-    document.getElementById('detailTotalCount').textContent = stats.total || tasks.length;
-    document.getElementById("detailViewAllBtn").href =
-        `/admin/portal-joki/penugasan?tanggal=${date}`;
-    
+    document.getElementById('detailTotalCount').textContent =
+        numberOr(stats.total) || tasks.length;
+    document.getElementById('detailViewAllBtn').href =
+        `/admin/portal-joki/penugasan?${new URLSearchParams({ tanggal: date })}`;
+
+    content.replaceChildren();
+
     if (tasks.length === 0) {
-        content.innerHTML = `
-            <div class="text-center py-5">
-                <i class="ti ti-calendar-off" style="font-size: 3rem; color: var(--tblr-text-muted);"></i>
-                <h5 class="mt-3">Tidak Ada Tugas</h5>
-                <p class="text-muted">Tidak ada penugasan pada tanggal ini.</p>
-            </div>
-        `;
+        const emptyState = createNode('div', 'text-center py-5');
+        emptyState.appendChild(createNode('i', 'ti ti-calendar-off'));
+        emptyState.lastChild.style.fontSize = '3rem';
+        emptyState.lastChild.style.color = 'var(--tblr-text-muted)';
+        emptyState.appendChild(createNode('h5', 'mt-3', 'Tidak Ada Tugas'));
+        emptyState.appendChild(createNode(
+            'p',
+            'text-muted',
+            'Tidak ada penugasan pada tanggal ini.',
+        ));
+        content.appendChild(emptyState);
         return;
     }
-    
-    // Build HTML
-    let html = `
-        <!-- Stats Summary -->
-        <div class="row g-3 mb-4">
-            <div class="col-md-3 col-6">
-                <div class="card bg-warning-lt">
-                    <div class="card-body p-2 text-center">
-                        <div class="h4 mb-0">${stats.pending || 0}</div>
-                        <div class="text-muted small">Pending</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6">
-                <div class="card bg-info-lt">
-                    <div class="card-body p-2 text-center">
-                        <div class="h4 mb-0">${stats.upload || 0}</div>
-                        <div class="text-muted small">Upload</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6">
-                <div class="card bg-danger-lt">
-                    <div class="card-body p-2 text-center">
-                        <div class="h4 mb-0">${stats.revisi || 0}</div>
-                        <div class="text-muted small">Revisi</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6">
-                <div class="card bg-success-lt">
-                    <div class="card-body p-2 text-center">
-                        <div class="h4 mb-0">${stats.selesai || 0}</div>
-                        <div class="text-muted small">Selesai</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Progress -->
-        <div class="mb-4">
-            <div class="d-flex justify-content-between mb-1">
-                <span class="small text-muted">Progress</span>
-                <span class="small fw-bold">${stats.progress || 0}%</span>
-            </div>
-            <div class="progress" style="height: 8px;">
-                <div class="progress-bar bg-${stats.progress >= 80 ? 'success' : stats.progress >= 50 ? 'warning' : 'danger'}" 
-                     style="width: ${stats.progress || 0}%"></div>
-            </div>
-        </div>
-        
-        <!-- Task List -->
-        <div class="table-responsive">
-            <table class="table table-sm table-vcenter card-table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Joki</th>
-                        <th>Kloter</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-    `;
-    
-    tasks.forEach((task, index) => {
-        const statusMap = {
-            0: { label: 'Pending', class: 'warning', icon: 'ti ti-clock' },
-            1: { label: 'Upload', class: 'info', icon: 'ti ti-upload' },
-            2: { label: 'Revisi', class: 'danger', icon: 'ti ti-refresh' },
-            3: { label: 'Selesai', class: 'success', icon: 'ti ti-check' }
-        };
-        const status = statusMap[task.status] || statusMap[0];
-        
-        html += `
-            <tr>
-                <td>${index + 1}</td>
-                <td>
-                    <div class="d-flex align-items-center">
-                        <span class="avatar avatar-xs me-2" style="background: ${getColor(task.joki_id)}">
-                            ${task.joki_nama ? task.joki_nama.charAt(0).toUpperCase() : '?'}
-                        </span>
-                        <div>
-                            <div class="fw-semibold">${task.joki_nama || '-'}</div>
-                            <div class="small text-muted">${task.joki_kode || '-'}</div>
-                        </div>
-                    </div>
-                </td>
-                <td>
-                    <span class="badge bg-secondary text-white">${task.kloter_nama || '-'}</span>
-                </td>
-                <td>
-                    <span class="badge bg-${status.class}-lt text-${status.class}">
-                        <i class="${status.icon} me-1"></i>
-                        ${status.label}
-                    </span>
-                </td>
-                <td>
-                    <a
-                        href="/admin/portal-joki/penugasan/${task.id}"
-                        class="btn btn-sm btn-outline-primary"
-                        title="Lihat Detail">
 
-                        <i class="ti ti-eye"></i>
+    const summary = createNode('div', 'row g-3 mb-4');
+    const summaryItems = [
+        ['pending', 'warning', 'Pending'],
+        ['upload', 'info', 'Upload'],
+        ['revisi', 'danger', 'Revisi'],
+        ['selesai', 'success', 'Selesai'],
+    ];
 
-                    </a>
-                </td>
-            </tr>
-        `;
+    summaryItems.forEach(([key, color, label]) => {
+        const column = createNode('div', 'col-md-3 col-6');
+        const card = createNode('div', `card bg-${color}-lt`);
+        const body = createNode('div', 'card-body p-2 text-center');
+        body.appendChild(createNode('div', 'h4 mb-0', numberOr(stats[key])));
+        body.appendChild(createNode('div', 'text-muted small', label));
+        card.appendChild(body);
+        column.appendChild(card);
+        summary.appendChild(column);
     });
-    
-    html += `
-                </tbody>
-            </table>
-        </div>
-    `;
-    
-    content.innerHTML = html;
+    content.appendChild(summary);
+
+    const progressValue = Math.max(0, Math.min(100, numberOr(stats.progress)));
+    const progressSection = createNode('div', 'mb-4');
+    const progressLabels = createNode('div', 'd-flex justify-content-between mb-1');
+    progressLabels.appendChild(createNode('span', 'small text-muted', 'Progress'));
+    progressLabels.appendChild(createNode('span', 'small fw-bold', `${progressValue}%`));
+    const progressTrack = createNode('div', 'progress');
+    progressTrack.style.height = '8px';
+    const progressColor = progressValue >= 80
+        ? 'success'
+        : progressValue >= 50 ? 'warning' : 'danger';
+    const progressBar = createNode('div', `progress-bar bg-${progressColor}`);
+    progressBar.style.width = `${progressValue}%`;
+    progressTrack.appendChild(progressBar);
+    progressSection.append(progressLabels, progressTrack);
+    content.appendChild(progressSection);
+
+    const tableWrapper = createNode('div', 'table-responsive');
+    const table = createNode('table', 'table table-sm table-vcenter card-table');
+    const head = createNode('thead');
+    const headerRow = createNode('tr');
+    ['No', 'Joki', 'Kloter', 'Status', 'Action'].forEach(label => {
+        headerRow.appendChild(createNode('th', '', label));
+    });
+    head.appendChild(headerRow);
+
+    const body = createNode('tbody');
+    const statusMap = {
+        0: { label: 'Pending', className: 'warning', icon: 'ti ti-clock' },
+        1: { label: 'Upload', className: 'info', icon: 'ti ti-upload' },
+        2: { label: 'Revisi', className: 'danger', icon: 'ti ti-refresh' },
+        3: { label: 'Selesai', className: 'success', icon: 'ti ti-check' },
+    };
+
+    tasks.forEach((task, index) => {
+        const row = createNode('tr');
+        row.appendChild(createNode('td', '', index + 1));
+
+        const jokiCell = createNode('td');
+        const jokiLayout = createNode('div', 'd-flex align-items-center');
+        const jokiName = task.joki_nama ? String(task.joki_nama) : '-';
+        const avatar = createNode(
+            'span',
+            'avatar avatar-xs me-2',
+            jokiName === '-' ? '?' : jokiName.charAt(0).toUpperCase(),
+        );
+        avatar.style.background = getColor(task.joki_id);
+        const jokiInfo = createNode('div');
+        jokiInfo.appendChild(createNode('div', 'fw-semibold', jokiName));
+        jokiInfo.appendChild(createNode(
+            'div',
+            'small text-muted',
+            task.joki_kode ? String(task.joki_kode) : '-',
+        ));
+        jokiLayout.append(avatar, jokiInfo);
+        jokiCell.appendChild(jokiLayout);
+        row.appendChild(jokiCell);
+
+        const kloterCell = createNode('td');
+        kloterCell.appendChild(createNode(
+            'span',
+            'badge bg-secondary text-white',
+            task.kloter_nama ? String(task.kloter_nama) : '-',
+        ));
+        row.appendChild(kloterCell);
+
+        const status = statusMap[numberOr(task.status, -1)] || statusMap[0];
+        const statusCell = createNode('td');
+        const statusBadge = createNode(
+            'span',
+            `badge bg-${status.className}-lt text-${status.className}`,
+        );
+        statusBadge.appendChild(createNode('i', `${status.icon} me-1`));
+        statusBadge.appendChild(createNode('span', '', status.label));
+        statusCell.appendChild(statusBadge);
+        row.appendChild(statusCell);
+
+        const actionCell = createNode('td');
+        const detailLink = createNode('a', 'btn btn-sm btn-outline-primary');
+        const taskId = Number(task.id);
+        detailLink.href = Number.isSafeInteger(taskId) && taskId > 0
+            ? `/admin/portal-joki/penugasan/${taskId}`
+            : '#';
+        detailLink.title = 'Lihat Detail';
+        if (detailLink.href === '#') detailLink.setAttribute('aria-disabled', 'true');
+        detailLink.appendChild(createNode('i', 'ti ti-eye'));
+        actionCell.appendChild(detailLink);
+        row.appendChild(actionCell);
+
+        body.appendChild(row);
+    });
+
+    table.append(head, body);
+    tableWrapper.appendChild(table);
+    content.appendChild(tableWrapper);
 }
 
-// Show error
+// Show error without treating API messages as markup.
 function showError(message) {
     const content = document.getElementById('detailContent');
-    content.innerHTML = `
-        <div class="text-center py-5">
-            <i class="ti ti-alert-circle" style="font-size: 3rem; color: var(--tblr-danger);"></i>
-            <h5 class="mt-3 text-danger">Error</h5>
-            <p class="text-muted">${message}</p>
-            <button class="btn btn-outline-danger btn-sm" onclick="showDayDetail('${currentDetailDate}')">
-                <i class="ti ti-refresh me-1"></i>
-                Coba Lagi
-            </button>
-        </div>
-    `;
+    const errorState = createNode('div', 'text-center py-5');
+    const icon = createNode('i', 'ti ti-alert-circle');
+    icon.style.fontSize = '3rem';
+    icon.style.color = 'var(--tblr-danger)';
+    errorState.appendChild(icon);
+    errorState.appendChild(createNode('h5', 'mt-3 text-danger', 'Error'));
+    errorState.appendChild(createNode('p', 'text-muted', message ?? ''));
+
+    const retryButton = createNode('button', 'btn btn-outline-danger btn-sm');
+    retryButton.type = 'button';
+    retryButton.appendChild(createNode('i', 'ti ti-refresh me-1'));
+    retryButton.appendChild(createNode('span', '', 'Coba Lagi'));
+    retryButton.addEventListener('click', () => showDayDetail(currentDetailDate));
+    errorState.appendChild(retryButton);
+
+    content.replaceChildren(errorState);
 }
 
 // Format date
@@ -272,7 +291,11 @@ function getColor(id) {
         '#457b9d', '#e63946', '#2a9d8f', '#f4a261', '#e76f51',
         '#6d597a', '#b5838d', '#4a4e69', '#1e6091', '#52b788'
     ];
-    return colors[(id || 0) % colors.length];
+    const numericId = Number(id);
+    const colorIndex = Number.isSafeInteger(numericId)
+        ? ((numericId % colors.length) + colors.length) % colors.length
+        : 0;
+    return colors[colorIndex];
 }
 
 // Export day detail

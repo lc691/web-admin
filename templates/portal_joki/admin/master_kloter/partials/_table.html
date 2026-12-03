@@ -12,6 +12,7 @@
               id="bulkDeleteForm"
               class="m-0"
               onsubmit="return confirm('Hapus seluruh kloter yang dipilih?')">
+            {% include "portal_joki/admin/_csrf_field.html" %}
 
             <input type="hidden" name="ids" id="bulkDeleteIds">
 
@@ -99,6 +100,7 @@
                             <form method="post"
                                   action="/admin/portal-joki/kloter/toggle/{{ item.id }}"
                                   class="d-inline">
+                                {% include "portal_joki/admin/_csrf_field.html" %}
 
                                 <button type="submit"
                                         class="btn btn-icon btn-sm btn-outline-warning"
@@ -113,6 +115,7 @@
                                   action="/admin/portal-joki/kloter/delete/{{ item.id }}"
                                   class="d-inline"
                                   onsubmit="return confirm('Yakin ingin menghapus kloter {{ item.nama|e }}?')">
+                                {% include "portal_joki/admin/_csrf_field.html" %}
 
                                 <button type="submit"
                                         class="btn btn-icon btn-sm btn-outline-danger"

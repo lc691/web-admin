@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Form, Request
 
+from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
 from app.portal_joki.repositories.auth.auth_repo import AuthRepository
 from app.utils.logger import log
@@ -12,8 +13,13 @@ router = APIRouter()
     "/{joki_id}/deactivate",
     name="portal_joki_admin_joki_deactivate",
 )
-async def deactivate_joki(request: Request, joki_id: int):
+async def deactivate_joki(
+    request: Request,
+    joki_id: int,
+    csrf_token: str = Form(""),
+):
     require_admin(request)
+    require_csrf_token(request, csrf_token)
 
     try:
         success = AuthRepository.delete(
@@ -33,8 +39,13 @@ async def deactivate_joki(request: Request, joki_id: int):
     "/{joki_id}/restore",
     name="portal_joki_admin_joki_restore",
 )
-async def restore_joki(request: Request, joki_id: int):
+async def restore_joki(
+    request: Request,
+    joki_id: int,
+    csrf_token: str = Form(""),
+):
     require_admin(request)
+    require_csrf_token(request, csrf_token)
 
     try:
         success = AuthRepository.restore(joki_id)

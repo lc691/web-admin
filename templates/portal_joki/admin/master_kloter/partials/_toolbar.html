@@ -7,6 +7,7 @@
             {% if keyword %}<a href="/admin/portal-joki/kloter/" class="btn btn-outline-secondary">Reset</a>{% endif %}
         </form>
         <form method="post" action="/admin/portal-joki/kloter/bulk-status" id="bulkStatusForm" class="kloter-bulk-status">
+            {% include "portal_joki/admin/_csrf_field.html" %}
             <input type="hidden" name="ids" id="bulkStatusIds">
             <select class="form-select" name="aktif" aria-label="Pilih status massal"><option value="true">Aktifkan</option><option value="false">Nonaktifkan</option></select>
             <button type="submit" class="btn btn-outline-primary" id="bulkStatusButton" disabled><i class="ti ti-refresh me-1"></i> Terapkan</button>

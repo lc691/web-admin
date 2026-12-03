@@ -23,6 +23,7 @@
     {% if error_message %}<div class="alert alert-danger"><i class="ti ti-alert-circle me-2"></i>{{ error_message }}</div>{% endif %}
 
     <form method="post" action="{{ url_for('portal_joki_admin_penugasan_update_post', penugasan_id=p.id|default(p.penugasan_id|default(0))) if is_edit else url_for('portal_joki_admin_penugasan_create_post') }}" id="penugasanForm">
+        {% include "portal_joki/admin/_csrf_field.html" %}
         <div class="card pj-form-card">
             <div class="card-header"><div><h3 class="card-title mb-1">Informasi Penugasan</h3><div class="text-secondary small">Lengkapi data utama penugasan.</div></div></div>
             <div class="card-body">

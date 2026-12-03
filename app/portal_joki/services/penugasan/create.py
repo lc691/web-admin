@@ -194,8 +194,8 @@ class CreateService:
         if len(instruksi) < 10:
             return CreatePenugasanResult.error("Instruksi minimal 10 karakter.")
 
-        if len(instruksi) > 1000:
-            return CreatePenugasanResult.error("Instruksi maksimal 1000 karakter.")
+        if len(instruksi) > 100000:
+            return CreatePenugasanResult.error("Instruksi maksimal 100000 karakter.")
 
         # ==========================================================
         # 6. VALIDASI DEADLINE

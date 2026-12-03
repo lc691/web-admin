@@ -8,8 +8,9 @@ Authentication Routes
 """
 
 from datetime import datetime
+from typing import Literal, cast
 
-from fastapi import APIRouter, Form, Request, Response
+from fastapi import APIRouter, Form, HTTPException, Request, Response, status
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 
 from app.core.auth import (
@@ -17,7 +18,14 @@ from app.core.auth import (
     verify_password,
     read_session,
 )
+from app.core.csrf import (
+    PRE_SESSION_CSRF_COOKIE_NAME,
+    PRE_SESSION_CSRF_MAX_AGE,
+    create_preauth_csrf_token,
+    require_preauth_csrf_token,
+)
 from app.core.config import settings
+from app.core.preauth_nonce import PreauthNonceStoreError
 from app.core.templates import templates
 from app.utils.logger import log
 
@@ -68,6 +76,7 @@ def authenticate_admin(
 def authenticate_joki(
     kode: str,
     password: str,
+    ip_address: str | None = None,
 ):
     """
     Authenticate Joki melalui Portal Joki service.
@@ -84,6 +93,7 @@ def authenticate_joki(
         result = LoginService.login(
             kode=kode,
             password=password,
+            ip_address=ip_address,
         )
 
         if not result.success:
@@ -142,6 +152,39 @@ def clear_auth_cookie(
 
     response.delete_cookie(
         SESSION_COOKIE_NAME,
+        path="/",
+    )
+
+
+def set_preauth_csrf_cookie(response: Response, signed_cookie: str) -> None:
+    """Set the short-lived, host-only signed cookie for the shared login form."""
+    response.set_cookie(
+        PRE_SESSION_CSRF_COOKIE_NAME,
+        signed_cookie,
+        max_age=PRE_SESSION_CSRF_MAX_AGE,
+        httponly=True,
+        samesite=cast(
+            Literal["lax", "strict", "none"],
+            settings.AUTH_COOKIE_SAMESITE.lower(),
+        ),
+        secure=settings.AUTH_COOKIE_SECURE,
+        path="/",
+    )
+
+
+def clear_preauth_csrf_cookie(response: Response) -> None:
+    """Expire the pre-session cookie after successful authentication."""
+    response.set_cookie(
+        PRE_SESSION_CSRF_COOKIE_NAME,
+        "",
+        max_age=0,
+        expires=0,
+        httponly=True,
+        samesite=cast(
+            Literal["lax", "strict", "none"],
+            settings.AUTH_COOKIE_SAMESITE.lower(),
+        ),
+        secure=settings.AUTH_COOKIE_SECURE,
         path="/",
     )
 
@@ -212,7 +255,7 @@ async def login_page(
 
                 if role == "joki":
                     return RedirectResponse(
-                        "/joki/dashboard",
+                        "/portal-joki/dashboard",
                         status_code=303,
                     )
 
@@ -231,7 +274,15 @@ async def login_page(
                 f"[AUTH] Invalid session on login page: {e}"
             )
 
-    return templates.TemplateResponse(
+    try:
+        csrf_token, signed_csrf_cookie = create_preauth_csrf_token()
+    except PreauthNonceStoreError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Login is temporarily unavailable. Please try again later.",
+        )
+
+    response = templates.TemplateResponse(
         "auth/login.html",
         {
             "request": request,
@@ -245,8 +296,12 @@ async def login_page(
                 "next",
                 "/",
             ),
+            "csrf_token": csrf_token,
         },
     )
+    set_preauth_csrf_cookie(response, signed_csrf_cookie)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 # ==========================================================
@@ -258,6 +313,7 @@ async def login(
     request: Request,
     username: str = Form(...),
     password: str = Form(...),
+    csrf_token: str = Form(""),
     remember: bool = Form(False),
 ):
     """
@@ -275,6 +331,17 @@ async def login(
         username = kode Joki
         password = password Joki
     """
+
+    try:
+        require_preauth_csrf_token(
+            request.cookies.get(PRE_SESSION_CSRF_COOKIE_NAME),
+            csrf_token,
+        )
+    except PreauthNonceStoreError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Login is temporarily unavailable. Please try again later.",
+        )
 
     client_ip = (
         request.client.host
@@ -320,6 +387,7 @@ async def login(
             token,
             remember,
         )
+        clear_preauth_csrf_cookie(resp)
 
         log.info(
             f"[AUTH] Admin login success: "
@@ -336,6 +404,7 @@ async def login(
     joki = authenticate_joki(
         username,
         password,
+        ip_address=client_ip,
     )
 
     if joki:
@@ -345,6 +414,9 @@ async def login(
         joki_nama = joki.get("nama")
 
         session_data = {
+            # Keep both identifiers for existing consumers. The Joki portal
+            # services use `id`, while ownership dependencies use `joki_id`.
+            "id": joki_id,
             "user_id": joki_id,
             "joki_id": joki_id,
             "username": joki_kode,
@@ -364,7 +436,7 @@ async def login(
         # --------------------------------------------------
 
         resp = RedirectResponse(
-            "/joki/dashboard",
+            "/portal-joki/dashboard",
             status_code=303,
         )
 
@@ -373,6 +445,7 @@ async def login(
             token,
             remember,
         )
+        clear_preauth_csrf_cookie(resp)
 
         log.info(
             f"[AUTH] Joki login success: "
@@ -404,16 +477,24 @@ async def login(
         == "XMLHttpRequest"
     ):
 
-        return JSONResponse(
+        try:
+            fresh_csrf_token, fresh_signed_cookie = create_preauth_csrf_token()
+        except PreauthNonceStoreError:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Login is temporarily unavailable. Please try again later.",
+            )
+
+        ajax_response = JSONResponse(
             status_code=401,
             content={
                 "success": False,
-                "detail": (
-                    "Username/kode atau "
-                    "password salah"
-                ),
+                "detail": "Username/kode atau password salah",
+                "csrf_token": fresh_csrf_token,
             },
         )
+        set_preauth_csrf_cookie(ajax_response, fresh_signed_cookie)
+        return ajax_response
 
     # ------------------------------------------------------
     # WEB REQUEST

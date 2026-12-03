@@ -125,6 +125,7 @@ class DetailService:
         penugasan_id: int,
         include_related: bool = True,
         include_history: bool = False,
+        joki_id: Optional[int] = None,
     ) -> DetailPenugasanResult:
         """
         Get detail penugasan.
@@ -133,6 +134,7 @@ class DetailService:
             penugasan_id: ID penugasan
             include_related: Include related data (uploads, reviews)
             include_history: Include full history
+            joki_id: Optional owner restriction for Joki callers
 
         Returns:
             DetailPenugasanResult: Detail penugasan
@@ -143,7 +145,20 @@ class DetailService:
         # 1. GET PENUGASAN DATA
         # ==========================================================
         try:
-            penugasan = PenugasanRepository.get(penugasan_id)
+            if joki_id is not None:
+                if not PenugasanRepository.exists_for_joki(penugasan_id, joki_id):
+                    log.warning(
+                        "Joki %s denied access to penugasan %s",
+                        joki_id,
+                        penugasan_id,
+                    )
+                    return DetailPenugasanResult.error("Penugasan tidak ditemukan.")
+                penugasan = PenugasanRepository.get(
+                    penugasan_id,
+                    joki_id=joki_id,
+                )
+            else:
+                penugasan = PenugasanRepository.get(penugasan_id)
         except Exception as e:
             log.error(f"Failed to get penugasan: {e}")
             return DetailPenugasanResult.error(f"Gagal mengambil data penugasan: {str(e)}")
@@ -236,6 +251,7 @@ class DetailService:
     @staticmethod
     def execute_with_upload_history(
         penugasan_id: int,
+        joki_id: Optional[int] = None,
     ) -> Dict[str, Any]:
         """
         Get detail penugasan with full upload history.
@@ -249,7 +265,18 @@ class DetailService:
         log.info(f"Get detail with upload history: ID={penugasan_id}")
 
         try:
-            data = PenugasanRepository.get_with_upload_history(penugasan_id)
+            if joki_id is not None:
+                if not PenugasanRepository.exists_for_joki(penugasan_id, joki_id):
+                    return {
+                        "success": False,
+                        "message": "Penugasan tidak ditemukan.",
+                    }
+                data = PenugasanRepository.get_with_upload_history(
+                    penugasan_id,
+                    joki_id=joki_id,
+                )
+            else:
+                data = PenugasanRepository.get_with_upload_history(penugasan_id)
 
             if not data:
                 log.warning(f"Penugasan not found: ID={penugasan_id}")

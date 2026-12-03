@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Form, HTTPException
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from app.core.csrf import require_csrf_token
 from .dependencies import CatatanRepository, JokiRepository, KloterRepository, log
 from .helpers import validate_tanggal
 
@@ -9,12 +10,15 @@ BASE_URL = "/admin/portal-joki/catatan"
 
 @router.post("/add")
 def add(
+    request: Request,
     tanggal: str = Form(...),
     joki_id: int = Form(...),
     kloter_id: int = Form(...),
     jumlah_judul: int = Form(...),
     keterangan: str = Form(""),
+    csrf_token: str = Form(""),
 ):
+    require_csrf_token(request, csrf_token)
     validate_tanggal(tanggal)
     if jumlah_judul < 1:
         raise HTTPException(400, "Jumlah judul minimal 1.")

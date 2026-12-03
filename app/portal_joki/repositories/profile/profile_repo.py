@@ -55,7 +55,15 @@ class ProfileRepository:
                 """,
                 (joki_id,),
             )
-            result = cur.fetchone()
+            row = cur.fetchone()
+
+            result = (
+                dict(zip(
+                    [column[0] for column in cur.description],
+                    row
+                ))
+                if row else None
+            )
             log.debug(f"Get profile: joki_id={joki_id} -> {'found' if result else 'not found'}")
             return result
 

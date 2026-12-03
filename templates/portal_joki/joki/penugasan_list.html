@@ -1,0 +1,142 @@
+{% extends "portal_joki/joki/base_portal_joki.html" %}
+{% block title %}Penugasan{% endblock %}
+{% block page_content %}
+<section class="pj-card" aria-labelledby="assignment-list-title">
+    <div class="pj-card-head">
+        <div>
+            <h3 id="assignment-list-title">Daftar Penugasan</h3>
+            <p>Pantau target, rentang absen, deadline, dan status setiap pekerjaan.</p>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="refreshAssignments">
+            <i class="ti ti-refresh me-1"></i>Muat ulang
+        </button>
+    </div>
+
+    <div class="pj-filters" role="search">
+        <input id="assignmentSearch" class="form-control" type="search"
+               placeholder="Cari kloter, instruksi, atau ID..."
+               aria-label="Cari penugasan">
+        <select id="assignmentStatus" class="form-select" aria-label="Filter status">
+            <option value="">Semua status</option>
+            <option value="0">Pending</option>
+            <option value="1">Upload</option>
+            <option value="2">Revisi</option>
+            <option value="3">Selesai</option>
+        </select>
+    </div>
+
+    <div id="assignmentAlert" class="alert alert-danger d-none" role="alert"></div>
+
+    <div class="table-responsive">
+        <table class="table pj-table">
+            <thead>
+                <tr>
+                    <th scope="col">ID / Tanggal</th>
+                    <th scope="col">Kloter</th>
+                    <th scope="col">Rentang Absen</th>
+                    <th scope="col">Target</th>
+                    <th scope="col">Deadline</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-end">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="assignmentRows">
+                <tr><td colspan="7" class="text-center text-muted py-4">Memuat data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pj-table-foot d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span id="assignmentCount" aria-live="polite">0 penugasan</span>
+        <small class="text-muted">Data diperbarui saat tombol muat ulang ditekan.</small>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script>
+(() => {
+    'use strict';
+
+    const body = document.getElementById('assignmentRows');
+    const search = document.getElementById('assignmentSearch');
+    const statusFilter = document.getElementById('assignmentStatus');
+    const alertBox = document.getElementById('assignmentAlert');
+    const count = document.getElementById('assignmentCount');
+    const refreshButton = document.getElementById('refreshAssignments');
+
+    if (!body || !search || !statusFilter || !alertBox || !count || !refreshButton) return;
+
+    let rows = [];
+    const labels = ['Pending', 'Upload', 'Revisi', 'Selesai'];
+    const colors = ['warning', 'info', 'danger', 'success'];
+
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+
+    function render() {
+        const query = search.value.trim().toLocaleLowerCase();
+        const selectedStatus = statusFilter.value;
+
+        const filtered = rows.filter((row) => {
+            const matchesStatus = !selectedStatus || String(row.status) === selectedStatus;
+            const matchesQuery = !query || JSON.stringify(row).toLocaleLowerCase().includes(query);
+            return matchesStatus && matchesQuery;
+        });
+
+        body.innerHTML = filtered.length
+            ? filtered.map((row) => {
+                const state = Number(row.status);
+                const color = colors[state] || 'secondary';
+                const label = labels[state] || 'Lainnya';
+                return `
+                    <tr>
+                        <td><strong>#${escapeHtml(row.id)}</strong><small class="d-block text-muted">${escapeHtml(row.tanggal || '-')}</small></td>
+                        <td>${escapeHtml(row.kloter_nama || '-')}</td>
+                        <td><span class="text-nowrap">${escapeHtml(row.absen_awal || '-')}–${escapeHtml(row.absen_akhir || '-')}</span></td>
+                        <td>${escapeHtml(row.target_judul ?? 0)}</td>
+                        <td>${escapeHtml(row.deadline || '-')}</td>
+                        <td><span class="badge bg-${color}">${label}</span></td>
+                        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="/portal-joki/penugasan/${encodeURIComponent(row.id)}"><i class="ti ti-eye me-1"></i>Detail</a></td>
+                    </tr>`;
+            }).join('')
+            : '<tr><td colspan="7" class="text-center text-muted py-4">Tidak ada penugasan yang cocok.</td></tr>';
+
+        count.textContent = `${filtered.length} penugasan`;
+    }
+
+    async function load() {
+        refreshButton.disabled = true;
+        alertBox.classList.add('d-none');
+        body.innerHTML = '<tr><td colspan="7" class="text-center py-4"><span class="spinner-border spinner-border-sm me-2" role="status"></span>Memuat data...</td></tr>';
+
+        try {
+            const response = await fetch('/portal-joki/penugasan/data', {
+                headers: { Accept: 'application/json' },
+                credentials: 'same-origin'
+            });
+            const payload = await response.json();
+
+            if (!response.ok || !payload.success) {
+                throw new Error(payload.message || `Gagal memuat penugasan (${response.status})`);
+            }
+
+            rows = Array.isArray(payload.data) ? payload.data : [];
+            render();
+        } catch (error) {
+            body.innerHTML = '<tr><td colspan="7" class="text-center text-danger py-4">Data penugasan gagal dimuat.</td></tr>';
+            alertBox.textContent = error.message || 'Terjadi kesalahan saat memuat data.';
+            alertBox.classList.remove('d-none');
+        } finally {
+            refreshButton.disabled = false;
+        }
+    }
+
+    search.addEventListener('input', render);
+    statusFilter.addEventListener('change', render);
+    refreshButton.addEventListener('click', load);
+    load();
+})();
+</script>
+{% endblock %}

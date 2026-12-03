@@ -198,5 +198,6 @@
    PAGE SCRIPTS
 ====================================================== #}
 {% block scripts %}
+    {% include "portal_joki/admin/_csrf_ajax.html" %}
     {% include "portal_joki/admin/holiday/_scripts.html" %}
 {% endblock %}

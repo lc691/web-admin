@@ -1,0 +1,2 @@
+{% if request.query_params.get('success') %}<div class="alert alert-success"><i class="ti ti-circle-check me-2"></i>{{ request.query_params.get('success') }}</div>{% endif %}
+    {% if request.query_params.get('error') or error %}<div class="alert alert-danger"><i class="ti ti-alert-circle me-2"></i>{{ request.query_params.get('error') or error }}</div>{% endif %}

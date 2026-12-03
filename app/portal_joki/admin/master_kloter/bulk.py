@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Form, HTTPException
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from app.core.csrf import require_csrf_token
 
 from .dependencies import KloterRepository, logger
 
@@ -19,7 +20,12 @@ def _parse_ids(ids: str) -> list[int]:
 
 
 @router.post("/bulk-delete")
-def bulk_delete(ids: str = Form(...)):
+def bulk_delete(
+    request: Request,
+    ids: str = Form(...),
+    csrf_token: str = Form(""),
+):
+    require_csrf_token(request, csrf_token)
     id_list = _parse_ids(ids)
     deleted = 0
 
@@ -35,9 +41,12 @@ def bulk_delete(ids: str = Form(...)):
 
 @router.post("/bulk-status")
 def bulk_status(
+    request: Request,
     ids: str = Form(...),
     aktif: bool = Form(...),
+    csrf_token: str = Form(""),
 ):
+    require_csrf_token(request, csrf_token)
     id_list = _parse_ids(ids)
     updated = KloterRepository.bulk_update_status(id_list, aktif)
 

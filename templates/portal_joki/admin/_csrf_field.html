@@ -1,0 +1,2 @@
+{# Token comes only from the verified session set by auth middleware. #}
+<input type="hidden" name="csrf_token" value="{{ request.state.user.get('_csrf_token', '')|e }}">

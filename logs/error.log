@@ -1,4 +1,4 @@
-[2026-12-02 10:11:04] [ERROR] [soundon] Unhandled exception: No route exists for name "static" and params "path".
+[2026-12-03 10:55:30] [ERROR] [soundon] Unhandled exception: No route exists for name "static" and params "path".
 Traceback (most recent call last):
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
     await self.app(scope, receive, _send)
@@ -42,7 +42,7 @@ Traceback (most recent call last):
     raw_response = await run_endpoint_function(
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 284, in run_endpoint_function
     return await dependant.call(**values)
-  File "/opt/web-admin/app/public/routes.py", line 52, in home
+  File "/opt/web-admin/app/public/routes.py", line 551, in terms_page
     return templates.TemplateResponse(
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
     return _TemplateResponse(
@@ -52,7 +52,7 @@ Traceback (most recent call last):
     self.environment.handle_exception()
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
     raise rewrite_traceback_stack(source=source)
-  File "/opt/web-admin/templates/public/home.html", line 1, in top-level template code
+  File "/opt/web-admin/templates/public/terms.html", line 1, in top-level template code
     {% extends "public/base.html" %}
   File "/opt/web-admin/templates/public/base.html", line 12, in top-level template code
     <link rel="icon" href="{{ url_for('static', path='favicon.ico') }}">
@@ -63,7 +63,14 @@ Traceback (most recent call last):
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 663, in url_path_for
     raise NoMatchFound(name, path_params)
 starlette.routing.NoMatchFound: No route exists for name "static" and params "path".
-[2026-12-02 12:22:40] [ERROR] [soundon] Unhandled exception: No route exists for name "static" and params "path".
+[2026-12-03 16:12:41] [ERROR] [soundon] Unhandled exception: [Errno 13] Permission denied: '/var/lib/web-admin'
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/pathlib.py", line 1175, in mkdir
+    self._accessor.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/web-admin/portal_joki_uploads'
+
+The above exception was the direct cause of the following exception:
+
 Traceback (most recent call last):
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
     await self.app(scope, receive, _send)
@@ -75,8 +82,8 @@ Traceback (most recent call last):
     raise exc
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 193, in __call__
     response = await self.dispatch_func(request, call_next)
-  File "/opt/web-admin/app/core/middleware.py", line 55, in auth_middleware
-    return await call_next(request)
+  File "/opt/web-admin/app/core/middleware.py", line 93, in auth_middleware
+    response = await call_next(request)
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 168, in call_next
     raise app_exc from app_exc.__cause__ or app_exc.__context__
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/middleware/base.py", line 144, in coro
@@ -107,24 +114,10 @@ Traceback (most recent call last):
     raw_response = await run_endpoint_function(
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/fastapi/routing.py", line 284, in run_endpoint_function
     return await dependant.call(**values)
-  File "/opt/web-admin/app/public/routes.py", line 52, in home
-    return templates.TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 210, in TemplateResponse
-    return _TemplateResponse(
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 41, in __init__
-    content = template.render(context)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1295, in render
-    self.environment.handle_exception()
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 942, in handle_exception
-    raise rewrite_traceback_stack(source=source)
-  File "/opt/web-admin/templates/public/home.html", line 1, in top-level template code
-    {% extends "public/base.html" %}
-  File "/opt/web-admin/templates/public/base.html", line 12, in top-level template code
-    <link rel="icon" href="{{ url_for('static', path='favicon.ico') }}">
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/templating.py", line 127, in url_for
-    return request.url_for(name, **path_params)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/requests.py", line 188, in url_for
-    url_path = url_path_provider.url_path_for(name, **path_params)
-  File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/routing.py", line 663, in url_path_for
-    raise NoMatchFound(name, path_params)
-starlette.routing.NoMatchFound: No route exists for name "static" and params "path".
+  File "/opt/web-admin/app/portal_joki/joki/penugasan/upload.py", line 104, in upload_penugasan_result
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+  File "/usr/lib/python3.10/pathlib.py", line 1179, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "/usr/lib/python3.10/pathlib.py", line 1175, in mkdir
+    self._accessor.mkdir(self, mode)
+PermissionError: [Errno 13] Permission denied: '/var/lib/web-admin'

@@ -1,0 +1,57 @@
+<script>
+    (() => {
+        const content = document.getElementById("instructionContent");
+        if (!content) return;
+
+        const toggleBtn = document.getElementById("toggleInstructionBtn");
+        const toggleLabel = document.getElementById("toggleInstructionLabel");
+        const toggleIcon = document.getElementById("toggleInstructionIcon");
+        const copyBtn = document.getElementById("copyInstructionBtn");
+        const shareBtn = document.getElementById("shareInstructionBtn");
+        const feedback = document.getElementById("instructionFeedback");
+        const instructionText = () => content.innerText.trim();
+
+        toggleBtn?.addEventListener("click", () => {
+            const expanded = content.classList.toggle("is-expanded");
+            content.classList.toggle("is-collapsed", !expanded);
+            toggleBtn.setAttribute("aria-expanded", String(expanded));
+            if (toggleLabel) toggleLabel.textContent = expanded ? "Kecilkan" : "Lebarkan";
+            if (toggleIcon) toggleIcon.className = expanded
+                ? "ti ti-arrows-minimize me-1"
+                : "ti ti-arrows-maximize me-1";
+        });
+
+        copyBtn?.addEventListener("click", async () => {
+            const text = instructionText();
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const field = document.createElement("textarea");
+                    field.value = text;
+                    field.style.position = "fixed";
+                    field.style.opacity = "0";
+                    document.body.appendChild(field);
+                    field.select();
+                    const copied = document.execCommand("copy");
+                    field.remove();
+                    if (!copied) throw new Error("Copy tidak berhasil");
+                }
+                if (feedback) feedback.textContent = "Instruksi berhasil disalin.";
+            } catch (error) {
+                if (feedback) feedback.textContent = "Tidak dapat menyalin instruksi. Silakan salin secara manual.";
+            }
+        });
+
+        shareBtn?.addEventListener("click", () => {
+            const text = [
+                "Instruksi Penugasan",
+                instructionText(),
+                "",
+                "Detail: " + window.location.href
+            ].join("\\n");
+            const url = "https://wa.me/?text=" + encodeURIComponent(text);
+            window.open(url, "_blank", "noopener,noreferrer");
+        });
+    })();
+    </script>

@@ -19,6 +19,34 @@ class PenugasanRepository:
     """
 
     # ==========================================================
+    # ROW CONVERSION
+    # ==========================================================
+
+    @staticmethod
+    def _row_to_dict(
+        cursor,
+        row,
+    ) -> Optional[Dict[str, Any]]:
+        """Convert satu DictRow menjadi dictionary Python biasa."""
+        if row is None:
+            return None
+
+        columns = [column[0] for column in cursor.description]
+        return dict(zip(columns, row))
+
+    @staticmethod
+    def _rows_to_dicts(
+        cursor,
+        rows,
+    ) -> List[Dict[str, Any]]:
+        """Convert hasil fetchall() menjadi list of dictionary."""
+        if not rows:
+            return []
+
+        columns = [column[0] for column in cursor.description]
+        return [dict(zip(columns, row)) for row in rows]
+
+    # ==========================================================
     # STATUS CONSTANTS
     # ==========================================================
     STATUS_PENDING = 0
@@ -130,7 +158,8 @@ class PenugasanRepository:
                 params.extend([limit, offset])
 
             cur.execute(query, tuple(params))
-            result = cur.fetchall()
+            rows = cur.fetchall()
+            result = PenugasanRepository._rows_to_dicts(cur, rows)
             log.debug(f"Get datatable: rows={len(result)}")
             return result
 
@@ -175,7 +204,8 @@ class PenugasanRepository:
             """
 
             cur.execute(query, tuple(params))
-            result = cur.fetchall()
+            rows = cur.fetchall()
+            result = PenugasanRepository._rows_to_dicts(cur, rows)
             log.debug(f"Get by date: tanggal={tanggal}, rows={len(result)}")
             return result
 
@@ -219,7 +249,8 @@ class PenugasanRepository:
                 params.extend([limit, offset])
 
             cur.execute(query, tuple(params))
-            result = cur.fetchall()
+            rows = cur.fetchall()
+            result = PenugasanRepository._rows_to_dicts(cur, rows)
             log.debug(f"Get by joki: joki_id={joki_id}, rows={len(result)}")
             return result
 
@@ -255,7 +286,8 @@ class PenugasanRepository:
                 """,
                 (joki_id, tanggal),
             )
-            result = cur.fetchall()
+            rows = cur.fetchall()
+            result = PenugasanRepository._rows_to_dicts(cur, rows)
             log.debug(f"Get by joki date: joki_id={joki_id}, tanggal={tanggal}, rows={len(result)}")
             return result
 
@@ -297,7 +329,8 @@ class PenugasanRepository:
             """
 
             cur.execute(query, tuple(params))
-            result = cur.fetchall()
+            rows = cur.fetchall()
+            result = PenugasanRepository._rows_to_dicts(cur, rows)
             log.debug(f"Get by kloter: kloter_id={kloter_id}, rows={len(result)}")
             return result
 
@@ -341,7 +374,8 @@ class PenugasanRepository:
             """
 
             cur.execute(query, tuple(params))
-            result = cur.fetchall()
+            rows = cur.fetchall()
+            result = PenugasanRepository._rows_to_dicts(cur, rows)
             log.debug(f"Get by status: status={status}, rows={len(result)}")
             return result
 
@@ -350,19 +384,37 @@ class PenugasanRepository:
     # ==========================================================
 
     @staticmethod
-    def get(penugasan_id: int) -> Optional[Dict[str, Any]]:
+    def exists_for_joki(penugasan_id: int, joki_id: int) -> bool:
+        """Check ownership without reading task-related records."""
+        with get_clean_dict_cursor() as cur:
+            cur.execute(
+                """
+                SELECT 1
+                FROM portal_joki_penugasan
+                WHERE id = %s AND joki_id = %s
+                LIMIT 1
+                """,
+                (penugasan_id, joki_id),
+            )
+            return cur.fetchone() is not None
+
+    @staticmethod
+    def get(
+        penugasan_id: int,
+        joki_id: Optional[int] = None,
+    ) -> Optional[Dict[str, Any]]:
         """
         Mendapatkan detail penugasan berdasarkan ID.
 
         Args:
             penugasan_id: ID penugasan
+            joki_id: Optional owner filter for Joki detail access
 
         Returns:
             dict: Detail penugasan atau None jika tidak ditemukan
         """
         with get_clean_dict_cursor() as cur:
-            cur.execute(
-                """
+            query = """
                 SELECT
                     p.*,
                     j.nama AS joki_nama,
@@ -398,28 +450,35 @@ class PenugasanRepository:
                     LIMIT 1
                 ) r ON TRUE
                 WHERE p.id = %s
-                LIMIT 1
-                """,
-                (penugasan_id,),
-            )
-            result = cur.fetchone()
+                """
+            params = [penugasan_id]
+            if joki_id is not None:
+                query += " AND p.joki_id = %s"
+                params.append(joki_id)
+            query += " LIMIT 1"
+            cur.execute(query, tuple(params))
+            row = cur.fetchone()
+            result = PenugasanRepository._row_to_dict(cur, row)
             log.debug(f"Get detail: penugasan_id={penugasan_id} -> {'found' if result else 'not found'}")
             return result
 
     @staticmethod
-    def get_with_upload_history(penugasan_id: int) -> Dict[str, Any]:
+    def get_with_upload_history(
+        penugasan_id: int,
+        joki_id: Optional[int] = None,
+    ) -> Dict[str, Any]:
         """
         Mendapatkan detail penugasan dengan history upload.
 
         Args:
             penugasan_id: ID penugasan
+            joki_id: Optional owner filter for Joki detail access
 
         Returns:
             dict: Detail penugasan dengan history upload
         """
         with get_clean_dict_cursor() as cur:
-            cur.execute(
-                """
+            query = """
                 SELECT
                     p.*,
                     j.nama AS joki_nama,
@@ -452,11 +511,15 @@ class PenugasanRepository:
                 JOIN joki j ON j.id = p.joki_id
                 JOIN kloter k ON k.id = p.kloter_id
                 WHERE p.id = %s
-                LIMIT 1
-                """,
-                (penugasan_id,),
-            )
-            result = cur.fetchone()
+                """
+            params = [penugasan_id]
+            if joki_id is not None:
+                query += " AND p.joki_id = %s"
+                params.append(joki_id)
+            query += " LIMIT 1"
+            cur.execute(query, tuple(params))
+            row = cur.fetchone()
+            result = PenugasanRepository._row_to_dict(cur, row)
             log.debug(f"Get with upload history: penugasan_id={penugasan_id}")
             return result or {}
 
@@ -984,7 +1047,6 @@ class PenugasanRepository:
     def is_pending(status: int) -> bool:
         """Cek apakah penugasan masih pending."""
         return status == PenugasanRepository.STATUS_PENDING
-
 
 # ==========================================================
 # SINGLETON INSTANCE

@@ -1,4 +1,5 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from app.dependencies.auth import require_admin
 from .page import router as page_router
 from .create import router as create_router
 from .update import router as update_router
@@ -9,7 +10,9 @@ from .api import router as api_router
 
 router = APIRouter(
     prefix="/catatan",
-    tags=["Catatan"])
+    tags=["Catatan"],
+    dependencies=[Depends(require_admin)],
+)
 
 
 router.include_router(page_router)

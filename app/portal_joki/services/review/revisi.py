@@ -20,6 +20,7 @@ from app.portal_joki.services.penugasan.progress import (
     ProgressService,
 )
 from app.utils.logger import log
+from app.portal_joki.services.review.atomic import create_review_and_update_status
 
 
 # ==========================================================
@@ -178,44 +179,24 @@ class RevisiService:
                 warnings.append("Gagal mengecek upload.")
 
         # ==========================================================
-        # 5. CREATE REVIEW
+        # ==========================================================
+        # 4. SIMPAN REVIEW + STATUS DALAM SATU TRANSAKSI
         # ==========================================================
         try:
-            review_id = ReviewRepository.create(
+            review_id, transaction_error = create_review_and_update_status(
                 penugasan_id=penugasan_id,
                 status=RevisiService.STATUS_REVISI,
                 komentar=komentar,
                 reviewed_by=reviewed_by,
+                require_upload=not skip_upload_check,
             )
-
-            if not review_id:
-                log.error(f"Failed to create review: penugasan_id={penugasan_id}")
-                return RevisiResult.error("Gagal membuat review revisi.")
-
-            log.info(f"Review created: ID={review_id}, penugasan_id={penugasan_id}")
-
+            if transaction_error:
+                return RevisiResult.error(transaction_error)
         except Exception as e:
-            log.error(f"Failed to create review: {e}")
-            return RevisiResult.error(f"Gagal membuat review revisi: {str(e)}")
-
-        # ==========================================================
-        # 6. UPDATE STATUS PENUGASAN
-        # ==========================================================
-        try:
-            status_updated = ProgressService.execute(
-                penugasan_id=penugasan_id,
-                status=RevisiService.STATUS_REVISI,
-                updated_by=reviewed_by,
-                force=True,
+            log.exception("Atomic review transaction failed: %s", e)
+            return RevisiResult.error(
+                "Gagal menyimpan review dan memperbarui status penugasan. Tidak ada perubahan yang disimpan."
             )
-
-            if not status_updated.success:
-                log.warning(f"Failed to update status: {status_updated.message}")
-                warnings.append(f"Status penugasan tidak diperbarui: {status_updated.message}")
-
-        except Exception as e:
-            log.error(f"Failed to update status: {e}")
-            warnings.append(f"Gagal memperbarui status: {str(e)}")
 
         # ==========================================================
         # 7. RETURN RESULT

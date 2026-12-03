@@ -1,0 +1,46 @@
+<script>
+(function () {
+    'use strict';
+    var modal = document.getElementById('pjUploadPreviewModal');
+    if (!modal) return;
+
+    var image = document.getElementById('pjUploadPreviewImage');
+    var name = document.getElementById('pjUploadPreviewName');
+    var openNew = document.getElementById('pjPreviewOpenNew');
+    var zoom = 1;
+
+    function applyZoom() {
+        image.style.transform = 'scale(' + zoom + ')';
+    }
+
+    modal.addEventListener('show.bs.modal', function (event) {
+        var trigger = event.relatedTarget;
+        if (!trigger) return;
+        var url = trigger.getAttribute('data-pj-preview-url');
+        var filename = trigger.getAttribute('data-pj-preview-name') || 'File upload';
+        image.src = url;
+        image.alt = filename;
+        name.textContent = filename;
+        openNew.href = url;
+        zoom = 1;
+        applyZoom();
+    });
+
+    document.getElementById('pjPreviewZoomIn').addEventListener('click', function () {
+        zoom = Math.min(zoom + 0.25, 4);
+        applyZoom();
+    });
+    document.getElementById('pjPreviewZoomOut').addEventListener('click', function () {
+        zoom = Math.max(zoom - 0.25, 0.5);
+        applyZoom();
+    });
+    document.getElementById('pjPreviewZoomReset').addEventListener('click', function () {
+        zoom = 1;
+        applyZoom();
+    });
+    modal.addEventListener('hidden.bs.modal', function () {
+        image.removeAttribute('src');
+        zoom = 1;
+    });
+})();
+</script>

@@ -2,6 +2,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Request, Form
 
+from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
 from app.portal_joki.repositories.auth.auth_repo import AuthRepository
 from app.utils.logger import log
@@ -25,8 +26,13 @@ async def update_joki(
     harga_per_judul: float = Form(180),
     max_absen: int = Form(4),
     aktif: bool = Form(False),
+    csrf_token: str = Form(""),
 ):
     require_admin(request)
+    if request.method == "POST":
+        require_csrf_token(request, csrf_token)
+    else:
+        require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
 
     try:
         kode = kode.strip().upper()

@@ -1,0 +1,113 @@
+{% extends "portal_joki/joki/base_portal_joki.html" %}
+{% block title %}Profil Saya{% endblock %}
+{% block page_content %}
+<div class="pj-profile">
+    {% if message %}
+        <div class="alert alert-success alert-dismissible" role="alert">
+            <i class="ti ti-circle-check me-1"></i>{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+    {% endif %}
+    {% if error %}
+        <div class="alert alert-danger alert-dismissible" role="alert">
+            <i class="ti ti-alert-circle me-1"></i>{{ error }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+    {% endif %}
+
+    <div class="pj-grid pj-grid-main">
+        <section class="pj-card" aria-labelledby="profile-info-title">
+            <div class="pj-card-head">
+                <div>
+                    <h3 id="profile-info-title"><i class="ti ti-user-circle me-1"></i>Informasi Profil</h3>
+                    <p>Perbarui informasi kontak akun Anda.</p>
+                </div>
+            </div>
+
+            <form method="post" action="/portal-joki/profile">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="mb-3">
+                    <label class="form-label" for="profile-code">Kode Joki</label>
+                    <input id="profile-code" class="form-control" value="{{ profile.kode or '' }}" disabled>
+                    <small class="form-hint">Kode joki digunakan sebagai identitas akun.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="profile-name">Nama</label>
+                    <input id="profile-name" class="form-control" name="nama"
+                           value="{{ profile.nama or '' }}" minlength="3" maxlength="100" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="profile-phone">Nomor HP</label>
+                    <input id="profile-phone" class="form-control" name="no_hp"
+                           value="{{ profile.no_hp or '' }}" inputmode="tel"
+                           autocomplete="tel" placeholder="08xxxxxxxxxx">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="profile-note">Keterangan</label>
+                    <textarea id="profile-note" class="form-control" name="keterangan" rows="3">{{ profile.keterangan or '' }}</textarea>
+                </div>
+
+                <button class="btn btn-primary" type="submit">
+                    <i class="ti ti-device-floppy me-1"></i>Simpan Profil
+                </button>
+            </form>
+        </section>
+
+        <section class="pj-card" aria-labelledby="security-title">
+            <div class="pj-card-head">
+                <div>
+                    <h3 id="security-title"><i class="ti ti-shield-lock me-1"></i>Keamanan Akun</h3>
+                    <p>Gunakan password kuat dan jangan membagikannya.</p>
+                </div>
+            </div>
+
+            <form method="post" action="/portal-joki/profile/password">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="mb-3">
+                    <label class="form-label" for="old-password">Password Lama</label>
+                    <div class="input-group">
+                        <input id="old-password" class="form-control" type="password"
+                               name="old_password" required autocomplete="current-password">
+                        <button class="btn btn-outline-secondary" type="button"
+                                data-toggle-password="old-password" aria-label="Tampilkan password lama">
+                            <i class="ti ti-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="new-password">Password Baru</label>
+                    <div class="input-group">
+                        <input id="new-password" class="form-control" type="password"
+                               name="new_password" minlength="8" required autocomplete="new-password">
+                        <button class="btn btn-outline-secondary" type="button"
+                                data-toggle-password="new-password" aria-label="Tampilkan password baru">
+                            <i class="ti ti-eye"></i>
+                        </button>
+                    </div>
+                    <small class="form-hint">Minimal 8 karakter.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="confirm-password">Konfirmasi Password Baru</label>
+                    <div class="input-group">
+                        <input id="confirm-password" class="form-control" type="password"
+                               name="confirm_password" minlength="8" required autocomplete="new-password">
+                        <button class="btn btn-outline-secondary" type="button"
+                                data-toggle-password="confirm-password" aria-label="Tampilkan konfirmasi password">
+                            <i class="ti ti-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline-primary" type="submit">
+                    <i class="ti ti-lock me-1"></i>Ganti Password
+                </button>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

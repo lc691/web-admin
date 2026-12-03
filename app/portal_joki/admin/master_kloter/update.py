@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Form, HTTPException
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from app.core.csrf import require_csrf_token
 
 from .dependencies import KloterRepository, logger
 
@@ -8,13 +9,16 @@ router = APIRouter()
 
 @router.post("/edit/{kloter_id}")
 def edit(
+    request: Request,
     kloter_id: int,
     kode: str = Form(...),
     nama: str = Form(...),
     keterangan: str = Form(""),
     urutan: int = Form(0),
     aktif: bool = Form(True),
+    csrf_token: str = Form(""),
 ):
+    require_csrf_token(request, csrf_token)
     try:
         existing_item = KloterRepository.get_by_id(kloter_id)
         if not existing_item:

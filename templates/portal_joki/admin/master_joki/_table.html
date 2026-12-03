@@ -135,6 +135,7 @@
 
                                 <form method="POST" action="/admin/portal-joki/joki/{{ joki.id }}/restore"
                                     onsubmit="return confirm('Aktifkan kembali joki {{ joki.nama|e }}?')">
+                                    {% include "portal_joki/admin/_csrf_field.html" %}
                                     <button type="submit" class="btn btn-sm btn-outline-success"
                                         title="Aktifkan Kembali">
                                         <i class="ti ti-user-check"></i>

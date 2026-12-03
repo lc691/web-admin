@@ -394,6 +394,7 @@
 {% endblock %}
 
 {% block scripts %}
+{% include "portal_joki/admin/_csrf_ajax.html" %}
 <script>
     // ==========================================================
     // STATE
@@ -425,7 +426,7 @@
                     formData.append('komentar', result.value);
                 }
 
-                fetch('/admin/portal-joki/review/' + reviewId + '/approve', {
+                portalJokiAdminFetch('/admin/portal-joki/review/' + reviewId + '/approve', {
                     method: 'POST',
                     body: formData
                 })
@@ -471,7 +472,7 @@
         var formData = new FormData();
         formData.append('komentar', comment);
 
-        fetch('/admin/portal-joki/review/' + currentReviewId + '/reject', {
+        portalJokiAdminFetch('/admin/portal-joki/review/' + currentReviewId + '/reject', {
             method: 'POST',
             body: formData
         })

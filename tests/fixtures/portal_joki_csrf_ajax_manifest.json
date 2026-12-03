@@ -1,0 +1,184 @@
+{
+  "token_source": "The verified session claim request.state.user['_csrf_token'] is rendered into #portalJokiCsrfToken[data-token] by templates/portal_joki/admin/_csrf_ajax.html.",
+  "transport": "For POST, PUT, PATCH, and DELETE, static/js/portal_joki_admin_csrf.js adds X-CSRF-Token. It leaves the request body unchanged and never sets Content-Type. GET requests pass through without a CSRF header.",
+  "requests": [
+    {
+      "caller": "templates/portal_joki/admin/holiday/_scripts.html",
+      "method": "POST",
+      "url": "{{ url_for('portal_joki_admin_holiday_create') }}",
+      "path": "/admin/portal-joki/holiday/create",
+      "backend": "app.portal_joki.admin.holiday.mutations:holiday_create",
+      "payload": "FormData from holidayForm",
+      "request_helper": "request() -> portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/holiday/_scripts.html",
+      "method": "POST",
+      "url": "{{ url_for('portal_joki_admin_holiday_update') }}",
+      "path": "/admin/portal-joki/holiday/update",
+      "backend": "app.portal_joki.admin.holiday.mutations:holiday_update",
+      "payload": "FormData from holidayForm",
+      "request_helper": "request() -> portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/holiday/_scripts.html",
+      "method": "POST",
+      "url": "{{ url_for('portal_joki_admin_holiday_delete') }}",
+      "path": "/admin/portal-joki/holiday/delete",
+      "backend": "app.portal_joki.admin.holiday.mutations:holiday_delete",
+      "payload": "FormData(holiday_id)",
+      "request_helper": "performDelete() -> request() -> portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/holiday/_scripts.html",
+      "method": "POST",
+      "url": "{{ url_for('portal_joki_admin_holiday_bulk_delete') }}",
+      "path": "/admin/portal-joki/holiday/bulk-delete",
+      "backend": "app.portal_joki.admin.holiday.mutations:holiday_bulk_delete",
+      "payload": "FormData(holiday_ids)",
+      "request_helper": "request() -> portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/penugasan/detail/_scripts.html",
+      "method": "POST",
+      "url": "form.dataset.url -> portal_joki_admin_penugasan_status",
+      "path": "/admin/portal-joki/penugasan/{penugasan_id}/status",
+      "backend": "app.portal_joki.admin.penugasan.mutations:penugasan_update_status",
+      "payload": "FormData(status)",
+      "request_helper": "portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/review/index.html",
+      "method": "POST",
+      "url": "'/admin/portal-joki/review/' + reviewId + '/approve'",
+      "path": "/admin/portal-joki/review/{review_id}/approve",
+      "backend": "app.portal_joki.admin.review.mutations:review_approve",
+      "payload": "FormData(optional komentar)",
+      "request_helper": "portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/review/index.html",
+      "method": "POST",
+      "url": "'/admin/portal-joki/review/' + currentReviewId + '/reject'",
+      "path": "/admin/portal-joki/review/{review_id}/reject",
+      "backend": "app.portal_joki.admin.review.mutations:review_reject",
+      "payload": "FormData(komentar)",
+      "request_helper": "portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/review/detail.html",
+      "method": "POST",
+      "url": "'/admin/portal-joki/review/' + reviewId + '/approve'",
+      "path": "/admin/portal-joki/review/{review_id}/approve",
+      "backend": "app.portal_joki.admin.review.mutations:review_approve",
+      "payload": "FormData(optional komentar)",
+      "request_helper": "portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/review/detail.html",
+      "method": "POST",
+      "url": "'/admin/portal-joki/review/' + currentReviewId + '/reject'",
+      "path": "/admin/portal-joki/review/{review_id}/reject",
+      "backend": "app.portal_joki.admin.review.mutations:review_reject",
+      "payload": "FormData(komentar)",
+      "request_helper": "portalJokiAdminFetch()",
+      "covered": true
+    },
+    {
+      "caller": "templates/portal_joki/admin/review/detail.html",
+      "method": "POST",
+      "url": "'/admin/portal-joki/review/' + currentReviewId + '/comment'",
+      "path": "/admin/portal-joki/review/{review_id}/comment",
+      "backend": "app.portal_joki.admin.review.mutations:review_comment",
+      "payload": "FormData(komentar)",
+      "request_helper": "portalJokiAdminFetch()",
+      "covered": true
+    }
+  ],
+  "protected_without_current_in_repo_javascript_caller": [
+    {
+      "caller": null,
+      "method": "POST",
+      "path": "/admin/portal-joki/catatan/bulk-delete",
+      "backend": "app.portal_joki.admin.catatan.bulk:bulk_delete",
+      "payload": "Form field ids",
+      "request_helper": "External/future caller must send X-CSRF-Token",
+      "covered": true
+    },
+    {
+      "caller": null,
+      "method": "PUT",
+      "path": "/admin/portal-joki/joki/{joki_id}/update",
+      "backend": "app.portal_joki.admin.master_joki.update:update_joki",
+      "payload": "Form fields; unchanged from existing route contract",
+      "request_helper": "External/future caller must send X-CSRF-Token",
+      "covered": true
+    },
+    {
+      "caller": null,
+      "method": "PATCH",
+      "path": "/admin/portal-joki/joki/{joki_id}/update",
+      "backend": "app.portal_joki.admin.master_joki.update:update_joki",
+      "payload": "Form fields; unchanged from existing route contract",
+      "request_helper": "External/future caller must send X-CSRF-Token",
+      "covered": true
+    }
+  ],
+  "inactive_legacy_templates": [
+    {
+      "caller": "templates/portal_joki/admin/review_list.html",
+      "requests": [
+        "POST /admin/portal-joki/review/{review_id}/approve",
+        "POST /admin/portal-joki/review/{review_id}/reject"
+      ],
+      "reason": "The mounted router resolves to app.portal_joki.admin.review.pages and renders templates/portal_joki/admin/review/index.html; this legacy template is not rendered by the active route graph."
+    },
+    {
+      "caller": "templates/portal_joki/admin/review_detail.html",
+      "requests": [
+        "POST /admin/portal-joki/review/{review_id}/approve",
+        "POST /admin/portal-joki/review/{review_id}/reject",
+        "POST /admin/portal-joki/review/{review_id}/comment"
+      ],
+      "reason": "The mounted router resolves to app.portal_joki.admin.review.pages and renders templates/portal_joki/admin/review/detail.html; this legacy template is not rendered by the active route graph."
+    }
+  ],
+  "excluded": [
+    {
+      "caller": null,
+      "method": "POST",
+      "path": "/admin/portal-joki/dashboard/refresh",
+      "backend": "app.portal_joki.admin.dashboard.refresh:refresh",
+      "reason": "No active JavaScript caller found; the handler refreshes dashboard data without mutating application records."
+    },
+    {
+      "caller": "templates/portal_joki/admin/holiday/_scripts.html",
+      "method": "GET",
+      "path": "/admin/portal-joki/holiday/detail",
+      "backend": "app.portal_joki.admin.holiday.queries:holiday_detail",
+      "reason": "Read-only AJAX query."
+    },
+    {
+      "caller": "templates/portal_joki/admin/calendar/_scripts.html",
+      "method": "GET",
+      "path": "/admin/portal-joki/calendar/day",
+      "backend": "app.portal_joki.admin.calendar.day:day_detail",
+      "reason": "Read-only AJAX query."
+    },
+    {
+      "caller": "templates/portal_joki/admin/laporan/_scripts.html",
+      "method": "GET",
+      "path": "{{ url_for('portal_joki_admin_laporan_trend') }}",
+      "backend": "app.portal_joki.admin.laporan.trend:laporan_trend",
+      "reason": "Read-only AJAX query."
+    }
+  ]
+}

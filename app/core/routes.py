@@ -192,7 +192,7 @@ def get_routers() -> list:
 
 
         # ===== JOKI =====
-        (portal_joki_router, None, ["portal-joki"]),
+        (portal_joki_router, "/portal-joki", ["portal-joki"]),
         (portal_joki_admin_router, "/admin/portal-joki", ["admin", "portal-joki"]),
 
 

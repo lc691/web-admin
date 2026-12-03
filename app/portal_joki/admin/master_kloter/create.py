@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Form, HTTPException
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from app.core.csrf import require_csrf_token
 
 from .dependencies import KloterRepository, logger
 
@@ -8,12 +9,15 @@ router = APIRouter()
 
 @router.post("/add")
 def add(
+    request: Request,
     kode: str = Form(...),
     nama: str = Form(...),
     keterangan: str = Form(""),
     urutan: int = Form(0),
     aktif: bool = Form(True),
+    csrf_token: str = Form(""),
 ):
+    require_csrf_token(request, csrf_token)
     try:
         if KloterRepository.exists_kode(kode):
             raise HTTPException(status_code=400, detail="Kode sudah digunakan.")

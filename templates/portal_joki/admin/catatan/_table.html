@@ -31,6 +31,7 @@
                         <div class="d-flex justify-content-center gap-1">
                             <a href="/admin/portal-joki/catatan/edit/{{ item.id }}" class="btn btn-icon btn-sm btn-outline-secondary" title="Edit catatan" aria-label="Edit"><i class="ti ti-edit"></i></a>
                             <form action="/admin/portal-joki/catatan/delete/{{ item.id }}" method="post" class="delete-form">
+                                {% include "portal_joki/admin/_csrf_field.html" %}
                                 <button type="submit" class="btn btn-icon btn-sm btn-outline-danger" title="Hapus catatan" aria-label="Hapus"><i class="ti ti-trash"></i></button>
                             </form>
                         </div>

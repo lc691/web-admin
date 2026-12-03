@@ -1,0 +1,15 @@
+<div class="card pj-detail-card mb-3">
+                <div class="card-header"><h3 class="card-title">Perbarui Status</h3></div>
+                <div class="card-body">
+                    <form id="penugasanStatusForm" data-url="{{ url_for('portal_joki_admin_penugasan_status', penugasan_id=pid) }}">
+                        <label class="form-label" for="statusPenugasan">Status pekerjaan</label>
+                        <select class="form-select mb-3" id="statusPenugasan" name="status">
+                            {% for value, label in [(0, 'Pending'), (1, 'Upload'), (2, 'Revisi'), (3, 'Selesai')] %}
+                            <option value="{{ value }}" {% if status_value == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-primary w-100" id="updateStatusBtn"><i class="ti ti-refresh me-1"></i>Perbarui Status</button>
+                        <div id="statusFeedback" class="small mt-3" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
