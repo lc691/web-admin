@@ -1,0 +1,290 @@
+/* Portal Joki Admin — centralized design tokens and shared UI primitives.
+   Module styles should contain layout/feature-specific rules only. */
+:root {
+  --pj-primary: var(--tblr-primary, #206bc4);
+  --pj-primary-rgb: var(--tblr-primary-rgb, 32, 107, 196);
+  --pj-text: var(--tblr-body-color, #182433);
+  --pj-muted: var(--tblr-secondary-color, #667382);
+  --pj-surface: var(--tblr-bg-surface, #fff);
+  --pj-surface-soft: var(--tblr-bg-surface-secondary, #f5f7fb);
+  --pj-border: var(--tblr-border-color, #e6eaf0);
+  --pj-radius-xs: .375rem;
+  --pj-radius-sm: .5rem;
+  --pj-radius-md: .75rem;
+  --pj-radius-lg: 1rem;
+  --pj-shadow-sm: 0 2px 8px rgba(24,36,51,.045);
+  --pj-shadow-md: 0 8px 24px rgba(24,36,51,.075);
+  --pj-transition: .18s ease;
+}
+
+/* Shared page baseline */
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) {
+  color: var(--pj-text);
+  min-width: 0;
+}
+
+/* Shared surfaces */
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) .card {
+  border-color: var(--pj-border);
+  border-radius: var(--pj-radius-md);
+  box-shadow: var(--pj-shadow-sm);
+}
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) .card-header {
+  border-bottom-color: var(--pj-border);
+}
+
+/* Shared controls */
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) :is(.form-control,.form-select,.form-check-input) {
+  border-radius: var(--pj-radius-sm);
+}
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) .btn {
+  border-radius: var(--pj-radius-sm);
+  transition: background-color var(--pj-transition), border-color var(--pj-transition),
+              box-shadow var(--pj-transition), transform var(--pj-transition);
+}
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) .btn:active { transform: translateY(1px); }
+
+/* Shared table treatment */
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) .table {
+  --tblr-table-border-color: var(--pj-border);
+  margin-bottom: 0;
+}
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) .table thead th {
+  color: var(--pj-muted);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Shared utilities/components for consistent module markup */
+.pj-page-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+.pj-page-title { margin:0; color:var(--pj-text); font-size:1.35rem; font-weight:700; letter-spacing:-.02em; }
+.pj-page-description { margin:.3rem 0 0; color:var(--pj-muted); font-size:.875rem; }
+.pj-section-title { color:var(--pj-text); font-weight:650; }
+.pj-surface { background:var(--pj-surface); border:1px solid var(--pj-border); border-radius:var(--pj-radius-md); box-shadow:var(--pj-shadow-sm); }
+.pj-stat-card { height:100%; background:var(--pj-surface); border:1px solid var(--pj-border); border-radius:var(--pj-radius-md); box-shadow:var(--pj-shadow-sm); padding:1rem; }
+.pj-stat-label { color:var(--pj-muted); font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.pj-stat-value { margin-top:.35rem; color:var(--pj-text); font-size:1.65rem; font-weight:750; line-height:1.15; }
+.pj-muted { color:var(--pj-muted)!important; }
+.pj-empty-state { display:grid; justify-items:center; gap:.5rem; padding:2.5rem 1rem; color:var(--pj-muted); text-align:center; }
+.pj-empty-state > i { font-size:2rem; opacity:.7; }
+.pj-divider { border:0; border-top:1px solid var(--pj-border); opacity:1; }
+.pj-table-wrap { overflow-x:auto; border:1px solid var(--pj-border); border-radius:var(--pj-radius-md); }
+.pj-table-wrap .table { min-width:640px; }
+
+/* Focus and motion accessibility */
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) :focus-visible {
+  outline:2px solid rgba(var(--pj-primary-rgb),.7);
+  outline-offset:2px;
+}
+@media (max-width:767.98px) {
+  .pj-page-header { margin-bottom:1rem; }
+  .pj-page-title { font-size:1.2rem; }
+  .pj-stat-value { font-size:1.4rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+  .master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+  .pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) *,
+  :is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+  .master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+  .pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) *::before,
+  :is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+  .master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,
+  .pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) *::after {
+    scroll-behavior:auto!important; animation-duration:.01ms!important;
+    animation-iteration-count:1!important; transition-duration:.01ms!important;
+  }
+}
+
+
+/* Shared module components — use these classes instead of redefining primitives. */
+.pj-filter-panel {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: var(--pj-surface-soft);
+  border: 1px solid var(--pj-border);
+  border-radius: var(--pj-radius-md);
+}
+.pj-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  min-width: 0;
+}
+.pj-action-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.pj-section-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--pj-surface);
+  border: 1px solid var(--pj-border);
+  border-radius: var(--pj-radius-md);
+  box-shadow: var(--pj-shadow-sm);
+}
+.pj-section-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: .875rem 1rem;
+  border-bottom: 1px solid var(--pj-border);
+}
+.pj-section-card__body { padding: 1rem; }
+.pj-field-hint { display:block; margin-top:.3rem; color:var(--pj-muted); font-size:.8rem; }
+.pj-inline-meta { display:inline-flex; align-items:center; flex-wrap:wrap; gap:.35rem .65rem; color:var(--pj-muted); font-size:.8rem; }
+.pj-table-scroll { width:100%; overflow-x:auto; overscroll-behavior-inline:contain; }
+.pj-table-scroll > .table { min-width:600px; }
+.pj-status-pill { display:inline-flex; align-items:center; gap:.3rem; padding:.25rem .6rem; border:1px solid transparent; border-radius:999px; font-size:.75rem; font-weight:650; line-height:1.25; }
+.pj-clickable { cursor:pointer; }
+.pj-truncate { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media (max-width:575.98px) {
+  .pj-filter-panel { padding:.75rem; }
+  .pj-section-card__header,.pj-section-card__body { padding:.75rem; }
+  .pj-action-group { width:100%; }
+  .pj-action-group > .btn { flex:1 1 auto; }
+}
+
+/* Phase 4: shared component migration and interaction polish. */
+.pj-page-header__content { min-width:0; }
+.pj-page-header__actions,.pj-section-card__actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
+.pj-page-eyebrow { margin-bottom:.3rem; color:var(--pj-muted); font-size:.7rem; font-weight:750; letter-spacing:.075em; text-transform:uppercase; }
+.pj-stat-card:not(.card) { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-width:0; }
+.pj-stat-card__content { min-width:0; }
+.pj-stat-caption { margin-top:.3rem; color:var(--pj-muted); font-size:.78rem; }
+.pj-stat-card__icon { display:grid; flex:0 0 2.65rem; width:2.65rem; height:2.65rem; place-items:center; border-radius:.8rem; background:rgba(var(--pj-primary-rgb),.10); color:var(--pj-primary); font-size:1.25rem; }
+.pj-stat-card--success .pj-stat-card__icon { background:rgba(47,179,68,.11); color:#2fb344; }
+.pj-stat-card--warning .pj-stat-card__icon { background:rgba(245,159,0,.13); color:#d98b00; }
+.pj-stat-card--danger .pj-stat-card__icon { background:rgba(214,57,57,.10); color:#d63939; }
+.pj-stat-card--info .pj-stat-card__icon { background:rgba(66,153,225,.12); color:#4299e1; }
+.pj-status-pill--success { background:rgba(47,179,68,.10); color:#218838; }
+.pj-status-pill--warning { background:rgba(245,159,0,.13); color:#9a6700; }
+.pj-status-pill--danger { background:rgba(214,57,57,.10); color:#c02b2b; }
+.pj-status-pill--primary { background:rgba(var(--pj-primary-rgb),.10); color:var(--pj-primary); }
+.pj-status-pill--secondary { background:var(--pj-surface-soft); color:var(--pj-muted); border-color:var(--pj-border); }
+.pj-section-card__body > :last-child { margin-bottom:0; }
+.pj-table-wrap .table tbody tr:hover,
+.pj-table-scroll .table tbody tr:hover { background:rgba(var(--pj-primary-rgb),.025); }
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) .pagination { gap:.2rem; flex-wrap:wrap; }
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,.master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page,.pj-detail-page,.pj-form-page,.pj-assignment-page,.kloter-page) .modal-content { overflow:hidden; border:1px solid var(--pj-border); border-radius:var(--pj-radius-lg); box-shadow:var(--pj-shadow-md); }
+@media (max-width:575.98px) {
+  .pj-page-header__actions { width:100%; }
+  .pj-page-header__actions > .btn { flex:1 1 auto; }
+  .pj-stat-card__icon { flex-basis:2.25rem; width:2.25rem; height:2.25rem; }
+}
+
+
+/* Phase 5: deep UI standardization. Compatibility selectors normalize existing
+   module-specific markup without changing its DOM, IDs, form names or handlers. */
+:is(.dashboard-heading,.catatan-heading,.kloter-heading,.pj-assignment-header,
+    .laporan-heading,.rk-heading,.holiday-page-heading,.page-header,.joki-page-header) {
+  min-width: 0;
+}
+:is(.dashboard-heading,.catatan-heading,.kloter-heading,.pj-assignment-header,
+    .laporan-heading,.rk-heading,.holiday-page-heading,.joki-page-header) :is(h1,h2,.page-title,.rk-title) {
+  color: var(--pj-text);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+:is(.dashboard-heading,.catatan-heading,.kloter-heading,.pj-assignment-header,
+    .laporan-heading,.rk-heading,.holiday-page-heading,.joki-page-header) :is(p,.text-secondary,.text-muted) {
+  color: var(--pj-muted);
+}
+
+/* Standard table frame, including legacy module wrappers. */
+:is(.catatan-page,.master-joki-page,.master-kloter-page,.penugasan-page,
+    .review-page,.laporan-page,.rekap-page,.holiday-page,.calendar-page)
+  :is(.table-responsive,.table-wrapper,.pj-table-container) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+:is(.catatan-page,.master-joki-page,.master-kloter-page,.penugasan-page,
+    .review-page,.laporan-page,.rekap-page,.holiday-page,.calendar-page)
+  .table tbody td { vertical-align: middle; }
+
+/* Normalize legacy pagination markup while preserving Bootstrap behavior. */
+:is(.dashboard-page,.catatan-page,.master-joki-page,.master-kloter-page,
+    .penugasan-page,.review-page,.laporan-page,.rekap-page)
+  :is(.pagination,.pj-pagination) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-bottom: 0;
+}
+:is(.dashboard-page,.catatan-page,.master-joki-page,.master-kloter-page,
+    .penugasan-page,.review-page,.laporan-page,.rekap-page)
+  .pagination .page-link { border-radius: var(--pj-radius-sm); }
+
+/* Consistent modal surfaces and section spacing. */
+.pj-modal-section { min-width: 0; }
+.pj-modal-section + .pj-modal-section { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--pj-border); }
+.pj-modal-section__heading { margin-bottom: .75rem; }
+.pj-modal-section__title { margin: 0; color: var(--pj-text); font-size: .95rem; font-weight: 700; }
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+    .master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page)
+  .modal :is(.modal-header,.modal-footer) { border-color: var(--pj-border); }
+:is(.dashboard-page,.catatan-page,.calendar-page,.holiday-page,.laporan-page,
+    .master-joki-page,.master-kloter-page,.penugasan-page,.review-page,.rekap-page)
+  .modal .modal-title { color: var(--pj-text); font-weight: 700; }
+
+/* Stable responsive action layout for legacy page headers. */
+@media (max-width: 767.98px) {
+  :is(.dashboard-heading,.catatan-heading,.kloter-heading,.pj-assignment-header,
+      .laporan-heading,.rk-heading,.holiday-page-heading,.joki-page-header) {
+    gap: .75rem;
+  }
+  :is(.dashboard-heading-actions,.catatan-date-filter,.holiday-heading-actions) {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  :is(.dashboard-heading-actions,.catatan-date-filter,.holiday-heading-actions) > .btn {
+    min-height: 2.25rem;
+  }
+}
+
+
+/* Phase 6: shared component migration hooks. */
+.pj-page-header { min-width: 0; }
+.pj-page-header__content { display: flex; flex: 1 1 18rem; align-items: flex-start; flex-wrap: wrap; gap: .15rem .75rem; min-width: 0; }
+.pj-page-header__content > :is(.pj-page-eyebrow,.pj-page-title,.pj-page-description) { flex-basis: 100%; }
+.pj-page-header__icon { display: inline-grid; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; place-items: center; margin-bottom: .25rem; border-radius: .8rem; background: rgba(var(--pj-primary-rgb),.10); color: var(--pj-primary); font-size: 1.35rem; }
+.pj-page-header__actions { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; min-width: 0; }
+.pj-page-header__actions > .btn { white-space: nowrap; }
+.pj-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.pj-table-scroll > .table { min-width: 600px; }
+.pj-pagination-list { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem; margin-bottom: 0; }
+.pj-pagination-list .page-link { border-radius: var(--pj-radius-sm); }
+@media (max-width: 767.98px) {
+  .pj-page-header__actions { flex: 1 1 100%; justify-content: flex-start; }
+  .pj-page-header__actions > .btn { min-height: 2.25rem; }
+  .pj-page-header__content { flex-basis: 100%; }
+}

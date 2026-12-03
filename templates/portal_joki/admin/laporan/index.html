@@ -1,4 +1,4 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/admin/base.html" %}
 {% block title %}{{ title|default('Laporan') }}{% endblock %}
 {% block extra_styles %}
 {% include "portal_joki/admin/laporan/_styles.html" %}
@@ -28,5 +28,6 @@
 </div>
 {% endblock %}
 {% block extra_scripts %}
+
 {% include "portal_joki/admin/laporan/_scripts.html" %}
 {% endblock %}

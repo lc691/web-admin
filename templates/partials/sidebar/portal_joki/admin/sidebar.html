@@ -1,0 +1,387 @@
+<!--=====================================================
+SIDEBAR - SOUNDON ADMIN
+Support: Nested Dropdown, Mobile, Desktop, Theme
+===================================================== -->
+
+{% set path = request.url.path %}
+{% set query = request.query_params %}
+
+<aside class="sidebar {% if sidebar_collapsed %}collapsed{% endif %}" id="mainSidebar">
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+        <img
+            src="{{ url_for('assets', path='images/logo.png') }}"
+            alt="SoundON"
+            class="header-logo"
+        />
+
+        <button class="sidebar-toggle" aria-label="Toggle Sidebar">
+            <span class="material-symbols-rounded">chevron_left</span>
+        </button>
+    </div>
+
+    <!-- Sidebar Content -->
+    <div class="sidebar-content">
+        <!-- Search Form -->
+        <form class="search-form" action="#" method="get">
+            <span class="material-symbols-rounded">search</span>
+            <input type="search" placeholder="Search..." aria-label="Search" required />
+        </form>
+
+        <!-- Menu List -->
+        <ul class="menu-list">
+
+            <!-- ====================================================== -->
+            <!-- DASHBOARD                                             -->
+            <!-- ====================================================== -->
+            <li class="menu-item">
+                <a href="/admin" class="menu-link {% if path == '/admin' %}active{% endif %}">
+                    <span class="material-symbols-rounded">dashboard</span>
+                    <span class="menu-label">Dashboard</span>
+                </a>
+            </li>
+
+            <!-- ====================================================== -->
+            <!-- PORTAL JOKI - MENU ADMIN                               -->
+            <!-- ====================================================== -->
+
+            {% set portal_joki_active = path.startswith('/admin/portal-joki') %}
+
+            {% set master_active = path.startswith((
+                '/admin/portal-joki/joki',
+                '/admin/portal-joki/kloter'
+            )) %}
+
+            {% set operasional_active = path.startswith((
+                '/admin/portal-joki/calendar',
+                '/admin/portal-joki/holiday',
+                '/admin/portal-joki/penugasan',
+                '/admin/portal-joki/review'
+            )) %}
+
+            {% set catatan_active = path.startswith((
+                '/admin/portal-joki/catatan',
+                '/admin/portal-joki/rekap'
+            )) %}
+
+            {% set laporan_active = path.startswith(
+                '/admin/portal-joki/laporan'
+            ) %}
+
+            {% set pengaturan_active = path.startswith(
+                '/admin/portal-joki/pengaturan'
+            ) %}
+
+
+            <li class="menu-item menu-item-has-children">
+
+                <!-- PORTAL JOKI HEADER -->
+                <a href="#"
+                class="menu-link menu-dropdown-toggle {% if portal_joki_active %}active{% endif %}"
+                data-target="#menuPortalJoki">
+
+                    <span class="material-symbols-rounded">dashboard</span>
+                    <span class="menu-label">Portal Joki</span>
+                    <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                </a>
+
+
+                <ul class="sub-menu {% if portal_joki_active %}open{% endif %}"
+                    id="menuPortalJoki">
+
+
+                    <!-- ================================================== -->
+                    <!-- DASHBOARD                                          -->
+                    <!-- ================================================== -->
+
+                    <li class="menu-item">
+                        <a href="/admin/portal-joki/dashboard"
+                        class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/dashboard') %}active{% endif %}">
+
+                            <span class="material-symbols-rounded">speed</span>
+                            <span class="menu-label">Dashboard</span>
+                        </a>
+                    </li>
+
+
+                    <!-- ================================================== -->
+                    <!-- DATA MASTER                                        -->
+                    <!-- ================================================== -->
+
+                    <li class="menu-item menu-item-has-children">
+
+                        <a href="#"
+                        class="menu-link menu-dropdown-toggle {% if master_active %}active{% endif %}"
+                        data-target="#menuPortalJokiMaster">
+
+                            <span class="material-symbols-rounded">database</span>
+                            <span class="menu-label">Data Master</span>
+                            <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                        </a>
+
+                        <ul class="sub-menu {% if master_active %}open{% endif %}"
+                            id="menuPortalJokiMaster">
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/joki"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/joki') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">assignment_ind</span>
+                                    <span class="menu-label">Master Joki</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/kloter"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/kloter') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">layers</span>
+                                    <span class="menu-label">Master Kloter</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+
+                    <!-- ================================================== -->
+                    <!-- OPERASIONAL                                        -->
+                    <!-- ================================================== -->
+
+                    <li class="menu-item menu-item-has-children">
+
+                        <a href="#"
+                        class="menu-link menu-dropdown-toggle {% if operasional_active %}active{% endif %}"
+                        data-target="#menuPortalJokiOperasional">
+
+                            <span class="material-symbols-rounded">work</span>
+                            <span class="menu-label">Operasional</span>
+                            <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                        </a>
+
+                        <ul class="sub-menu {% if operasional_active %}open{% endif %}"
+                            id="menuPortalJokiOperasional">
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/calendar"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/calendar') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">calendar_month</span>
+                                    <span class="menu-label">Kalender</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/holiday"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/holiday') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">celebration</span>
+                                    <span class="menu-label">Hari Libur</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/penugasan"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/penugasan') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">assignment</span>
+                                    <span class="menu-label">Penugasan</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/review"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/review') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">rate_review</span>
+                                    <span class="menu-label">Review</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+
+                    <!-- ================================================== -->
+                    <!-- CATATAN & REKAP                                    -->
+                    <!-- ================================================== -->
+
+                    <li class="menu-item menu-item-has-children">
+
+                        <a href="#"
+                        class="menu-link menu-dropdown-toggle {% if catatan_active %}active{% endif %}"
+                        data-target="#menuPortalJokiCatatan">
+
+                            <span class="material-symbols-rounded">edit_note</span>
+                            <span class="menu-label">Catatan & Rekap</span>
+                            <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                        </a>
+
+                        <ul class="sub-menu {% if catatan_active %}open{% endif %}"
+                            id="menuPortalJokiCatatan">
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/catatan"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/catatan') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">edit_note</span>
+                                    <span class="menu-label">Catatan Harian</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/rekap"
+                                class="menu-link sub-menu-link {% if path == '/admin/portal-joki/rekap' %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">summarize</span>
+                                    <span class="menu-label">Rekap Harian</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/rekap/joki"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/rekap/joki') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">person_search</span>
+                                    <span class="menu-label">Rekap Joki</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/rekap/kloter"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/rekap/kloter') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">view_list</span>
+                                    <span class="menu-label">Rekap Kloter</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+
+                    <!-- LAPORAN-->
+                    <!-- ================================================== -->
+
+                    <li class="menu-item menu-item-has-children">
+
+                        <a href="#" class="menu-link menu-dropdown-toggle {% if laporan_active %}active{% endif %}"
+                            data-target="#menuPortalJokiLaporan">
+
+                            <span class="material-symbols-rounded">analytics</span>
+                            <span class="menu-label">Laporan</span>
+                            <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                        </a>
+
+                        <ul class="sub-menu {% if laporan_active %}open{% endif %}" id="menuPortalJokiLaporan">
+
+                            <!-- Dashboard Laporan -->
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/laporan/dashboard"
+                                    class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/laporan/dashboard') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">monitoring</span>
+                                    <span class="menu-label">Dashboard Laporan</span>
+                                </a>
+                            </li>
+
+                            <!-- Laporan -->
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/laporan"
+                                    class="menu-link sub-menu-link {% if path == '/admin/portal-joki/laporan' %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">description</span>
+                                    <span class="menu-label">Laporan</span>
+                                </a>
+                            </li>
+
+                        </ul>
+
+
+                    <!-- ================================================== -->
+                    <!-- PENGATURAN                                         -->
+                    <!-- ================================================== -->
+
+                    <li class="menu-item menu-item-has-children">
+
+                        <a href="#"
+                        class="menu-link menu-dropdown-toggle {% if pengaturan_active %}active{% endif %}"
+                        data-target="#menuPortalJokiPengaturan">
+
+                            <span class="material-symbols-rounded">settings</span>
+                            <span class="menu-label">Pengaturan</span>
+                            <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                        </a>
+
+                        <ul class="sub-menu {% if pengaturan_active %}open{% endif %}"
+                            id="menuPortalJokiPengaturan">
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/pengaturan"
+                                class="menu-link sub-menu-link {% if path == '/admin/portal-joki/pengaturan' %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">tune</span>
+                                    <span class="menu-label">Pengaturan Portal</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/pengaturan/pengguna"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/pengaturan/pengguna') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">manage_accounts</span>
+                                    <span class="menu-label">Manajemen Pengguna</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/pengaturan/hak-akses"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/pengaturan/hak-akses') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">admin_panel_settings</span>
+                                    <span class="menu-label">Hak Akses</span>
+                                </a>
+                            </li>
+
+                            <li class="menu-item">
+                                <a href="/admin/portal-joki/pengaturan/aktivitas"
+                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/pengaturan/aktivitas') %}active{% endif %}">
+
+                                    <span class="material-symbols-rounded">history</span>
+                                    <span class="menu-label">Riwayat Aktivitas</span>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                </ul>
+            </li>
+
+            <!-- ====================================================== -->
+            <!-- LOGOUT (Bottom)                                       -->
+            <!-- ====================================================== -->
+            <li class="menu-item"
+                style="margin-top: auto; border-top: 1px solid var(--color-border-hr); padding-top: 10px;">
+                <a href="/logout" class="menu-link menu-link-logout">
+                    <span class="material-symbols-rounded">logout</span>
+                    <span class="menu-label">Logout</span>
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggle">
+            <div class="theme-label">
+                <span class="theme-icon material-symbols-rounded">dark_mode</span>
+                <span class="theme-text">Dark Mode</span>
+            </div>
+            <div class="theme-toggle-track">
+                <div class="theme-toggle-indicator"></div>
+            </div>
+        </button>
+    </div>
+</aside>

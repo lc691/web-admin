@@ -1,4 +1,4 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/admin/base.html" %}
 
 {% block title %}Dashboard Portal Joki{% endblock %}
 
@@ -30,6 +30,8 @@
 {% endblock %}
 
 {% block scripts %}
+
     {% include "portal_joki/admin/dashboard/_scripts.html" %}
     {% include "portal_joki/admin/dashboard/_auto_refresh.html" %}
+
 {% endblock %}

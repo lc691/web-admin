@@ -1,18 +1,14 @@
+{% from "portal_joki/admin/components/_macros.html" import stat_card %}
 {% set s = statistik|default({}) %}
-<div class="row row-cards mb-3">
-  {% for label, key, icon, color in [
+<div class="row row-cards mb-3 laporan-summary">
+  {% for label, key, icon, tone in [
     ('Total Penugasan','total_penugasan','ti ti-clipboard-list','primary'),
-    ('Total Target Judul','total_target','ti ti-music','azure'),
+    ('Total Target Judul','total_target','ti ti-music','info'),
     ('Menunggu','pending','ti ti-clock','warning'),
     ('Selesai','selesai','ti ti-circle-check','success')
   ] %}
   <div class="col-6 col-lg-3">
-    <div class="card laporan-card"><div class="card-body">
-      <div class="d-flex justify-content-between align-items-center">
-        <div><div class="laporan-stat-label">{{ label }}</div><div class="laporan-stat-value">{{ s.get(key, 0) if s is mapping else 0 }}</div></div>
-        <div class="laporan-stat-icon text-{{ color }}"><i class="{{ icon }}"></i></div>
-      </div>
-    </div></div>
+    {{ stat_card(label, s.get(key, 0) if s is mapping else 0, '', icon, tone) }}
   </div>
   {% endfor %}
 </div>

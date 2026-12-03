@@ -1,4 +1,4 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/admin/base.html" %}
 
 {% block title %}{{ title|default('Form Penugasan') }}{% endblock %}
 
@@ -83,5 +83,6 @@
 {% endblock %}
 
 {% block extra_scripts %}
+
     {% include "portal_joki/admin/penugasan/form/_scripts.html" %}
 {% endblock %}

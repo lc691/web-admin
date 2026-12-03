@@ -1,7 +1,7 @@
 {% if total_pages|default(1) > 1 %}
 <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-3">
     <div class="text-secondary small">Menampilkan halaman {{ page }} dari {{ total_pages }} · {{ total }} penugasan</div>
-    <ul class="pagination mb-0">
+    <ul class="pagination mb-0 pj-pagination-list">
         {% set prev_page = page - 1 %}
         {% set next_page = page + 1 %}
         <li class="page-item {% if page <= 1 %}disabled{% endif %}">

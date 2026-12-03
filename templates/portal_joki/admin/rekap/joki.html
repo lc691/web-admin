@@ -1,4 +1,4 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/admin/base.html" %}
 
 {% block title %}Rekap Joki{% endblock %}
 
@@ -51,7 +51,7 @@
             </div>
         </div>
 
-        <div class="table-responsive">
+        <div class="table-responsive pj-table-scroll">
             <table class="table table-vcenter rk-table card-table">
 
                 <thead>
@@ -137,4 +137,8 @@
     </div>
 
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+
 {% endblock %}

@@ -1,159 +1,17 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/admin/base.html" %}
 
 {% block title %}Detail Review{% endblock %}
 
 {% block extra_styles %}
-<style>
-    .detail-container {
-        background: var(--tblr-bg-surface);
-        border-radius: var(--tblr-border-radius);
-        border: 1px solid var(--tblr-border-color);
-        padding: 1.5rem;
-    }
+    {% include "portal_joki/admin/review/_detail_styles.html" %}
 
-    .detail-section {
-        margin-bottom: 1.5rem;
-    }
-
-    .detail-section .section-title {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--tblr-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 10px;
-        border-bottom: 1px solid var(--tblr-border-color);
-        padding-bottom: 6px;
-    }
-
-    .detail-item {
-        display: flex;
-        padding: 8px 0;
-        border-bottom: 1px solid var(--tblr-border-color-light);
-    }
-
-    .detail-item:last-child {
-        border-bottom: none;
-    }
-
-    .detail-item .label {
-        width: 150px;
-        flex-shrink: 0;
-        font-weight: 500;
-        color: var(--tblr-muted);
-        font-size: 14px;
-    }
-
-    .detail-item .value {
-        flex: 1;
-        font-size: 14px;
-    }
-
-    .status-badge {
-        font-size: 16px;
-        padding: 6px 20px;
-        border-radius: 20px;
-        display: inline-block;
-    }
-
-    .review-comment-box {
-        background: var(--tblr-bg-surface-hover);
-        border-radius: var(--tblr-border-radius);
-        padding: 1rem;
-        border-left: 4px solid var(--tblr-primary);
-        margin-top: 8px;
-    }
-
-    .review-comment-box .comment-text {
-        font-size: 15px;
-        line-height: 1.6;
-        white-space: pre-wrap;
-    }
-
-    .review-comment-box .comment-meta {
-        font-size: 12px;
-        color: var(--tblr-muted);
-        margin-top: 8px;
-    }
-
-    .action-buttons {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-top: 1rem;
-    }
-
-    .action-buttons .btn {
-        padding: 8px 20px;
-        font-weight: 500;
-    }
-
-    .related-penugasan {
-        background: var(--tblr-bg-surface-hover);
-        border-radius: var(--tblr-border-radius);
-        padding: 1rem;
-        border: 1px solid var(--tblr-border-color);
-    }
-
-    .related-penugasan .penugasan-item {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        flex-wrap: wrap;
-    }
-
-    .empty-state {
-        text-align: center;
-        padding: 2rem 1.5rem;
-        color: var(--tblr-muted);
-    }
-
-    .empty-state i {
-        font-size: 36px;
-        display: block;
-        margin-bottom: 8px;
-        opacity: 0.3;
-    }
-
-    @media (max-width: 768px) {
-        .detail-container {
-            padding: 1rem;
-        }
-
-        .detail-item {
-            flex-direction: column;
-            padding: 6px 0;
-        }
-
-        .detail-item .label {
-            width: 100%;
-            font-size: 13px;
-        }
-
-        .detail-item .value {
-            font-size: 13px;
-        }
-
-        .action-buttons {
-            flex-direction: column;
-        }
-
-        .action-buttons .btn {
-            width: 100%;
-        }
-    }
-</style>
 {% endblock %}
 
 {% block content %}
-<div class="page-header d-print-none">
-    <div class="row align-items-center">
-        <div class="col">
-            <div class="page-pretitle">Portal Joki</div>
-            <h2 class="page-title">Detail Review</h2>
-        </div>
-        <div class="col-auto ms-auto d-print-none">
-            <div class="btn-list">
+<div class="review-page">
+{% from "portal_joki/admin/components/_macros.html" import page_header %}
+{% call page_header("Detail Review", '', 'PORTAL JOKI', class_name='d-print-none') %}
+  <div class="btn-list">
                 <a href="{{ url_for('portal_joki_admin_review') }}" class="btn btn-outline-secondary btn-sm">
                     <i class="ti ti-arrow-left me-1"></i> Kembali
                 </a>
@@ -163,10 +21,8 @@
                     <i class="ti ti-eye me-1"></i> Lihat Penugasan
                 </a>
                 {% endif %}
-            </div>
-        </div>
-    </div>
-</div>
+  </div>
+{% endcall %}
 
 <!-- ==========================================================
      ERROR STATE
@@ -374,181 +230,11 @@
     </div>
 </div>
 
+</div>
 {% endblock %}
 
 {% block scripts %}
+
 {% include "portal_joki/admin/_csrf_ajax.html" %}
-<script>
-    // ==========================================================
-    // STATE
-    // ==========================================================
-    var currentReviewId = {{ review.id if review else 0 }};
-
-    // ==========================================================
-    // APPROVE REVIEW
-    // ==========================================================
-    function approveReview(reviewId) {
-        Swal.fire({
-            title: 'Konfirmasi Approve',
-            text: 'Apakah Anda yakin ingin menyetujui review ini?',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#22c55e',
-            confirmButtonText: 'Ya, Approve!',
-            cancelButtonText: 'Batal',
-            input: 'textarea',
-            inputPlaceholder: 'Masukkan komentar (opsional)',
-            inputLabel: 'Komentar',
-            inputAttributes: {
-                'aria-label': 'Komentar approve'
-            }
-        }).then(function(result) {
-            if (result.isConfirmed) {
-                var formData = new FormData();
-                if (result.value) {
-                    formData.append('komentar', result.value);
-                }
-
-                portalJokiAdminFetch('/admin/portal-joki/review/' + reviewId + '/approve', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(function(response) { return response.json(); })
-                .then(function(data) {
-                    if (data.success) {
-                        Swal.fire('Sukses', data.message, 'success').then(function() {
-                            location.reload();
-                        });
-                    } else {
-                        Swal.fire('Error', data.error || 'Gagal approve review', 'error');
-                    }
-                })
-                .catch(function(error) {
-                    Swal.fire('Error', 'Gagal approve review: ' + error.message, 'error');
-                });
-            }
-        });
-    }
-
-    // ==========================================================
-    // REJECT REVIEW
-    // ==========================================================
-    function rejectReview(reviewId) {
-        document.getElementById('rejectComment').value = '';
-        var modal = new bootstrap.Modal(document.getElementById('rejectModal'));
-        modal.show();
-    }
-
-    document.getElementById('confirmRejectBtn').addEventListener('click', function() {
-        var comment = document.getElementById('rejectComment').value.trim();
-
-        if (!comment) {
-            Swal.fire('Error', 'Komentar revisi wajib diisi.', 'error');
-            return;
-        }
-
-        var btn = this;
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Mengirim...';
-
-        var formData = new FormData();
-        formData.append('komentar', comment);
-
-        portalJokiAdminFetch('/admin/portal-joki/review/' + currentReviewId + '/reject', {
-            method: 'POST',
-            body: formData
-        })
-        .then(function(response) { return response.json(); })
-        .then(function(data) {
-            if (data.success) {
-                var modal = bootstrap.Modal.getInstance(document.getElementById('rejectModal'));
-                modal.hide();
-                Swal.fire('Sukses', data.message, 'success').then(function() {
-                    location.reload();
-                });
-            } else {
-                Swal.fire('Error', data.error || 'Gagal kirim revisi', 'error');
-            }
-        })
-        .catch(function(error) {
-            Swal.fire('Error', 'Gagal kirim revisi: ' + error.message, 'error');
-        })
-        .finally(function() {
-            btn.disabled = false;
-            btn.innerHTML = '<i class="ti ti-rotate me-1"></i> Kirim Revisi';
-        });
-    });
-
-    // ==========================================================
-    // EDIT COMMENT
-    // ==========================================================
-    function editComment(reviewId) {
-        var modal = new bootstrap.Modal(document.getElementById('editCommentModal'));
-        modal.show();
-    }
-
-    document.getElementById('confirmEditCommentBtn').addEventListener('click', function() {
-        var comment = document.getElementById('editCommentText').value.trim();
-
-        if (!comment) {
-            Swal.fire('Error', 'Komentar tidak boleh kosong.', 'error');
-            return;
-        }
-
-        if (comment.length < 3) {
-            Swal.fire('Error', 'Komentar minimal 3 karakter.', 'error');
-            return;
-        }
-
-        var btn = this;
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...';
-
-        var formData = new FormData();
-        formData.append('komentar', comment);
-
-        portalJokiAdminFetch('/admin/portal-joki/review/' + currentReviewId + '/comment', {
-            method: 'POST',
-            body: formData
-        })
-        .then(function(response) { return response.json(); })
-        .then(function(data) {
-            if (data.success) {
-                var modal = bootstrap.Modal.getInstance(document.getElementById('editCommentModal'));
-                modal.hide();
-                Swal.fire('Sukses', data.message, 'success').then(function() {
-                    location.reload();
-                });
-            } else {
-                Swal.fire('Error', data.error || 'Gagal update komentar', 'error');
-            }
-        })
-        .catch(function(error) {
-            Swal.fire('Error', 'Gagal update komentar: ' + error.message, 'error');
-        })
-        .finally(function() {
-            btn.disabled = false;
-            btn.innerHTML = '<i class="ti ti-save me-1"></i> Simpan';
-        });
-    });
-
-    // ==========================================================
-    // SHOW SUCCESS/ERROR MESSAGES
-    // ==========================================================
-    var urlParams = new URLSearchParams(window.location.search);
-    var success = urlParams.get('success');
-    var error = urlParams.get('error');
-
-    if (success) {
-        Swal.fire('Sukses', success, 'success');
-        var newUrl = window.location.pathname + window.location.search.replace(/[?&]success=[^&]*/, '');
-        window.history.replaceState({}, document.title, newUrl);
-    }
-
-    if (error) {
-        Swal.fire('Error', error, 'error');
-        var newUrl = window.location.pathname + window.location.search.replace(/[?&]error=[^&]*/, '');
-        window.history.replaceState({}, document.title, newUrl);
-    }
-</script>
+{% include "portal_joki/admin/review/_detail_scripts.html" %}
 {% endblock %}

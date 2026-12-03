@@ -1,0 +1,132 @@
+<script>
+    // ==========================================================
+    // STATE
+    // ==========================================================
+    var currentReviewId = null;
+
+    // ==========================================================
+    // APPROVE REVIEW
+    // ==========================================================
+    function approveReview(reviewId) {
+        Swal.fire({
+            title: 'Konfirmasi Approve',
+            text: 'Apakah Anda yakin ingin menyetujui review ini?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#22c55e',
+            confirmButtonText: 'Ya, Approve!',
+            cancelButtonText: 'Batal',
+            input: 'textarea',
+            inputPlaceholder: 'Masukkan komentar (opsional)',
+            inputLabel: 'Komentar',
+            inputAttributes: {
+                'aria-label': 'Komentar approve'
+            }
+        }).then(function(result) {
+            if (result.isConfirmed) {
+                var formData = new FormData();
+                if (result.value) {
+                    formData.append('komentar', result.value);
+                }
+
+                portalJokiAdminFetch('/admin/portal-joki/review/' + reviewId + '/approve', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(function(response) { return response.json(); })
+                .then(function(data) {
+                    if (data.success) {
+                        Swal.fire('Sukses', data.message, 'success').then(function() {
+                            location.reload();
+                        });
+                    } else {
+                        Swal.fire('Error', data.error || 'Gagal approve review', 'error');
+                    }
+                })
+                .catch(function(error) {
+                    Swal.fire('Error', 'Gagal approve review: ' + error.message, 'error');
+                });
+            }
+        });
+    }
+
+    // ==========================================================
+    // REJECT REVIEW
+    // ==========================================================
+    function rejectReview(reviewId) {
+        currentReviewId = reviewId;
+        document.getElementById('rejectComment').value = '';
+        var modal = new bootstrap.Modal(document.getElementById('rejectModal'));
+        modal.show();
+    }
+
+    document.getElementById('confirmRejectBtn').addEventListener('click', function() {
+        var comment = document.getElementById('rejectComment').value.trim();
+
+        if (!comment) {
+            Swal.fire('Error', 'Komentar revisi wajib diisi.', 'error');
+            return;
+        }
+
+        var btn = this;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Mengirim...';
+
+        var formData = new FormData();
+        formData.append('komentar', comment);
+
+        portalJokiAdminFetch('/admin/portal-joki/review/' + currentReviewId + '/reject', {
+            method: 'POST',
+            body: formData
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.success) {
+                var modal = bootstrap.Modal.getInstance(document.getElementById('rejectModal'));
+                modal.hide();
+                Swal.fire('Sukses', data.message, 'success').then(function() {
+                    location.reload();
+                });
+            } else {
+                Swal.fire('Error', data.error || 'Gagal kirim revisi', 'error');
+            }
+        })
+        .catch(function(error) {
+            Swal.fire('Error', 'Gagal kirim revisi: ' + error.message, 'error');
+        })
+        .finally(function() {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ti ti-rotate me-1"></i> Kirim Revisi';
+        });
+    });
+
+    // ==========================================================
+    // AUTO SUBMIT FILTER
+    // ==========================================================
+    document.querySelectorAll('.filter-section input, .filter-section select').forEach(function(el) {
+        el.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                this.closest('form').submit();
+            }
+        });
+    });
+
+    // ==========================================================
+    // SHOW SUCCESS/ERROR MESSAGES
+    // ==========================================================
+    var urlParams = new URLSearchParams(window.location.search);
+    var success = urlParams.get('success');
+    var error = urlParams.get('error');
+
+    if (success) {
+        Swal.fire('Sukses', success, 'success');
+        var newUrl = window.location.pathname + window.location.search.replace(/[?&]success=[^&]*/, '');
+        window.history.replaceState({}, document.title, newUrl);
+    }
+
+    if (error) {
+        Swal.fire('Error', error, 'error');
+        var newUrl = window.location.pathname + window.location.search.replace(/[?&]error=[^&]*/, '');
+        window.history.replaceState({}, document.title, newUrl);
+    }
+</script>

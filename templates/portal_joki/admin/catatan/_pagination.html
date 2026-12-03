@@ -4,8 +4,8 @@
         Menampilkan <strong>{{ ((pagination.page - 1) * pagination.per_page) + 1 }}–{{ ((pagination.page - 1) * pagination.per_page) + (data|length) }}</strong>
         dari <strong>{{ pagination.total }}</strong> transaksi
     </div>
-    <nav aria-label="Navigasi halaman">
-        <ul class="pagination pagination-sm mb-0">
+    <nav class="pj-pagination" aria-label="Navigasi halaman">
+        <ul class="pagination pagination-sm mb-0 pj-pagination-list">
             <li class="page-item {% if pagination.page <= 1 %}disabled{% endif %}">
                 <a class="page-link" href="?page={{ pagination.page - 1 }}&tanggal={{ tanggal }}&per_page={{ pagination.per_page }}" aria-label="Sebelumnya"><i class="ti ti-chevron-left"></i></a>
             </li>

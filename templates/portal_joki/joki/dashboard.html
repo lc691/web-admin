@@ -1,31 +1,48 @@
-{% extends "portal_joki/joki/base_portal_joki.html" %}
+{% extends "base/portal_joki/joki/base.html" %}
+
 {% block title %}Dashboard{% endblock %}
-{% block page_content %}
+{% block extra_styles %}
+    {% include "portal_joki/joki/partials/_styles.html" %}
+{% endblock %}
+{% block content %}
 
 <div class="pj-dashboard">
+
     {% include "portal_joki/joki/partials/dashboard/_summary.html" %}
 
+    <!-- MAIN GRID -->
     <div class="pj-grid pj-grid-main mt-3">
+
+        <!-- PENUGASAN HARI INI -->
         <section class="pj-card" aria-labelledby="today-assignment-title">
+
             <div class="pj-card-head">
                 <div>
-                    <h3 id="today-assignment-title"><i class="ti ti-calendar-event me-1"></i>Penugasan Hari Ini</h3>
+                    <h3 id="today-assignment-title">
+                        <i class="ti ti-calendar-event me-1"></i>
+                        Penugasan Hari Ini
+                    </h3>
                     <p>Ringkasan pekerjaan yang perlu diperhatikan.</p>
                 </div>
+
                 <a href="/portal-joki/penugasan" class="pj-card-action">
-                    Lihat semua <i class="ti ti-arrow-right ms-1"></i>
+                    Lihat semua
+                    <i class="ti ti-arrow-right ms-1"></i>
                 </a>
             </div>
 
             {% if today %}
+
                 {% set status_config = {
                     0: ('warning', 'Pending'),
                     1: ('info', 'Upload'),
                     2: ('danger', 'Revisi'),
                     3: ('success', 'Selesai')
                 } %}
+
                 <div class="table-responsive">
                     <table class="table pj-table">
+
                         <thead>
                             <tr>
                                 <th scope="col">Kloter</th>
@@ -35,73 +52,143 @@
                                 <th scope="col" class="text-end">Aksi</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             {% for item in today %}
+
                                 {% set status = status_config.get(item.status) %}
+
                                 <tr>
                                     <td>
                                         <strong>{{ item.kloter_nama or '-' }}</strong>
-                                        <small class="d-block text-muted">{{ item.tanggal or '-' }}</small>
+                                        <small class="d-block text-muted">
+                                            {{ item.tanggal or '-' }}
+                                        </small>
                                     </td>
-                                    <td><span class="text-nowrap">{{ item.absen_awal or '-' }}–{{ item.absen_akhir or '-' }}</span></td>
-                                    <td><strong>{{ item.target_judul or 0 }}</strong> <small class="text-muted">judul</small></td>
+
+                                    <td>
+                                        <span class="text-nowrap">
+                                            {{ item.absen_awal or '-' }}–{{ item.absen_akhir or '-' }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong>{{ item.target_judul or 0 }}</strong>
+                                        <small class="text-muted">judul</small>
+                                    </td>
+
                                     <td>
                                         {% if status %}
-                                            <span class="badge bg-{{ status[0] }}">{{ status[1] }}</span>
+                                            <span class="badge bg-{{ status[0] }}">
+                                                {{ status[1] }}
+                                            </span>
                                         {% else %}
-                                            <span class="badge bg-secondary">Lainnya</span>
+                                            <span class="badge bg-secondary">
+                                                Lainnya
+                                            </span>
                                         {% endif %}
                                     </td>
+
                                     <td class="text-end">
-                                        <a href="/portal-joki/penugasan/{{ item.id }}" class="btn btn-sm btn-outline-primary">
-                                            <i class="ti ti-eye me-1"></i>Detail
+                                        <a href="/portal-joki/penugasan/{{ item.id }}"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="ti ti-eye me-1"></i>
+                                            Detail
                                         </a>
                                     </td>
                                 </tr>
+
                             {% endfor %}
                         </tbody>
+
                     </table>
                 </div>
+
             {% else %}
+
                 <div class="pj-empty">
                     <i class="ti ti-calendar-off" aria-hidden="true"></i>
                     <b>Belum ada penugasan hari ini</b>
                     <span>Penugasan baru akan muncul di halaman ini.</span>
                 </div>
+
             {% endif %}
+
         </section>
 
+
+        <!-- PROGRESS PEKERJAAN -->
         <section class="pj-card" aria-labelledby="progress-title">
+
             <div class="pj-card-head">
                 <div>
-                    <h3 id="progress-title"><i class="ti ti-chart-bar me-1"></i>Progress Pekerjaan</h3>
+                    <h3 id="progress-title">
+                        <i class="ti ti-chart-bar me-1"></i>
+                        Progress Pekerjaan
+                    </h3>
                     <p>Ringkasan penyelesaian penugasan.</p>
                 </div>
             </div>
-            {% set progress_percent = progress.persen or 0 %}
-            <div class="pj-progress-number">{{ progress_percent }}<small>%</small></div>
-            <div class="progress pj-progress" role="progressbar"
+
+            {% set progress_percent = progress.persen | default(0, true) | float %}
+            {% set progress_percent = [[progress_percent, 0] | max, 100] | min %}
+
+            <div class="pj-progress-number">
+                {{ progress_percent | round(1) }}<small>%</small>
+            </div>
+
+            <div class="progress pj-progress"
+                 role="progressbar"
                  aria-label="Progress pekerjaan"
-                 aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar" style="width: {{ progress_percent }}%"></div>
+                 aria-valuenow="{{ progress_percent | round(1) }}"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
+
+                <div class="progress-bar"
+                     style="width: {{ progress_percent }}%">
+                </div>
+
             </div>
+
             <div class="pj-progress-meta">
-                <span><i class="ti ti-list-check me-1"></i>Total: <strong>{{ summary.total or 0 }}</strong></span>
-                <span><i class="ti ti-circle-check me-1"></i>Selesai: <strong>{{ summary.selesai or 0 }}</strong></span>
+
+                <span>
+                    <i class="ti ti-list-check me-1"></i>
+                    Total:
+                    <strong>{{ summary.total or 0 }}</strong>
+                </span>
+
+                <span>
+                    <i class="ti ti-circle-check me-1"></i>
+                    Selesai:
+                    <strong>{{ summary.selesai or 0 }}</strong>
+                </span>
+
             </div>
+
         </section>
+
     </div>
 
+
+    <!-- UPLOAD TERBARU -->
     <section class="pj-card mt-3" aria-labelledby="recent-upload-title">
+
         <div class="pj-card-head">
             <div>
-                <h3 id="recent-upload-title"><i class="ti ti-cloud-upload me-1"></i>Upload Terbaru</h3>
+                <h3 id="recent-upload-title">
+                    <i class="ti ti-cloud-upload me-1"></i>
+                    Upload Terbaru
+                </h3>
                 <p>Riwayat pengiriman hasil pekerjaan.</p>
             </div>
         </div>
+
         {% if recent_uploads %}
+
             <div class="table-responsive">
                 <table class="table pj-table">
+
                     <thead>
                         <tr>
                             <th scope="col">Penugasan</th>
@@ -109,29 +196,55 @@
                             <th scope="col">Waktu Upload</th>
                         </tr>
                     </thead>
+
                     <tbody>
+
                         {% for item in recent_uploads %}
+
                             <tr>
-                                <td><strong>#{{ item.penugasan_id or item.id or '-' }}</strong></td>
+
+                                <td>
+                                    <strong>
+                                        #{{ item.penugasan_id or item.id or '-' }}
+                                    </strong>
+                                </td>
+
                                 <td>
                                     <span class="d-inline-flex align-items-center gap-2">
-                                        <i class="ti ti-file-description text-muted" aria-hidden="true"></i>
+                                        <i class="ti ti-file-description text-muted"
+                                           aria-hidden="true"></i>
+
                                         {{ item.file_name or item.filename or item.file_path or '-' }}
                                     </span>
                                 </td>
-                                <td><span class="text-muted">{{ item.uploaded_at or '-' }}</span></td>
+
+                                <td>
+                                    <span class="text-muted">
+                                        {{ item.uploaded_at or '-' }}
+                                    </span>
+                                </td>
+
                             </tr>
+
                         {% endfor %}
+
                     </tbody>
+
                 </table>
             </div>
+
         {% else %}
+
             <div class="pj-empty compact">
                 <i class="ti ti-cloud-upload" aria-hidden="true"></i>
                 <b>Belum ada riwayat upload</b>
                 <span>Hasil pekerjaan yang sudah dikirim akan muncul di sini.</span>
             </div>
+
         {% endif %}
+
     </section>
+
 </div>
+
 {% endblock %}

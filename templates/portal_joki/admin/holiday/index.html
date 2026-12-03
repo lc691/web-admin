@@ -1,4 +1,4 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/admin/base.html" %}
 
 {% block title %}Kelola Hari Libur{% endblock %}
 
@@ -198,6 +198,7 @@
    PAGE SCRIPTS
 ====================================================== #}
 {% block scripts %}
+
     {% include "portal_joki/admin/_csrf_ajax.html" %}
     {% include "portal_joki/admin/holiday/_scripts.html" %}
 {% endblock %}

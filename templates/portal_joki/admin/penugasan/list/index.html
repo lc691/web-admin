@@ -1,4 +1,4 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/admin/base.html" %}
 
 {% block title %}{{ title|default('Daftar Penugasan') }}{% endblock %}
 
@@ -31,5 +31,6 @@
 {% endblock %}
 
 {% block extra_scripts %}
+
     {% include "portal_joki/admin/penugasan/list/_scripts.html" %}
 {% endblock %}

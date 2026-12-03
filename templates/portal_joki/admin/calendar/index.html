@@ -1,4 +1,4 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/admin/base.html" %}
 
 {% block title %}
     Kalender Portal Joki - {{ month_name }} {{ year }}
@@ -25,5 +25,6 @@
 {% endblock %}
 
 {% block scripts %}
+
     {% include "portal_joki/admin/calendar/_scripts.html" %}
 {% endblock %}

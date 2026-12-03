@@ -58,7 +58,7 @@ async def penugasan_list(
         total_pages = max(1, (total + limit - 1) // limit)
 
         return templates.TemplateResponse(
-            "portal_joki/admin/penugasan_list.html",
+            "portal_joki/admin/penugasan/list/index.html",
             {
                 "request": request,
                 "title": "Daftar Penugasan",
@@ -87,7 +87,7 @@ async def penugasan_list(
     except Exception:
         log.exception("Failed to load penugasan list")
         return templates.TemplateResponse(
-            "portal_joki/admin/penugasan_list.html",
+            "portal_joki/admin/penugasan/list/index.html",
             {
                 "request": request,
                 "title": "Daftar Penugasan",
@@ -117,7 +117,7 @@ async def penugasan_create_page(request: Request):
     try:
         admin = require_admin(request)
         return templates.TemplateResponse(
-            "portal_joki/admin/penugasan_form.html",
+            "portal_joki/admin/penugasan/form/index.html",
             {
                 "request": request,
                 "title": "Tambah Penugasan",
@@ -151,7 +151,7 @@ async def penugasan_edit_page(request: Request, penugasan_id: int):
             )
 
         return templates.TemplateResponse(
-            "portal_joki/admin/penugasan_form.html",
+            "portal_joki/admin/penugasan/form/index.html",
             {
                 "request": request,
                 "title": "Edit Penugasan",
@@ -206,6 +206,6 @@ async def penugasan_detail(request: Request, penugasan_id: int):
         context["error"] = "Detail penugasan gagal dimuat."
 
     return templates.TemplateResponse(
-        "portal_joki/admin/penugasan_detail.html",
+        "portal_joki/admin/penugasan/detail/index.html",
         context,
     )

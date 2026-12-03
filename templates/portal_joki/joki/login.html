@@ -1,8 +1,13 @@
-{% extends "base/base.html" %}
+{% extends "base/portal_joki/joki/base.html" %}
 
-{% block title %}
-    {{ title or 'Portal Joki' }}
-{% endblock %}
+{% block title %}{{ title or 'Portal Joki' }}{% endblock %}
+
+{# Portal Joki memakai sidebar dan topbar sendiri. Nonaktifkan komponen
+   layout admin global agar tidak muncul ganda. #}
+{% block mobile_navbar %}{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
 
 {% block extra_styles %}
     {% include "portal_joki/joki/partials/_styles.html" %}
@@ -11,102 +16,78 @@
 {% block content %}
 <div class="pj-shell">
 
-    <!-- ==========================================
-         SIDEBAR
-    =========================================== -->
+    <!-- SIDEBAR -->
     <aside class="pj-sidebar">
 
-        <!-- Brand -->
         <a href="/portal-joki/dashboard" class="pj-brand">
             <span class="pj-brand-icon">PJ</span>
-
             <span>
                 <b>Portal Joki</b>
                 <small>Workspace</small>
             </span>
         </a>
 
-        <!-- User Information -->
         <div class="pj-user">
             <div class="pj-avatar">
                 {{ (user.nama or 'J')[:1]|upper }}
             </div>
-
             <div>
                 <b>{{ user.nama or 'Joki' }}</b>
                 <small>{{ user.kode or '-' }}</small>
             </div>
         </div>
 
-        <!-- Navigation -->
         <nav class="pj-nav" aria-label="Navigasi utama">
 
-            <a
-                href="/portal-joki/dashboard"
-                class="{% if active_page == 'dashboard' %}active{% endif %}"
-                {% if active_page == 'dashboard' %}aria-current="page"{% endif %}
-            >
-                <i class="ti ti-layout-dashboard"></i>
+            <a href="/portal-joki/dashboard"
+               class="{% if active_page == 'dashboard' %}active{% endif %}"
+               {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
+                <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
                 <span>Dashboard</span>
             </a>
 
-            <a
-                href="/portal-joki/penugasan"
-                class="{% if active_page == 'penugasan' %}active{% endif %}"
-                {% if active_page == 'penugasan' %}aria-current="page"{% endif %}
-            >
-                <i class="ti ti-list-check"></i>
+            <a href="/portal-joki/penugasan"
+               class="{% if active_page == 'penugasan' %}active{% endif %}"
+               {% if active_page == 'penugasan' %}aria-current="page"{% endif %}>
+                <i class="ti ti-list-check" aria-hidden="true"></i>
                 <span>Penugasan</span>
             </a>
 
-            <a
-                href="/portal-joki/profile"
-                class="{% if active_page == 'profile' %}active{% endif %}"
-                {% if active_page == 'profile' %}aria-current="page"{% endif %}
-            >
-                <i class="ti ti-user-circle"></i>
+            <a href="/portal-joki/profile"
+               class="{% if active_page == 'profile' %}active{% endif %}"
+               {% if active_page == 'profile' %}aria-current="page"{% endif %}>
+                <i class="ti ti-user-circle" aria-hidden="true"></i>
                 <span>Profil Saya</span>
             </a>
 
         </nav>
 
-        <!-- Logout -->
-        <form
-            method="post"
-            action="/portal-joki/logout"
-            class="pj-logout"
-        >
+        <form method="post"
+              action="/portal-joki/logout"
+              class="pj-logout">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token|e }}">
             <button type="submit">
-                <i class="ti ti-logout"></i>
+                <i class="ti ti-logout" aria-hidden="true"></i>
                 <span>Keluar</span>
             </button>
         </form>
 
     </aside>
 
-
-    <!-- ==========================================
-         MAIN CONTENT
-    =========================================== -->
+    <!-- MAIN CONTENT -->
     <main class="pj-main">
 
-        <!-- Topbar -->
         <header class="pj-topbar">
-
             <div>
                 <small>PORTAL JOKI</small>
                 <h1>{{ title or 'Dashboard' }}</h1>
             </div>
 
             {% if today_label %}
-            <span class="pj-date">
-                {{ today_label }}
-            </span>
+                <span class="pj-date">{{ today_label }}</span>
             {% endif %}
-
         </header>
 
-        <!-- Page Content -->
         <section class="pj-page-content">
             {% block page_content %}{% endblock %}
         </section>
@@ -115,7 +96,6 @@
 
 </div>
 {% endblock %}
-
 
 {% block extra_scripts %}
     {% include "portal_joki/joki/partials/_scripts.html" %}

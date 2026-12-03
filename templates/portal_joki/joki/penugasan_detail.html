@@ -1,80 +1,265 @@
-{% extends "portal_joki/joki/base_portal_joki.html" %}
+{% extends "base/portal_joki/joki/base.html" %}
+
 {% block title %}Detail Penugasan{% endblock %}
-{% block page_content %}
-<style>
-.pj-upload-form{display:flex;flex-direction:column;gap:14px}.pj-upload-drop{border:1.5px dashed var(--tblr-border-color,#dce1e7);border-radius:12px;padding:22px;text-align:center;background:var(--tblr-bg-surface-secondary,#f8fafc)}
-.pj-upload-drop input{max-width:100%;margin:12px auto 0}.pj-upload-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.pj-upload-item{overflow:hidden;border:1px solid var(--tblr-border-color,#e6e8eb);border-radius:12px;background:var(--tblr-bg-surface,#fff)}
-.pj-upload-preview{display:block;width:100%;height:160px;object-fit:cover;background:#f1f3f5}.pj-upload-meta{padding:12px;display:flex;flex-direction:column;gap:5px;min-width:0}.pj-upload-meta small{overflow-wrap:anywhere;color:var(--tblr-secondary,#667085)}
-.pj-upload-alert{padding:11px 14px;border-radius:9px;margin-bottom:14px}.pj-upload-alert.success{background:#eaf8ef;color:#176b35}.pj-upload-alert.error{background:#fff0f0;color:#a12626}
-</style>
+
+{% block extra_styles %}
+    {% include "portal_joki/joki/partials/_styles.html" %}
+    <style>
+        .pj-upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .pj-upload-drop {
+            border: 1.5px dashed var(--tblr-border-color, #dce1e7);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            background: var(--tblr-bg-surface-secondary, #f8fafc);
+        }
+
+        .pj-upload-drop input {
+            max-width: 100%;
+            margin: 12px auto 0;
+        }
+
+        .pj-upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 14px;
+        }
+
+        .pj-upload-item {
+            overflow: hidden;
+            border: 1px solid var(--tblr-border-color, #e6e8eb);
+            border-radius: 12px;
+            background: var(--tblr-bg-surface, #fff);
+        }
+
+        .pj-upload-preview {
+            display: block;
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #f1f3f5;
+        }
+
+        .pj-upload-meta {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .pj-upload-meta small {
+            overflow-wrap: anywhere;
+            color: var(--tblr-secondary, #667085);
+        }
+
+        .pj-upload-alert {
+            padding: 11px 14px;
+            border-radius: 9px;
+            margin-bottom: 14px;
+        }
+
+        .pj-upload-alert.success {
+            background: #eaf8ef;
+            color: #176b35;
+        }
+
+        .pj-upload-alert.error {
+            background: #fff0f0;
+            color: #a12626;
+        }
+
+        .pj-review-note {
+            padding: 14px;
+            border-radius: 10px;
+            background: var(--tblr-bg-surface-secondary, #f8fafc);
+            border: 1px solid var(--tblr-border-color, #e6e8eb);
+        }
+
+        .pj-review-note p {
+            margin: 8px 0 4px;
+            white-space: pre-line;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
 <div class="pj-back">
-    <a href="/portal-joki/penugasan"><i class="ti ti-arrow-left me-1"></i>Kembali ke penugasan</a>
+    <a href="/portal-joki/penugasan">
+        <i class="ti ti-arrow-left me-1"></i>Kembali ke penugasan
+    </a>
 </div>
 
 {% set status_value = penugasan.status|default(0)|int %}
+
+<!-- DETAIL PENUGASAN -->
 <section class="pj-card" aria-labelledby="assignment-detail-title">
     <div class="pj-card-head">
         <div>
             <span class="text-muted small">PENUGASAN #{{ penugasan.id }}</span>
-            <h3 id="assignment-detail-title">{{ penugasan.kloter_nama or 'Detail Pekerjaan' }}</h3>
+            <h3 id="assignment-detail-title">
+                {{ penugasan.kloter_nama or 'Detail Pekerjaan' }}
+            </h3>
             <p>{{ penugasan.tanggal or '-' }}</p>
         </div>
-        <span class="badge bg-{{ get_status_color(status_value) }}">{{ get_status_label(status_value) }}</span>
+
+        <span class="badge bg-{{ get_status_color(status_value) }}">
+            {{ get_status_label(status_value) }}
+        </span>
     </div>
+
     <div class="pj-detail-grid">
-        <div><small>Rentang Absen</small><b>{{ penugasan.absen_awal or '-' }} – {{ penugasan.absen_akhir or '-' }}</b></div>
-        <div><small>Target Judul</small><b>{{ penugasan.target_judul or 0 }}</b></div>
-        <div><small>Deadline</small><b>{{ penugasan.deadline or '-' }}</b></div>
-        <div><small>Dibuat</small><b>{{ penugasan.created_at or '-' }}</b></div>
+        <div>
+            <small>Rentang Absen</small>
+            <b>{{ penugasan.absen_awal or '-' }} – {{ penugasan.absen_akhir or '-' }}</b>
+        </div>
+        <div>
+            <small>Target Judul</small>
+            <b>{{ penugasan.target_judul or 0 }}</b>
+        </div>
+        <div>
+            <small>Deadline</small>
+            <b>{{ penugasan.deadline or '-' }}</b>
+        </div>
+        <div>
+            <small>Dibuat</small>
+            <b>{{ penugasan.created_at or '-' }}</b>
+        </div>
     </div>
+
     <div class="pj-instruction">
         <small>Instruksi Pekerjaan</small>
         <p>{{ penugasan.instruksi or 'Tidak ada instruksi tambahan.' }}</p>
     </div>
 </section>
 
+<!-- FORM UPLOAD -->
 <section class="pj-card mt-3" aria-labelledby="upload-form-title">
-    <div class="pj-card-head"><div><h3 id="upload-form-title">Upload Hasil Pekerjaan</h3><p>Kirim screenshot hasil pekerjaan. Maksimal 10 MB per file.</p></div></div>
-    {% if upload_success %}<div class="pj-upload-alert success" role="status"><i class="ti ti-circle-check me-1"></i>Upload berhasil disimpan.</div>{% endif %}
+    <div class="pj-card-head">
+        <div>
+            <h3 id="upload-form-title">Upload Hasil Pekerjaan</h3>
+            <p>Kirim screenshot hasil pekerjaan. Maksimal 10 MB per file.</p>
+        </div>
+    </div>
+
+    {% if upload_success %}
+        <div class="pj-upload-alert success" role="status">
+            <i class="ti ti-circle-check me-1"></i>Upload berhasil disimpan.
+        </div>
+    {% endif %}
+
     {% if status_value == 3 %}
-        <div class="pj-empty compact"><i class="ti ti-lock" aria-hidden="true"></i><b>Penugasan sudah selesai</b><span>Upload baru tidak dapat ditambahkan.</span></div>
+        <div class="pj-empty compact">
+            <i class="ti ti-lock" aria-hidden="true"></i>
+            <b>Penugasan sudah selesai</b>
+            <span>Upload baru tidak dapat ditambahkan.</span>
+        </div>
     {% else %}
-        <form class="pj-upload-form" action="/portal-joki/penugasan/{{ penugasan.id }}/upload" method="post" enctype="multipart/form-data">
+        <form class="pj-upload-form"
+              action="/portal-joki/penugasan/{{ penugasan.id }}/upload"
+              method="post"
+              enctype="multipart/form-data">
+
             <input type="hidden" name="csrf_token" value="{{ csrf_token|e }}">
+
             <label class="pj-upload-drop" for="result-file">
                 <i class="ti ti-cloud-upload" style="font-size:30px" aria-hidden="true"></i>
                 <div><b>Pilih gambar hasil pekerjaan</b></div>
-                <small class="text-muted">JPEG, PNG, GIF, WEBP, BMP, TIFF · Maksimal 10 MB</small>
-                <input id="result-file" type="file" name="file" accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff,image/jpeg,image/png,image/gif,image/webp,image/bmp,image/tiff" required>
+                <small class="text-muted">
+                    JPEG, PNG, GIF, WEBP, BMP, TIFF · Maksimal 10 MB
+                </small>
+                <input id="result-file"
+                       type="file"
+                       name="file"
+                       accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff,image/jpeg,image/png,image/gif,image/webp,image/bmp,image/tiff"
+                       required>
             </label>
-            <div><label class="form-label" for="upload-note">Catatan (opsional)</label><textarea class="form-control" id="upload-note" name="catatan" rows="2" maxlength="500" placeholder="Tambahkan keterangan hasil pekerjaan..."></textarea></div>
-            <div><button class="btn btn-primary" type="submit"><i class="ti ti-upload me-1"></i>Upload Hasil</button></div>
+
+            <div>
+                <label class="form-label" for="upload-note">Catatan (opsional)</label>
+                <textarea class="form-control"
+                          id="upload-note"
+                          name="catatan"
+                          rows="2"
+                          maxlength="500"
+                          placeholder="Tambahkan keterangan hasil pekerjaan..."></textarea>
+            </div>
+
+            <div>
+                <button class="btn btn-primary" type="submit">
+                    <i class="ti ti-upload me-1"></i>Upload Hasil
+                </button>
+            </div>
         </form>
     {% endif %}
 </section>
 
+<!-- RIWAYAT UPLOAD -->
 <section class="pj-card mt-3" aria-labelledby="upload-history-title">
-    <div class="pj-card-head"><div><h3 id="upload-history-title">Hasil &amp; Riwayat Upload</h3><p>{{ uploads|length }} file tercatat pada penugasan ini.</p></div></div>
+    <div class="pj-card-head">
+        <div>
+            <h3 id="upload-history-title">Hasil &amp; Riwayat Upload</h3>
+            <p>{{ uploads|length }} file tercatat pada penugasan ini.</p>
+        </div>
+    </div>
+
     {% if uploads %}
         <div class="pj-upload-grid">
             {% for item in uploads %}
                 <article class="pj-upload-item">
-                    {% if item.view_url %}<a href="{{ item.view_url|e }}" target="_blank" rel="noopener noreferrer"><img class="pj-upload-preview" src="{{ item.view_url|e }}" alt="Hasil upload {{ loop.index }}" loading="lazy"></a>
-                    {% else %}<div class="pj-upload-preview d-flex align-items-center justify-content-center"><i class="ti ti-photo-off fs-1"></i></div>{% endif %}
+                    {% if item.view_url %}
+                        <a href="{{ item.view_url|e }}" target="_blank" rel="noopener noreferrer">
+                            <img class="pj-upload-preview"
+                                 src="{{ item.view_url|e }}"
+                                 alt="Hasil upload {{ loop.index }}"
+                                 loading="lazy">
+                        </a>
+                    {% else %}
+                        <div class="pj-upload-preview d-flex align-items-center justify-content-center">
+                            <i class="ti ti-photo-off fs-1" aria-hidden="true"></i>
+                        </div>
+                    {% endif %}
+
                     <div class="pj-upload-meta">
                         <b>Upload #{{ item.nomor or loop.index }}</b>
                         <small>{{ item.original_filename or 'File hasil' }}</small>
-                        <small>{{ ((item.file_size or 0) / 1024 / 1024)|round(2) }} MB · {{ item.uploaded_at or '-' }}</small>
-                        {% if item.catatan %}<small>Catatan: {{ item.catatan }}</small>{% endif %}
+                        <small>
+                            {{ ((item.file_size or 0) / 1024 / 1024)|round(2) }} MB
+                            · {{ item.uploaded_at or '-' }}
+                        </small>
+                        {% if item.catatan %}
+                            <small>Catatan: {{ item.catatan }}</small>
+                        {% endif %}
                     </div>
                 </article>
             {% endfor %}
         </div>
     {% else %}
-        <div class="pj-empty compact"><i class="ti ti-file-off" aria-hidden="true"></i><b>Belum ada file hasil</b><span>File hasil pekerjaan belum tercatat untuk penugasan ini.</span></div>
+        <div class="pj-empty compact">
+            <i class="ti ti-file-off" aria-hidden="true"></i>
+            <b>Belum ada file hasil</b>
+            <span>File hasil pekerjaan belum tercatat untuk penugasan ini.</span>
+        </div>
     {% endif %}
+
     {% if penugasan.komentar %}
-        <div class="pj-review-note mt-3"><b><i class="ti ti-message-circle me-1" aria-hidden="true"></i>Catatan Review</b><p>{{ penugasan.komentar }}</p>{% if penugasan.reviewed_at %}<small>{{ penugasan.reviewed_at }}</small>{% endif %}</div>
+        <div class="pj-review-note mt-3">
+            <b>
+                <i class="ti ti-message-circle me-1" aria-hidden="true"></i>
+                Catatan Review
+            </b>
+            <p>{{ penugasan.komentar }}</p>
+            {% if penugasan.reviewed_at %}
+                <small>{{ penugasan.reviewed_at }}</small>
+            {% endif %}
+        </div>
     {% endif %}
 </section>
+
 {% endblock %}
