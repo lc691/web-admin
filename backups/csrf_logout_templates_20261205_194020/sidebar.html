@@ -1,0 +1,358 @@
+<!-- =====================================================
+     SIDEBAR - PORTAL JOKI
+     Mengikuti struktur Sidebar Admin:
+     nested dropdown, pencarian, collapse, mobile, theme.
+     Route yang belum tersedia ditandai "Segera".
+====================================================== -->
+
+{% set path = request.url.path %}
+{% set query = request.query_params %}
+
+{% set dashboard_active = path == '/portal-joki/dashboard' %}
+{% set pekerjaan_active = path.startswith('/portal-joki/penugasan') %}
+{% set aktivitas_active = path.startswith('/portal-joki/riwayat') %}
+{% set performa_active = path.startswith('/portal-joki/performa') %}
+{% set keuangan_active = path.startswith('/portal-joki/keuangan') %}
+{% set kasbon_active = path.startswith('/portal-joki/kasbon') %}
+{% set akun_active = path.startswith('/portal-joki/profile') %}
+
+<aside class="sidebar {% if sidebar_collapsed %}collapsed{% endif %}" id="mainSidebar">
+    <div class="sidebar-header">
+        <img
+            src="{{ url_for('assets', path='images/logo.png') }}"
+            alt="Portal Joki"
+            class="header-logo"
+        >
+        <button type="button" class="sidebar-toggle" aria-label="Toggle Sidebar">
+            <span class="material-symbols-rounded">chevron_left</span>
+        </button>
+    </div>
+
+    <div class="sidebar-content">
+        <form class="search-form" action="#" method="get" role="search" onsubmit="return false;">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+            <input
+                type="search"
+                id="jokiMenuSearch"
+                placeholder="Cari menu..."
+                aria-label="Cari menu"
+                autocomplete="off"
+            >
+        </form>
+
+        <ul class="menu-list" id="jokiMenuList">
+            <!-- DASHBOARD -->
+            <li class="menu-item" data-menu-search="dashboard beranda ringkasan">
+                <a href="/portal-joki/dashboard"
+                   class="menu-link {% if dashboard_active %}active{% endif %}">
+                    <span class="material-symbols-rounded">dashboard</span>
+                    <span class="menu-label">Dashboard</span>
+                </a>
+            </li>
+
+            <!-- PEKERJAAN SAYA -->
+            <li class="menu-item menu-item-has-children"
+                data-menu-search="pekerjaan penugasan tugas kerja upload review revisi selesai">
+                <a href="#"
+                   class="menu-link menu-dropdown-toggle {% if pekerjaan_active %}active{% endif %}"
+                   data-target="#menuJokiPekerjaan"
+                   aria-expanded="{{ 'true' if pekerjaan_active else 'false' }}">
+                    <span class="material-symbols-rounded">work</span>
+                    <span class="menu-label">Pekerjaan Saya</span>
+                    <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                </a>
+
+                <ul class="sub-menu {% if pekerjaan_active %}open{% endif %}" id="menuJokiPekerjaan">
+                    <li class="menu-item">
+                        <a href="/portal-joki/penugasan"
+                           class="menu-link sub-menu-link {% if pekerjaan_active and not query.get('status') %}active{% endif %}">
+                            <span class="material-symbols-rounded">assignment</span>
+                            <span class="menu-label">Semua Penugasan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/portal-joki/penugasan?status=0"
+                           class="menu-link sub-menu-link {% if query.get('status') == '0' %}active{% endif %}">
+                            <span class="material-symbols-rounded">pending_actions</span>
+                            <span class="menu-label">Perlu Dikerjakan</span>
+                            {% if joki_pending_count is defined and joki_pending_count %}
+                                <span class="menu-badge">{{ joki_pending_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/portal-joki/penugasan?status=1"
+                           class="menu-link sub-menu-link {% if query.get('status') == '1' %}active{% endif %}">
+                            <span class="material-symbols-rounded">rate_review</span>
+                            <span class="menu-label">Menunggu Review</span>
+                            {% if joki_review_count is defined and joki_review_count %}
+                                <span class="menu-badge">{{ joki_review_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/portal-joki/penugasan?status=2"
+                           class="menu-link sub-menu-link {% if query.get('status') == '2' %}active{% endif %}">
+                            <span class="material-symbols-rounded">edit_square</span>
+                            <span class="menu-label">Perlu Revisi</span>
+                            {% if joki_revision_count is defined and joki_revision_count %}
+                                <span class="menu-badge">{{ joki_revision_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/portal-joki/penugasan?status=3"
+                           class="menu-link sub-menu-link {% if query.get('status') == '3' %}active{% endif %}">
+                            <span class="material-symbols-rounded">task_alt</span>
+                            <span class="menu-label">Pekerjaan Selesai</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- RIWAYAT AKTIVITAS -->
+            <li class="menu-item menu-item-has-children"
+                data-menu-search="aktivitas riwayat upload unggah revisi penyelesaian">
+                <a href="#"
+                   class="menu-link menu-dropdown-toggle {% if aktivitas_active %}active{% endif %}"
+                   data-target="#menuJokiAktivitas"
+                   aria-expanded="{{ 'true' if aktivitas_active else 'false' }}">
+                    <span class="material-symbols-rounded">history</span>
+                    <span class="menu-label">Riwayat Aktivitas</span>
+                    <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                </a>
+
+                <ul class="sub-menu {% if aktivitas_active %}open{% endif %}" id="menuJokiAktivitas">
+                    <li class="menu-item">
+                        <a href="/portal-joki/dashboard#recent-uploads"
+                           class="menu-link sub-menu-link">
+                            <span class="material-symbols-rounded">cloud_upload</span>
+                            <span class="menu-label">Riwayat Upload</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/portal-joki/riwayat/revisi"
+                           class="menu-link sub-menu-link {% if path.startswith('/portal-joki/riwayat/revisi') %}active{% endif %}">
+                            <span class="material-symbols-rounded">history_edu</span>
+                            <span class="menu-label">Riwayat Revisi</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/portal-joki/riwayat/selesai"
+                           class="menu-link sub-menu-link {% if path.startswith('/portal-joki/riwayat/selesai') %}active{% endif %}">
+                            <span class="material-symbols-rounded">task_alt</span>
+                            <span class="menu-label">Riwayat Penyelesaian</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- KEUANGAN SAYA -->
+            <li class="menu-item menu-item-has-children"
+                data-menu-search="keuangan penghasilan pendapatan honor pembayaran transaksi bonus potongan kasbon pinjaman cicilan pelunasan">
+                <a href="#"
+                   class="menu-link menu-dropdown-toggle {% if keuangan_active or kasbon_active %}active{% endif %}"
+                   data-target="#menuJokiKeuangan"
+                   aria-expanded="{{ 'true' if keuangan_active or kasbon_active else 'false' }}">
+                    <span class="material-symbols-rounded">account_balance_wallet</span>
+                    <span class="menu-label">Keuangan Saya</span>
+                    <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                </a>
+
+                <ul class="sub-menu {% if keuangan_active or kasbon_active %}open{% endif %}" id="menuJokiKeuangan">
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">space_dashboard</span>
+                            <span class="menu-label">Ringkasan Penghasilan</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">payments</span>
+                            <span class="menu-label">Pendapatan Saya</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">receipt_long</span>
+                            <span class="menu-label">Rincian Honor</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">account_balance</span>
+                            <span class="menu-label">Pembayaran</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">history</span>
+                            <span class="menu-label">Riwayat Transaksi</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">tune</span>
+                            <span class="menu-label">Bonus &amp; Potongan</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+
+                    <li class="menu-item submenu-divider" aria-hidden="true">
+                        <span class="menu-label">KASBON</span>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">add_card</span>
+                            <span class="menu-label">Ajukan Kasbon</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">pending_actions</span>
+                            <span class="menu-label">Status Pengajuan</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">receipt</span>
+                            <span class="menu-label">Riwayat Kasbon</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#"
+                           class="menu-link sub-menu-link"
+                           aria-disabled="true"
+                           title="Fitur belum tersedia">
+                            <span class="material-symbols-rounded">account_balance_wallet</span>
+                            <span class="menu-label">Sisa Kasbon</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- PERFORMA -->
+            <li class="menu-item menu-item-has-children"
+                data-menu-search="performa produktivitas statistik rekap pekerjaan harian bulanan">
+                <a href="#"
+                   class="menu-link menu-dropdown-toggle {% if performa_active %}active{% endif %}"
+                   data-target="#menuJokiPerforma"
+                   aria-expanded="{{ 'true' if performa_active else 'false' }}">
+                    <span class="material-symbols-rounded">query_stats</span>
+                    <span class="menu-label">Performa Saya</span>
+                    <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                </a>
+
+                <ul class="sub-menu {% if performa_active %}open{% endif %}" id="menuJokiPerforma">
+                    <li class="menu-item">
+                        <a href="/portal-joki/performa/rekap"
+                           class="menu-link sub-menu-link {% if path.startswith('/portal-joki/performa/rekap') %}active{% endif %}">
+                            <span class="material-symbols-rounded">calendar_month</span>
+                            <span class="menu-label">Rekap Pekerjaan</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/portal-joki/performa/statistik"
+                           class="menu-link sub-menu-link {% if path.startswith('/portal-joki/performa/statistik') %}active{% endif %}">
+                            <span class="material-symbols-rounded">monitoring</span>
+                            <span class="menu-label">Statistik Saya</span>
+                            <span class="menu-badge menu-badge-muted">Segera</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- AKUN -->
+            <li class="menu-item menu-item-has-children"
+                data-menu-search="akun profil password keamanan">
+                <a href="#"
+                   class="menu-link menu-dropdown-toggle {% if akun_active %}active{% endif %}"
+                   data-target="#menuJokiAkun"
+                   aria-expanded="{{ 'true' if akun_active else 'false' }}">
+                    <span class="material-symbols-rounded">manage_accounts</span>
+                    <span class="menu-label">Akun Saya</span>
+                    <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
+                </a>
+
+                <ul class="sub-menu {% if akun_active %}open{% endif %}" id="menuJokiAkun">
+                    <li class="menu-item">
+                        <a href="/portal-joki/profile"
+                           class="menu-link sub-menu-link {% if path == '/portal-joki/profile' %}active{% endif %}">
+                            <span class="material-symbols-rounded">account_circle</span>
+                            <span class="menu-label">Profil Saya</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="/portal-joki/profile#security-title"
+                           class="menu-link sub-menu-link {% if path == '/portal-joki/profile' and query.get('section') == 'security' %}active{% endif %}">
+                            <span class="material-symbols-rounded">lock</span>
+                            <span class="menu-label">Keamanan Akun</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+
+            <!-- ====================================================== -->
+            <!-- LOGOUT (Bottom)                                       -->
+            <!-- ====================================================== -->
+            <li class="menu-item joki-menu-logout">
+                <a href="/logout" class="menu-link menu-link-logout">
+                    <span class="material-symbols-rounded">logout</span>
+                    <span class="menu-label">Logout</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <button type="button" class="theme-toggle" id="themeToggle">
+            <div class="theme-label">
+                <span class="theme-icon material-symbols-rounded">dark_mode</span>
+                <span class="theme-text">Dark Mode</span>
+            </div>
+            <div class="theme-toggle-track">
+                <div class="theme-toggle-indicator"></div>
+            </div>
+        </button>
+    </div>
+</aside>

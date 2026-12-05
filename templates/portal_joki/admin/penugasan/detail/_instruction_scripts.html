@@ -1,57 +1,80 @@
 <script>
-    (() => {
-        const content = document.getElementById("instructionContent");
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".pj-instruction-panel").forEach((panel) => {
+        const content = panel.querySelector("[data-instruction-content]");
+        const toggleBtn = panel.querySelector('[data-instruction-action="toggle"]');
+        const copyBtn = panel.querySelector('[data-instruction-action="copy"]');
+        const shareBtn = panel.querySelector('[data-instruction-action="share"]');
+        const toggleLabel = panel.querySelector("[data-instruction-toggle-label]");
+        const toggleIcon = panel.querySelector("[data-instruction-icon]");
+        const feedback = panel.querySelector("[data-instruction-feedback]");
+
         if (!content) return;
 
-        const toggleBtn = document.getElementById("toggleInstructionBtn");
-        const toggleLabel = document.getElementById("toggleInstructionLabel");
-        const toggleIcon = document.getElementById("toggleInstructionIcon");
-        const copyBtn = document.getElementById("copyInstructionBtn");
-        const shareBtn = document.getElementById("shareInstructionBtn");
-        const feedback = document.getElementById("instructionFeedback");
-        const instructionText = () => content.innerText.trim();
+        const getText = () => content.textContent.trim();
 
+        // Lebarkan / Kecilkan
         toggleBtn?.addEventListener("click", () => {
             const expanded = content.classList.toggle("is-expanded");
             content.classList.toggle("is-collapsed", !expanded);
-            toggleBtn.setAttribute("aria-expanded", String(expanded));
-            if (toggleLabel) toggleLabel.textContent = expanded ? "Kecilkan" : "Lebarkan";
-            if (toggleIcon) toggleIcon.className = expanded
-                ? "ti ti-arrows-minimize me-1"
-                : "ti ti-arrows-maximize me-1";
-        });
 
-        copyBtn?.addEventListener("click", async () => {
-            const text = instructionText();
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(text);
-                } else {
-                    const field = document.createElement("textarea");
-                    field.value = text;
-                    field.style.position = "fixed";
-                    field.style.opacity = "0";
-                    document.body.appendChild(field);
-                    field.select();
-                    const copied = document.execCommand("copy");
-                    field.remove();
-                    if (!copied) throw new Error("Copy tidak berhasil");
-                }
-                if (feedback) feedback.textContent = "Instruksi berhasil disalin.";
-            } catch (error) {
-                if (feedback) feedback.textContent = "Tidak dapat menyalin instruksi. Silakan salin secara manual.";
+            toggleBtn.setAttribute("aria-expanded", String(expanded));
+
+            if (toggleLabel) {
+                toggleLabel.textContent = expanded ? "Kecilkan" : "Lebarkan";
+            }
+
+            if (toggleIcon) {
+                toggleIcon.className = expanded
+                    ? "ti ti-arrows-minimize me-1"
+                    : "ti ti-arrows-maximize me-1";
             }
         });
 
+        // Copy instruksi
+        copyBtn?.addEventListener("click", async () => {
+            try {
+                const text = getText();
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const textarea = document.createElement("textarea");
+                    textarea.value = text;
+                    textarea.style.position = "fixed";
+                    textarea.style.opacity = "0";
+
+                    document.body.appendChild(textarea);
+                    textarea.select();
+
+                    const success = document.execCommand("copy");
+                    textarea.remove();
+
+                    if (!success) throw new Error("Copy gagal");
+                }
+
+                if (feedback) feedback.textContent = "Instruksi berhasil disalin.";
+            } catch (error) {
+                if (feedback) feedback.textContent = "Gagal menyalin instruksi.";
+            }
+        });
+
+        // Share WhatsApp
         shareBtn?.addEventListener("click", () => {
             const text = [
                 "Instruksi Penugasan",
-                instructionText(),
+                "",
+                getText(),
                 "",
                 "Detail: " + window.location.href
-            ].join("\\n");
-            const url = "https://wa.me/?text=" + encodeURIComponent(text);
-            window.open(url, "_blank", "noopener,noreferrer");
+            ].join("\n");
+
+            window.open(
+                "https://wa.me/?text=" + encodeURIComponent(text),
+                "_blank",
+                "noopener,noreferrer"
+            );
         });
-    })();
-    </script>
+    });
+});
+</script>

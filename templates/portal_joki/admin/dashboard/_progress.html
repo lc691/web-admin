@@ -4,8 +4,7 @@
                 <h3 class="card-title">Progress Bulan Ini</h3>
             </div>
             <div class="card-body text-center">
-                <div class="progress-circle {% if progress.persen|default(0) >= 75 %}success{% elif progress.persen|default(0) >= 50 %}warning{% else %}danger{% endif %}"
-                     style="margin: 0 auto;">
+                <div class="progress-circle {% if progress.persen|default(0) >= 75 %}success{% elif progress.persen|default(0) >= 50 %}warning{% else %}danger{% endif %}">
                     <svg viewBox="0 0 100 100">
                         <circle class="bg" cx="50" cy="50" r="42"/>
                         <circle class="progress" cx="50" cy="50" r="42"

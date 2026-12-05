@@ -1,21 +1,73 @@
 {% if total_pages|default(1) > 1 %}
 <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-3">
-    <div class="text-secondary small">Menampilkan halaman {{ page }} dari {{ total_pages }} · {{ total }} penugasan</div>
+    <div class="text-secondary small">
+        Menampilkan halaman {{ page }} dari {{ total_pages }} · {{ total }} penugasan
+    </div>
+
+    {# Susun query parameter hanya dari filter yang terisi #}
+    {% set query_params = [] %}
+    {% if limit is defined and limit %}
+        {% set _ = query_params.append('limit=' ~ limit) %}
+    {% endif %}
+    {% if status is not none and status != '' %}
+        {% set _ = query_params.append('status=' ~ status) %}
+    {% endif %}
+    {% if joki_id %}
+        {% set _ = query_params.append('joki_id=' ~ joki_id) %}
+    {% endif %}
+    {% if kloter_id %}
+        {% set _ = query_params.append('kloter_id=' ~ kloter_id) %}
+    {% endif %}
+    {% if tanggal %}
+        {% set _ = query_params.append('tanggal=' ~ tanggal) %}
+    {% endif %}
+    {% if search %}
+        {% set _ = query_params.append('search=' ~ (search | urlencode)) %}
+    {% endif %}
+
+    {% set base_query = query_params | join('&') %}
+    {% set separator = '&' if base_query else '' %}
+
     <ul class="pagination mb-0 pj-pagination-list">
         {% set prev_page = page - 1 %}
         {% set next_page = page + 1 %}
+
         <li class="page-item {% if page <= 1 %}disabled{% endif %}">
-            <a class="page-link" href="?page={{ prev_page }}&limit={{ limit }}&status={{ status if status is not none else '' }}&joki_id={{ joki_id or '' }}&kloter_id={{ kloter_id or '' }}&tanggal={{ tanggal or '' }}&search={{ search or '' }}"><i class="ti ti-chevron-left"></i></a>
+            {% if page > 1 %}
+            <a class="page-link" href="?page={{ prev_page }}{{ separator }}{{ base_query }}">
+                <i class="ti ti-chevron-left"></i>
+            </a>
+            {% else %}
+            <span class="page-link">
+                <i class="ti ti-chevron-left"></i>
+            </span>
+            {% endif %}
         </li>
+
         {% for p in range(1, total_pages + 1) %}
             {% if p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
-            <li class="page-item {% if p == page %}active{% endif %}"><a class="page-link" href="?page={{ p }}&limit={{ limit }}&status={{ status if status is not none else '' }}&joki_id={{ joki_id or '' }}&kloter_id={{ kloter_id or '' }}&tanggal={{ tanggal or '' }}&search={{ search or '' }}">{{ p }}</a></li>
+            <li class="page-item {% if p == page %}active{% endif %}">
+                <a class="page-link" href="?page={{ p }}{{ separator }}{{ base_query }}">
+                    {{ p }}
+                </a>
+            </li>
             {% elif p == page - 3 or p == page + 3 %}
-            <li class="page-item disabled"><span class="page-link">…</span></li>
+            <li class="page-item disabled">
+                <span class="page-link">…</span>
+            </li>
             {% endif %}
         {% endfor %}
+
         <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
-            <a class="page-link" href="?page={{ next_page }}&limit={{ limit }}&status={{ status if status is not none else '' }}&joki_id={{ joki_id or '' }}&kloter_id={{ kloter_id or '' }}&tanggal={{ tanggal or '' }}&search={{ search or '' }}"><i class="ti ti-chevron-right"></i></a>
+            {% if page < total_pages %}
+            <a class="page-link" href="?page={{ next_page }}{{ separator }}{{ base_query }}">
+                <i class="ti ti-chevron-right"></i>
+            </a>
+            {% else %}
+            <span class="page-link">
+                <i class="ti ti-chevron-right"></i>
+            </span>
+            {% endif %}
         </li>
     </ul>
 </div>

@@ -1,9 +1,11 @@
-{% extends "base/portal_joki/admin/base.html" %}
+{% extends "base/portal_joki/admin/global.html" %}
 
 {% block title %}{{ title|default('Detail Penugasan') }}{% endblock %}
 
 {% block extra_styles %}
+{{ super() }}
     {% include "portal_joki/admin/penugasan/detail/_styles.html" %}
+    <link rel="stylesheet" href="/assets/css/modules/portal_joki/common/instruction-panel.css">
 {% endblock %}
 
 {% block content %}

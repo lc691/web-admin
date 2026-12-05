@@ -62,18 +62,18 @@ function showDayDetail(date) {
     const modal = new bootstrap.Modal(document.getElementById('dayDetailModal'));
     const loading = document.getElementById('detailLoading');
     const content = document.getElementById('detailContent');
-    
+
     // Show loading
     loading.style.display = 'block';
     content.style.display = 'none';
-    
+
     // Update date
     document.getElementById('detailDate').textContent = formatDate(date);
     currentDetailDate = date;
-    
+
     // Show modal
     modal.show();
-    
+
     // Fetch data
     fetch(`/admin/portal-joki/calendar/day?${new URLSearchParams({ date_str: String(date) })}`)
         .then(response => response.json())
@@ -301,17 +301,17 @@ function getColor(id) {
 // Export day detail
 function exportDayDetail() {
     if (!currentDetailData) return;
-    
+
     const date = currentDetailDate;
     const tasks = currentDetailData.data || [];
-    
+
     // Create CSV
     let csv = 'No,Joki,Kloter,Status\n';
     tasks.forEach((task, index) => {
         const statusMap = {0: 'Pending', 1: 'Upload', 2: 'Revisi', 3: 'Selesai'};
         csv += `${index + 1},${task.joki_nama || ''},${task.kloter_nama || ''},${statusMap[task.status] || 'Unknown'}\n`;
     });
-    
+
     // Download
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);

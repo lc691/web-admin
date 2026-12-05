@@ -3,89 +3,9 @@
 {% block title %}Detail Penugasan{% endblock %}
 
 {% block extra_styles %}
-    {% include "portal_joki/joki/partials/_styles.html" %}
-    <style>
-        .pj-upload-form {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .pj-upload-drop {
-            border: 1.5px dashed var(--tblr-border-color, #dce1e7);
-            border-radius: 12px;
-            padding: 22px;
-            text-align: center;
-            background: var(--tblr-bg-surface-secondary, #f8fafc);
-        }
-
-        .pj-upload-drop input {
-            max-width: 100%;
-            margin: 12px auto 0;
-        }
-
-        .pj-upload-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-            gap: 14px;
-        }
-
-        .pj-upload-item {
-            overflow: hidden;
-            border: 1px solid var(--tblr-border-color, #e6e8eb);
-            border-radius: 12px;
-            background: var(--tblr-bg-surface, #fff);
-        }
-
-        .pj-upload-preview {
-            display: block;
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            background: #f1f3f5;
-        }
-
-        .pj-upload-meta {
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            min-width: 0;
-        }
-
-        .pj-upload-meta small {
-            overflow-wrap: anywhere;
-            color: var(--tblr-secondary, #667085);
-        }
-
-        .pj-upload-alert {
-            padding: 11px 14px;
-            border-radius: 9px;
-            margin-bottom: 14px;
-        }
-
-        .pj-upload-alert.success {
-            background: #eaf8ef;
-            color: #176b35;
-        }
-
-        .pj-upload-alert.error {
-            background: #fff0f0;
-            color: #a12626;
-        }
-
-        .pj-review-note {
-            padding: 14px;
-            border-radius: 10px;
-            background: var(--tblr-bg-surface-secondary, #f8fafc);
-            border: 1px solid var(--tblr-border-color, #e6e8eb);
-        }
-
-        .pj-review-note p {
-            margin: 8px 0 4px;
-            white-space: pre-line;
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/assignments-detail.css">
+    <link rel="stylesheet" href="/assets/css/modules/portal_joki/common/instruction-panel.css">
+    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/upload.css">
 {% endblock %}
 
 {% block content %}
@@ -99,7 +19,7 @@
 {% set status_value = penugasan.status|default(0)|int %}
 
 <!-- DETAIL PENUGASAN -->
-<section class="pj-card" aria-labelledby="assignment-detail-title">
+<section class="pj-card" aria-labelledby="assignment-detail-title" data-assignment-id="{{ penugasan.id }}">
     <div class="pj-card-head">
         <div>
             <span class="text-muted small">PENUGASAN #{{ penugasan.id }}</span>
@@ -109,10 +29,14 @@
             <p>{{ penugasan.tanggal or '-' }}</p>
         </div>
 
-        <span class="badge bg-{{ get_status_color(status_value) }}">
-            {{ get_status_label(status_value) }}
-        </span>
+        <div class="d-flex align-items-start gap-2">
+            <span class="badge bg-{{ get_status_color(status_value) }}">
+                {{ get_status_label(status_value) }}
+            </span>
+        </div>
     </div>
+
+    <div id="taskActionFeedback" class="pj-action-feedback" aria-live="polite"></div>
 
     <div class="pj-detail-grid">
         <div>
@@ -133,10 +57,8 @@
         </div>
     </div>
 
-    <div class="pj-instruction">
-        <small>Instruksi Pekerjaan</small>
-        <p>{{ penugasan.instruksi or 'Tidak ada instruksi tambahan.' }}</p>
-    </div>
+    {% set instruction_text = penugasan.instruksi|default('Tidak ada instruksi tambahan.', true) %}
+    {% include "portal_joki/components/_instruction_panel.html" %}
 </section>
 
 <!-- FORM UPLOAD -->
@@ -169,7 +91,7 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token|e }}">
 
             <label class="pj-upload-drop" for="result-file">
-                <i class="ti ti-cloud-upload" style="font-size:30px" aria-hidden="true"></i>
+                <i class="ti ti-cloud-upload pj-upload-icon" aria-hidden="true"></i>
                 <div><b>Pilih gambar hasil pekerjaan</b></div>
                 <small class="text-muted">
                     JPEG, PNG, GIF, WEBP, BMP, TIFF · Maksimal 10 MB
@@ -214,12 +136,17 @@
             {% for item in uploads %}
                 <article class="pj-upload-item">
                     {% if item.view_url %}
-                        <a href="{{ item.view_url|e }}" target="_blank" rel="noopener noreferrer">
+                        <button type="button"
+                                class="pj-upload-open"
+                                data-media-open
+                                data-media-src="{{ item.view_url|e }}"
+                                data-media-alt="Hasil upload {{ loop.index }}"
+                                aria-label="Perbesar hasil upload {{ loop.index }}">
                             <img class="pj-upload-preview"
                                  src="{{ item.view_url|e }}"
                                  alt="Hasil upload {{ loop.index }}"
                                  loading="lazy">
-                        </a>
+                        </button>
                     {% else %}
                         <div class="pj-upload-preview d-flex align-items-center justify-content-center">
                             <i class="ti ti-photo-off fs-1" aria-hidden="true"></i>
@@ -262,4 +189,34 @@
     {% endif %}
 </section>
 
+<div id="pjMediaViewer" class="pj-media-viewer" role="dialog" aria-modal="true" aria-label="Pratinjau hasil upload" aria-hidden="true" hidden>
+    <div class="pj-media-viewer__panel">
+        <div class="pj-media-viewer__toolbar" role="toolbar" aria-label="Kontrol gambar">
+            <button type="button" class="btn btn-light btn-icon" data-media-action="zoom-out" aria-label="Perkecil gambar" title="Perkecil">
+                <i class="ti ti-zoom-out" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-light btn-icon" data-media-action="zoom-in" aria-label="Perbesar gambar" title="Perbesar">
+                <i class="ti ti-zoom-in" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-light btn-icon" data-media-action="copy" aria-label="Salin tautan gambar" title="Salin tautan">
+                <i class="ti ti-copy" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-light btn-icon" data-media-action="share" aria-label="Bagikan gambar" title="Bagikan">
+                <i class="ti ti-share" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-light btn-icon" data-media-action="close" aria-label="Tutup pratinjau" title="Tutup">
+                <i class="ti ti-x" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="pj-media-viewer__stage">
+            <img id="pjMediaViewerImage" alt="" src="">
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/assets/js/modules/portal_joki/common/instruction-panel.js" defer></script>
+<script src="/assets/js/modules/portal_joki/joki/assignments-detail.js" defer></script>
 {% endblock %}

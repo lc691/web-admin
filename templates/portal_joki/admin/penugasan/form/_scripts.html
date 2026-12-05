@@ -6,6 +6,44 @@
     var awal = document.getElementById('absen_awal');
     var akhir = document.getElementById('absen_akhir');
     var deadline = document.getElementById('deadline');
+    var tanggal = document.getElementById('tanggal');
+    var joki = document.getElementById('joki_id');
+    var isEdit = {{ 'true' if mode|default('create') == 'edit' else 'false' }};
+
+    function updateDeadline(force) {
+        if (!tanggal || !deadline || !tanggal.value) return;
+        if (force || !deadline.value) {
+            var d = new Date(tanggal.value + 'T00:00:00');
+            d.setDate(d.getDate() + 2);
+            deadline.value = [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+        }
+    }
+
+    async function updateAbsen() {
+        if (isEdit || !joki || !joki.value || !tanggal || !tanggal.value) return;
+        try {
+            var url = '/admin/portal-joki/penugasan/next-absen?joki_id=' + encodeURIComponent(joki.value) + '&tanggal=' + encodeURIComponent(tanggal.value);
+            var response = await fetch(url, {headers: {'Accept': 'application/json'}});
+            var data = await response.json();
+            if (!response.ok || !data.success) throw new Error(data.message || 'Gagal menghitung absen.');
+            if (!data.available) {
+                awal.value = ''; akhir.value = '';
+                akhir.setCustomValidity('Batas max_absen Joki (' + data.max_absen + ') sudah tercapai untuk tanggal ini.');
+                akhir.title = akhir.validationMessage;
+            } else {
+                akhir.setCustomValidity(''); akhir.title = '';
+                awal.value = data.absen_awal; akhir.value = data.absen_akhir;
+            }
+        } catch (error) {
+            console.error('Gagal memuat nomor absen otomatis:', error);
+        }
+    }
+
+    if (!isEdit) {
+        updateDeadline(false);
+        if (joki) joki.addEventListener('change', updateAbsen);
+        if (tanggal) tanggal.addEventListener('change', function () { updateDeadline(true); updateAbsen(); });
+    }
 
     if (form) {
         form.addEventListener('submit', function (event) {
@@ -19,7 +57,7 @@
                 });
                 return;
             }
-            if (akhir) akhir.setCustomValidity('');
+            if (akhir && akhir.validationMessage && akhir.value) akhir.setCustomValidity('');
             if (deadline && document.getElementById('tanggal').value && deadline.value && deadline.value < document.getElementById('tanggal').value) {
                 event.preventDefault();
                 deadline.setCustomValidity('Deadline tidak boleh sebelum tanggal penugasan.');

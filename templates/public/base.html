@@ -9,13 +9,13 @@
 
     <title>{% block title %}DracinShort{% endblock %}</title>
 
-    <link rel="icon" href="{{ url_for('static', path='favicon.ico') }}">
+    <link rel="icon" href="{{ url_for('assets', path='favicon.ico') }}">
 
     <!-- Tabler -->
-    <link rel="stylesheet" href="{{ url_for('static', path='tabler/css/tabler.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('assets', path='vendor/tabler/css/tabler.min.css') }}">
 
     <!-- Tabler Icons -->
-    <link rel="stylesheet" href="{{ url_for('static', path='tabler/icons/tabler-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('assets', path='vendor/tabler/icons/tabler-icons.min.css') }}">
 
     <!-- Google Fonts (Optional - untuk modern look) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,7 +89,7 @@
     SCRIPTS
     ============================================================ -->
 
-    <script src="{{ url_for('static', path='tabler/js/tabler.min.js') }}"></script>
+    <script src="{{ url_for('assets', path='vendor/tabler/js/tabler.min.js') }}"></script>
 
     {% block scripts %}{% endblock %}
 

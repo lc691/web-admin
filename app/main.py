@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 
 from app.core.config import settings
 from app.core.middleware import setup_middleware
-from app.core.routes import register_routers
+from app.core.routes import register_routers, setup_static_files
 from app.core.exceptions import (
     validation_exception_handler,
     business_exception_handler,
@@ -29,8 +29,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 TEMPLATES_DIR = BASE_DIR / "templates"
 ASSETS_DIR = TEMPLATES_DIR / "assets"
-
-
 # ============================================================
 # LIFESPAN
 # ============================================================
@@ -74,7 +72,6 @@ def setup_assets(app: FastAPI):
     if not ASSETS_DIR.is_dir():
         log.warning(f"⚠️ Direktori assets tidak ditemukan: {ASSETS_DIR}")
         return
-
     app.mount(
         "/assets",
         StaticFiles(directory=str(ASSETS_DIR)),
@@ -123,6 +120,7 @@ def create_app() -> FastAPI:
 
     # Assets
     setup_assets(app)
+    setup_static_files(app)
 
     # Application routers
     register_routers(app)

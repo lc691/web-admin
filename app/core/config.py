@@ -159,7 +159,6 @@ class Settings(BaseSettings):
     PUBLIC_PATHS: Tuple[str, ...] = (
         "/",
         "/login",
-        "/logout",
         "/register",
         "/forgot-password",
         "/health",

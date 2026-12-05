@@ -20,7 +20,7 @@
                             <div class="task-title">
                                 <span class="fw-bold">{{ task.joki_nama|default(task.nama)|default('-') }}</span>
                                 <span class="badge bg-secondary text-white">{{ task.kloter_nama|default(task.kloter)|default('-') }}</span>
-                                <span class="text-muted" style="font-weight: 400; font-size: 13px;">
+                                <span class="text-muted task-absence-time">
                                     Absen {{ task.absen_awal|default('-') }}-{{ task.absen_akhir|default('-') }}
                                 </span>
                             </div>
@@ -48,7 +48,7 @@
                     {% endif %}
                 {% else %}
                     <div class="text-center py-4 text-muted">
-                        <i class="ti ti-calendar-off" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
+                        <i class="ti ti-calendar-off"></i>
                         Tidak ada tugas untuk hari ini.
                     </div>
                 {% endif %}

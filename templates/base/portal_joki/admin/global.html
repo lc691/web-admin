@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+
+{# ============================================================
+   PORTAL JOKI ADMIN - GLOBAL WRAPPER
+
+   Tanggung jawab:
+   - Menggunakan global application layout.
+   - Menyediakan navigasi khusus Admin.
+   - Memuat aset khusus Portal Joki Admin.
+   - Mempertahankan seluruh komponen global dari base.html.
+============================================================ #}
+
+
+{# ============================================================
+   01. NAVIGATION
+============================================================ #}
+
+{% block navbar %}
+    {% include "partials/navbar/portal_joki/admin/navbar.html" %}
+{% endblock %}
+
+
+{% block sidebar %}
+    {% include "partials/sidebar/portal_joki/admin/sidebar.html" %}
+{% endblock %}
+
+
+{# ============================================================
+   02. MODULE STYLES
+============================================================ #}
+
+{% block module_styles %}
+    {{ super() }}
+
+    <link
+        rel="stylesheet"
+        href="/assets/css/modules/portal_joki/common/notifications.css"
+    >
+{% endblock %}
+
+
+{# ============================================================
+   03. MODULE SCRIPTS
+============================================================ #}
+
+{% block module_scripts %}
+    {{ super() }}
+    <script src="/assets/js/core/portal_joki_admin_csrf.js"></script>
+    <script src="/assets/js/modules/portal_joki/common/notifications.js"></script>
+{% endblock %}

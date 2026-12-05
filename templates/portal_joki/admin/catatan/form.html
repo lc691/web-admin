@@ -1,36 +1,3 @@
-{% extends "base/portal_joki/admin/base.html" %}
+{% extends "base/portal_joki/admin/global.html" %}
 {% block title %}{{ title }}{% endblock %}
-{% block extra_styles %}
-{% endblock %}
-{% block content %}
-<div class="container-fluid px-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div><h1 class="h3 mb-1">Edit Catatan Harian</h1><p class="text-muted mb-0">Perbarui transaksi. Harga mengikuti Master Joki.</p></div>
-    <a href="/admin/portal-joki/catatan?tanggal={{ item.tanggal }}" class="btn btn-outline-secondary">Kembali</a>
-  </div>
-  <div class="card shadow-sm"><form method="post" action="/admin/portal-joki/catatan/edit/{{ item.id }}" id="catatanEditForm">
-    {% include "portal_joki/admin/_csrf_field.html" %}
-    <div class="card-body">
-      <div class="row g-3">
-        <div class="col-md-6"><label class="form-label">Tanggal</label><input class="form-control" type="date" name="tanggal" value="{{ item.tanggal }}" required></div>
-        <div class="col-md-6"><label class="form-label">Joki</label><select class="form-select" id="joki_id" name="joki_id" required><option value="">Pilih Joki</option>{% for j in joki %}<option value="{{ j.id }}" data-harga="{{ j.harga_per_judul }}" {% if j.id == item.joki_id %}selected{% endif %}>{{ j.nama }} - Rp {{ "{:,.0f}".format(j.harga_per_judul) }}</option>{% endfor %}</select></div>
-        <div class="col-md-6"><label class="form-label">Kloter</label><select class="form-select" name="kloter_id" required><option value="">Pilih Kloter</option>{% for k in kloter %}<option value="{{ k.id }}" {% if k.id == item.kloter_id %}selected{% endif %}>{{ k.nama }}</option>{% endfor %}</select></div>
-        <div class="col-md-6"><label class="form-label">Jumlah Judul</label><input class="form-control" type="number" min="1" name="jumlah_judul" id="jumlah_judul" value="{{ item.jumlah_judul }}" required></div>
-        <div class="col-md-6"><label class="form-label">Harga per Judul</label><input class="form-control" id="harga_per_judul" value="{{ item.harga_per_judul }}" readonly></div>
-        <div class="col-md-6"><label class="form-label">Total Pendapatan</label><input class="form-control fw-bold text-success" id="total_pendapatan" readonly></div>
-        <div class="col-12"><label class="form-label">Keterangan</label><textarea class="form-control" name="keterangan" rows="3" maxlength="255">{{ item.keterangan or '' }}</textarea></div>
-      </div>
-    </div><div class="card-footer d-flex justify-content-end gap-2"><a class="btn btn-light" href="/admin/portal-joki/catatan?tanggal={{ item.tanggal }}">Batal</a><button class="btn btn-primary" type="submit">Simpan Perubahan</button></div>
-  </form></div>
-</div>
-{% endblock %}
-{% block scripts %}
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
- const j=document.getElementById('joki_id'), n=document.getElementById('jumlah_judul'), h=document.getElementById('harga_per_judul'), t=document.getElementById('total_pendapatan');
- const fmt=v=>'Rp '+Number(v||0).toLocaleString('id-ID');
- function calc(){t.value=fmt(Number(n.value||0)*Number(h.value||0));}
- function price(){h.value=j.selectedOptions[0]?.dataset.harga||0;calc();}
- j.addEventListener('change',price); n.addEventListener('input',calc); price();
-});
-</script>{% endblock %}
+{% block content %}<div class="container-fluid px-4"><div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">Edit Keterangan Catatan</h1><p class="text-muted mb-0">Data Penugasan dan harga snapshot tidak dapat diubah dari halaman ini.</p></div><a href="/admin/portal-joki/catatan" class="btn btn-outline-secondary">Kembali</a></div><div class="card"><form method="post" action="/admin/portal-joki/catatan/edit/{{ item.id }}">{% include "portal_joki/admin/_csrf_field.html" %}<div class="card-body"><div class="row g-3"><div class="col-md-4"><label class="form-label">Penugasan</label><input class="form-control" value="#{{ item.penugasan_id }}" readonly></div><div class="col-md-4"><label class="form-label">Tanggal</label><input class="form-control" value="{{ item.tanggal }}" readonly></div><div class="col-md-4"><label class="form-label">Jumlah Judul</label><input class="form-control" value="{{ item.jumlah_judul }}" readonly></div><div class="col-12"><label class="form-label">Keterangan</label><textarea class="form-control" name="keterangan" rows="4" maxlength="255">{{ item.keterangan or '' }}</textarea></div></div></div><div class="card-footer text-end"><button class="btn btn-primary" type="submit">Simpan Keterangan</button></div></form></div></div>{% endblock %}

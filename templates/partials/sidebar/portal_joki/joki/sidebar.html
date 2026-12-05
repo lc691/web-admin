@@ -335,12 +335,17 @@
             <!-- ====================================================== -->
             <!-- LOGOUT (Bottom)                                       -->
             <!-- ====================================================== -->
-            <li class="menu-item"
-                style="margin-top: auto; border-top: 1px solid var(--color-border-hr); padding-top: 10px;">
-                <a href="/logout" class="menu-link menu-link-logout">
-                    <span class="material-symbols-rounded">logout</span>
-                    <span class="menu-label">Logout</span>
-                </a>
+            <li class="menu-item joki-menu-logout">
+                <form method="post" action="/portal-joki/logout" class="m-0">
+                    <input type="hidden" name="csrf_token"
+                               value="{{ request.scope.get('state', {}).get('user', {}).get('_csrf_token', '')|e }}">
+                    <button type="submit"
+                            class="menu-link menu-link-logout"
+                            style="width:100%; border:0; background:transparent; text-align:left; font:inherit; cursor:pointer;">
+                        <span class="material-symbols-rounded">logout</span>
+                        <span class="menu-label">Logout</span>
+                    </button>
+                </form>
             </li>
         </ul>
     </div>
@@ -357,39 +362,3 @@
         </button>
     </div>
 </aside>
-
-<script>
-/* Pencarian menu lokal; tidak mengubah kontrak sidebar global. */
-(function () {
-    const input = document.getElementById('jokiMenuSearch');
-    const list = document.getElementById('jokiMenuList');
-    if (!input || !list) return;
-
-    input.addEventListener('input', function () {
-        const keyword = this.value.trim().toLocaleLowerCase('id');
-        const items = list.querySelectorAll(':scope > .menu-item');
-
-        items.forEach(function (item) {
-            const ownText = (item.innerText + ' ' + (item.dataset.menuSearch || '')).toLocaleLowerCase('id');
-            const childItems = item.querySelectorAll('.sub-menu > .menu-item');
-            let childMatch = false;
-
-            childItems.forEach(function (child) {
-                const match = !keyword || child.innerText.toLocaleLowerCase('id').includes(keyword);
-                child.hidden = !match;
-                if (match) childMatch = true;
-            });
-
-            const match = !keyword || ownText.includes(keyword) || childMatch;
-            item.hidden = !match;
-
-            if (keyword && childMatch) {
-                const submenu = item.querySelector(':scope > .sub-menu');
-                const toggle = item.querySelector(':scope > .menu-dropdown-toggle');
-                if (submenu) submenu.classList.add('open');
-                if (toggle) toggle.setAttribute('aria-expanded', 'true');
-            }
-        });
-    });
-})();
-</script>

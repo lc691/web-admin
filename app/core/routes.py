@@ -68,7 +68,7 @@ def get_routers() -> list:
     # ================================
     # 1. AUTH & USERS
     # ================================
-    from app.routers.auth import router as auth_router
+    from app.portal_joki.auth import router as auth_router
     from app.users.routes import router as user_router
     from app.admins.routes import router as admins_router
 
@@ -128,8 +128,8 @@ def get_routers() -> list:
     # ================================
     # 8. JOKI
     # ================================
-    from app.portal_joki.admin import router as portal_joki_admin_router
-    from app.portal_joki.joki import router as portal_joki_router
+    from app.portal_joki.presentation.admin import router as portal_joki_admin_router
+    from app.portal_joki.presentation.joki import router as portal_joki_router
 
     # ================================
     # 9. DASHBOARD
@@ -225,12 +225,10 @@ def register_routers(app: FastAPI):
 # STATIC FILES
 # ================================
 def setup_static_files(app: FastAPI):
-    """Setup static file serving"""
-    static_path = settings.STATIC_DIR
-
-    if not static_path.exists():
-        log.warning(f"⚠️ Static directory not found: {static_path}")
-        return
-
-    app.mount("/static", StaticFiles(directory=str(static_path)), name="static")
-    log.info(f"📦 Static files mounted from: {static_path}")
+    """Expose only public show posters; do not mount the full upload tree."""
+    posters_path = settings.STATIC_DIR / "uploads" / "posters"
+    app.mount(
+        "/static/uploads/posters",
+        StaticFiles(directory=str(posters_path), check_dir=False),
+        name="show-posters",
+    )

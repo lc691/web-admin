@@ -1,85 +1,10 @@
+{% from "partials/components/admin_stat_card.html" import admin_stat_card %}
+
 <div class="row g-3 mb-4">
-    <div class="col-6 col-sm-4 col-xl-2">
-        <div class="dashboard-stat-card">
-            <div class="d-flex align-items-center gap-3">
-                <div class="dashboard-stat-icon blue">
-                    <i class="ti ti-list-check"></i>
-                </div>
-                <div>
-                    <div class="dashboard-stat-value">{{ stats.total_tasks|default(0) }}</div>
-                    <div class="dashboard-stat-label">Total Tugas</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-4 col-xl-2">
-        <div class="dashboard-stat-card">
-            <div class="d-flex align-items-center gap-3">
-                <div class="dashboard-stat-icon green">
-                    <i class="ti ti-check"></i>
-                </div>
-                <div>
-                    <div class="dashboard-stat-value">{{ stats.completed|default(0) }}</div>
-                    <div class="dashboard-stat-label">Selesai</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-4 col-xl-2">
-        <div class="dashboard-stat-card">
-            <div class="d-flex align-items-center gap-3">
-                <div class="dashboard-stat-icon amber">
-                    <i class="ti ti-clock"></i>
-                </div>
-                <div>
-                    <div class="dashboard-stat-value">{{ stats.pending|default(0) }}</div>
-                    <div class="dashboard-stat-label">Pending</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-4 col-xl-2">
-        <div class="dashboard-stat-card">
-            <div class="d-flex align-items-center gap-3">
-                <div class="dashboard-stat-icon red">
-                    <i class="ti ti-rotate"></i>
-                </div>
-                <div>
-                    <div class="dashboard-stat-value">{{ stats.revision|default(0) }}</div>
-                    <div class="dashboard-stat-label">Revisi</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-4 col-xl-2">
-        <div class="dashboard-stat-card">
-            <div class="d-flex align-items-center gap-3">
-                <div class="dashboard-stat-icon purple">
-                    <i class="ti ti-users"></i>
-                </div>
-                <div>
-                    <div class="dashboard-stat-value">{{ stats.total_joki|default(0) }}</div>
-                    <div class="dashboard-stat-label">Joki Aktif</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-sm-4 col-xl-2">
-        <div class="dashboard-stat-card">
-            <div class="d-flex align-items-center gap-3">
-                <div class="dashboard-stat-icon cyan">
-                    <i class="ti ti-percentage"></i>
-                </div>
-                <div>
-                    <div class="dashboard-stat-value">{{ stats.completion_rate|default(0) }}%</div>
-                    <div class="dashboard-stat-label">Completion Rate</div>
-                </div>
-            </div>
-        </div>
-    </div>
+    {{ admin_stat_card("Total Tugas", stats.total_tasks, "list-check", "blue") }}
+    {{ admin_stat_card("Selesai", stats.completed, "check", "green") }}
+    {{ admin_stat_card("Pending", stats.pending, "clock", "amber") }}
+    {{ admin_stat_card("Revisi", stats.revision, "rotate", "red") }}
+    {{ admin_stat_card("Joki Aktif", stats.total_joki, "users", "purple") }}
+    {{ admin_stat_card("Completion Rate", stats.completion_rate, "percentage", "cyan", "%") }}
 </div>

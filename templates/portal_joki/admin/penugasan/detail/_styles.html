@@ -248,6 +248,54 @@
     object-fit: contain; transform-origin: top center; transition: transform .15s ease;
   }
 
+  .pj-instruction-panel {
+    margin-top: .25rem;
+    min-width: 0;
+}
+
+.pj-instruction-panel__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-bottom: .75rem;
+}
+
+.pj-instruction-panel__actions {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex-wrap: wrap;
+}
+
+.pj-instruction-panel__content {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: .5rem;
+    background: var(--tblr-bg-surface-secondary);
+
+    /* Mempertahankan format instruksi */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.7;
+}
+
+.pj-instruction-panel__content.is-collapsed {
+    max-height: 180px;
+    overflow: hidden;
+    position: relative;
+}
+
+.pj-instruction-panel__content.is-expanded {
+    max-height: none;
+    overflow: visible;
+}
+
   /* ====== RESPONSIVE ====== */
   @media(max-width: 575.98px) {
     .pj-detail-grid, .pj-file__grid { grid-template-columns: 1fr; }

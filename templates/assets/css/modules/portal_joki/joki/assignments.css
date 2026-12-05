@@ -1,0 +1,31 @@
+/* Penugasan Joki: filter, daftar, dan status pemuatan */
+.pj-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.pj-filters input {
+  max-width: 360px;
+}
+
+.pj-filters select {
+  max-width: 180px;
+}
+
+.pj-table-foot {
+  padding-top: 10px;
+  color: var(--tblr-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .pj-filters {
+    flex-direction: column;
+  }
+
+  .pj-filters input,
+  .pj-filters select {
+    max-width: none;
+  }
+}

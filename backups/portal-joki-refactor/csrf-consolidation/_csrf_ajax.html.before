@@ -1,0 +1,7 @@
+{# CSRF token is copied only from the verified active session. #}
+<div
+    id="portalJokiCsrfToken"
+    data-token="{{ request.state.user.get('_csrf_token', '')|e }}"
+    hidden
+></div>
+<script src="/assets/js/core/csrf.js"></script>

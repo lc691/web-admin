@@ -1,0 +1,15 @@
+/* Profil Joki: dua panel tetap sejajar dan hint form terbaca */
+.pj-profile .pj-grid-main {
+  align-items: start;
+}
+
+.pj-profile .form-hint {
+  display: block;
+  margin-top: .35rem;
+}
+
+@media (max-width: 650px) {
+  .pj-profile .pj-grid-main {
+    gap: 12px;
+  }
+}

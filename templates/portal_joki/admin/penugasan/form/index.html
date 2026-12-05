@@ -1,8 +1,9 @@
-{% extends "base/portal_joki/admin/base.html" %}
+{% extends "base/portal_joki/admin/global.html" %}
 
 {% block title %}{{ title|default('Form Penugasan') }}{% endblock %}
 
 {% block extra_styles %}
+{{ super() }}
     {% include "portal_joki/admin/penugasan/form/_styles.html" %}
 {% endblock %}
 
@@ -30,7 +31,7 @@
                 <div class="row g-3">
                     <div class="col-md-4">
                         <label class="form-label required" for="tanggal">Tanggal Penugasan</label>
-                        <input type="date" class="form-control" id="tanggal" name="tanggal" value="{{ p.tanggal.strftime('%Y-%m-%d') if p.tanggal and p.tanggal.strftime is defined else p.tanggal|default('') }}" required>
+                        <input type="date" class="form-control" id="tanggal" name="tanggal" value="{{ p.tanggal.strftime('%Y-%m-%d') if p.tanggal and p.tanggal.strftime is defined else (p.tanggal|default(today|default(''))) }}" required>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label required" for="joki_id">Joki</label>
@@ -60,16 +61,16 @@
                     </div>
                     <div class="col-md-4">
                         <label class="form-label required" for="target_judul">Target Judul</label>
-                        <div class="input-group"><input type="number" min="1" step="1" class="form-control" id="target_judul" name="target_judul" value="{{ p.target_judul|default(1) }}" required><span class="input-group-text">Judul</span></div>
+                        <div class="input-group"><input type="number" min="1" max="200" step="1" class="form-control" id="target_judul" name="target_judul" value="{{ p.target_judul|default(1) }}" required><span class="input-group-text">Judul</span></div>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label" for="deadline">Deadline</label>
                         <input type="date" class="form-control" id="deadline" name="deadline" value="{{ p.deadline.strftime('%Y-%m-%d') if p.deadline and p.deadline.strftime is defined else p.deadline|default('') }}">
-                        <small class="form-hint">Kosongkan jika tidak ada deadline khusus.</small>
+                        <small class="form-hint">Default tanggal penugasan + 2 hari. Tetap bisa diubah manual.</small>
                     </div>
                     <div class="col-12">
                         <label class="form-label required" for="instruksi">Instruksi</label>
-                        <textarea class="form-control" id="instruksi" name="instruksi" rows="5" required placeholder="Tuliskan instruksi atau ketentuan pekerjaan...">{{ p.instruksi|default('') }}</textarea>
+                        <textarea class="form-control" id="instruksi" name="instruksi" rows="5" maxlength="100000" required placeholder="Tuliskan instruksi atau ketentuan pekerjaan...">{{ p.instruksi|default('') }}</textarea>
                     </div>
                 </div>
             </div>

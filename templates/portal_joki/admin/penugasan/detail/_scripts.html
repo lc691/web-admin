@@ -1,52 +1,101 @@
 <script>
 (function () {
     'use strict';
+
     var form = document.getElementById('penugasanStatusForm');
     if (!form) return;
 
     var button = document.getElementById('updateStatusBtn');
     var feedback = document.getElementById('statusFeedback');
+    var statusSelect = document.getElementById('statusPenugasan');
+
+    if (!button || !feedback || !statusSelect) return;
+
     var originalButton = button.innerHTML;
 
-    form.addEventListener('submit', function (event) {
+    function setFeedback(message, type) {
+        feedback.className = 'small mt-3 text-' + type;
+        feedback.textContent = message;
+    }
+
+    function setLoading(loading) {
+        button.disabled = loading;
+        statusSelect.disabled = loading;
+
+        button.innerHTML = loading
+            ? '<span class="spinner-border spinner-border-sm me-2"></span>Memperbarui...'
+            : originalButton;
+    }
+
+    form.addEventListener('submit', async function (event) {
         event.preventDefault();
+
         if (button.disabled) return;
 
-        button.disabled = true;
-        button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Memperbarui...';
+        setLoading(true);
         feedback.textContent = '';
 
-        var body = new FormData();
-        body.append('status', document.getElementById('statusPenugasan').value);
+        try {
+            var adminFetch = window.portalJokiAdminFetch;
 
-        portalJokiAdminFetch(form.dataset.url, {
-            method: 'POST',
-            body: body,
-            headers: { 'X-Requested-With': 'XMLHttpRequest' }
-        })
-            .then(function (response) {
-                return response.json().catch(function () {
-                    throw new Error('Respons server tidak valid.');
-                }).then(function (data) {
-                    if (!response.ok || !data.success) {
-                        throw new Error(data.error || 'Status gagal diperbarui.');
-                    }
-                    return data;
-                });
-            })
-            .then(function (data) {
-                feedback.className = 'small mt-3 text-success';
-                feedback.textContent = data.message || 'Status berhasil diperbarui.';
-                window.setTimeout(function () { window.location.reload(); }, 700);
-            })
-            .catch(function (error) {
-                feedback.className = 'small mt-3 text-danger';
-                feedback.textContent = error.message;
-            })
-            .finally(function () {
-                button.disabled = false;
-                button.innerHTML = originalButton;
+            if (typeof adminFetch !== 'function') {
+                throw new Error('Helper keamanan CSRF tidak tersedia.');
+            }
+
+            var body = new FormData();
+            body.append('status', statusSelect.value);
+
+            var response = await adminFetch(form.dataset.url, {
+                method: 'POST',
+                body: body,
+                credentials: 'same-origin',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
             });
+
+            var data;
+
+            try {
+                data = await response.json();
+            } catch (error) {
+                throw new Error('Respons server tidak valid.');
+            }
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.error || 'Status gagal diperbarui.'
+                );
+            }
+
+            var warnings = Array.isArray(data.warnings)
+                ? data.warnings
+                : [];
+
+            var message = data.message || 'Status berhasil diperbarui.';
+
+            if (warnings.length) {
+                message += ' ' + warnings.join(' ');
+            }
+
+            setFeedback(message, 'success');
+
+            window.setTimeout(function () {
+                window.location.reload();
+            }, 800);
+
+        } catch (error) {
+            console.error('Update status penugasan:', error);
+
+            setFeedback(
+                error.message || 'Terjadi kesalahan saat memperbarui status.',
+                'danger'
+            );
+
+        } finally {
+            setLoading(false);
+        }
     });
 })();
 </script>

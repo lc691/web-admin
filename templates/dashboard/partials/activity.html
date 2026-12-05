@@ -62,9 +62,9 @@
                             {% for show in top_shows %}
                             <tr onclick="window.location.href='/shows/edit/{{ show.id }}'" style="cursor: pointer;">
                                 <td>
-                                    <img src="{{ show.thumbnail_url or '/static/img/default-thumb.png' }}" 
+                                    <img src="{{ show.thumbnail_url or '/assets/images/placeholder.svg' }}"
                                          style="width: 45px; height: 35px; object-fit: cover; border-radius: 8px;"
-                                         onerror="this.src='/static/img/default-thumb.png'">
+                                         onerror="this.src='/assets/images/placeholder.svg'">
                                 </td>
                                 <td class="fw-semibold">{{ show.title|truncate(35) }}</td>
                                 <td>

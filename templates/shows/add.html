@@ -427,7 +427,7 @@
 
                             <div class="thumbnail-preview mb-3">
                                 <div class="ratio-box">
-                                    <img id="previewImage" src="/static/img/default-thumb.png" class="preview-img"
+                                    <img id="previewImage" src="/assets/images/placeholder.svg" class="preview-img"
                                         alt="Thumbnail preview">
                                 </div>
                             </div>
@@ -488,13 +488,13 @@
                         preview.src = url;
                     };
                     testImg.onerror = function () {
-                        preview.src = "/static/img/default-thumb.png";
+                        preview.src = "/assets/images/placeholder.svg";
                         // Optional: show temporary error message
                         console.warn("Invalid image URL:", url);
                     };
                     testImg.src = url;
                 } else {
-                    preview.src = "/static/img/default-thumb.png";
+                    preview.src = "/assets/images/placeholder.svg";
                 }
             });
         }

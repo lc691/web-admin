@@ -8,10 +8,10 @@ from typing import Optional, List, Dict, Any
 from datetime import date, datetime, timedelta
 from calendar import monthrange
 
-from app.portal_joki.repositories.calendar.calendar_repo import (
+from app.portal_joki.repositories.calendar.calendar_repository import (
     CalendarRepository,
 )
-from app.portal_joki.repositories.calendar.holiday_repo import (
+from app.portal_joki.repositories.holidays.holiday_repository import (
     HolidayRepository,
 )
 from app.utils.logger import log

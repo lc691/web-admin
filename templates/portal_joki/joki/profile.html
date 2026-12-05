@@ -4,7 +4,7 @@
 
 {% block extra_styles %}
     {{ super() }}
-    {% include "portal_joki/joki/partials/_styles.html" %}
+    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/profile.css">
 {% endblock %}
 
 {# Parent base.html menyediakan block content, bukan page_content. #}
@@ -199,5 +199,5 @@
 
 {% block extra_scripts %}
     {{ super() }}
-    {% include "portal_joki/joki/partials/_scripts.html" %}
+    <script src="/assets/js/modules/portal_joki/joki/profile.js" defer></script>
 {% endblock %}

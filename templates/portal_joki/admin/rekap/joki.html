@@ -1,8 +1,9 @@
-{% extends "base/portal_joki/admin/base.html" %}
+{% extends "base/portal_joki/admin/global.html" %}
 
 {% block title %}Rekap Joki{% endblock %}
 
 {% block extra_styles %}
+{{ super() }}
     {% include "portal_joki/admin/rekap/_styles.html" %}
 {% endblock %}
 

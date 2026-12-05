@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% block meta_description %}Portal Joki Admin{% endblock %}">
+    <meta name="author" content="Portal Joki">
+    <title>{% block title %}Dashboard{% endblock %} • Portal Joki Admin</title>
+
+    <link rel="icon" href="/assets/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Vendor CSS: dipertahankan untuk kompatibilitas halaman yang sudah berjalan. -->
+    <link rel="stylesheet" href="/assets/vendor/tabler/css/tabler.min.css">
+    <link rel="stylesheet" href="/assets/vendor/tabler/icons/tabler-icons.min.css">
+    <link rel="stylesheet" href="/assets/vendor/datatables/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/assets/vendor/select2/select2.min.css">
+
+    <!-- Global core CSS -->
+    <link rel="stylesheet" href="/assets/css/core/base.css">
+    <link rel="stylesheet" href="/assets/css/core/components.css">
+    <link rel="stylesheet" href="/assets/css/core/layout.css">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="/assets/css/themes/nepal/sidebar.css">
+    <link rel="stylesheet" href="/assets/css/themes/tabler/navbar.css">
+
+    <!-- =====================================================
+         THEME CSS
+         Tema yang digunakan oleh layout ini
+    ====================================================== -->
+    <link rel="stylesheet" href="/assets/portal-joki-admin/css/admin-theme.css">
+
+    {% block extra_styles %}{% endblock %}
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+    {% block mobile_navbar %}
+    <nav class="site-nav" aria-label="Mobile Navigation">
+        <button type="button" class="sidebar-toggle" aria-label="Toggle Sidebar">
+            <span class="material-symbols-rounded">menu</span>
+        </button>
+    </nav>
+    {% endblock %}
+
+    <div class="sidebar-container">
+        {% block sidebar %}
+            {% include "partials/sidebar/portal_joki/admin/sidebar.html" %}
+        {% endblock %}
+
+        <div class="page-wrapper">
+            {% block navbar %}
+                {% include "partials/navbar.html" %}
+            {% endblock %}
+
+            <main class="page-body">
+                <div class="container-xl">
+                    {% block content %}{% endblock %}
+                </div>
+            </main>
+
+            {% block footer %}
+                {% include "partials/footer.html" %}
+            {% endblock %}
+        </div>
+    </div>
+
+    <!-- Vendor JavaScript: urutan dependency dipertahankan. -->
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/vendor/jquery/jquery.min.js"></script>
+    <script src="/assets/vendor/fontawesome/js/all.min.js"></script>
+    <script src="/assets/vendor/htmx/htmx.min.js"></script>
+    <script src="/assets/vendor/datatables/js/dataTables.min.js"></script>
+    <script src="/assets/vendor/select2/select2.min.js"></script>
+    <script src="/assets/vendor/chartjs/chart.umd.min.js"></script>
+    <script src="/assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
+
+    <!-- Global core JavaScript dimuat satu kali sebelum script khusus modul. -->
+    <script src="/assets/js/core/app.js"></script>
+    <script src="/assets/js/core/sidebar.js"></script>
+    <script src="/assets/js/core/navbar.js"></script>
+    <script src="/assets/js/core/helpers.js"></script>
+
+    <script src="/assets/portal-joki-admin/js/admin-core.js"></script>
+
+    {% block theme_scripts %}{% endblock %}
+    {% block scripts %}{% endblock %}
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

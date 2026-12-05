@@ -1,33 +1,16 @@
 <div class="card pj-detail-card mb-3">
-                <div class="card-header"><div><h3 class="card-title mb-1">Informasi Pekerjaan</h3><div class="text-secondary small">Ringkasan penugasan yang diberikan.</div></div><span class="badge bg-{{ get_status_color(status_value) }}-lt text-{{ get_status_color(status_value) }}">{{ get_status_label(status_value) }}</span></div>
-                <div class="card-body">
-                    <div class="pj-detail-grid">
-                        <div><div class="text-secondary small">Tanggal Penugasan</div><div class="fw-semibold">{{ p.tanggal.strftime('%d %B %Y') if p.tanggal and p.tanggal.strftime is defined else p.tanggal|default('-') }}</div></div>
-                        <div><div class="text-secondary small">Deadline</div><div class="fw-semibold">{{ p.deadline.strftime('%d %B %Y') if p.deadline and p.deadline.strftime is defined else p.deadline|default('Tidak ditentukan') }}</div></div>
-                        <div><div class="text-secondary small">Joki</div><div class="fw-semibold">{{ p.nama_joki|default(p.joki_nama|default(p.username|default('-'))) }}</div></div>
-                        <div><div class="text-secondary small">Kloter</div><div class="fw-semibold">{{ p.nama_kloter|default(p.kloter_nama|default(p.kode_kloter|default('-'))) }}</div></div>
-                        <div><div class="text-secondary small">Rentang Absen</div><div class="fw-semibold">{{ p.absen_awal|default('-') }} – {{ p.absen_akhir|default('-') }}</div></div>
-                        <div><div class="text-secondary small">Target Judul</div><div class="fw-semibold">{{ p.target_judul|default(0) }} judul</div></div>
-                    </div>
-                    <hr>
-                    <div class="pj-instruction-toolbar">
-                        <div>
-                            <div class="fw-semibold">Instruksi</div>
-                            <div class="text-secondary small">Gunakan tombol untuk melihat, menyalin, atau membagikan instruksi.</div>
-                        </div>
-                        <div class="btn-list pj-instruction-actions">
-                            <button type="button" class="btn btn-sm btn-outline-secondary" id="toggleInstructionBtn" aria-expanded="false" aria-controls="instructionContent">
-                                <i class="ti ti-arrows-maximize me-1" id="toggleInstructionIcon"></i><span id="toggleInstructionLabel">Lebarkan</span>
-                            </button>
-                            <button type="button" class="btn btn-sm btn-outline-primary" id="copyInstructionBtn">
-                                <i class="ti ti-copy me-1"></i>Copy
-                            </button>
-                            <button type="button" class="btn btn-sm btn-success" id="shareInstructionBtn">
-                                <i class="ti ti-brand-whatsapp me-1"></i>Share WA
-                            </button>
-                        </div>
-                    </div>
-                    <div class="pj-instruction is-collapsed" id="instructionContent">{{ p.instruksi|default('Tidak ada instruksi.') }}</div>
-                    <div class="small mt-2" id="instructionFeedback" role="status" aria-live="polite"></div>
-                </div>
-            </div>
+    <div class="card-header"><div><h3 class="card-title mb-1">Informasi Pekerjaan</h3><div class="text-secondary small">Ringkasan penugasan yang diberikan.</div></div><span class="badge bg-{{ get_status_color(status_value) }}-lt text-{{ get_status_color(status_value) }}">{{ get_status_label(status_value) }}</span></div>
+    <div class="card-body">
+        <div class="pj-detail-grid">
+            <div><div class="text-secondary small">Tanggal Penugasan</div><div class="fw-semibold">{{ p.tanggal.strftime('%d %B %Y') if p.tanggal and p.tanggal.strftime is defined else p.tanggal|default('-') }}</div></div>
+            <div><div class="text-secondary small">Deadline</div><div class="fw-semibold">{{ p.deadline.strftime('%d %B %Y') if p.deadline and p.deadline.strftime is defined else p.deadline|default('Tidak ditentukan') }}</div></div>
+            <div><div class="text-secondary small">Joki</div><div class="fw-semibold">{{ p.nama_joki|default(p.joki_nama|default(p.username|default('-'))) }}</div></div>
+            <div><div class="text-secondary small">Kloter</div><div class="fw-semibold">{{ p.nama_kloter|default(p.kloter_nama|default(p.kode_kloter|default('-'))) }}</div></div>
+            <div><div class="text-secondary small">Rentang Absen</div><div class="fw-semibold">{{ p.absen_awal|default('-') }} – {{ p.absen_akhir|default('-') }}</div></div>
+            <div><div class="text-secondary small">Target Judul</div><div class="fw-semibold">{{ p.target_judul|default(0) }} judul</div></div>
+        </div>
+        <hr>
+        {% set instruction_text = p.instruksi|default('Tidak ada instruksi.') %}
+        {% include "portal_joki/components/_instruction_panel.html" %}
+    </div>
+</div>

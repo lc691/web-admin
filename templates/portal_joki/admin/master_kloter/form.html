@@ -1,10 +1,11 @@
-{% extends "base/portal_joki/admin/base.html" %}
+{% extends "base/portal_joki/admin/global.html" %}
 
 {% block title %}
 {{ title or ("Edit Kloter" if mode == "edit" else "Tambah Kloter") }}
 {% endblock %}
 
 {% block extra_styles %}
+{{ super() }}
 {% include "portal_joki/admin/master_kloter/form/_styles.html" %}
 {% endblock %}
 

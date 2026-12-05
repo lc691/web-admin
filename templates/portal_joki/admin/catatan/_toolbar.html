@@ -1,68 +1,16 @@
 <section class="card catatan-card catatan-form-card">
-    <div class="card-header">
-        <div class="section-heading">
-            <span class="section-icon"><i class="ti ti-plus"></i></span>
-            <div><h2>Input Catatan</h2><p>Masukkan transaksi harian</p></div>
-        </div>
-        <span class="badge rounded-pill bg-primary-lt">Baru</span>
-    </div>
-    <form method="post" action="/admin/portal-joki/catatan/add" id="catatanForm" novalidate>
-        {% include "portal_joki/admin/_csrf_field.html" %}
-        <div class="card-body">
-            <div class="mb-3">
-                <label for="tanggal" class="form-label">Tanggal <span class="text-danger">*</span></label>
-                <input type="date" class="form-control" id="tanggal" name="tanggal" value="{{ tanggal }}" required>
-                <div class="invalid-feedback">Tanggal harus diisi.</div>
-            </div>
-            <div class="mb-3">
-                <label for="joki_id" class="form-label">Joki <span class="text-danger">*</span></label>
-                <select class="form-select" name="joki_id" id="joki_id" required>
-                    <option value="">Pilih joki</option>
-                    {% for item in joki %}
-                    <option value="{{ item.id }}" data-harga="{{ item.harga_per_judul }}">{{ item.nama }} · Rp {{ "{:,.0f}".format(item.harga_per_judul) }}</option>
-                    {% endfor %}
-                </select>
-                <div class="invalid-feedback">Silakan pilih joki.</div>
-            </div>
-            <div class="mb-3">
-                <label for="kloter_id" class="form-label">Kloter <span class="text-danger">*</span></label>
-                <select class="form-select" name="kloter_id" id="kloter_id" required>
-                    <option value="">Pilih kloter</option>
-                    {% for item in kloter %}
-                    <option value="{{ item.id }}">{{ item.nama }}</option>
-                    {% endfor %}
-                </select>
-                <div class="invalid-feedback">Silakan pilih kloter.</div>
-            </div>
-            <div class="mb-3">
-                <label for="jumlah_judul" class="form-label">Jumlah Judul <span class="text-danger">*</span></label>
-                <input type="number" class="form-control" id="jumlah_judul" name="jumlah_judul" min="1" step="1" value="1" required>
-                <div class="form-hint">Minimal 1 judul.</div>
-                <div class="invalid-feedback">Jumlah judul minimal 1.</div>
-            </div>
-            <div class="mb-3">
-                <label for="harga_per_judul" class="form-label">Harga per Judul</label>
-                <div class="input-group">
-                    <span class="input-group-text">Rp</span>
-                    <input type="text" inputmode="numeric" class="form-control" id="harga_per_judul" value="0" readonly>
-                </div>
-                <div class="form-hint">Harga otomatis mengikuti Master Joki.</div>
-            </div>
-            <div class="mb-3">
-                <label for="total_pendapatan" class="form-label">Estimasi Total</label>
-                <div class="catatan-total-box">
-                    <span class="catatan-total-caption">Total pendapatan</span>
-                    <output id="total_pendapatan" aria-live="polite">Rp 0</output>
-                </div>
-            </div>
-            <div class="mb-0">
-                <label for="keterangan" class="form-label">Keterangan <span class="text-muted fw-normal">(opsional)</span></label>
-                <textarea class="form-control" rows="3" id="keterangan" name="keterangan" placeholder="Tambahkan catatan bila diperlukan..." maxlength="255"></textarea>
-                <div class="form-hint">Maksimal 255 karakter.</div>
-            </div>
-        </div>
-        <div class="card-footer">
-            <button type="submit" class="btn btn-primary w-100"><i class="ti ti-device-floppy me-2"></i> Simpan Catatan</button>
-        </div>
-    </form>
+  <div class="card-header"><div class="section-heading"><span class="section-icon"><i class="ti ti-plus"></i></span><div><h2>Catat Penugasan</h2><p>Pilih penugasan yang belum memiliki catatan</p></div></div><span class="badge rounded-pill bg-primary-lt">Baru</span></div>
+  <form method="post" action="/admin/portal-joki/catatan/add" id="catatanForm">
+    {% include "portal_joki/admin/_csrf_field.html" %}
+    <div class="card-body">
+      <div class="mb-3"><label class="form-label" for="penugasan_id">Penugasan <span class="text-danger">*</span></label>
+        <select class="form-select" name="penugasan_id" id="penugasan_id" required><option value="">Pilih Penugasan</option>
+        {% for item in available_assignments %}<option value="{{ item.id }}" data-target="{{ item.target_judul }}" data-harga="{{ item.harga_per_judul }}" data-total="{{ item.estimasi_total }}">#{{ item.id }} · {{ item.tanggal }} · {{ item.nama_joki }} · {{ item.nama_kloter }} · {{ item.target_judul }} judul</option>{% endfor %}
+        </select>{% if not available_assignments %}<div class="form-hint text-warning mt-2">Tidak ada Penugasan yang belum dicatat untuk tanggal ini.</div>{% endif %}</div>
+      <div class="row g-2 mb-3"><div class="col-6"><label class="form-label">Target Judul</label><input class="form-control" id="preview_target" readonly value="0"></div><div class="col-6"><label class="form-label">Harga/Judul</label><input class="form-control" id="preview_harga" readonly value="Rp 0"></div></div>
+      <div class="mb-3"><label class="form-label">Estimasi Total</label><div class="catatan-total-box"><span class="catatan-total-caption">Target × Harga</span><output id="preview_total">Rp 0</output></div></div>
+      <div><label for="keterangan" class="form-label">Keterangan (opsional)</label><textarea class="form-control" rows="3" id="keterangan" name="keterangan" maxlength="255"></textarea></div>
+    </div><div class="card-footer"><button class="btn btn-primary w-100" type="submit" {% if not available_assignments %}disabled{% endif %}><i class="ti ti-device-floppy me-2"></i>Simpan Catatan</button></div>
+  </form>
 </section>
+<script>document.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('penugasan_id');const fmt=v=>'Rp '+Number(v||0).toLocaleString('id-ID');s?.addEventListener('change',()=>{const o=s.selectedOptions[0];document.getElementById('preview_target').value=o?.dataset.target||0;document.getElementById('preview_harga').value=fmt(o?.dataset.harga);document.getElementById('preview_total').textContent=fmt(o?.dataset.total);});});</script>

@@ -1,0 +1,116 @@
+/* Dashboard Joki: statistik dan progress tugas */
+.pj-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pj-stat {
+  min-width: 0;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--tblr-bg-surface);
+  border: 1px solid var(--tblr-border-color);
+  border-radius: 14px;
+}
+
+.pj-stat > div {
+  min-width: 0;
+}
+
+.pj-stat small {
+  display: block;
+  color: var(--tblr-muted);
+  font-size: 12px;
+}
+
+.pj-stat strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 1.55rem;
+  margin-top: 2px;
+}
+
+.pj-stat-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.pj-stat-icon.blue {
+  background: #e8f1ff;
+  color: #206bc4;
+}
+
+.pj-stat-icon.yellow {
+  background: #fff4d6;
+  color: #d99b00;
+}
+
+.pj-stat-icon.red {
+  background: #ffe8e8;
+  color: #d63939;
+}
+
+.pj-stat-icon.green {
+  background: #e4f7ec;
+  color: #2fb344;
+}
+
+.pj-progress-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.pj-progress-number small {
+  font-size: 1rem;
+  color: var(--tblr-muted);
+}
+
+.pj-progress {
+  height: 9px;
+  border-radius: 20px;
+}
+
+.pj-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--tblr-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .pj-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .pj-stats {
+    gap: 8px;
+  }
+
+  .pj-stat {
+    padding: .75rem;
+    gap: 8px;
+  }
+
+  .pj-stat strong {
+    font-size: 1.25rem;
+  }
+
+  .pj-stat-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+}

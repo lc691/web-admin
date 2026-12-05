@@ -7,7 +7,7 @@ Service untuk manajemen hari libur portal joki.
 from typing import Optional, List, Dict, Any
 from datetime import date, datetime
 
-from app.portal_joki.repositories.calendar.holiday_repo import (
+from app.portal_joki.repositories.holidays.holiday_repository import (
     HolidayRepository,
 )
 from app.utils.logger import log

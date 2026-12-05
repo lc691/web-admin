@@ -7,7 +7,7 @@ Service untuk data dashboard portal joki.
 from typing import Optional, List, Dict, Any
 from datetime import date, datetime, timedelta
 
-from app.portal_joki.repositories.dashboard.dashboard_repo import (
+from app.portal_joki.repositories.dashboard.dashboard_repository import (
     DashboardRepository,
 )
 from app.utils.logger import log

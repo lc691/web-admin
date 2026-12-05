@@ -753,10 +753,16 @@ Support: Nested Dropdown, Mobile, Desktop, Theme
             <!-- ====================================================== -->
             <li class="menu-item"
                 style="margin-top: auto; border-top: 1px solid var(--color-border-hr); padding-top: 10px;">
-                <a href="/logout" class="menu-link menu-link-logout">
-                    <span class="material-symbols-rounded">logout</span>
-                    <span class="menu-label">Logout</span>
-                </a>
+                <form method="post" action="/logout" class="m-0">
+                    <input type="hidden" name="csrf_token"
+                               value="{{ request.scope.get('state', {}).get('user', {}).get('_csrf_token', '')|e }}">
+                    <button type="submit"
+                            class="menu-link menu-link-logout"
+                            style="width:100%; border:0; background:transparent; text-align:left; font:inherit; cursor:pointer;">
+                        <span class="material-symbols-rounded">logout</span>
+                        <span class="menu-label">Logout</span>
+                    </button>
+                </form>
             </li>
 
         </ul>

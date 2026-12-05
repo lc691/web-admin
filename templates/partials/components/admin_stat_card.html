@@ -1,0 +1,15 @@
+{% macro admin_stat_card(label, value, icon, tone, suffix='') -%}
+<div class="col-6 col-sm-4 col-xl-2">
+    <div class="admin-stat-card">
+        <div class="d-flex align-items-center gap-3">
+            <div class="admin-stat-icon {{ tone }}">
+                <i class="ti ti-{{ icon }}"></i>
+            </div>
+            <div>
+                <div class="admin-stat-value">{{ value|default(0) }}{{ suffix }}</div>
+                <div class="admin-stat-label">{{ label }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{%- endmacro %}

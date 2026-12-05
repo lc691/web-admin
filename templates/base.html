@@ -2,6 +2,16 @@
 <html lang="id">
 
 <head>
+
+    <!-- =========================================================
+         01. DOCUMENT METADATA
+         Fungsi:
+         - Menentukan encoding dokumen.
+         - Mengatur tampilan responsif.
+         - Menyediakan deskripsi halaman.
+         - Menentukan judul halaman.
+    ========================================================== -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -10,20 +20,48 @@
 
     <title>{% block title %}Dashboard{% endblock %} • DramaStream Admin</title>
 
-    <!-- =====================================================
-         FAVICON
-    ====================================================== -->
+
+    <!-- =========================================================
+         02. FAVICON
+         Fungsi:
+         - Menampilkan ikon aplikasi pada browser.
+    ========================================================== -->
+
     <link rel="icon" href="/assets/favicon.ico">
 
-    <!-- =====================================================
-         FONTS
-    ====================================================== -->
-    <link rel="stylesheet" href="/assets/vendor/fonts/poppins/poppins.css">
-    <link rel="stylesheet" href="/assets/vendor/fonts/material-symbols/material-symbols.css">
 
-    <!-- =====================================================
-         VENDOR CSS
-    ====================================================== -->
+    <!-- =========================================================
+         03. EXTERNAL FONTS
+         Fungsi:
+         - Material Symbols Rounded untuk ikon.
+         - Poppins sebagai font utama aplikasi.
+         - Preconnect mempercepat koneksi ke Google Fonts.
+    ========================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================================
+         04. VENDOR CSS
+         Fungsi:
+         - Memuat library CSS pihak ketiga.
+         - Digunakan bersama oleh berbagai modul aplikasi.
+
+         Catatan:
+         - Jangan memasukkan CSS khusus modul di bagian ini.
+         - Vendor hanya dimuat satu kali.
+    ========================================================== -->
 
     <!-- Tabler -->
     <link rel="stylesheet" href="/assets/vendor/tabler/css/tabler.min.css">
@@ -36,37 +74,103 @@
     <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 
     <!-- Select2 -->
-    <link rel="stylesheet" href="/assets/vendor/select2/css/select2.min.css">
+    <link rel="stylesheet" href="/assets/vendor/select2/select2.min.css">
 
-    <!-- =====================================================
-         CORE CSS
-    ====================================================== -->
+
+    <!-- =========================================================
+         05. GLOBAL CORE CSS
+         Fungsi:
+         - Mengatur fondasi tampilan aplikasi.
+         - Menyediakan komponen UI bersama.
+         - Mengatur layout dasar aplikasi.
+
+         Struktur:
+         core/base.css
+         core/components.css
+         core/layout.css
+    ========================================================== -->
+
     <link rel="stylesheet" href="/assets/css/core/base.css">
     <link rel="stylesheet" href="/assets/css/core/components.css">
     <link rel="stylesheet" href="/assets/css/core/layout.css">
 
-    <!-- =====================================================
-         THEME CSS
-    ====================================================== -->
+
+    <!-- =========================================================
+         06. GLOBAL THEME CSS
+         Fungsi:
+         - Mengatur tampilan sidebar.
+         - Mengatur tampilan navbar.
+         - Menjadi standar tema visual aplikasi.
+
+         Catatan:
+         - Theme berlaku untuk seluruh modul Admin.
+         - Jangan memasukkan styling khusus modul di sini.
+    ========================================================== -->
+
+    <!-- Sidebar Theme -->
     <link rel="stylesheet" href="/assets/css/themes/nepal/sidebar.css">
+
+    <!-- Navbar Theme -->
     <link rel="stylesheet" href="/assets/css/themes/tabler/navbar.css">
 
-    <!-- =====================================================
-         PAGE CSS
-    ====================================================== -->
+
+    <!-- =========================================================
+         07. MODULE CSS
+         Fungsi:
+         - Memuat CSS khusus modul secara selektif.
+         - Setiap halaman hanya memuat aset yang dibutuhkan.
+         - Menghindari ketergantungan base.html terhadap modul.
+
+         Contoh:
+         Portal Joki : notifications.css
+         SoundON     : songs.css
+         Keuangan    : finance.css
+
+         Pemanggilan dilakukan melalui block template.
+    ========================================================== -->
+
+    {% block module_styles %}{% endblock %}
+
+
+    <!-- =========================================================
+         08. PAGE CSS
+         Fungsi:
+         - Memuat CSS khusus halaman tertentu.
+         - Digunakan ketika styling tidak perlu berlaku
+           untuk seluruh modul.
+    ========================================================== -->
+
     {% block extra_styles %}{% endblock %}
+
+
+    <!-- =========================================================
+         09. CUSTOM HEAD
+         Fungsi:
+         - Menyediakan ruang tambahan di dalam <head>.
+         - Untuk kebutuhan khusus halaman.
+         - Contoh: meta tambahan, preload, konfigurasi library.
+    ========================================================== -->
 
     {% block head %}{% endblock %}
 
 </head>
 
+
 <body class="{% block body_class %}{% endblock %}">
 
-    <!-- =====================================================
-         MOBILE NAVBAR
-    ====================================================== -->
+
+    <!-- =========================================================
+         10. MOBILE NAVBAR
+         Fungsi:
+         - Menyediakan navigasi untuk perangkat mobile.
+         - Menyediakan tombol buka/tutup sidebar.
+         - Dapat diganti melalui block mobile_navbar.
+    ========================================================== -->
+
     {% block mobile_navbar %}
+
     <nav class="site-nav" aria-label="Mobile Navigation">
+
         <button
             type="button"
             class="sidebar-toggle"
@@ -74,28 +178,73 @@
         >
             <span class="material-symbols-rounded">menu</span>
         </button>
+
     </nav>
+
     {% endblock %}
 
-    <!-- =====================================================
-         MAIN CONTAINER
-    ====================================================== -->
+
+    <!-- =========================================================
+         11. APPLICATION CONTAINER
+         Fungsi:
+         - Menjadi pembungkus utama aplikasi.
+         - Menyatukan sidebar dan area konten.
+    ========================================================== -->
+
     <div class="sidebar-container">
 
-        <!-- SIDEBAR -->
+
+        <!-- =====================================================
+             12. GLOBAL SIDEBAR
+             Fungsi:
+             - Menampilkan navigasi utama Admin.
+             - Menggunakan satu sumber sidebar.
+             - Tidak membuat sidebar baru untuk setiap modul.
+
+             Override:
+             Block sidebar dapat digunakan jika halaman tertentu
+             memang membutuhkan navigasi berbeda.
+        ====================================================== -->
+
         {% block sidebar %}
-            {% include "templates/partials/nepal/sidebar.html" %}
+
+            {% include "partials/nepal/sidebar.html" %}
+
         {% endblock %}
 
-        <!-- PAGE WRAPPER -->
+
+        <!-- =====================================================
+             13. PAGE WRAPPER
+             Fungsi:
+             - Membungkus seluruh area kerja halaman.
+             - Menampung navbar, konten, dan footer.
+        ====================================================== -->
+
         <div class="page-wrapper">
 
-            <!-- NAVBAR -->
+
+            <!-- =================================================
+                 14. GLOBAL NAVBAR
+                 Fungsi:
+                 - Menampilkan navigasi bagian atas.
+                 - Menggunakan komponen navbar bersama.
+            ================================================== -->
+
             {% block navbar %}
-                {% include "templates/partials/navbar.html" %}
+
+                {% include "partials/navbar.html" %}
+
             {% endblock %}
 
-            <!-- PAGE BODY -->
+
+            <!-- =================================================
+                 15. MAIN CONTENT
+                 Fungsi:
+                 - Menampilkan konten utama setiap halaman.
+                 - Menggunakan container Tabler.
+                 - Seluruh halaman mengisi block content.
+            ================================================== -->
+
             <main class="page-body">
 
                 <div class="container-xl">
@@ -106,18 +255,39 @@
 
             </main>
 
-            <!-- FOOTER -->
+
+            <!-- =================================================
+                 16. GLOBAL FOOTER
+                 Fungsi:
+                 - Menampilkan footer aplikasi.
+                 - Menggunakan satu sumber footer.
+            ================================================== -->
+
             {% block footer %}
+
                 {% include "partials/footer.html" %}
+
             {% endblock %}
+
 
         </div>
 
     </div>
 
-    <!-- =====================================================
-         VENDOR JAVASCRIPT
-    ====================================================== -->
+
+    <!-- =========================================================
+         17. VENDOR JAVASCRIPT
+         Fungsi:
+         - Memuat library JavaScript pihak ketiga.
+         - Digunakan bersama oleh berbagai modul.
+
+         Urutan pemuatan harus diperhatikan:
+         jQuery → Bootstrap → Library pendukung.
+
+         Catatan:
+         - Hindari memuat library yang sama dua kali.
+         - Pastikan versi Bootstrap kompatibel dengan Tabler.
+    ========================================================== -->
 
     <!-- jQuery -->
     <script src="/assets/vendor/jquery/jquery.min.js"></script>
@@ -135,7 +305,7 @@
     <script src="/assets/vendor/datatables/js/dataTables.min.js"></script>
 
     <!-- Select2 -->
-    <script src="/assets/vendor/select2/js/select2.min.js"></script>
+    <script src="/assets/vendor/select2/select2.min.js"></script>
 
     <!-- Chart.js -->
     <script src="/assets/vendor/chartjs/chart.umd.min.js"></script>
@@ -143,25 +313,74 @@
     <!-- SweetAlert2 -->
     <script src="/assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
 
-    <!-- =====================================================
-         CORE JAVASCRIPT
-    ====================================================== -->
+
+    <!-- =========================================================
+         18. GLOBAL CORE JAVASCRIPT
+         Fungsi:
+         - Menyediakan fungsi dasar aplikasi.
+         - Mengatur interaksi global.
+         - Mengatur sidebar.
+         - Mengatur navbar.
+         - Menyediakan helper JavaScript bersama.
+
+         Catatan:
+         - Jangan memasukkan logika bisnis modul di sini.
+         - Core harus independen dari Portal Joki maupun SoundON.
+    ========================================================== -->
+
     <script src="/assets/js/core/app.js"></script>
     <script src="/assets/js/core/sidebar.js"></script>
     <script src="/assets/js/core/navbar.js"></script>
     <script src="/assets/js/core/helpers.js"></script>
 
-    <!-- =====================================================
-         THEME JAVASCRIPT
-    ====================================================== -->
+
+    <!-- =========================================================
+         19. GLOBAL THEME JAVASCRIPT
+         Fungsi:
+         - Menyediakan JavaScript khusus tema.
+         - Digunakan jika diperlukan oleh keseluruhan tema.
+    ========================================================== -->
+
     {% block theme_scripts %}{% endblock %}
 
-    <!-- =====================================================
-         PAGE JAVASCRIPT
-    ====================================================== -->
+
+    <!-- =========================================================
+         20. MODULE JAVASCRIPT
+         Fungsi:
+         - Memuat JavaScript khusus modul.
+         - Tidak membebani modul lain.
+         - Memisahkan logika bisnis berdasarkan modul.
+
+         Contoh:
+         Portal Joki : notifications.js
+         SoundON     : songs.js
+         Keuangan    : finance.js
+    ========================================================== -->
+
+    {% block module_scripts %}{% endblock %}
+
+
+    <!-- =========================================================
+         21. PAGE JAVASCRIPT
+         Fungsi:
+         - Memuat JavaScript khusus halaman.
+         - Digunakan untuk interaksi yang hanya diperlukan
+           oleh satu halaman tertentu.
+    ========================================================== -->
+
     {% block scripts %}{% endblock %}
 
+
+    <!-- =========================================================
+         22. EXTRA JAVASCRIPT
+         Fungsi:
+         - Menyediakan ruang tambahan untuk kebutuhan khusus.
+         - Mempertahankan kompatibilitas dengan template lama
+           yang menggunakan block extra_scripts.
+    ========================================================== -->
+
     {% block extra_scripts %}{% endblock %}
+
 
 </body>
 </html>

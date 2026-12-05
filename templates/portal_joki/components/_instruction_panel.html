@@ -1,0 +1,24 @@
+{# Shared instruction panel for Admin and Joki. Pass `instruction_text` before including. #}
+{% set _instruction_value = instruction_text|default('Tidak ada instruksi tambahan.', true) %}
+<section class="pj-instruction-panel" aria-labelledby="pjInstructionTitle">
+    <div class="pj-instruction-panel__toolbar">
+        <div class="pj-instruction-panel__heading">
+            <div id="pjInstructionTitle" class="fw-semibold">Instruksi</div>
+            <div class="text-secondary small">Gunakan tombol untuk melihat, menyalin, atau membagikan instruksi.</div>
+        </div>
+        <div class="pj-instruction-panel__actions" role="group" aria-label="Aksi instruksi">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-instruction-action="toggle" aria-expanded="false" aria-controls="pjInstructionContent">
+                <i class="ti ti-arrows-maximize me-1" data-instruction-icon aria-hidden="true"></i>
+                <span data-instruction-toggle-label>Lebarkan</span>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary" data-instruction-action="copy">
+                <i class="ti ti-copy me-1" aria-hidden="true"></i>Copy
+            </button>
+            <button type="button" class="btn btn-sm btn-success" data-instruction-action="share">
+                <i class="ti ti-brand-whatsapp me-1" aria-hidden="true"></i>Share WA
+            </button>
+        </div>
+    </div>
+    <div id="pjInstructionContent" class="pj-instruction-panel__content is-collapsed" data-instruction-content>{{ _instruction_value }}</div>
+    <div class="pj-instruction-panel__feedback" data-instruction-feedback role="status" aria-live="polite"></div>
+</section>

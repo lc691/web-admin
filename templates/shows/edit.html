@@ -761,7 +761,7 @@
                             <div class="thumbnail-preview mb-3">
                                 <div class="ratio-box">
                                     <img id="thumbnailPreviewImg" 
-                                         src="{{ show.resolved_thumbnail if show.resolved_thumbnail else '/static/img/placeholder.png' }}" 
+                                         src="{{ show.resolved_thumbnail if show.resolved_thumbnail else '/assets/images/placeholder.svg' }}"
                                          class="preview-img" 
                                          alt="Thumbnail preview"
                                          loading="lazy">
@@ -838,7 +838,7 @@
                                 {% for s in shows %}
                                     {% if s.id != show.id %}
                                         <option value="{{ s.id }}" 
-                                                data-thumbnail="{{ s.thumbnail_url if s.thumbnail_url else '/static/img/placeholder.png' }}"
+                                                data-thumbnail="{{ s.thumbnail_url if s.thumbnail_url else '/assets/images/placeholder.svg' }}"
                                                 data-title="{{ s.title|e }}"
                                                 data-id="{{ s.id }}">
                                             {{ s.id|e }} — {{ s.title|e }}
@@ -852,7 +852,7 @@
                                 <div class="source-info-card" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-left-color: #10b981;">
                                     <div class="d-flex align-items-center gap-3">
                                         <div style="width: 80px; height: 80px; border-radius: 12px; overflow: hidden; background: #f3f4f6; flex-shrink: 0;">
-                                            <img id="selectedShowThumbnail" src="/static/img/placeholder.png" style="width: 100%; height: 100%; object-fit: cover;" alt="Preview">
+                                            <img id="selectedShowThumbnail" src="/assets/images/placeholder.svg" style="width: 100%; height: 100%; object-fit: cover;" alt="Preview">
                                         </div>
                                         <div class="flex-grow-1">
                                             <div class="fw-bold text-dark" id="selectedShowTitle">-</div>
@@ -1007,10 +1007,10 @@
                 if (url) {
                     previewImg.src = url;
                     previewImg.onerror = function() {
-                        this.src = '/static/img/placeholder.png';
+                        this.src = '/assets/images/placeholder.svg';
                     };
                 } else {
-                    previewImg.src = '/static/img/placeholder.png';
+                    previewImg.src = '/assets/images/placeholder.svg';
                 }
             });
         }
@@ -1137,7 +1137,7 @@
         if (typeof $ !== 'undefined' && $.fn.select2 && document.querySelector('.select-show')) {
             function formatShowDropdown(option) {
                 if (!option.id) return option.text;
-                const thumb = $(option.element).data('thumbnail') || '/static/img/placeholder.png';
+                const thumb = $(option.element).data('thumbnail') || '/assets/images/placeholder.svg';
                 return $(`
                     <div style="display: flex; align-items: center; gap: 12px; padding: 4px 0; flex-wrap: wrap;">
                         <img src="${thumb}" style="width: 64px; height: 36px; object-fit: cover; border-radius: 8px; border: 1.5px solid #e2e8f0;">
@@ -1165,7 +1165,7 @@
             // Update preview when selection changes
             $(showSelect).on('change', function() {
                 const selectedOption = $(this).find('option:selected');
-                const thumb = selectedOption.data('thumbnail') || '/static/img/placeholder.png';
+                const thumb = selectedOption.data('thumbnail') || '/assets/images/placeholder.svg';
                 const title = selectedOption.data('title') || selectedOption.text();
                 const id = selectedOption.data('id') || '';
                 

@@ -172,7 +172,7 @@
                     {% if show.thumbnail_display %}
 
                     <img src="{{ show.thumbnail_display }}" alt="{{ show.title }}" loading="lazy"
-                        onerror="this.onerror=null; this.src='{{ url_for('static', path='images/placeholder.jpg') }}'">
+                        onerror="this.onerror=null; this.src='{{ url_for('assets', path='images/placeholder.svg') }}'">
 
                     {% else %}
 
