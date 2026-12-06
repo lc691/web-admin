@@ -20,7 +20,7 @@ from app.portal_joki.services.assignments.progress_service import (
     ProgressService,
 )
 from app.utils.logger import log
-from app.portal_joki.services.reviews.transaction_operations import create_review_and_update_status
+from app.portal_joki.repositories.reviews.review_transaction_repository import create_review_and_update_status
 
 
 # ==========================================================
@@ -168,7 +168,8 @@ class ApproveService:
         try:
             review_id, transaction_error = create_review_and_update_status(
                 penugasan_id=penugasan_id,
-                status=ApproveService.STATUS_SELESAI,
+                review_status=ReviewRepository.STATUS_APPROVED,
+                assignment_status=ApproveService.STATUS_SELESAI,
                 komentar=komentar,
                 reviewed_by=reviewed_by,
                 require_upload=not skip_upload_check,
