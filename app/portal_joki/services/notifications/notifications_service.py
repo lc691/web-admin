@@ -51,7 +51,7 @@ class NotificationService:
     ) -> None:
         """Notifikasi upload baru kepada seluruh Admin."""
         try:
-            admin_ids = NotificationRepository.list_active_admin_ids()
+            admin_ids = NotificationRepository.list_admin_ids()
         except Exception:
             log.exception(
                 "Gagal mengambil penerima notifikasi admin Portal Joki"
