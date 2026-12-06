@@ -1,6 +1,210 @@
+{# ============================================================
+   CATATAN HARIAN - STATISTIK PENUGASAN
+
+   Fungsi:
+   - Menampilkan total seluruh penugasan.
+   - Menampilkan jumlah penugasan yang sudah dicatat.
+   - Menampilkan jumlah penugasan yang belum dicatat.
+   - Menampilkan total Pengeluaran pada tanggal terpilih.
+
+   Data dependencies:
+   - assignment_stats.total_penugasan
+   - assignment_stats.sudah_dicatat
+   - assignment_stats.belum_dicatat
+   - summary.total_pendapatan
+
+   Komponen:
+   - Total Penugasan  : Statistik keseluruhan penugasan.
+   - Sudah Dicatat    : Penugasan yang sudah memiliki catatan.
+   - Belum Dicatat    : Penugasan yang belum memiliki catatan.
+   - Total Pengeluaran : Akumulasi Pengeluaran transaksi.
+   ============================================================ #}
+
+
 <div class="row g-3 mb-4 catatan-stats">
-  <div class="col-6 col-xl-3"><div class="card catatan-stat-card stat-blue"><div class="card-body"><div><span class="stat-label">Total Penugasan</span><div class="stat-value">{{ assignment_stats.total_penugasan or 0 }}</div></div><span class="stat-icon"><i class="ti ti-clipboard-list"></i></span></div></div></div>
-  <div class="col-6 col-xl-3"><div class="card catatan-stat-card stat-green"><div class="card-body"><div><span class="stat-label">Sudah Dicatat</span><div class="stat-value">{{ assignment_stats.sudah_dicatat or 0 }}</div></div><span class="stat-icon"><i class="ti ti-check"></i></span></div></div></div>
-  <div class="col-6 col-xl-3"><div class="card catatan-stat-card stat-amber"><div class="card-body"><div><span class="stat-label">Belum Dicatat</span><div class="stat-value">{{ assignment_stats.belum_dicatat or 0 }}</div></div><span class="stat-icon"><i class="ti ti-clock"></i></span></div></div></div>
-  <div class="col-6 col-xl-3"><div class="card catatan-stat-card stat-cyan"><div class="card-body"><div><span class="stat-label">Total Pendapatan</span><div class="stat-value stat-money">Rp {{ "{:,.0f}".format(summary.total_pendapatan or 0) }}</div></div><span class="stat-icon"><i class="ti ti-wallet"></i></span></div></div></div>
+
+
+    {# ========================================================
+       1. TOTAL PENUGASAN
+       Menampilkan jumlah seluruh penugasan pada tanggal aktif.
+       ======================================================== #}
+    <div class="col-6 col-xl-3">
+
+        <div class="card pj-stat-card pj-stat-card--blue">
+
+            <div class="card-body">
+
+                {# Informasi statistik. #}
+                <div class="pj-stat-card__content">
+
+                    <span class="pj-stat-card__label">
+                        Total Penugasan
+                    </span>
+
+                    <div class="pj-stat-card__value">
+                        {{ assignment_stats.total_penugasan or 0 }}
+                    </div>
+
+                    <span class="pj-stat-card__hint">
+                        Jumlah seluruh penugasan pada tanggal terpilih
+                    </span>
+
+                </div>
+
+                {# Ikon statistik. #}
+                <span class="pj-stat-card__icon">
+
+                    <i
+                        class="ti ti-clipboard-list"
+                        aria-hidden="true"
+                    ></i>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {# ========================================================
+       2. SUDAH DICATAT
+       Menampilkan jumlah penugasan yang sudah memiliki
+       catatan transaksi.
+       ======================================================== #}
+    <div class="col-6 col-xl-3">
+
+        <div class="card pj-stat-card pj-stat-card--green">
+
+            <div class="card-body">
+
+                {# Informasi statistik. #}
+                <div class="pj-stat-card__content">
+
+                    <span class="pj-stat-card__label">
+                        Sudah Dicatat
+                    </span>
+
+                    <div class="pj-stat-card__value">
+                        {{ assignment_stats.sudah_dicatat or 0 }}
+                    </div>
+
+                    <span class="pj-stat-card__hint">
+                        Penugasan yang sudah memiliki catatan harian
+                    </span>
+
+                </div>
+
+                {# Ikon status selesai. #}
+                <span class="pj-stat-card__icon">
+
+                    <i
+                        class="ti ti-check"
+                        aria-hidden="true"
+                    ></i>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {# ========================================================
+       3. BELUM DICATAT
+       Menampilkan jumlah penugasan yang belum memiliki
+       catatan transaksi.
+       ======================================================== #}
+    <div class="col-6 col-xl-3">
+
+        <div class="card pj-stat-card pj-stat-card--amber">
+
+            <div class="card-body">
+
+                {# Informasi statistik. #}
+                <div class="pj-stat-card__content">
+
+                    <span class="pj-stat-card__label">
+                        Belum Dicatat
+                    </span>
+
+                    <div class="pj-stat-card__value">
+                        {{ assignment_stats.belum_dicatat or 0 }}
+                    </div>
+
+                    <span class="pj-stat-card__hint">
+                        Penugasan yang masih menunggu pencatatan
+                    </span>
+
+                </div>
+
+                {# Ikon status menunggu. #}
+                <span class="pj-stat-card__icon">
+
+                    <i
+                        class="ti ti-clock"
+                        aria-hidden="true"
+                    ></i>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {# ========================================================
+       4. TOTAL PENGELUARAN
+       Menampilkan akumulasi Pengeluaran dari seluruh transaksi
+       pada tanggal yang sedang dipilih.
+
+       Format:
+       Rp 1.500.000
+       ======================================================== #}
+    <div class="col-6 col-xl-3">
+
+        <div class="card pj-stat-card pj-stat-card--cyan">
+
+            <div class="card-body">
+
+                {# Informasi nominal Pengeluaran. #}
+                <div class="pj-stat-card__content">
+
+                    <span class="pj-stat-card__label">
+                        Total Pengeluaran
+                    </span>
+
+                    <div class="pj-stat-card__value pj-stat-card__value--money">
+
+                        Rp {{ "{:,.0f}".format(summary.total_pendapatan or 0) }}
+
+                    </div>
+
+                    <span class="pj-stat-card__hint">
+                        Akumulasi pengeluaran pada tanggal terpilih
+                    </span>
+
+                </div>
+
+                {# Ikon keuangan. #}
+                <span class="pj-stat-card__icon">
+
+                    <i
+                        class="ti ti-wallet"
+                        aria-hidden="true"
+                    ></i>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

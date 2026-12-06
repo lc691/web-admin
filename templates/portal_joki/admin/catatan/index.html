@@ -1,35 +1,165 @@
+{#
+============================================================
+PORTAL JOKI ADMIN - CATATAN HARIAN
+
+Template utama halaman Catatan Harian.
+
+Tanggung jawab:
+- Menggunakan Global Admin Layout.
+- Memuat CSS khusus halaman.
+- Menyusun halaman melalui komponen partial.
+- Menampilkan statistik, form transaksi, tabel, dan pagination.
+- Memuat JavaScript khusus modul.
+
+Komponen:
+catatan/
+├── _header.html
+├── _alerts.html
+├── _stats.html
+├── _toolbar.html
+├── _table.html
+├── _pagination.html
+├── _styles.html
+└── _scripts.html
+
+Catatan:
+Aset global seperti font, komponen UI, notifikasi,
+dan CSRF diwarisi dari Global Wrapper.
+============================================================
+#}
+
+
+{# ============================================================
+   1. TEMPLATE INHERITANCE
+   Menggunakan Global Wrapper Admin Portal Joki.
+============================================================ #}
+
 {% extends "base/portal_joki/admin/global.html" %}
 
-{% block title %}{{ title }}{% endblock %}
+
+{# ============================================================
+   2. PAGE TITLE
+   Mengatur judul halaman browser.
+============================================================ #}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+
+{# ============================================================
+   3. EXTRA STYLES
+   Hanya memuat stylesheet khusus halaman Catatan Harian.
+   Font dan CSS komponen global sudah disediakan Global Wrapper.
+============================================================ #}
 
 {% block extra_styles %}
-{{ super() }}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-{% include "portal_joki/admin/catatan/_styles.html" %}
+    {{ super() }}
+
+    {# CSS khusus halaman Catatan Harian. #}
+    {% include "portal_joki/admin/catatan/_styles.html" %}
+
 {% endblock %}
+
+
+{# ============================================================
+   4. MAIN CONTENT
+   Menyusun seluruh komponen utama halaman.
+============================================================ #}
 
 {% block content %}
-<div class="catatan-page">
-    {% include "portal_joki/admin/catatan/_header.html" %}
-    {% include "portal_joki/admin/catatan/_alerts.html" %}
-    {% include "portal_joki/admin/catatan/_stats.html" %}
 
-    <div class="row g-4 align-items-start catatan-main">
-        <div class="col-12 col-xl-4 col-lg-5">
-            {% include "portal_joki/admin/catatan/_toolbar.html" %}
+    <div class="catatan-page">
+
+        {# ----------------------------------------------------
+           4.1 PAGE HEADER
+           Judul halaman, deskripsi, dan filter tanggal.
+        ---------------------------------------------------- #}
+
+        {% include "portal_joki/admin/catatan/_header.html" %}
+
+
+        {# ----------------------------------------------------
+           4.2 ALERT NOTIFICATIONS
+           Notifikasi keberhasilan, kesalahan, dan informasi.
+        ---------------------------------------------------- #}
+
+        {% include "portal_joki/admin/catatan/_alerts.html" %}
+
+
+        {# ----------------------------------------------------
+           4.3 STATISTICS
+           Ringkasan statistik penugasan dan pendapatan harian.
+        ---------------------------------------------------- #}
+
+        {% include "portal_joki/admin/catatan/_stats.html" %}
+
+
+        {# ----------------------------------------------------
+           4.4 MAIN CONTENT LAYOUT
+
+           Membagi konten menjadi dua kolom:
+           - Kiri  : Form input transaksi.
+           - Kanan : Riwayat transaksi dan pagination.
+        ---------------------------------------------------- #}
+
+        <div class="row g-4 align-items-start catatan-main">
+
+
+            {# ------------------------------------------------
+               4.4.1 LEFT COLUMN
+               Form input dan pengelolaan transaksi.
+               LG : 5 kolom.
+               XL : 4 kolom.
+            ------------------------------------------------ #}
+
+            <div class="col-12 col-lg-5 col-xl-4">
+
+                {% include "portal_joki/admin/catatan/_toolbar.html" %}
+
+            </div>
+
+
+            {# ------------------------------------------------
+               4.4.2 RIGHT COLUMN
+               Tabel riwayat transaksi dan pagination.
+               LG : 7 kolom.
+               XL : 8 kolom.
+            ------------------------------------------------ #}
+
+            <div class="col-12 col-lg-7 col-xl-8">
+
+                {# Daftar transaksi Catatan Harian. #}
+                {% include "portal_joki/admin/catatan/_table.html" %}
+
+                {# Navigasi pagination tabel transaksi. #}
+                {% include "portal_joki/admin/catatan/_pagination.html" %}
+
+            </div>
+
         </div>
-        <div class="col-12 col-xl-8 col-lg-7">
-            {% include "portal_joki/admin/catatan/_table.html" %}
-            {% include "portal_joki/admin/catatan/_pagination.html" %}
-        </div>
+
     </div>
-</div>
+
 {% endblock %}
+
+
+{# ============================================================
+   5. JAVASCRIPT
+   Memuat JavaScript khusus interaksi Catatan Harian.
+
+   CSRF global sudah disediakan oleh Global Wrapper.
+   Konfigurasi CSRF AJAX lokal tetap dipertahankan sementara
+   sampai ketergantungannya pada base.html dan global.html
+   diperiksa.
+============================================================ #}
 
 {% block scripts %}
 
-{% include "portal_joki/admin/_csrf_ajax.html" %}
-{% include "portal_joki/admin/catatan/_scripts.html" %}
+    {# Konfigurasi CSRF AJAX halaman Catatan Harian. #}
+    {% include "portal_joki/admin/_csrf_ajax.html" %}
+
+    {# JavaScript khusus interaksi Catatan Harian. #}
+    {% include "portal_joki/admin/catatan/_scripts.html" %}
+
 {% endblock %}

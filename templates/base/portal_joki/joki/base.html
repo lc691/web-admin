@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 
+{% block body_class %}portal-joki portal-joki-user{% endblock %}
 
 {# ============================================================
    PORTAL JOKI - GLOBAL WRAPPER
@@ -22,6 +23,12 @@
     <link
         rel="stylesheet"
         href="/assets/css/modules/portal_joki/joki/base.css"
+    >
+
+    {# Komponen UI reusable bersama Admin dan Joki #}
+    <link
+        rel="stylesheet"
+        href="/assets/css/core/portal-joki-components.css"
     >
 
     <link

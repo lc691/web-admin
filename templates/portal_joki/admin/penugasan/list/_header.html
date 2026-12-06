@@ -1,9 +1,30 @@
-{% from "portal_joki/admin/components/_macros.html" import page_header %}
-{{ page_header(
-  'Manajemen Penugasan',
-  'Kelola pembagian pekerjaan, target judul, dan progres Joki.',
-  'PORTAL JOKI / OPERASIONAL',
-  icon='ti ti-clipboard-list',
-  class_name='pj-assignment-header',
-  title_class='h2'
-) }}
+{# ============================================================
+   PENUGASAN - PAGE HEADER
+
+   Fungsi:
+   - Menampilkan judul halaman.
+   - Menampilkan ikon dan deskripsi halaman.
+
+   Komponen:
+   - components/layout/_page_heading.html
+
+   Catatan:
+   - Tombol Tambah Penugasan ditempatkan pada header card
+     Daftar Penugasan untuk menghindari duplikasi tombol.
+   ============================================================ #}
+
+<div class="assignment-heading pj-page-header">
+
+    {# PAGE HEADING
+       Menggunakan komponen heading global agar tampilan
+       konsisten dengan Master UI Catatan Harian.
+    #}
+    {% with
+        title='Manajemen Penugasan',
+        description='Kelola pembagian pekerjaan, target judul, dan progres Joki.',
+        icon='ti-clipboard-list'
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
+
+</div>

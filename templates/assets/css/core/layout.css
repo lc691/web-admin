@@ -1,0 +1,37 @@
+/* =========================================================
+   PORTAL JOKI - GLOBAL LAYOUT FOUNDATION
+   Matches the existing .sidebar-container / .page-wrapper
+   / .page-body structure used by Admin and Joki.
+   ========================================================= */
+
+.sidebar-container {
+    min-height: 100vh;
+    background: var(--pj-page-bg, #f5f7fb);
+}
+
+.page-wrapper {
+    min-width: 0;
+    min-height: 100vh;
+    background: var(--pj-page-bg, #f5f7fb);
+    color: var(--pj-text, #263445);
+    transition: background-color var(--pj-transition, 180ms ease), color var(--pj-transition, 180ms ease);
+}
+
+.page-body {
+    min-width: 0;
+    min-height: 1px;
+    background: var(--pj-page-bg, #f5f7fb);
+    color: var(--pj-text, #263445);
+    transition: background-color var(--pj-transition, 180ms ease), color var(--pj-transition, 180ms ease);
+}
+
+.page-body > .container-xl,
+.page-wrapper > .container-xl {
+    min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+    .page-body {
+        padding-bottom: 1rem;
+    }
+}

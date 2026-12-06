@@ -23,18 +23,55 @@ def build_song_line(number: int, song: SongRow) -> str:
     return f"{number}. 🇺🇲 Judul: {title} {artist}\n{youtube_url}"
 
 
-def build_allocation_groups(allocations: list[dict]) -> list[tuple[str, int]]:
-    """Bentuk grup per joki; grup terakhir boleh berisi kurang dari 10 lagu."""
+# def build_allocation_groups(allocations: list[dict]) -> list[tuple[str, int]]:
+#     """Bentuk grup per joki; grup terakhir boleh berisi kurang dari 10 lagu."""
+#     groups = []
+#     for allocation in allocations:
+#         kode = allocation["kode"]
+#         remaining = int(allocation["jumlah_lagu"])
+#         group_number = 1
+#         while remaining > 0:
+#             count = min(SONGS_PER_GROUP, remaining)
+#             groups.append((f"{kode} {group_number}", count))
+#             remaining -= count
+#             group_number += 1
+#     return groups
+
+import random
+
+
+def build_allocation_groups(
+    allocations: list[dict],
+) -> list[tuple[str, int]]:
+    """
+    Membentuk grup absen berdasarkan alokasi joki.
+
+    - Urutan joki diacak setiap generate.
+    - Kelompok setiap joki tetap berurutan.
+    - Maksimal 10 lagu per kelompok.
+    - Kelompok terakhir boleh kurang dari 10 lagu.
+    """
     groups = []
-    for allocation in allocations:
+
+    shuffled_allocations = list(allocations)
+    random.shuffle(shuffled_allocations)
+
+    for allocation in shuffled_allocations:
         kode = allocation["kode"]
         remaining = int(allocation["jumlah_lagu"])
         group_number = 1
+
         while remaining > 0:
             count = min(SONGS_PER_GROUP, remaining)
-            groups.append((f"{kode} {group_number}", count))
+
+            groups.append((
+                f"{kode} {group_number}",
+                count,
+            ))
+
             remaining -= count
             group_number += 1
+
     return groups
 
 

@@ -1,0 +1,228 @@
+{# Seluruh field form. Pertahankan ID, name, dan atribut validasi. #}
+<div class="card-body">
+
+                    <div class="row g-3">
+
+
+                        {# Tanggal penugasan. #}
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <label class="form-label required" for="tanggal">
+                                Tanggal Penugasan
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="tanggal"
+                                name="tanggal"
+                                value="{{
+                                    p.tanggal.strftime('%Y-%m-%d')
+                                    if p.tanggal and p.tanggal.strftime is defined
+                                    else (p.tanggal|default(today|default('')))
+                                }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        {# Memilih Joki yang menerima penugasan. #}
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <label class="form-label required" for="joki_id">
+                                Joki
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="joki_id"
+                                name="joki_id"
+                                required
+                            >
+
+                                <option value="">Pilih Joki</option>
+
+                                {% for joki in joki_list|default([]) %}
+                                    <option
+                                        value="{{ joki.id }}"
+                                        {% if p.joki_id is defined and p.joki_id|string == joki.id|string %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{ joki.nama|default(joki.username|default('Joki')) }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        {# Memilih kloter penugasan. #}
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <label class="form-label required" for="kloter_id">
+                                Kloter
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="kloter_id"
+                                name="kloter_id"
+                                required
+                            >
+
+                                <option value="">Pilih Kloter</option>
+
+                                {% for kloter in kloter_list|default([]) %}
+                                    <option
+                                        value="{{ kloter.id }}"
+                                        {% if p.kloter_id is defined and p.kloter_id|string == kloter.id|string %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{
+                                            kloter.nama
+                                            |default(
+                                                kloter.kode
+                                                |default(kloter.kode_kloter|default('Kloter'))
+                                            )
+                                        }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        {# Nomor absen pertama dalam rentang penugasan. #}
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <label class="form-label required" for="absen_awal">
+                                Nomor Absen Awal
+                            </label>
+
+                            <input
+                                type="number"
+                                min="1"
+                                step="1"
+                                class="form-control"
+                                id="absen_awal"
+                                name="absen_awal"
+                                value="{{ p.absen_awal|default(1) }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        {# Nomor absen terakhir dalam rentang penugasan. #}
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <label class="form-label required" for="absen_akhir">
+                                Nomor Absen Akhir
+                            </label>
+
+                            <input
+                                type="number"
+                                min="1"
+                                step="1"
+                                class="form-control"
+                                id="absen_akhir"
+                                name="absen_akhir"
+                                value="{{ p.absen_akhir|default('') }}"
+                                required
+                            >
+
+                            <small class="form-hint">
+                                Rentang absen akan disesuaikan dengan ketersediaan Joki.
+                            </small>
+
+                        </div>
+
+
+                        {# Jumlah target judul yang harus dikerjakan. #}
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <label class="form-label required" for="target_judul">
+                                Target Judul
+                            </label>
+
+                            <div class="input-group">
+
+                                <input
+                                    type="number"
+                                    min="1"
+                                    max="200"
+                                    step="1"
+                                    class="form-control"
+                                    id="target_judul"
+                                    name="target_judul"
+                                    value="{{ p.target_judul|default(1) }}"
+                                    required
+                                >
+
+                                <span class="input-group-text">
+                                    Judul
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        {# Tanggal batas penyelesaian pekerjaan. #}
+                        <div class="col-12 col-md-6 col-xl-4">
+
+                            <label class="form-label" for="deadline">
+                                Deadline
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="deadline"
+                                name="deadline"
+                                value="{{
+                                    p.deadline.strftime('%Y-%m-%d')
+                                    if p.deadline and p.deadline.strftime is defined
+                                    else p.deadline|default('')
+                                }}"
+                            >
+
+                            <small class="form-hint">
+                                Default tanggal penugasan + 2 hari. Dapat diubah manual.
+                            </small>
+
+                        </div>
+
+
+                        {# Instruksi dan ketentuan pekerjaan untuk Joki. #}
+                        <div class="col-12">
+
+                            <label class="form-label required" for="instruksi">
+                                Instruksi
+                            </label>
+
+                            <textarea
+                                class="form-control assignment-instruction"
+                                id="instruksi"
+                                name="instruksi"
+                                rows="6"
+                                maxlength="100000"
+                                required
+                                placeholder="Tuliskan instruksi atau ketentuan pekerjaan..."
+                            >{{ p.instruksi|default('') }}</textarea>
+
+                            <small class="form-hint">
+                                Tuliskan instruksi secara jelas agar pekerjaan
+                                dapat dikerjakan sesuai ketentuan.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>

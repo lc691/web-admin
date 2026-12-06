@@ -688,12 +688,17 @@ async def refresh_session(
     Role/session data lama dipertahankan.
     """
 
+    # Validate CSRF token
+    require_csrf_token(
+        request,
+        request.headers.get("X-CSRF-Token", ""),
+    )
+
     token = request.cookies.get(
         SESSION_COOKIE_NAME
     )
 
     if not token:
-
         return JSONResponse(
             status_code=401,
             content={
@@ -703,17 +708,12 @@ async def refresh_session(
         )
 
     try:
-
         user = read_session(token)
 
         if not user:
-            raise ValueError(
-                "Invalid session"
-            )
+            raise ValueError("Invalid session")
 
-        new_token = create_session(
-            user
-        )
+        new_token = create_session(user)
 
         response.set_cookie(
             SESSION_COOKIE_NAME,
@@ -733,7 +733,6 @@ async def refresh_session(
         )
 
     except Exception as e:
-
         log.error(
             f"[AUTH] Session refresh failed: {e}"
         )

@@ -1,0 +1,1292 @@
+
+/* ============================================================
+   PORTAL JOKI — GLOBAL THEME
+   ============================================================
+
+   Fungsi:
+   - Menerapkan token visual Portal Joki.
+   - Menyeragamkan komponen Admin dan Joki.
+   - Mendukung Light Mode dan Dark Mode.
+   - Mendukung Desktop, Tablet, dan Mobile.
+   - Mempertahankan warna semantik komponen.
+   - Tidak mengganggu modul aplikasi di luar Portal Joki.
+
+   Dependency:
+   - themes/shared/tokens.css
+   - core/portal-joki-components.css
+
+   LOAD ORDER:
+   1. Vendor CSS
+   2. Core CSS
+   3. Theme Tokens
+   4. Module CSS
+   5. Page CSS
+   6. Global Theme
+
+   Namespace:
+   body.portal-joki
+
+   ============================================================ */
+
+
+/* ============================================================
+   01. GLOBAL FOUNDATION
+   ============================================================ */
+
+body.portal-joki {
+    min-height: 100vh;
+
+    color: var(--app-text);
+    background-color: var(--app-page-bg);
+
+    font-family: var(--app-font-family);
+    font-size: var(--app-font-size-base);
+    line-height: var(--app-line-height-normal);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.portal-joki *,
+body.portal-joki *::before,
+body.portal-joki *::after {
+    box-sizing: border-box;
+}
+
+body.portal-joki a {
+    color: var(--app-link);
+    transition: color var(--app-transition-fast);
+}
+
+body.portal-joki a:hover {
+    color: var(--app-link-hover);
+}
+
+body.portal-joki button,
+body.portal-joki input,
+body.portal-joki select,
+body.portal-joki textarea {
+    font-family: inherit;
+}
+
+body.portal-joki :focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   02. APPLICATION LAYOUT
+   ============================================================ */
+
+body.portal-joki .sidebar-container,
+body.portal-joki .page-wrapper,
+body.portal-joki .page-body {
+    color: var(--app-text);
+    background-color: var(--app-page-bg);
+}
+
+body.portal-joki .page-wrapper {
+    min-width: 0;
+}
+
+body.portal-joki .page-body {
+    min-height: calc(100vh - var(--app-navbar-height));
+}
+
+body.portal-joki .container-xl {
+    width: 100%;
+    max-width: var(--app-container-max);
+}
+
+
+/* ============================================================
+   04. SIDEBAR
+   ============================================================ */
+
+body.portal-joki .sidebar-container {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .sidebar-container a {
+    transition:
+        color var(--app-transition-fast),
+        background-color var(--app-transition-fast);
+}
+
+body.portal-joki .sidebar-container .nav-link {
+    color: var(--app-text-muted);
+}
+
+body.portal-joki .sidebar-container .nav-link:hover {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+}
+
+body.portal-joki .sidebar-container .nav-link.active {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+}
+
+body.portal-joki .sidebar-container .nav-link i,
+body.portal-joki .sidebar-container .nav-link svg {
+    color: inherit;
+}
+
+body.portal-joki .sidebar-container .sidebar-heading,
+body.portal-joki .sidebar-container .menu-label {
+    color: var(--app-text-subtle);
+}
+
+
+/* ============================================================
+   05. PAGE HEADING
+   ============================================================ */
+
+body.portal-joki .pj-page-header,
+body.portal-joki .pj-page-heading {
+    color: var(--app-text);
+}
+
+body.portal-joki .pj-page-header h1,
+body.portal-joki .pj-page-heading h1 {
+    color: var(--app-heading);
+    font-size: var(--app-font-size-2xl);
+    font-weight: var(--app-font-weight-bold);
+    line-height: var(--app-line-height-tight);
+}
+
+body.portal-joki .pj-page-header p,
+body.portal-joki .pj-page-heading p {
+    color: var(--app-text-muted);
+}
+
+
+/* ============================================================
+   06. CARD & SURFACE
+   ============================================================ */
+
+body.portal-joki .pj-card,
+body.portal-joki .pj-stat,
+body.portal-joki .pj-panel,
+body.portal-joki .pj-section,
+body.portal-joki .dashboard-card,
+body.portal-joki .dashboard-quick-actions,
+body.portal-joki .admin-stat-card,
+body.portal-joki .holiday-stat,
+body.portal-joki .holiday-main-card {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+}
+
+body.portal-joki .card {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .pj-card,
+body.portal-joki .card {
+    border-radius: var(--app-card-radius);
+}
+
+body.portal-joki .pj-card-head,
+body.portal-joki .card-header {
+    color: var(--app-text);
+    background-color: var(--app-surface-soft);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .pj-card-body,
+body.portal-joki .card-body {
+    color: var(--app-text);
+}
+
+body.portal-joki .pj-card-footer,
+body.portal-joki .card-footer {
+    color: var(--app-text-muted);
+    background-color: var(--app-surface-soft);
+    border-color: var(--app-border);
+}
+
+/* ============================================================
+   06A. SHARED STATISTIC CARD
+   Digunakan lintas modul Admin/Joki. Warna mengikuti theme tokens.
+   ============================================================ */
+
+body.portal-joki .pj-stat-card {
+    --pj-stat-accent: var(--app-primary);
+    --pj-stat-accent-soft: var(--app-primary-soft, rgba(32, 107, 196, .10));
+    overflow: hidden;
+    border: 1px solid var(--app-border);
+    border-inline-start: 3px solid var(--pj-stat-accent);
+    box-shadow: var(--app-card-shadow, 0 2px 8px rgba(24, 36, 51, .04));
+}
+
+body.portal-joki .pj-stat-card .card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 84px;
+    padding: .65rem 1.1rem;
+}
+
+body.portal-joki .pj-stat-card__content {
+    min-width: 0;
+}
+
+body.portal-joki .pj-stat-card__label {
+    display: block;
+    margin-bottom: .4rem;
+    color: var(--app-text-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    line-height: 1.35;
+}
+
+body.portal-joki .pj-stat-card__value {
+    color: var(--app-text);
+    font-size: 1.45rem;
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+body.portal-joki .pj-stat-card__value--money {
+    font-size: 1.15rem;
+}
+
+body.portal-joki .pj-stat-card__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--pj-stat-accent-soft);
+    color: var(--pj-stat-accent);
+    font-size: 1.35rem;
+}
+
+body.portal-joki .pj-stat-card--blue {
+    --pj-stat-accent: var(--app-primary, #206bc4);
+    --pj-stat-accent-soft: rgba(32, 107, 196, .11);
+}
+
+body.portal-joki .pj-stat-card--green {
+    --pj-stat-accent: var(--app-success, #2fb344);
+    --pj-stat-accent-soft: rgba(47, 179, 68, .11);
+}
+
+body.portal-joki .pj-stat-card--amber {
+    --pj-stat-accent: var(--app-warning, #f59f00);
+    --pj-stat-accent-soft: rgba(245, 159, 0, .13);
+}
+
+body.portal-joki .pj-stat-card--cyan {
+    --pj-stat-accent: var(--app-info, #4299e1);
+    --pj-stat-accent-soft: rgba(66, 153, 225, .12);
+}
+
+/* Shared table density and empty-state presentation. */
+body.portal-joki table.pj-table--comfortable thead th {
+    padding: .85rem .8rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    white-space: nowrap;
+}
+
+body.portal-joki table.pj-table--comfortable tbody td {
+    padding: .8rem;
+    vertical-align: middle;
+}
+
+body.portal-joki .pj-empty-state {
+    max-width: 440px;
+    margin-inline: auto;
+    padding: 3rem 1.25rem;
+    text-align: center;
+    white-space: normal;
+}
+
+body.portal-joki .pj-empty-state__icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto .9rem;
+    border-radius: 16px;
+    background: var(--app-surface-soft);
+    color: var(--app-text-muted);
+    font-size: 1.8rem;
+}
+
+body.portal-joki .pj-empty-state h3 {
+    margin: 0 0 .4rem;
+    color: var(--app-text);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+body.portal-joki .pj-empty-state p {
+    max-width: 390px;
+    margin: 0 auto;
+    color: var(--app-text-muted);
+    font-size: .8rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 767.98px) {
+    body.portal-joki .pj-stat-card .card-body {
+        min-height: 76px;
+        padding: .55rem .8rem;
+        gap: .6rem;
+    }
+
+    body.portal-joki .pj-stat-card__value {
+        font-size: 1.2rem;
+    }
+
+    body.portal-joki .pj-stat-card__value--money {
+        font-size: .95rem;
+    }
+
+    body.portal-joki .pj-stat-card__icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+}
+
+
+/* ============================================================
+   07. TYPOGRAPHY
+   ============================================================ */
+
+body.portal-joki h1,
+body.portal-joki h2,
+body.portal-joki h3,
+body.portal-joki h4,
+body.portal-joki h5,
+body.portal-joki h6 {
+    color: var(--app-heading);
+}
+
+body.portal-joki p {
+    color: inherit;
+}
+
+body.portal-joki .text-muted,
+body.portal-joki .text-secondary,
+body.portal-joki .form-text,
+body.portal-joki .pj-text-muted {
+    color: var(--app-text-muted);
+}
+
+body.portal-joki .pj-text-subtle {
+    color: var(--app-text-subtle);
+}
+
+
+/* ============================================================
+   08. FORM CONTROLS
+   ============================================================ */
+
+body.portal-joki .form-control,
+body.portal-joki .form-select,
+body.portal-joki .input-group-text,
+body.portal-joki .form-control-plaintext {
+    color: var(--app-text);
+    background-color: var(--app-input-bg);
+    border-color: var(--app-input-border);
+    border-radius: var(--app-input-radius);
+}
+
+body.portal-joki .form-control::placeholder,
+body.portal-joki .form-select::placeholder {
+    color: var(--app-text-subtle);
+    opacity: 1;
+}
+
+body.portal-joki .form-control:focus,
+body.portal-joki .form-select:focus {
+    color: var(--app-text);
+    background-color: var(--app-input-bg);
+    border-color: var(--app-input-focus-border);
+
+    box-shadow: 0 0 0 3px var(--app-input-focus-ring);
+}
+
+body.portal-joki .form-control:disabled,
+body.portal-joki .form-select:disabled,
+body.portal-joki .form-control[readonly] {
+    color: var(--app-text-muted);
+    background-color: var(--app-input-disabled-bg);
+}
+
+body.portal-joki .form-label {
+    color: var(--app-text);
+    font-weight: var(--app-font-weight-medium);
+}
+
+body.portal-joki .input-group-text {
+    color: var(--app-text-muted);
+}
+
+
+/* ============================================================
+   09. BUTTONS
+   ============================================================ */
+
+body.portal-joki .btn {
+    font-family: inherit;
+    font-size: var(--app-button-font-size);
+    font-weight: var(--app-button-font-weight);
+    border-radius: var(--app-button-radius);
+
+    transition:
+        color var(--app-transition-fast),
+        background-color var(--app-transition-fast),
+        border-color var(--app-transition-fast),
+        box-shadow var(--app-transition-fast);
+}
+
+body.portal-joki .btn-light,
+body.portal-joki .btn-outline-secondary {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border-strong);
+}
+
+body.portal-joki .btn-light:hover,
+body.portal-joki .btn-outline-secondary:hover {
+    color: var(--app-text);
+    background-color: var(--app-surface-hover);
+    border-color: var(--app-border-strong);
+}
+
+body.portal-joki .btn-primary {
+    color: var(--app-primary-text);
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+}
+
+body.portal-joki .btn-primary:hover {
+    color: var(--app-primary-text);
+    background-color: var(--app-primary-hover);
+    border-color: var(--app-primary-hover);
+}
+
+
+/* ============================================================
+   10. TABLES
+   ============================================================ */
+
+body.portal-joki .table,
+body.portal-joki .pj-table,
+body.portal-joki table.dataTable {
+    width: 100%;
+
+    color: var(--app-text);
+    background-color: var(--app-table-bg);
+
+    --tblr-table-color: var(--app-text);
+    --tblr-table-bg: var(--app-table-bg);
+    --tblr-table-border-color: var(--app-border);
+
+    border-color: var(--app-border);
+}
+
+body.portal-joki .table > :not(caption) > * > *,
+body.portal-joki .pj-table > :not(caption) > * > *,
+body.portal-joki table.dataTable tbody td,
+body.portal-joki table.dataTable thead th {
+    color: var(--app-text);
+    background-color: var(--app-table-bg);
+    border-color: var(--app-border);
+    box-shadow: none;
+}
+
+body.portal-joki .table thead th,
+body.portal-joki .pj-table thead th,
+body.portal-joki table.dataTable thead th {
+    color: var(--app-text-muted);
+    background-color: var(--app-table-header-bg);
+
+    font-size: var(--app-table-header-font-size);
+    font-weight: var(--app-font-weight-semibold);
+}
+
+body.portal-joki .table tbody td,
+body.portal-joki .pj-table tbody td,
+body.portal-joki table.dataTable tbody td {
+    font-size: var(--app-table-font-size);
+    vertical-align: middle;
+}
+
+body.portal-joki .table-hover > tbody > tr:hover > *,
+body.portal-joki .pj-table tbody tr:hover > *,
+body.portal-joki table.dataTable tbody tr:hover > * {
+    background-color: var(--app-table-hover);
+}
+
+body.portal-joki .table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: var(--app-table-stripe);
+}
+
+body.portal-joki .dataTables_wrapper,
+body.portal-joki .dataTables_info,
+body.portal-joki .dataTables_length,
+body.portal-joki .dataTables_filter,
+body.portal-joki .dataTables_paginate {
+    color: var(--app-text-muted);
+}
+
+
+/* ============================================================
+   11. TABLE RESPONSIVE
+   ============================================================ */
+
+body.portal-joki .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.portal-joki .table-responsive > .table {
+    margin-bottom: 0;
+}
+
+body.portal-joki .table-responsive::-webkit-scrollbar {
+    height: 6px;
+}
+
+body.portal-joki .table-responsive::-webkit-scrollbar-track {
+    background-color: var(--app-scrollbar-track);
+}
+
+body.portal-joki .table-responsive::-webkit-scrollbar-thumb {
+    background-color: var(--app-scrollbar-thumb);
+    border-radius: var(--app-radius-full);
+}
+
+body.portal-joki .table-responsive::-webkit-scrollbar-thumb:hover {
+    background-color: var(--app-scrollbar-thumb-hover);
+}
+
+
+/* ============================================================
+   12. DROPDOWN
+   ============================================================ */
+
+body.portal-joki .dropdown-menu {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+    box-shadow: var(--app-shadow-md);
+    border-radius: var(--app-radius-md);
+}
+
+body.portal-joki .dropdown-item {
+    color: var(--app-text);
+}
+
+body.portal-joki .dropdown-item:hover,
+body.portal-joki .dropdown-item:focus {
+    color: var(--app-primary);
+    background-color: var(--app-surface-hover);
+}
+
+body.portal-joki .dropdown-divider {
+    border-color: var(--app-border);
+}
+
+
+/* ============================================================
+   13. MODAL & OFFCANVAS
+   ============================================================ */
+
+body.portal-joki .modal-content,
+body.portal-joki .offcanvas {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+    border-radius: var(--app-modal-radius);
+}
+
+body.portal-joki .modal-header,
+body.portal-joki .modal-footer {
+    background-color: var(--app-surface-soft);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .modal-title {
+    color: var(--app-heading);
+    font-weight: var(--app-font-weight-semibold);
+}
+
+body.portal-joki .modal-backdrop.show {
+    opacity: 1;
+    background-color: var(--app-overlay);
+}
+
+
+/* ============================================================
+   14. ALERT
+   ============================================================ */
+
+body.portal-joki .alert {
+    border-radius: var(--app-radius-md);
+}
+
+body.portal-joki .alert-success {
+    color: var(--app-success-text);
+    background-color: var(--app-success-soft);
+    border-color: var(--app-success-border);
+}
+
+body.portal-joki .alert-warning {
+    color: var(--app-warning-text);
+    background-color: var(--app-warning-soft);
+    border-color: var(--app-warning-border);
+}
+
+body.portal-joki .alert-danger {
+    color: var(--app-danger-text);
+    background-color: var(--app-danger-soft);
+    border-color: var(--app-danger-border);
+}
+
+body.portal-joki .alert-info {
+    color: var(--app-info-text);
+    background-color: var(--app-info-soft);
+    border-color: var(--app-info-border);
+}
+
+
+/* ============================================================
+   15. BADGE & STATUS
+   ============================================================ */
+
+body.portal-joki .badge {
+    font-weight: var(--app-font-weight-semibold);
+    border-radius: var(--app-radius-sm);
+}
+
+/*
+ * Warna badge semantik mengikuti kelas masing-masing.
+ * Tidak melakukan override terhadap seluruh .badge.
+ */
+
+
+/* ============================================================
+   16. ACCORDION
+   ============================================================ */
+
+body.portal-joki .accordion-item {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .accordion-button {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+}
+
+body.portal-joki .accordion-button:not(.collapsed) {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+    box-shadow: none;
+}
+
+body.portal-joki .accordion-button::after {
+    filter: none;
+}
+
+
+/* ============================================================
+   17. LIST GROUP
+   ============================================================ */
+
+body.portal-joki .list-group-item {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+
+/* ============================================================
+   18. SELECT2
+   ============================================================ */
+
+body.portal-joki .select2-container--default .select2-selection--single,
+body.portal-joki .select2-container--default .select2-selection--multiple {
+    color: var(--app-text);
+    background-color: var(--app-input-bg);
+    border-color: var(--app-input-border);
+    border-radius: var(--app-input-radius);
+}
+
+body.portal-joki .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: var(--app-text);
+}
+
+body.portal-joki .select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: var(--app-text-subtle);
+}
+
+body.portal-joki .select2-dropdown {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .select2-results__option {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+}
+
+body.portal-joki .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+}
+
+
+/* ============================================================
+   19. FLATPICKR
+   ============================================================ */
+
+body.portal-joki .flatpickr-calendar {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+    box-shadow: var(--app-shadow-lg);
+}
+
+body.portal-joki .flatpickr-months,
+body.portal-joki .flatpickr-weekdays {
+    background-color: var(--app-surface-soft);
+}
+
+body.portal-joki .flatpickr-months .flatpickr-month,
+body.portal-joki .flatpickr-current-month,
+body.portal-joki .flatpickr-weekday {
+    color: var(--app-text);
+}
+
+body.portal-joki .flatpickr-day {
+    color: var(--app-text);
+}
+
+body.portal-joki .flatpickr-day:hover {
+    background-color: var(--app-surface-hover);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .flatpickr-day.selected {
+    color: var(--app-primary-text);
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+}
+
+
+/* ============================================================
+   20. PROGRESS & UPLOAD
+   ============================================================ */
+
+body.portal-joki .pj-progress {
+    background-color: var(--app-surface-muted);
+}
+
+body.portal-joki .pj-upload-drop {
+    background-color: var(--app-surface-soft);
+    border-color: var(--app-border-strong);
+}
+
+body.portal-joki .pj-upload-item,
+body.portal-joki .pj-upload-record {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .pj-upload-preview {
+    background-color: var(--app-surface-muted);
+}
+
+
+/* ============================================================
+   21. DASHBOARD ICON TILES
+   ============================================================ */
+
+/*
+ * Warna semantik ikon dipertahankan.
+ * Background disesuaikan dengan theme.
+ */
+
+body.portal-joki .pj-stat-icon.blue {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+}
+
+body.portal-joki .pj-stat-icon.yellow {
+    color: var(--app-warning-text);
+    background-color: var(--app-warning-soft);
+}
+
+body.portal-joki .pj-stat-icon.red {
+    color: var(--app-danger-text);
+    background-color: var(--app-danger-soft);
+}
+
+body.portal-joki .pj-stat-icon.green {
+    color: var(--app-success-text);
+    background-color: var(--app-success-soft);
+}
+
+
+/* ============================================================
+   22. FOOTER
+   ============================================================ */
+
+body.portal-joki .app-footer,
+body.portal-joki .page-wrapper > footer,
+body.portal-joki footer {
+    color: var(--app-text-muted);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+
+/* ============================================================
+   23. SCROLLBAR
+   ============================================================ */
+
+body.portal-joki {
+    scrollbar-color:
+        var(--app-scrollbar-thumb)
+        var(--app-scrollbar-track);
+}
+
+body.portal-joki::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body.portal-joki::-webkit-scrollbar-track {
+    background-color: var(--app-scrollbar-track);
+}
+
+body.portal-joki::-webkit-scrollbar-thumb {
+    background-color: var(--app-scrollbar-thumb);
+    border-radius: var(--app-radius-full);
+}
+
+body.portal-joki::-webkit-scrollbar-thumb:hover {
+    background-color: var(--app-scrollbar-thumb-hover);
+}
+
+
+/* ============================================================
+   24. TABLET RESPONSIVE
+   ============================================================ */
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+
+    body.portal-joki .container-xl {
+        max-width: 100%;
+    }
+
+    body.portal-joki .pj-page-header h1,
+    body.portal-joki .pj-page-heading h1 {
+        font-size: var(--app-font-size-2xl);
+    }
+}
+
+/* ============================================================
+   25. MOBILE RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+
+    body.portal-joki .page-body {
+        min-height: calc(100vh - var(--app-navbar-height));
+    }
+
+    body.portal-joki .container-xl {
+        max-width: 100%;
+        padding-right: var(--app-content-padding-x);
+        padding-left: var(--app-content-padding-x);
+    }
+
+    body.portal-joki .pj-page-header,
+    body.portal-joki .pj-page-heading {
+        gap: var(--app-page-header-gap);
+    }
+
+    body.portal-joki .pj-page-header h1,
+    body.portal-joki .pj-page-heading h1 {
+        font-size: var(--app-font-size-xl);
+    }
+
+    body.portal-joki .card,
+    body.portal-joki .pj-card {
+        border-radius: var(--app-card-radius);
+    }
+
+    body.portal-joki .card-body {
+        padding: var(--app-card-padding);
+    }
+
+    body.portal-joki .modal-dialog {
+        margin: 0.75rem;
+    }
+
+    body.portal-joki .modal-content {
+        border-radius: var(--app-modal-radius);
+    }
+
+    body.portal-joki .btn {
+        min-height: var(--app-button-height);
+    }
+
+    body.portal-joki .table-responsive {
+        margin-bottom: var(--app-space-3);
+    }
+}
+
+
+/* ============================================================
+   26. EXTRA SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 575.98px) {
+
+    body.portal-joki .modal-dialog {
+        margin: 0.5rem;
+    }
+
+    body.portal-joki .card-body {
+        padding: var(--app-card-padding);
+    }
+
+    body.portal-joki .pj-page-header h1,
+    body.portal-joki .pj-page-heading h1 {
+        font-size: var(--app-font-size-lg);
+    }
+}
+
+
+/* ============================================================
+   27. ACCESSIBILITY
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.portal-joki *,
+    body.portal-joki *::before,
+    body.portal-joki *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   PORTAL JOKI — SIDEBAR THEME OVERRIDE
+   Mengikuti token Light Mode dan Dark Mode.
+   Berlaku untuk Sidebar Admin dan Joki.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. SIDEBAR CONTAINER
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .sidebar-header {
+    border-color: var(--app-border);
+}
+
+body.portal-joki .sidebar-footer {
+    border-color: var(--app-border);
+}
+
+
+/* ------------------------------------------------------------
+   2. MENU DEFAULT
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .menu-list .menu-link {
+    color: var(--app-text-secondary);
+    background-color: transparent;
+}
+
+body.portal-joki .sidebar .menu-list .menu-link .menu-label,
+body.portal-joki .sidebar .menu-list .menu-link .material-symbols-rounded,
+body.portal-joki .sidebar .menu-list .menu-link .menu-dropdown-icon {
+    color: inherit;
+}
+
+
+/* ------------------------------------------------------------
+   3. MENU HOVER
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .menu-list .menu-link:hover {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+}
+
+body.portal-joki .sidebar .menu-list .menu-link:hover .material-symbols-rounded,
+body.portal-joki .sidebar .menu-list .menu-link:hover .menu-label {
+    color: inherit;
+}
+
+
+/* ------------------------------------------------------------
+   4. MENU ACTIVE
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .menu-list .menu-link.active {
+    color: #ffffff;
+    background-color: var(--app-primary);
+    font-weight: var(--app-font-weight-semibold);
+}
+
+body.portal-joki .sidebar .menu-list .menu-link.active .material-symbols-rounded,
+body.portal-joki .sidebar .menu-list .menu-link.active .menu-label,
+body.portal-joki .sidebar .menu-list .menu-link.active .menu-dropdown-icon {
+    color: #ffffff;
+}
+
+/* ------------------------------------------------------------
+   5. SUBMENU
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .sub-menu {
+    border-color: var(--app-border);
+}
+
+body.portal-joki .sidebar .sub-menu .menu-link {
+    color: var(--app-text-muted);
+    background-color: transparent;
+}
+
+body.portal-joki .sidebar .sub-menu .menu-link:hover {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+}
+
+body.portal-joki .sidebar .sub-menu .menu-link.active {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+}
+
+
+/* ------------------------------------------------------------
+   6. MENU SECTION / DIVIDER
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .submenu-divider {
+    color: var(--app-text-subtle);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .sidebar .sidebar-heading,
+body.portal-joki .sidebar .menu-section-title {
+    color: var(--app-text-subtle);
+}
+
+
+/* ------------------------------------------------------------
+   7. SEARCH MENU
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .search-form {
+    background-color: var(--app-surface-soft);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .sidebar .search-form input {
+    color: var(--app-text);
+    background-color: transparent;
+}
+
+body.portal-joki .sidebar .search-form input::placeholder {
+    color: var(--app-text-subtle);
+}
+
+body.portal-joki .sidebar .search-form .material-symbols-rounded {
+    color: var(--app-text-muted);
+}
+
+
+/* ------------------------------------------------------------
+   8. MENU BADGE
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .menu-badge-muted {
+    color: var(--app-text-muted);
+    background-color: var(--app-surface-muted);
+}
+
+
+/* ------------------------------------------------------------
+   9. THEME TOGGLE
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .theme-toggle {
+    color: var(--app-text);
+    background-color: transparent;
+}
+
+body.portal-joki .sidebar .theme-toggle:hover {
+    color: var(--app-primary);
+    background-color: var(--app-primary-soft);
+}
+
+body.portal-joki .sidebar .theme-toggle .theme-icon,
+body.portal-joki .sidebar .theme-toggle .theme-text {
+    color: inherit;
+}
+
+
+/* ------------------------------------------------------------
+   10. LOGOUT — SEMANTIC COLOR
+   ------------------------------------------------------------ */
+
+body.portal-joki .sidebar .menu-link-logout {
+    color: var(--app-danger);
+}
+
+body.portal-joki .sidebar .menu-link-logout .material-symbols-rounded {
+    color: inherit;
+}
+
+body.portal-joki .sidebar .menu-link-logout:hover {
+    color: var(--app-danger);
+    background-color: var(--app-danger-soft);
+}
+
+
+/* ------------------------------------------------------------
+   11. DARK MODE
+   Seluruh warna mengikuti token dark theme.
+   ------------------------------------------------------------ */
+
+html[data-theme="dark"] body.portal-joki .sidebar,
+body.dark-theme.portal-joki .sidebar {
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border-color: var(--app-border);
+}
+/* ============================================================
+   END OF PORTAL JOKI GLOBAL THEME
+   ============================================================ */
+
+
+/* ============================================================
+   PORTAL JOKI — FIX ACTIVE MENU LABEL COLOR
+   Ensures active menu labels/icons inherit the active link color.
+   ============================================================ */
+body.portal-joki .sidebar .menu-list .menu-link.active .menu-label,
+body.portal-joki .sidebar .menu-list .menu-link.active .material-symbols-rounded,
+body.portal-joki .sidebar .menu-list .menu-link.active .menu-dropdown-icon {
+    color: #ffffff !important;
+}
+
+/* Active submenu keeps the theme primary color. */
+body.portal-joki .sidebar .sub-menu .menu-link.active .menu-label,
+body.portal-joki .sidebar .sub-menu .menu-link.active .material-symbols-rounded {
+    color: var(--app-primary) !important;
+}
+
+
+/* =====================================================
+   GLOBAL PAGE HEADER
+===================================================== */
+
+.pj-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.pj-page-header__main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pj-page-header__icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--app-primary-soft);
+    color: var(--app-primary);
+    font-size: 21px;
+}
+
+.pj-page-header__content {
+    min-width: 0;
+}
+
+.pj-page-header__title {
+    margin: 0;
+    color: var(--app-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.pj-page-header__description {
+    margin: 3px 0 0;
+    color: var(--app-text-muted);
+    font-size: .8rem;
+    line-height: 1.45;
+}
+
+.pj-page-header__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .pj-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pj-page-header__actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

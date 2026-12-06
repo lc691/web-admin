@@ -1,5 +1,10 @@
 <div class="card pj-detail-card border-danger-lt">
-                <div class="card-header"><h3 class="card-title text-danger">Zona Berbahaya</h3></div>
+                <div class="card-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="avatar avatar-sm bg-danger-lt text-danger"><i class="ti ti-alert-triangle"></i></span>
+                        <h3 class="card-title text-danger mb-0">Zona Berbahaya</h3>
+                    </div>
+                </div>
                 <div class="card-body">
                     <p class="text-secondary small">Menghapus penugasan dapat turut menghapus data terkait sesuai aturan backend.</p>
                     <form method="post" action="{{ url_for('portal_joki_admin_penugasan_delete_post', penugasan_id=pid) }}" onsubmit="return confirm('Yakin ingin menghapus penugasan ini? Tindakan ini tidak dapat dibatalkan.');">

@@ -1,89 +1,45 @@
+{#
+PORTAL JOKI ADMIN — FORM PENUGASAN
+Template orkestrator. Markup dibagi ke partial berdasarkan tanggung jawab.
+#}
 {% extends "base/portal_joki/admin/global.html" %}
 
-{% block title %}{{ title|default('Form Penugasan') }}{% endblock %}
+{% block title %}
+    {{ title|default('Form Penugasan') }}
+{% endblock %}
 
 {% block extra_styles %}
-{{ super() }}
+    {{ super() }}
     {% include "portal_joki/admin/penugasan/form/_styles.html" %}
 {% endblock %}
 
 {% block content %}
-{% set is_edit = mode|default('create') == 'edit' %}
-{% set p = penugasan|default({}) %}
-<div class="pj-form-page">
-    <div class="pj-form-header">
-        <div>
-            <div class="text-secondary small mb-1">PORTAL JOKI / PENUGASAN</div>
-            <h1 class="h2 mb-1">{{ 'Edit Penugasan' if is_edit else 'Tambah Penugasan' }}</h1>
-            <p class="text-secondary mb-0">{{ 'Perbarui informasi dan target pekerjaan.' if is_edit else 'Buat pembagian pekerjaan baru untuk Joki.' }}</p>
-        </div>
-        <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>Kembali</a>
+    {% set is_edit = mode|default('create') == 'edit' %}
+    {% set p = penugasan|default({}) %}
+
+    <div class="assignment-form-page">
+        {% include "portal_joki/admin/penugasan/form/_header.html" %}
+        {% include "portal_joki/admin/penugasan/form/_alerts.html" %}
+
+        <form
+            method="post"
+            action="{{
+                url_for(
+                    'portal_joki_admin_penugasan_update_post',
+                    penugasan_id=p.id|default(p.penugasan_id|default(0))
+                ) if is_edit
+                else url_for('portal_joki_admin_penugasan_create_post')
+            }}"
+            id="penugasanForm"
+            data-is-edit="{{ 'true' if is_edit else 'false' }}"
+        >
+            {% include "portal_joki/admin/_csrf_field.html" %}
+            {% include "portal_joki/admin/penugasan/form/_form_card.html" %}
+        </form>
     </div>
-
-    {% set error_message = request.query_params.get('error') %}
-    {% if error_message %}<div class="alert alert-danger"><i class="ti ti-alert-circle me-2"></i>{{ error_message }}</div>{% endif %}
-
-    <form method="post" action="{{ url_for('portal_joki_admin_penugasan_update_post', penugasan_id=p.id|default(p.penugasan_id|default(0))) if is_edit else url_for('portal_joki_admin_penugasan_create_post') }}" id="penugasanForm">
-        {% include "portal_joki/admin/_csrf_field.html" %}
-        <div class="card pj-form-card">
-            <div class="card-header"><div><h3 class="card-title mb-1">Informasi Penugasan</h3><div class="text-secondary small">Lengkapi data utama penugasan.</div></div></div>
-            <div class="card-body">
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <label class="form-label required" for="tanggal">Tanggal Penugasan</label>
-                        <input type="date" class="form-control" id="tanggal" name="tanggal" value="{{ p.tanggal.strftime('%Y-%m-%d') if p.tanggal and p.tanggal.strftime is defined else (p.tanggal|default(today|default(''))) }}" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label required" for="joki_id">Joki</label>
-                        <select class="form-select" id="joki_id" name="joki_id" required>
-                            <option value="">Pilih Joki</option>
-                            {% for joki in joki_list|default([]) %}
-                            <option value="{{ joki.id }}" {% if p.joki_id is defined and p.joki_id|string == joki.id|string %}selected{% endif %}>{{ joki.nama|default(joki.username|default('Joki')) }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label required" for="kloter_id">Kloter</label>
-                        <select class="form-select" id="kloter_id" name="kloter_id" required>
-                            <option value="">Pilih Kloter</option>
-                            {% for kloter in kloter_list|default([]) %}
-                            <option value="{{ kloter.id }}" {% if p.kloter_id is defined and p.kloter_id|string == kloter.id|string %}selected{% endif %}>{{ kloter.nama|default(kloter.kode|default(kloter.kode_kloter|default('Kloter'))) }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label required" for="absen_awal">Nomor Absen Awal</label>
-                        <input type="number" min="1" step="1" class="form-control" id="absen_awal" name="absen_awal" value="{{ p.absen_awal|default(1) }}" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label required" for="absen_akhir">Nomor Absen Akhir</label>
-                        <input type="number" min="1" step="1" class="form-control" id="absen_akhir" name="absen_akhir" value="{{ p.absen_akhir|default('') }}" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label required" for="target_judul">Target Judul</label>
-                        <div class="input-group"><input type="number" min="1" max="200" step="1" class="form-control" id="target_judul" name="target_judul" value="{{ p.target_judul|default(1) }}" required><span class="input-group-text">Judul</span></div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label" for="deadline">Deadline</label>
-                        <input type="date" class="form-control" id="deadline" name="deadline" value="{{ p.deadline.strftime('%Y-%m-%d') if p.deadline and p.deadline.strftime is defined else p.deadline|default('') }}">
-                        <small class="form-hint">Default tanggal penugasan + 2 hari. Tetap bisa diubah manual.</small>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label required" for="instruksi">Instruksi</label>
-                        <textarea class="form-control" id="instruksi" name="instruksi" rows="5" maxlength="100000" required placeholder="Tuliskan instruksi atau ketentuan pekerjaan...">{{ p.instruksi|default('') }}</textarea>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer d-flex justify-content-between flex-wrap gap-2">
-                <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary">Batal</a>
-                <button type="submit" class="btn btn-primary" id="submitPenugasan"><i class="ti ti-device-floppy me-1"></i>{{ 'Simpan Perubahan' if is_edit else 'Simpan Penugasan' }}</button>
-            </div>
-        </div>
-    </form>
-</div>
 {% endblock %}
 
 {% block extra_scripts %}
-
+    {{ super() }}
     {% include "portal_joki/admin/penugasan/form/_scripts.html" %}
 {% endblock %}

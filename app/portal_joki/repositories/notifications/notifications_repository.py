@@ -10,11 +10,21 @@ class NotificationRepository:
 
     @staticmethod
     def list_active_admin_ids() -> List[int]:
+        """
+        Mengambil seluruh ID Admin yang terdaftar.
+
+        Tabel admins tidak memiliki kolom is_active,
+        sehingga seluruh akun Admin terdaftar menjadi penerima notifikasi.
+        """
         with get_dict_cursor_no_commit() as (cursor, _):
             cursor.execute(
-                "SELECT user_id FROM admins WHERE is_active = TRUE ORDER BY user_id"
+                "SELECT user_id FROM admins ORDER BY user_id"
             )
-            return [int(row["user_id"]) for row in cursor.fetchall() if row.get("user_id")]
+            return [
+                int(row["user_id"])
+                for row in cursor.fetchall()
+                if row.get("user_id") is not None
+            ]
 
     @staticmethod
     def create_once(

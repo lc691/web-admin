@@ -1,0 +1,9 @@
+{# Notifikasi error dari query parameter URL. #}
+{% set error_message = request.query_params.get('error') %}
+
+        {% if error_message %}
+            <div class="alert alert-danger" role="alert">
+                <i class="ti ti-alert-circle me-2" aria-hidden="true"></i>
+                {{ error_message }}
+            </div>
+        {% endif %}

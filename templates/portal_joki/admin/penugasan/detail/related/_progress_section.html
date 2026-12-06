@@ -1,0 +1,56 @@
+{# Assignment progress statistics section. #}
+
+<section class="pj-sec" aria-label="Statistik Progress">
+    {% set title = 'Statistik Progress' %}
+    {% set description = 'Ringkasan aktivitas penugasan' %}
+    {% set icon = 'ti-chart-dots' %}
+    {% set wrapper_class = 'pj-sec__heading' %}
+    {% set icon_class = 'pj-sec__icon--progress' %}
+    {% set content_class = 'pj-sec__copy' %}
+    {% include 'components/cards/_section_heading.html' %}
+
+    {% if progress %}
+        {% if progress is mapping %}
+            {% set progress_target = progress.get('target_judul', p.target_judul|default(0)) %}
+            {% set progress_upload = progress.get('total_upload', 0) %}
+            {% set progress_review = progress.get('total_review', 0) %}
+            {% set progress_approved = progress.get('total_approved', 0) %}
+            {% set progress_revision = progress.get('total_revision', 0) %}
+            {% set progress_rejected = progress.get('total_rejected', 0) %}
+        {% else %}
+            {% set progress_target = progress[1] if progress|length > 1 else p.target_judul|default(0) %}
+            {% set progress_upload = progress[2] if progress|length > 2 else 0 %}
+            {% set progress_review = progress[3] if progress|length > 3 else 0 %}
+            {% set progress_approved = progress[4] if progress|length > 4 else 0 %}
+            {% set progress_revision = progress[5] if progress|length > 5 else 0 %}
+            {% set progress_rejected = progress[6] if progress|length > 6 else 0 %}
+        {% endif %}
+
+        {% set statistics = [
+            {'label': 'Target', 'value': progress_target},
+            {'label': 'Upload', 'value': progress_upload},
+            {'label': 'Review', 'value': progress_review},
+            {'label': 'Disetujui', 'value': progress_approved},
+            {'label': 'Revisi', 'value': progress_revision},
+            {'label': 'Ditolak', 'value': progress_rejected}
+        ] %}
+
+        <div class="row row-cards">
+            {% for item in statistics %}
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="pj-stat-card">
+                        <span>{{ item.label }}</span>
+                        <strong>{{ item.value|default(0) }}</strong>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="pj-empty-state pj-empty-state--inline">
+            <span class="pj-empty-state__icon">
+                <i class="ti ti-chart-bar-off" aria-hidden="true"></i>
+            </span>
+            <h3>Statistik progress belum tersedia.</h3>
+        </div>
+    {% endif %}
+</section>

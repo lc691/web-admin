@@ -1,0 +1,61 @@
+/* =========================================================
+   PORTAL JOKI - GLOBAL BASE
+   Safe document-level foundations; component styling stays
+   in components.css and module stylesheets.
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--pj-page-bg, #f5f7fb);
+    color: var(--pj-text, #263445);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    transition: background-color var(--pj-transition, 180ms ease), color var(--pj-transition, 180ms ease);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid var(--pj-brand, #206bc4);
+    outline-offset: 2px;
+}
+
+::selection {
+    color: #ffffff;
+    background: var(--pj-brand, #206bc4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

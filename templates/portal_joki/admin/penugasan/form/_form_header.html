@@ -1,0 +1,18 @@
+{# Header kartu informasi penugasan. #}
+<div class="card-header assignment-form-card-header">
+
+    {% with
+        title='Informasi Penugasan',
+        description='Lengkapi data utama, pembagian absen, target, dan instruksi pekerjaan.',
+        icon='ti-clipboard-text',
+        wrapper_class='assignment-form-section-heading',
+        icon_class='assignment-form-section-icon'
+    %}
+        {% include "components/cards/_section_heading.html" %}
+    {% endwith %}
+
+    <span class="badge bg-primary-lt">
+        {{ 'Edit' if is_edit else 'Penugasan Baru' }}
+    </span>
+
+</div>

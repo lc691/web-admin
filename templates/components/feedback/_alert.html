@@ -1,0 +1,8 @@
+{# Reusable Bootstrap alert. Variables: message, message_type, dismissible. #}
+{% if message %}
+<div class="alert alert-{{ message_type|default('info') }}{% if dismissible|default(true) %} alert-dismissible fade show{% endif %} app-alert" role="alert">
+    <i class="ti {% if message_type == 'success' %}ti-circle-check{% elif message_type in ['error', 'danger'] %}ti-alert-circle{% else %}ti-info-circle{% endif %} me-2"></i>
+    {{ message }}
+    {% if dismissible|default(true) %}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>{% endif %}
+</div>
+{% endif %}

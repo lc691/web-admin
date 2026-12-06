@@ -1,25 +1,111 @@
+{# ============================================================
+   CATATAN HARIAN - PAGINATION
+   Fungsi:
+   - Menampilkan informasi jumlah transaksi.
+   - Menampilkan posisi data yang sedang ditampilkan.
+   - Menyediakan navigasi halaman sebelumnya dan berikutnya.
+   - Menampilkan maksimal 5 nomor halaman di sekitar halaman aktif.
+   - Mempertahankan filter tanggal dan jumlah data per halaman.
+   ============================================================ #}
+
 {% if pagination and pagination.total_pages > 1 %}
-<div class="catatan-pagination">
+
+<div class="pj-pagination catatan-pagination">
+
+    {# 1. INFORMASI DATA
+       Menampilkan rentang data yang sedang ditampilkan
+       beserta total keseluruhan transaksi.
+    #}
     <div class="small text-muted">
-        Menampilkan <strong>{{ ((pagination.page - 1) * pagination.per_page) + 1 }}–{{ ((pagination.page - 1) * pagination.per_page) + (data|length) }}</strong>
-        dari <strong>{{ pagination.total }}</strong> transaksi
+
+        Menampilkan
+
+        <strong>
+            {{ ((pagination.page - 1) * pagination.per_page) + 1 }}–{{ ((pagination.page - 1) * pagination.per_page) + (data|length) }}
+        </strong>
+
+        dari
+
+        <strong>{{ pagination.total }}</strong> transaksi
+
     </div>
-    <nav class="pj-pagination" aria-label="Navigasi halaman">
+
+
+    {# 2. NAVIGASI HALAMAN
+       Container navigasi pagination dengan atribut
+       aria-label untuk aksesibilitas.
+    #}
+    <nav
+        class="pj-pagination"
+        aria-label="Navigasi halaman"
+    >
+
         <ul class="pagination pagination-sm mb-0 pj-pagination-list">
+
+            {# 3. TOMBOL HALAMAN SEBELUMNYA
+               Dinonaktifkan ketika pengguna berada di halaman pertama.
+            #}
             <li class="page-item {% if pagination.page <= 1 %}disabled{% endif %}">
-                <a class="page-link" href="?page={{ pagination.page - 1 }}&tanggal={{ tanggal }}&per_page={{ pagination.per_page }}" aria-label="Sebelumnya"><i class="ti ti-chevron-left"></i></a>
+
+                <a
+                    class="page-link"
+                    href="?page={{ pagination.page - 1 }}&tanggal={{ tanggal }}&per_page={{ pagination.per_page }}"
+                    aria-label="Sebelumnya"
+                >
+                    <i class="ti ti-chevron-left" aria-hidden="true"></i>
+                </a>
+
             </li>
+
+
+            {# 4. RENTANG NOMOR HALAMAN
+               Menampilkan maksimal 5 nomor halaman:
+               - 2 halaman sebelum halaman aktif.
+               - Halaman aktif.
+               - 2 halaman setelah halaman aktif.
+
+               Rentang disesuaikan agar tidak melewati
+               halaman pertama maupun halaman terakhir.
+            #}
             {% set start_page = [pagination.page - 2, 1]|max %}
             {% set end_page = [pagination.page + 2, pagination.total_pages]|min %}
+
             {% for page_num in range(start_page, end_page + 1) %}
-            <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
-                <a class="page-link" href="?page={{ page_num }}&tanggal={{ tanggal }}&per_page={{ pagination.per_page }}">{{ page_num }}</a>
-            </li>
+
+                <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+
+                    <a
+                        class="page-link"
+                        href="?page={{ page_num }}&tanggal={{ tanggal }}&per_page={{ pagination.per_page }}"
+                        {% if page_num == pagination.page %}aria-current="page"{% endif %}
+                    >
+                        {{ page_num }}
+                    </a>
+
+                </li>
+
             {% endfor %}
+
+
+            {# 5. TOMBOL HALAMAN BERIKUTNYA
+               Dinonaktifkan ketika pengguna berada di halaman terakhir.
+            #}
             <li class="page-item {% if pagination.page >= pagination.total_pages %}disabled{% endif %}">
-                <a class="page-link" href="?page={{ pagination.page + 1 }}&tanggal={{ tanggal }}&per_page={{ pagination.per_page }}" aria-label="Berikutnya"><i class="ti ti-chevron-right"></i></a>
+
+                <a
+                    class="page-link"
+                    href="?page={{ pagination.page + 1 }}&tanggal={{ tanggal }}&per_page={{ pagination.per_page }}"
+                    aria-label="Berikutnya"
+                >
+                    <i class="ti ti-chevron-right" aria-hidden="true"></i>
+                </a>
+
             </li>
+
         </ul>
+
     </nav>
+
 </div>
+
 {% endif %}

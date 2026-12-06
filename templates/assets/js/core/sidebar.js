@@ -33,42 +33,70 @@ document.addEventListener('DOMContentLoaded', function () {
         const themeIcon = themeToggleBtn.querySelector('.theme-icon');
         if (!themeIcon) return;
 
-        const isDark = document.body.classList.contains('dark-theme');
+        const isDark = document.documentElement.dataset.theme === 'dark' ||
+            document.body.classList.contains('dark-theme');
         const isCollapsed = sidebar.classList.contains('collapsed');
 
         themeIcon.textContent = isCollapsed
             ? (isDark ? 'light_mode' : 'dark_mode')
             : 'dark_mode';
+
+        themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeToggleBtn.setAttribute('aria-label', isDark ? 'Aktifkan Light Mode' : 'Aktifkan Dark Mode');
+    }
+
+    function applyTheme(theme, persist = false) {
+        const normalizedTheme = theme === 'dark' ? 'dark' : 'light';
+        const isDark = normalizedTheme === 'dark';
+
+        document.documentElement.dataset.theme = normalizedTheme;
+        document.documentElement.setAttribute('data-bs-theme', normalizedTheme);
+        document.documentElement.classList.toggle('dark-theme', isDark);
+        document.body.classList.toggle('dark-theme', isDark);
+        document.body.setAttribute('data-bs-theme', normalizedTheme);
+
+        if (persist) {
+            try { localStorage.setItem('theme', normalizedTheme); }
+            catch (error) { console.warn('Preferensi tema tidak dapat disimpan:', error); }
+        }
+
+        updateThemeIcon();
     }
 
     function initTheme() {
-        const savedTheme = localStorage.getItem('theme');
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('theme'); }
+        catch (error) { console.warn('Preferensi tema tidak dapat dibaca:', error); }
 
         const systemPrefersDark = window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initialTheme = savedTheme === 'dark' ||
+            (!savedTheme && systemPrefersDark) ? 'dark' : 'light';
 
-        const shouldUseDarkTheme =
-            savedTheme === 'dark' ||
-            (!savedTheme && systemPrefersDark);
-
-        document.body.classList.toggle(
-            'dark-theme',
-            shouldUseDarkTheme
-        );
-
-        updateThemeIcon();
+        applyTheme(initialTheme, false);
     }
 
-    function toggleTheme() {
-        const isDark = document.body.classList.toggle('dark-theme');
+    let themeToggleLocked = false;
 
-        localStorage.setItem(
-            'theme',
-            isDark ? 'dark' : 'light'
-        );
+    function toggleTheme(event) {
+        event?.preventDefault();
+        if (themeToggleLocked) return;
 
-        updateThemeIcon();
+        themeToggleLocked = true;
+        const currentTheme = document.documentElement.dataset.theme ||
+            (document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+
+        // Hindari flicker/race condition ketika tombol diklik sangat cepat.
+        window.setTimeout(() => {
+            themeToggleLocked = false;
+        }, 180);
     }
+
+    // Sinkronkan preferensi antar-tab browser; Admin dan Joki memakai key yang sama.
+    window.addEventListener('storage', function (event) {
+        if (event.key === 'theme') applyTheme(event.newValue, false);
+    });
 
     // =====================================================
     // DROPDOWN HELPERS

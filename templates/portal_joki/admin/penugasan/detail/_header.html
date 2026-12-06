@@ -1,13 +1,58 @@
-{% from "portal_joki/admin/components/_macros.html" import page_header %}
-{% call page_header(
-  'Detail Penugasan',
-  'Informasi pekerjaan, penanggung jawab, dan progres.',
-  'PORTAL JOKI / PENUGASAN',
-  class_name='pj-detail-header',
-  title_class='h2'
-) %}
-  <div class="btn-list">
-    <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>Kembali</a>
-    {% if p %}<a href="{{ url_for('portal_joki_admin_penugasan_edit', penugasan_id=p.id|default(p.penugasan_id)) }}" class="btn btn-primary"><i class="ti ti-edit me-1"></i>Edit</a>{% endif %}
-  </div>
-{% endcall %}
+{# ============================================================
+   PENUGASAN - DETAIL PAGE HEADER
+
+   Fungsi:
+   - Menampilkan judul halaman detail penugasan.
+   - Menampilkan ikon dan deskripsi halaman.
+   - Menyediakan tombol kembali dan edit penugasan.
+
+   Komponen:
+   - components/layout/_page_heading.html
+
+   Catatan:
+   - Tombol Kembali mengarah ke daftar penugasan.
+   - Tombol Edit hanya ditampilkan jika data penugasan tersedia.
+   - Mengikuti Master UI Catatan Harian.
+   ============================================================ #}
+
+<div class="assignment-detail-heading pj-page-header">
+
+    {# PAGE HEADING
+       Menggunakan komponen heading global agar tampilan
+       konsisten dengan Master UI Catatan Harian.
+    #}
+    {% with
+        title='Detail Penugasan',
+        description='Informasi pekerjaan, penanggung jawab, dan progres.',
+        icon='ti-clipboard-list'
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
+
+    {# HEADER ACTIONS #}
+    <div class="btn-list">
+
+        <a
+            href="{{ url_for('portal_joki_admin_penugasan') }}"
+            class="btn btn-outline-secondary"
+        >
+            <i class="ti ti-arrow-left me-1" aria-hidden="true"></i>
+            Kembali
+        </a>
+
+        {% if p %}
+            <a
+                href="{{ url_for(
+                    'portal_joki_admin_penugasan_edit',
+                    penugasan_id=p.id|default(p.penugasan_id)
+                ) }}"
+                class="btn btn-primary"
+            >
+                <i class="ti ti-edit me-1" aria-hidden="true"></i>
+                Edit
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>

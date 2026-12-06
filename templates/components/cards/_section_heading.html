@@ -1,0 +1,8 @@
+{# Shared card section heading. Keeps legacy classes for visual compatibility. #}
+<div class="app-section-heading section-heading {{ wrapper_class|default('') }}">
+    <span class="app-section-heading__icon section-icon{% if muted|default(false) %} is-muted section-icon-muted{% endif %} {{ icon_class|default('') }}"><i class="ti {{ icon|default('ti-layout-grid') }}"></i></span>
+    <div class="app-section-heading__copy {{ content_class|default('') }}">
+        <h2>{{ title }}</h2>
+        {% if description %}<p>{{ description }}</p>{% endif %}
+    </div>
+</div>

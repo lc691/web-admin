@@ -1,16 +1,282 @@
-<section class="card catatan-card catatan-form-card">
-  <div class="card-header"><div class="section-heading"><span class="section-icon"><i class="ti ti-plus"></i></span><div><h2>Catat Penugasan</h2><p>Pilih penugasan yang belum memiliki catatan</p></div></div><span class="badge rounded-pill bg-primary-lt">Baru</span></div>
-  <form method="post" action="/admin/portal-joki/catatan/add" id="catatanForm">
-    {% include "portal_joki/admin/_csrf_field.html" %}
-    <div class="card-body">
-      <div class="mb-3"><label class="form-label" for="penugasan_id">Penugasan <span class="text-danger">*</span></label>
-        <select class="form-select" name="penugasan_id" id="penugasan_id" required><option value="">Pilih Penugasan</option>
-        {% for item in available_assignments %}<option value="{{ item.id }}" data-target="{{ item.target_judul }}" data-harga="{{ item.harga_per_judul }}" data-total="{{ item.estimasi_total }}">#{{ item.id }} · {{ item.tanggal }} · {{ item.nama_joki }} · {{ item.nama_kloter }} · {{ item.target_judul }} judul</option>{% endfor %}
-        </select>{% if not available_assignments %}<div class="form-hint text-warning mt-2">Tidak ada Penugasan yang belum dicatat untuk tanggal ini.</div>{% endif %}</div>
-      <div class="row g-2 mb-3"><div class="col-6"><label class="form-label">Target Judul</label><input class="form-control" id="preview_target" readonly value="0"></div><div class="col-6"><label class="form-label">Harga/Judul</label><input class="form-control" id="preview_harga" readonly value="Rp 0"></div></div>
-      <div class="mb-3"><label class="form-label">Estimasi Total</label><div class="catatan-total-box"><span class="catatan-total-caption">Target × Harga</span><output id="preview_total">Rp 0</output></div></div>
-      <div><label for="keterangan" class="form-label">Keterangan (opsional)</label><textarea class="form-control" rows="3" id="keterangan" name="keterangan" maxlength="255"></textarea></div>
-    </div><div class="card-footer"><button class="btn btn-primary w-100" type="submit" {% if not available_assignments %}disabled{% endif %}><i class="ti ti-device-floppy me-2"></i>Simpan Catatan</button></div>
-  </form>
+{# ============================================================
+   CATATAN HARIAN - FORM CATAT PENUGASAN
+
+   Fungsi:
+   - Memilih penugasan yang belum memiliki catatan.
+   - Menampilkan preview target judul.
+   - Menampilkan harga per judul.
+   - Menghitung estimasi total pembayaran.
+   - Menambahkan keterangan transaksi (opsional).
+   - Menyimpan catatan penugasan ke sistem.
+
+   Backend:
+   POST /admin/portal-joki/catatan/add
+
+   JavaScript dependencies:
+   - #catatanForm
+   - #penugasan_id
+   - #preview_target
+   - #preview_harga
+   - #preview_total
+   ============================================================ #}
+
+
+<section class="card pj-card pj-form-card catatan-card catatan-form-card">
+
+
+    {# ========================================================
+       1. CARD HEADER
+       Menampilkan judul, deskripsi, ikon, dan status form.
+       ======================================================== #}
+    <div class="card-header">
+
+        {# Heading menggunakan komponen reusable. #}
+        {% with
+            title='Catat Penugasan',
+            description='Pilih penugasan yang belum memiliki catatan',
+            icon='ti-plus'
+        %}
+            {% include "components/cards/_section_heading.html" %}
+        {% endwith %}
+
+        {# Badge penanda bahwa form digunakan untuk input baru. #}
+        <span class="badge rounded-pill bg-primary-lt">
+            Baru
+        </span>
+
+    </div>
+
+
+    {# ========================================================
+       2. FORM INPUT
+       Mengirimkan data penugasan ke backend untuk disimpan.
+       ======================================================== #}
+    <form
+        method="post"
+        action="/admin/portal-joki/catatan/add"
+        id="catatanForm"
+    >
+
+        {# Token CSRF untuk keamanan pengiriman form. #}
+        {% include "portal_joki/admin/_csrf_field.html" %}
+
+
+        {# ====================================================
+           3. CARD BODY
+           Berisi seluruh input dan informasi transaksi.
+           ==================================================== #}
+        <div class="card-body">
+
+
+            {# ------------------------------------------------
+               3.1 PILIH PENUGASAN
+
+               Menampilkan daftar penugasan yang belum memiliki
+               catatan untuk tanggal yang sedang dipilih.
+
+               Data tambahan:
+               - data-target : Target jumlah judul.
+               - data-harga  : Harga per judul.
+               - data-total  : Estimasi total pembayaran.
+               ------------------------------------------------ #}
+            <div class="mb-3">
+
+                <label
+                    class="form-label"
+                    for="penugasan_id"
+                >
+                    Penugasan
+                    <span class="text-danger">*</span>
+                </label>
+
+                <select
+                    class="form-select"
+                    name="penugasan_id"
+                    id="penugasan_id"
+                    required
+                >
+
+                    <option value="">
+                        Pilih Penugasan
+                    </option>
+
+                    {# Daftar penugasan yang tersedia. #}
+                    {% for item in available_assignments %}
+
+                        <option
+                            value="{{ item.id }}"
+                            data-target="{{ item.target_judul }}"
+                            data-harga="{{ item.harga_per_judul }}"
+                            data-total="{{ item.estimasi_total }}"
+                        >
+                            #{{ item.id }}
+                            · {{ item.tanggal }}
+                            · {{ item.nama_joki }}
+                            · {{ item.nama_kloter }}
+                            · {{ item.target_judul }} judul
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                {# Informasi jika tidak ada penugasan tersedia. #}
+                {% if not available_assignments %}
+
+                    <div class="form-hint text-warning mt-2">
+                        Tidak ada Penugasan yang belum dicatat
+                        untuk tanggal ini.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            {# ------------------------------------------------
+               3.2 PREVIEW INFORMASI PENUGASAN
+
+               Menampilkan informasi otomatis berdasarkan
+               penugasan yang dipilih.
+
+               Seluruh input bersifat readonly karena nilainya
+               berasal dari data penugasan.
+               ------------------------------------------------ #}
+            <div class="row g-2 mb-3">
+
+
+                {# Target jumlah judul. #}
+                <div class="col-6">
+
+                    <label
+                        class="form-label"
+                        for="preview_target"
+                    >
+                        Target Judul
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="preview_target"
+                        readonly
+                        value="0"
+                    >
+
+                </div>
+
+
+                {# Harga untuk setiap judul. #}
+                <div class="col-6">
+
+                    <label
+                        class="form-label"
+                        for="preview_harga"
+                    >
+                        Harga/Judul
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="preview_harga"
+                        readonly
+                        value="Rp 0"
+                    >
+
+                </div>
+
+            </div>
+
+
+            {# ------------------------------------------------
+               3.3 ESTIMASI TOTAL
+
+               Menampilkan perkiraan nilai transaksi berdasarkan:
+               Target Judul × Harga per Judul.
+
+               Elemen output diperbarui melalui JavaScript.
+               ------------------------------------------------ #}
+            <div class="mb-3">
+
+                <label
+                    class="form-label"
+                    for="preview_total"
+                >
+                    Estimasi Total
+                </label>
+
+                <div class="catatan-total-box">
+
+                    <span class="catatan-total-caption">
+                        Target × Harga
+                    </span>
+
+                    <output id="preview_total">
+                        Rp 0
+                    </output>
+
+                </div>
+
+            </div>
+
+
+            {# ------------------------------------------------
+               3.4 KETERANGAN TRANSAKSI
+
+               Input tambahan untuk memberikan informasi
+               atau catatan terkait penugasan.
+
+               Bersifat opsional dengan maksimal 255 karakter.
+               ------------------------------------------------ #}
+            <div>
+
+                <label
+                    for="keterangan"
+                    class="form-label"
+                >
+                    Keterangan
+                    <span class="text-muted">(opsional)</span>
+                </label>
+
+                <textarea
+                    class="form-control"
+                    rows="3"
+                    id="keterangan"
+                    name="keterangan"
+                    maxlength="255"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        {# ====================================================
+           4. CARD FOOTER
+           Tombol untuk mengirimkan dan menyimpan catatan.
+           Dinonaktifkan jika tidak ada penugasan tersedia.
+           ==================================================== #}
+        <div class="card-footer">
+
+            <button
+                class="btn btn-primary w-100"
+                type="submit"
+                {% if not available_assignments %}disabled{% endif %}
+            >
+
+                <i
+                    class="ti ti-device-floppy me-2"
+                    aria-hidden="true"
+                ></i>
+
+                Simpan Catatan
+
+            </button>
+
+        </div>
+
+    </form>
+
 </section>
-<script>document.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('penugasan_id');const fmt=v=>'Rp '+Number(v||0).toLocaleString('id-ID');s?.addEventListener('change',()=>{const o=s.selectedOptions[0];document.getElementById('preview_target').value=o?.dataset.target||0;document.getElementById('preview_harga').value=fmt(o?.dataset.harga);document.getElementById('preview_total').textContent=fmt(o?.dataset.total);});});</script>

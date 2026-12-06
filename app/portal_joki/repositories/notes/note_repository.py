@@ -1,4 +1,3 @@
-from datetime import date
 from typing import Optional
 
 from app.core.database import get_clean_dict_cursor
@@ -41,9 +40,21 @@ class CatatanRepository:
                 j.nama AS nama_joki,
                 c.kloter_id,
                 k.nama AS nama_kloter,
-                COALESCE(p.target_judul, c.jumlah_judul) AS jumlah_judul,
+                CASE
+                    WHEN p.id IS NOT NULL THEN
+                        p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                    ELSE c.jumlah_judul
+                END AS jumlah_judul,
+
                 c.harga_per_judul,
-                (COALESCE(p.target_judul, c.jumlah_judul) * c.harga_per_judul) AS total,
+
+                (
+                    CASE
+                        WHEN p.id IS NOT NULL THEN
+                            p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                        ELSE c.jumlah_judul
+                    END * c.harga_per_judul
+                ) AS total,
                 c.penugasan_id,
                 c.keterangan,
                 c.created_at,
@@ -149,7 +160,13 @@ class CatatanRepository:
                     c.*,
                     j.nama AS nama_joki,
                     k.nama AS nama_kloter,
-                    (COALESCE(p.target_judul, c.jumlah_judul) * c.harga_per_judul) AS total,
+                    (
+                        CASE
+                            WHEN p.id IS NOT NULL THEN
+                                p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                            ELSE c.jumlah_judul
+                        END * c.harga_per_judul
+                    ) AS total,
                     p.target_judul, c.penugasan_id
                 FROM catatan c
                 LEFT JOIN portal_joki_penugasan p ON p.id = c.penugasan_id
@@ -182,9 +199,21 @@ class CatatanRepository:
                 j.nama AS nama_joki,
                 c.kloter_id,
                 k.nama AS nama_kloter,
-                COALESCE(p.target_judul, c.jumlah_judul) AS jumlah_judul,
+                CASE
+                    WHEN p.id IS NOT NULL THEN
+                        p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                    ELSE c.jumlah_judul
+                END AS jumlah_judul,
+
                 c.harga_per_judul,
-                (COALESCE(p.target_judul, c.jumlah_judul) * c.harga_per_judul) AS total,
+
+                (
+                    CASE
+                        WHEN p.id IS NOT NULL THEN
+                            p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                        ELSE c.jumlah_judul
+                    END * c.harga_per_judul
+                ) AS total,
                 c.penugasan_id,
                 c.keterangan
             FROM catatan c
@@ -242,9 +271,21 @@ class CatatanRepository:
                 j.nama AS nama_joki,
                 c.kloter_id,
                 k.nama AS nama_kloter,
-                COALESCE(p.target_judul, c.jumlah_judul) AS jumlah_judul,
+                CASE
+                    WHEN p.id IS NOT NULL THEN
+                        p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                    ELSE c.jumlah_judul
+                END AS jumlah_judul,
+
                 c.harga_per_judul,
-                (COALESCE(p.target_judul, c.jumlah_judul) * c.harga_per_judul) AS total,
+
+                (
+                    CASE
+                        WHEN p.id IS NOT NULL THEN
+                            p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                        ELSE c.jumlah_judul
+                    END * c.harga_per_judul
+                ) AS total,
                 c.penugasan_id,
                 c.keterangan
             FROM catatan c
@@ -319,9 +360,21 @@ class CatatanRepository:
                 j.nama AS nama_joki,
                 c.kloter_id,
                 k.nama AS nama_kloter,
-                COALESCE(p.target_judul, c.jumlah_judul) AS jumlah_judul,
+                CASE
+                    WHEN p.id IS NOT NULL THEN
+                        p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                    ELSE c.jumlah_judul
+                END AS jumlah_judul,
+
                 c.harga_per_judul,
-                (COALESCE(p.target_judul, c.jumlah_judul) * c.harga_per_judul) AS total,
+
+                (
+                    CASE
+                        WHEN p.id IS NOT NULL THEN
+                            p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                        ELSE c.jumlah_judul
+                    END * c.harga_per_judul
+                ) AS total,
                 c.penugasan_id,
                 c.keterangan
             FROM catatan c
@@ -381,12 +434,17 @@ class CatatanRepository:
             SELECT p.id, p.tanggal, p.joki_id, j.nama AS nama_joki,
                    p.kloter_id, k.nama AS nama_kloter, p.target_judul,
                    COALESCE(j.harga_per_judul, 0) AS harga_per_judul,
-                   (p.target_judul * COALESCE(j.harga_per_judul, 0)) AS estimasi_total
+                   (
+                        p.target_judul
+                        * (p.absen_akhir - p.absen_awal + 1)
+                        * COALESCE(j.harga_per_judul, 0)
+                    ) AS estimasi_total
             FROM portal_joki_penugasan p
             JOIN joki j ON j.id = p.joki_id
             JOIN kloter k ON k.id = p.kloter_id
             LEFT JOIN catatan c ON c.penugasan_id = p.id
             WHERE c.id IS NULL
+              AND p.status = 3
         """
         params = []
         if tanggal:
@@ -405,17 +463,19 @@ class CatatanRepository:
                 INSERT INTO catatan
                     (penugasan_id, tanggal, joki_id, kloter_id, jumlah_judul,
                      harga_per_judul, keterangan, created_at, updated_at)
-                SELECT p.id, p.tanggal, p.joki_id, p.kloter_id, p.target_judul,
-                       COALESCE(j.harga_per_judul, 0), %s, NOW(), NOW()
+                    SELECT p.id, p.tanggal, p.joki_id, p.kloter_id,
+                        (p.target_judul * (p.absen_akhir - p.absen_awal + 1)),
+                        COALESCE(j.harga_per_judul, 0), %s, NOW(), NOW()
                 FROM portal_joki_penugasan p
                 JOIN joki j ON j.id = p.joki_id
                 WHERE p.id = %s
+                  AND p.status = 3
                   AND NOT EXISTS (SELECT 1 FROM catatan c WHERE c.penugasan_id = p.id)
                 RETURNING id
             """, (keterangan, penugasan_id))
             row = cur.fetchone()
             if not row:
-                raise ValueError("Penugasan tidak ditemukan atau sudah memiliki Catatan.")
+                raise ValueError("Penugasan tidak ditemukan, belum selesai, atau sudah memiliki Catatan.")
             return row["id"]
 
     # ==========================================================
@@ -540,7 +600,13 @@ class CatatanRepository:
                     c.*,
                     j.nama AS nama_joki,
                     k.nama AS nama_kloter,
-                    (COALESCE(p.target_judul, c.jumlah_judul) * c.harga_per_judul) AS total,
+                    (
+                        CASE
+                            WHEN p.id IS NOT NULL THEN
+                                p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                            ELSE c.jumlah_judul
+                        END * c.harga_per_judul
+                    ) AS total,
                     p.target_judul, c.penugasan_id
                 FROM catatan c
                 LEFT JOIN portal_joki_penugasan p ON p.id = c.penugasan_id
@@ -563,13 +629,38 @@ class CatatanRepository:
             cur.execute(
                 """
                 SELECT
-                    COUNT(*) AS total_transaksi,
-                    COALESCE(SUM(jumlah_judul), 0) AS total_judul,
-                    COALESCE(SUM(jumlah_judul * harga_per_judul), 0) AS total_pendapatan,
-                    COUNT(DISTINCT joki_id) AS total_joki,
-                    COUNT(DISTINCT kloter_id) AS total_kloter
-                FROM catatan
-                WHERE tanggal = %s
+                    COUNT(c.id) AS total_transaksi,
+
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN p.id IS NOT NULL THEN
+                                    p.target_judul *
+                                    (p.absen_akhir - p.absen_awal + 1)
+                                ELSE c.jumlah_judul
+                            END
+                        ), 0
+                    ) AS total_judul,
+
+                    COALESCE(
+                        SUM(
+                            CASE
+                                WHEN p.id IS NOT NULL THEN
+                                    p.target_judul *
+                                    (p.absen_akhir - p.absen_awal + 1)
+                                ELSE c.jumlah_judul
+                            END * c.harga_per_judul
+                        ), 0
+                    ) AS total_pendapatan,
+
+                    COUNT(DISTINCT c.joki_id) AS total_joki,
+                    COUNT(DISTINCT c.kloter_id) AS total_kloter
+
+                FROM catatan c
+                LEFT JOIN portal_joki_penugasan p
+                    ON p.id = c.penugasan_id
+
+                WHERE c.tanggal = %s
                 """,
                 (tanggal,)
             )
@@ -586,14 +677,25 @@ class CatatanRepository:
             cur.execute(
                 """
                 SELECT
-                    tanggal,
+                    c.tanggal,
                     COUNT(*) AS transaksi,
-                    COALESCE(SUM(jumlah_judul), 0) AS judul,
-                    COALESCE(SUM(jumlah_judul * harga_per_judul), 0) AS pendapatan
-                FROM catatan
-                WHERE tanggal BETWEEN %s AND %s
-                GROUP BY tanggal
-                ORDER BY tanggal
+                    COALESCE(SUM(
+                        CASE WHEN p.id IS NOT NULL
+                            THEN p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                            ELSE c.jumlah_judul
+                        END
+                    ), 0) AS judul,
+                    COALESCE(SUM(
+                        CASE WHEN p.id IS NOT NULL
+                            THEN p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                            ELSE c.jumlah_judul
+                        END * c.harga_per_judul
+                    ), 0) AS pendapatan
+                FROM catatan c
+                LEFT JOIN portal_joki_penugasan p ON p.id = c.penugasan_id
+                WHERE c.tanggal BETWEEN %s AND %s
+                GROUP BY c.tanggal
+                ORDER BY c.tanggal
                 """,
                 (start_date, end_date),
             )
@@ -610,14 +712,25 @@ class CatatanRepository:
             cur.execute(
                 """
                 SELECT
-                    COUNT(*) AS total_transaksi,
-                    COALESCE(SUM(jumlah_judul), 0) AS total_judul,
-                    COALESCE(SUM(jumlah_judul * harga_per_judul), 0) AS total_pendapatan,
-                    COUNT(DISTINCT joki_id) AS total_joki,
-                    COUNT(DISTINCT kloter_id) AS total_kloter,
-                    COALESCE(MIN(tanggal), CURRENT_DATE) AS tanggal_pertama,
-                    COALESCE(MAX(tanggal), CURRENT_DATE) AS tanggal_terakhir
-                FROM catatan
+                    COUNT(c.id) AS total_transaksi,
+                    COALESCE(SUM(
+                        CASE WHEN p.id IS NOT NULL
+                            THEN p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                            ELSE c.jumlah_judul
+                        END
+                    ), 0) AS total_judul,
+                    COALESCE(SUM(
+                        CASE WHEN p.id IS NOT NULL
+                            THEN p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                            ELSE c.jumlah_judul
+                        END * c.harga_per_judul
+                    ), 0) AS total_pendapatan,
+                    COUNT(DISTINCT c.joki_id) AS total_joki,
+                    COUNT(DISTINCT c.kloter_id) AS total_kloter,
+                    COALESCE(MIN(c.tanggal), CURRENT_DATE) AS tanggal_pertama,
+                    COALESCE(MAX(c.tanggal), CURRENT_DATE) AS tanggal_terakhir
+                FROM catatan c
+                LEFT JOIN portal_joki_penugasan p ON p.id = c.penugasan_id
                 """
             )
             return cur.fetchone()

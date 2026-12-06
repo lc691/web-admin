@@ -1,0 +1,22 @@
+{# Header kartu daftar penugasan dan aksi tambah. #}
+<div class="card-header assignment-card-header">
+
+    {% with
+        title='Daftar Penugasan',
+        description='Pantau dan kelola seluruh penugasan Joki.',
+        icon='ti-clipboard-list',
+        wrapper_class='section-heading',
+        icon_class='section-icon'
+    %}
+        {% include "components/cards/_section_heading.html" %}
+    {% endwith %}
+
+    <a
+        href="{{ url_for('portal_joki_admin_penugasan_create') }}"
+        class="btn btn-primary"
+    >
+        <i class="ti ti-plus" aria-hidden="true"></i>
+        Tambah Penugasan
+    </a>
+
+</div>

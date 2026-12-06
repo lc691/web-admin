@@ -1,226 +1,52 @@
+{# Related information card: upload, review, and assignment progress. #}
 {% if related %}
-{% set uploads = related.get('uploads', []) %}
-{% set latest_upload = related.get('latest_upload') %}
-{% set reviews = related.get('reviews', []) %}
-{% set latest_review = related.get('latest_review') %}
-{% set progress = related.get('progress_stats') %}
+    {% set uploads = related.get('uploads', []) %}
+    {% set latest_upload = related.get('latest_upload') %}
+    {% set reviews = related.get('reviews', []) %}
+    {% set latest_review = related.get('latest_review') %}
+    {% set progress = related.get('progress_stats') %}
 
-<div class="card pj-detail-card pj-related-card">
-  <div class="pj-sec">
-    <!-- HEADER SECTION -->
-    <div class="pj-sec__head">
-      <div class="pj-sec__icon pj-sec__icon--progress" style="background: linear-gradient(135deg, #6366f1, #0ea5e9);"><i class="ti ti-info-circle"></i></div>
-      <div>
-        <h3 class="pj-sec__title">Informasi Terkait</h3>
-        <p class="pj-sec__hint">Ringkasan upload, review, dan progres pekerjaan</p>
-      </div>
-    </div>
-  </div>
+    <section class="card pj-detail-card pj-related-card" aria-label="Informasi Terkait">
 
-  <!-- 1. UPLOAD SECTION -->
-  <div class="pj-sec">
-    <div class="pj-sec__head">
-      <div class="pj-sec__icon pj-sec__icon--upload"><i class="ti ti-cloud-upload"></i></div>
-      <div>
-        <p class="pj-sec__title">Informasi Upload</p>
-        <p class="pj-sec__hint">Dokumen hasil pekerjaan Joki</p>
-      </div>
-      <span class="pj-pill">{{ related.get('upload_count', uploads|length) }} file</span>
-    </div>
+        {# ==========================================================
+           CARD INTRO
+           Komponen: Global Section Heading
+           ========================================================== #}
+        <div class="pj-sec pj-sec--intro">
+            {% set title = 'Informasi Terkait' %}
+            {% set description = 'Ringkasan upload, review, dan progres pekerjaan' %}
+            {% set icon = 'ti-info-circle' %}
+            {% set wrapper_class = 'pj-sec__head' %}
+            {% set icon_class = 'pj-sec__icon--info' %}
+            {% set content_class = 'pj-sec__copy' %}
+            {% include 'components/cards/_section_heading.html' %}
+        </div>
 
-    {% if latest_upload %}
-      {% if latest_upload is mapping %}
-        {% set latest_name = latest_upload.get('original_filename') or 'File upload' %}
-        {% set latest_date = latest_upload.get('uploaded_at') %}
-        {% set latest_mime = latest_upload.get('mime_type') or '-' %}
-        {% set latest_size = latest_upload.get('file_size') %}
-        {% set latest_number = latest_upload.get('nomor') %}
-        {% set latest_upload_id = latest_upload.get('id') %}
-      {% else %}
-        {% set latest_name = latest_upload[5] if latest_upload|length > 5 and latest_upload[5] else 'File upload' %}
-        {% set latest_date = latest_upload[4] if latest_upload|length > 4 else none %}
-        {% set latest_mime = latest_upload[6] if latest_upload|length > 6 else '-' %}
-        {% set latest_size = latest_upload[7] if latest_upload|length > 7 else none %}
-        {% set latest_number = latest_upload[8] if latest_upload|length > 8 else none %}
-        {% set latest_upload_id = latest_upload[0] if latest_upload|length > 0 else none %}
-      {% endif %}
+        {# ==========================================================
+           RELATED CONTENT
+           Upload dan Review menggunakan layout dua kolom.
+           ========================================================== #}
+        <div class="pj-related-grid row g-3">
 
-      {% set preview_url = "/admin/portal-joki/penugasan/" ~ p.id ~ "/upload/" ~ latest_upload_id ~ "/preview" if latest_upload_id else '' %}
-      {% set is_image = latest_mime.startswith('image/') %}
-
-      <!-- SPLIT LAYOUT: KIRI GAMBAR, KANAN INFO -->
-      <div class="pj-upload-split">
-
-        <!-- KIRI: GAMBAR (Bisa diklik Zoom) -->
-        <div class="pj-upload-thumb"
-             {% if preview_url %}
-             data-pj-preview-url="{{ preview_url }}"
-             data-pj-preview-name="{{ latest_name|e }}"
-             data-bs-toggle="modal" data-bs-target="#pjUploadPreviewModal"
-             {% endif %}>
-          {% if is_image and preview_url %}
-            <img src="{{ preview_url }}" alt="{{ latest_name|e }}" loading="lazy">
-          {% else %}
-            <!-- Fallback jika file bukan gambar (misal PDF/ZIP) -->
-            <div class="text-secondary text-center p-2">
-              <i class="ti ti-file-type-pdf" style="font-size: 2rem;"></i>
-              <div style="font-size: 0.6rem; font-weight:700; margin-top:4px;">{{ latest_mime|upper }}</div>
+            <div class="col-12 col-lg-7">
+                {% include 'portal_joki/admin/penugasan/detail/related/_upload_section.html' %}
             </div>
-          {% endif %}
 
-          {% if preview_url %}
-          <div class="pj-thumb-overlay">
-            <i class="ti ti-zoom-in"></i>
-          </div>
-          {% endif %}
-        </div>
-
-        <!-- KANAN: INFORMASI FILE -->
-        <div class="pj-upload-info">
-          <div>
-            <div class="pj-upload-title text-truncate" title="{{ latest_name }}">{{ latest_name }}</div>
-            <div class="pj-upload-meta-list">
-              <div><i class="ti ti-calendar me-1"></i>
-                {% if latest_date %}{{ latest_date.strftime('%d %b %Y, %H:%M') if latest_date.strftime is defined else latest_date }}{% else %}Waktu tidak tersedia{% endif %}
-              </div>
-              {% if latest_number %}
-              <div><i class="ti ti-hash me-1"></i> Upload ke-{{ latest_number }}</div>
-              {% endif %}
+            <div class="col-12 col-lg-5">
+                {% include 'portal_joki/admin/penugasan/detail/related/_review_section.html' %}
             </div>
-          </div>
 
-          <!-- Badges / Pills Info Tambahan -->
-          <div class="pj-upload-badges">
-            <span class="pj-upload-badge"><i class="ti ti-file-description"></i> {{ latest_mime }}</span>
-            <span class="pj-upload-badge">
-              <i class="ti ti-scale"></i>
-              {% if latest_size is not none %}
-                {% if latest_size|int >= 1048576 %}{{ '%.2f'|format(latest_size|int / 1048576) }} MB
-                {% elif latest_size|int >= 1024 %}{{ '%.1f'|format(latest_size|int / 1024) }} KB
-                {% else %}{{ latest_size }} byte{% endif %}
-              {% else %}-{% endif %}
-            </span>
-          </div>
         </div>
 
-      </div>
-    {% else %}
-      <div class="pj-empty"><i class="ti ti-cloud-off"></i><span>Belum ada file yang diunggah.</span></div>
-    {% endif %}
-  </div>
-
-  <!-- 2. REVIEW SECTION -->
-  <div class="pj-sec">
-    <div class="pj-sec__head">
-      <div class="pj-sec__icon pj-sec__icon--review"><i class="ti ti-message-check"></i></div>
-      <div>
-        <p class="pj-sec__title">Informasi Review</p>
-        <p class="pj-sec__hint">Riwayat pemeriksaan hasil pekerjaan</p>
-      </div>
-      <span class="pj-pill">{{ related.get('review_count', reviews|length) }} review</span>
-    </div>
-
-    {% if latest_review %}
-      {% if latest_review is mapping %}
-        {% set review_status = latest_review.get('status') %}
-        {% set review_comment = latest_review.get('komentar') %}
-        {% set review_by = latest_review.get('reviewed_by') %}
-        {% set review_date = latest_review.get('reviewed_at') %}
-      {% else %}
-        {% set review_status = latest_review[2] if latest_review|length > 2 else none %}
-        {% set review_comment = latest_review[3] if latest_review|length > 3 else none %}
-        {% set review_by = latest_review[4] if latest_review|length > 4 else none %}
-        {% set review_date = latest_review[5] if latest_review|length > 5 else none %}
-      {% endif %}
-
-      <div class="pj-review">
-        <div class="pj-review__top">
-          <span class="pj-review__label">Review Terakhir</span>
-          {% if review_status == 3 %}
-            <span class="badge bg-success text-white">Disetujui</span>
-          {% elif review_status == 2 %}
-            <span class="badge bg-warning text-dark">Revisi</span>
-          {% else %}
-            <span class="badge bg-secondary">Status {{ review_status if review_status is not none else '-' }}</span>
-          {% endif %}
+        {# ==========================================================
+           ASSIGNMENT PROGRESS
+           Statistik menggunakan lebar penuh.
+           ========================================================== #}
+        <div class="pj-related-progress">
+            {% include 'portal_joki/admin/penugasan/detail/related/_progress_section.html' %}
         </div>
-        {% if review_comment %}<p class="pj-review__text">{{ review_comment }}</p>{% endif %}
-        <div class="pj-review__by">
-          <i class="ti ti-user-circle me-1"></i>{{ review_by if review_by else 'Sistem' }}
-          {% if review_date %} · {{ review_date.strftime('%d %b %Y · %H:%M') if review_date.strftime is defined else review_date }}{% endif %}
-        </div>
-      </div>
-    {% else %}
-      <div class="pj-empty"><i class="ti ti-message-off"></i><span>Belum ada review.</span></div>
-    {% endif %}
-  </div>
 
-  <!-- 3. PROGRESS SECTION -->
-  <div class="pj-sec">
-    <div class="pj-sec__head">
-      <div class="pj-sec__icon pj-sec__icon--progress"><i class="ti ti-chart-dots"></i></div>
-      <div>
-        <p class="pj-sec__title">Statistik Progress</p>
-        <p class="pj-sec__hint">Ringkasan aktivitas penugasan</p>
-      </div>
-    </div>
+    </section>
 
-    {% if progress %}
-      {% if progress is mapping %}
-        {% set progress_target = progress.get('target_judul', p.target_judul|default(0)) %}
-        {% set progress_upload = progress.get('total_upload', 0) %}
-        {% set progress_review = progress.get('total_review', 0) %}
-        {% set progress_approved = progress.get('total_approved', 0) %}
-        {% set progress_revision = progress.get('total_revision', 0) %}
-        {% set progress_rejected = progress.get('total_rejected', 0) %}
-      {% else %}
-        {% set progress_target = progress[1] if progress|length > 1 else p.target_judul|default(0) %}
-        {% set progress_upload = progress[2] if progress|length > 2 else 0 %}
-        {% set progress_review = progress[3] if progress|length > 3 else 0 %}
-        {% set progress_approved = progress[4] if progress|length > 4 else 0 %}
-        {% set progress_revision = progress[5] if progress|length > 5 else 0 %}
-        {% set progress_rejected = progress[6] if progress|length > 6 else 0 %}
-      {% endif %}
-
-      <div class="pj-progress">
-        <div class="pj-progress__item"><span>Target</span><strong>{{ progress_target|default(0) }}</strong></div>
-        <div class="pj-progress__item"><span>Upload</span><strong>{{ progress_upload|default(0) }}</strong></div>
-        <div class="pj-progress__item"><span>Review</span><strong>{{ progress_review|default(0) }}</strong></div>
-        <div class="pj-progress__item pj-progress__item--ok"><span>Disetujui</span><strong>{{ progress_approved|default(0) }}</strong></div>
-        <div class="pj-progress__item pj-progress__item--rev"><span>Revisi</span><strong>{{ progress_revision|default(0) }}</strong></div>
-        <div class="pj-progress__item pj-progress__item--rej"><span>Ditolak</span><strong>{{ progress_rejected|default(0) }}</strong></div>
-      </div>
-    {% else %}
-      <div class="pj-empty"><i class="ti ti-chart-bar-off"></i><span>Statistik progress belum tersedia.</span></div>
-    {% endif %}
-  </div>
-</div>
-
-<!-- MODAL PREVIEW (Bootstrap Standard) -->
-{% if latest_upload %}
-<div class="modal fade" id="pjUploadPreviewModal" tabindex="-1" aria-labelledby="pjUploadPreviewTitle" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <div>
-          <h5 class="modal-title" id="pjUploadPreviewTitle">Preview Upload</h5>
-          <div class="text-secondary small text-truncate" id="pjUploadPreviewName"></div>
-        </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-      </div>
-      <div class="modal-body">
-        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-3">
-          <button type="button" class="btn btn-sm btn-outline-secondary" id="pjPreviewZoomOut"><i class="ti ti-zoom-out"></i></button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" id="pjPreviewZoomReset">Reset zoom</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" id="pjPreviewZoomIn"><i class="ti ti-zoom-in"></i></button>
-          <a class="btn btn-sm btn-primary ms-2" id="pjPreviewOpenNew" href="#" target="_blank" rel="noopener"><i class="ti ti-external-link me-1"></i>Buka tab baru</a>
-        </div>
-        <div class="pj-upload-preview-stage" id="pjUploadPreviewStage">
-          <img id="pjUploadPreviewImage" src="" alt="Preview" class="pj-upload-preview-image">
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-{% endif %}
+    {% include 'portal_joki/admin/penugasan/detail/related/_upload_preview_modal.html' %}
 {% endif %}

@@ -1,25 +1,33 @@
 {% extends "base.html" %}
 
+{% block body_class %}portal-joki portal-joki-admin{% endblock %}
 
 {# ============================================================
    PORTAL JOKI ADMIN - GLOBAL WRAPPER
 
-   Tanggung jawab:
-   - Menggunakan global application layout.
+   Fungsi:
+   - Menjadi wrapper utama seluruh halaman Portal Joki Admin.
    - Menyediakan navigasi khusus Admin.
-   - Memuat aset khusus Portal Joki Admin.
-   - Mempertahankan seluruh komponen global dari base.html.
+   - Memuat font dan aset CSS bersama.
+   - Menyediakan komponen UI reusable.
+   - Memuat JavaScript global Portal Joki.
+   - Mempertahankan seluruh komponen dari base.html.
+
+   Prinsip:
+   - Aset yang digunakan seluruh modul dimuat di sini.
+   - Aset khusus modul tetap dimuat di halaman masing-masing.
+   - Tidak menduplikasi aset global pada halaman modul.
 ============================================================ #}
 
 
 {# ============================================================
    01. NAVIGATION
+   Navbar dan sidebar khusus Portal Joki Admin.
 ============================================================ #}
 
 {% block navbar %}
     {% include "partials/navbar/portal_joki/admin/navbar.html" %}
 {% endblock %}
-
 
 {% block sidebar %}
     {% include "partials/sidebar/portal_joki/admin/sidebar.html" %}
@@ -27,12 +35,28 @@
 
 
 {# ============================================================
-   02. MODULE STYLES
+   02. GLOBAL STYLES
+   Font, komponen UI, dan stylesheet bersama seluruh modul.
 ============================================================ #}
 
 {% block module_styles %}
     {{ super() }}
 
+    {# Font utama Portal Joki Admin #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    {# Komponen UI reusable Portal Joki #}
+    <link
+        rel="stylesheet"
+        href="/assets/css/core/portal-joki-components.css"
+    >
+
+    {# Sistem notifikasi global #}
     <link
         rel="stylesheet"
         href="/assets/css/modules/portal_joki/common/notifications.css"
@@ -41,11 +65,16 @@
 
 
 {# ============================================================
-   03. MODULE SCRIPTS
+   03. GLOBAL SCRIPTS
+   JavaScript yang dibutuhkan oleh seluruh modul.
 ============================================================ #}
 
 {% block module_scripts %}
     {{ super() }}
+
+    {# Pengelolaan CSRF untuk request Portal Joki #}
     <script src="/assets/js/core/portal_joki_admin_csrf.js"></script>
+
+    {# Sistem notifikasi global #}
     <script src="/assets/js/modules/portal_joki/common/notifications.js"></script>
 {% endblock %}

@@ -1,17 +1,126 @@
 <script>
 (function () {
     'use strict';
-    // Filter dikirim ke backend melalui GET agar URL dapat disimpan/dibagikan.
-    // Debounce pencarian hanya membantu submit setelah pengguna berhenti mengetik.
-    var search = document.getElementById('assignmentSearch');
+
+    const form = document.getElementById('assignmentFilterForm');
+
+    if (!form || form.dataset.initialized === 'true') return;
+    form.dataset.initialized = 'true';
+
+    const search = form.querySelector('#assignmentSearch');
+    const date = form.querySelector('#filterTanggal');
+
+    const autoFilters = form.querySelectorAll(
+        '#filterStatus, #filterJoki, #filterKloter'
+    );
+
+    const resetButton = form.querySelector('#resetAssignmentFilters');
+
+    let searchTimer = null;
+    let isSubmitting = false;
+
+    function localToday() {
+        const now = new Date();
+        const local = new Date(
+            now.getTime() - now.getTimezoneOffset() * 60000
+        );
+
+        return local.toISOString().slice(0, 10);
+    }
+
+    // Mengirim parameter yang tidak kosong saja.
+    function submitFilters() {
+        if (isSubmitting) return;
+
+        isSubmitting = true;
+
+        const params = new URLSearchParams();
+        const formData = new FormData(form);
+
+        for (const [key, value] of formData.entries()) {
+            const normalized = String(value).trim();
+
+            if (!normalized || key === 'page') continue;
+
+            params.append(key, normalized);
+        }
+
+        params.set('page', '1');
+
+        const action = form.getAttribute('action') || window.location.pathname;
+        const url = new URL(action, window.location.origin);
+
+        url.search = params.toString();
+
+        window.location.assign(url.toString());
+    }
+
+    // Pastikan tanggal otomatis hari ini.
+    if (date && !date.value) {
+        date.value = localToday();
+        submitFilters();
+        return;
+    }
+
+    // Pencarian otomatis.
     if (search) {
-        var timer;
         search.addEventListener('input', function () {
-            window.clearTimeout(timer);
-            timer = window.setTimeout(function () {
-                search.form.requestSubmit();
-            }, 550);
+            clearTimeout(searchTimer);
+
+            searchTimer = setTimeout(submitFilters, 450);
         });
     }
+
+    // Status, Joki, dan Kloter langsung menerapkan filter.
+    autoFilters.forEach(function (field) {
+        field.addEventListener('change', submitFilters);
+    });
+
+    // Ketika tanggal berubah:
+    // reset pencarian, status, joki, dan kloter.
+    // Tampilkan semua penugasan pada tanggal terpilih.
+    if (date) {
+        date.addEventListener('change', function () {
+            clearTimeout(searchTimer);
+
+            if (search) search.value = '';
+
+            autoFilters.forEach(function (field) {
+                field.value = '';
+            });
+
+            isSubmitting = false;
+            submitFilters();
+        });
+    }
+
+    // Reset seluruh filter dan kembali ke hari ini.
+    if (resetButton) {
+        resetButton.addEventListener('click', function (event) {
+            event.preventDefault();
+
+            clearTimeout(searchTimer);
+
+            if (search) search.value = '';
+
+            autoFilters.forEach(function (field) {
+                field.value = '';
+            });
+
+            if (date) date.value = localToday();
+
+            isSubmitting = false;
+            submitFilters();
+        });
+    }
+
+    // Cegah submit form manual yang mengirim parameter kosong.
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        clearTimeout(searchTimer);
+        submitFilters();
+    });
+
 })();
 </script>

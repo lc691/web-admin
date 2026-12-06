@@ -1,4 +1,4 @@
-{% from "portal_joki/admin/components/_macros.html" import stat_card %}
+{% from "templates/components/_macros.html" import stat_card %}
 {% set s = statistik|default({}) %}
 <div class="row row-cards mb-3 laporan-summary">
   {% for label, key, icon, tone in [

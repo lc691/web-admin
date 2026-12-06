@@ -1,0 +1,741 @@
+/* ============================================================
+   PORTAL JOKI — GLOBAL THEME TOKENS
+   ============================================================
+
+   Fungsi:
+   - Satu sumber konfigurasi visual Portal Joki.
+   - Digunakan bersama oleh Admin dan Joki.
+   - Mendukung Light Mode dan Dark Mode.
+   - Mendukung Desktop, Tablet, dan Mobile.
+   - Menyediakan token untuk layout dan komponen.
+   - Mempertahankan kompatibilitas Tabler dan CSS legacy.
+
+   Breakpoints:
+   - Desktop : >= 1200px
+   - Tablet  : 768px - 1199px
+   - Mobile  : <= 767px
+
+   Catatan:
+   File ini hanya mendefinisikan DESIGN TOKENS.
+   Pengaturan tampilan elemen dilakukan di global-theme.css
+   dan stylesheet komponen/modul.
+
+   ============================================================ */
+
+
+/* ============================================================
+   1. LIGHT THEME — DEFAULT
+   ============================================================ */
+
+:root,
+html[data-theme="light"] {
+
+    color-scheme: light;
+
+
+    /* --------------------------------------------------------
+       1.1 COLOR — BACKGROUND & SURFACE
+       -------------------------------------------------------- */
+
+    --app-page-bg: #f5f7fb;
+
+    --app-surface: #ffffff;
+    --app-surface-soft: #f8fafc;
+    --app-surface-muted: #eef2f7;
+    --app-surface-hover: #f1f5f9;
+    --app-surface-active: #eaf0f7;
+
+
+    /* --------------------------------------------------------
+       1.2 COLOR — TEXT
+       -------------------------------------------------------- */
+
+    --app-text: #182433;
+    --app-text-secondary: #344054;
+    --app-text-muted: #667085;
+    --app-text-subtle: #98a2b3;
+    --app-text-inverse: #ffffff;
+
+    --app-heading: #182433;
+    --app-link: #206bc4;
+    --app-link-hover: #1b5da9;
+
+
+    /* --------------------------------------------------------
+       1.3 COLOR — BORDER
+       -------------------------------------------------------- */
+
+    --app-border: #e5eaf1;
+    --app-border-strong: #d8dee8;
+    --app-border-subtle: #edf0f5;
+    --app-border-focus: #206bc4;
+
+
+    /* --------------------------------------------------------
+       1.4 COLOR — BRAND / PRIMARY
+       -------------------------------------------------------- */
+
+    --app-primary: #206bc4;
+    --app-primary-hover: #1b5da9;
+    --app-primary-active: #174f91;
+    --app-primary-soft: #eaf2fb;
+    --app-primary-border: #c9ddf5;
+    --app-primary-text: #ffffff;
+
+
+    /* --------------------------------------------------------
+       1.5 COLOR — SEMANTIC
+       -------------------------------------------------------- */
+
+    /* Success */
+    --app-success: #2fb344;
+    --app-success-soft: #eaf8ed;
+    --app-success-border: #b8e5c1;
+    --app-success-text: #207a32;
+
+    /* Warning */
+    --app-warning: #f59f00;
+    --app-warning-soft: #fff7e6;
+    --app-warning-border: #f5d99c;
+    --app-warning-text: #996300;
+
+    /* Danger */
+    --app-danger: #d63939;
+    --app-danger-soft: #fff0f0;
+    --app-danger-border: #f2c2c2;
+    --app-danger-text: #b42323;
+
+    /* Info */
+    --app-info: #4299e1;
+    --app-info-soft: #edf6fd;
+    --app-info-border: #c4e0f5;
+    --app-info-text: #236b9e;
+
+
+    /* --------------------------------------------------------
+       1.6 COLOR — SPECIAL
+       -------------------------------------------------------- */
+
+    --app-overlay: rgba(16, 24, 40, .45);
+
+    --app-input-bg: #ffffff;
+    --app-input-disabled-bg: #f2f4f7;
+
+    --app-table-bg: #ffffff;
+    --app-table-stripe: #f8fafc;
+    --app-table-hover: #f1f5f9;
+    --app-table-header-bg: #f8fafc;
+
+    --app-scrollbar-track: #f1f3f6;
+    --app-scrollbar-thumb: #cbd3df;
+    --app-scrollbar-thumb-hover: #aab5c5;
+
+
+    /* --------------------------------------------------------
+       1.7 TYPOGRAPHY
+       -------------------------------------------------------- */
+
+    --app-font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    --app-font-monospace:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+
+    --app-font-size-xs: 0.6875rem;
+    --app-font-size-sm: 0.8125rem;
+    --app-font-size-base: 0.875rem;
+    --app-font-size-md: 0.9375rem;
+    --app-font-size-lg: 1rem;
+    --app-font-size-xl: 1.125rem;
+    --app-font-size-2xl: 1.375rem;
+    --app-font-size-3xl: 1.75rem;
+
+    --app-font-weight-normal: 400;
+    --app-font-weight-medium: 500;
+    --app-font-weight-semibold: 600;
+    --app-font-weight-bold: 700;
+
+    --app-line-height-tight: 1.25;
+    --app-line-height-normal: 1.5;
+    --app-line-height-relaxed: 1.65;
+
+
+    /* --------------------------------------------------------
+       1.8 SPACING
+       -------------------------------------------------------- */
+
+    --app-space-0: 0;
+    --app-space-1: 0.25rem;
+    --app-space-2: 0.5rem;
+    --app-space-3: 0.75rem;
+    --app-space-4: 1rem;
+    --app-space-5: 1.25rem;
+    --app-space-6: 1.5rem;
+    --app-space-8: 2rem;
+    --app-space-10: 2.5rem;
+    --app-space-12: 3rem;
+
+
+    /* --------------------------------------------------------
+       1.9 LAYOUT — DESKTOP DEFAULT
+       -------------------------------------------------------- */
+
+    --app-container-max: 1440px;
+
+    --app-content-padding: 1.5rem;
+    --app-content-padding-x: 1.5rem;
+    --app-content-padding-y: 1.5rem;
+
+    --app-section-gap: 1.5rem;
+    --app-element-gap: 1rem;
+
+    --app-sidebar-width: 260px;
+    --app-sidebar-collapsed-width: 72px;
+
+    --app-navbar-height: 64px;
+
+    --app-page-header-gap: 1rem;
+
+
+    /* --------------------------------------------------------
+       1.10 CARD
+       -------------------------------------------------------- */
+
+    --app-card-padding: 1.25rem;
+    --app-card-padding-sm: 1rem;
+
+    --app-card-radius: 12px;
+    --app-card-border: var(--app-border);
+    --app-card-bg: var(--app-surface);
+
+    --app-card-header-bg: transparent;
+    --app-card-footer-bg: transparent;
+
+
+    /* --------------------------------------------------------
+       1.11 FORM
+       -------------------------------------------------------- */
+
+    --app-input-height: 40px;
+    --app-input-height-sm: 34px;
+    --app-input-height-lg: 46px;
+
+    --app-input-padding-x: 0.75rem;
+    --app-input-padding-y: 0.5rem;
+
+    --app-input-radius: 8px;
+    --app-input-border: var(--app-border-strong);
+
+    --app-input-focus-border: var(--app-primary);
+    --app-input-focus-ring: rgba(32, 107, 196, .15);
+
+
+    /* --------------------------------------------------------
+       1.12 BUTTON
+       -------------------------------------------------------- */
+
+    --app-button-height: 40px;
+    --app-button-height-sm: 34px;
+    --app-button-height-lg: 46px;
+
+    --app-button-padding-x: 1rem;
+    --app-button-radius: 8px;
+
+    --app-button-font-size: var(--app-font-size-sm);
+    --app-button-font-weight: var(--app-font-weight-semibold);
+
+
+    /* --------------------------------------------------------
+       1.13 TABLE
+       -------------------------------------------------------- */
+
+    --app-table-cell-padding-x: 1rem;
+    --app-table-cell-padding-y: 0.75rem;
+
+    --app-table-font-size: var(--app-font-size-sm);
+    --app-table-header-font-size: var(--app-font-size-xs);
+
+
+    /* --------------------------------------------------------
+       1.14 MODAL
+       -------------------------------------------------------- */
+
+    --app-modal-radius: 14px;
+    --app-modal-padding: 1.5rem;
+    --app-modal-width-sm: 400px;
+    --app-modal-width-md: 600px;
+    --app-modal-width-lg: 800px;
+    --app-modal-width-xl: 1000px;
+
+
+    /* --------------------------------------------------------
+       1.15 RADIUS
+       -------------------------------------------------------- */
+
+    --app-radius-xs: 4px;
+    --app-radius-sm: 8px;
+    --app-radius-md: 12px;
+    --app-radius-lg: 14px;
+    --app-radius-xl: 18px;
+    --app-radius-full: 9999px;
+
+
+    /* --------------------------------------------------------
+       1.16 SHADOW
+       -------------------------------------------------------- */
+
+    --app-shadow-xs:
+        0 1px 2px rgba(24, 36, 51, .04);
+
+    --app-shadow:
+        0 2px 8px rgba(24, 36, 51, .045);
+
+    --app-shadow-md:
+        0 4px 12px rgba(24, 36, 51, .06);
+
+    --app-shadow-lg:
+        0 8px 24px rgba(24, 36, 51, .09);
+
+    --app-shadow-hover:
+        0 7px 18px rgba(24, 36, 51, .075);
+
+
+    /* --------------------------------------------------------
+       1.17 TRANSITION
+       -------------------------------------------------------- */
+
+    --app-transition-fast: 120ms ease;
+    --app-transition: 180ms ease;
+    --app-transition-slow: 250ms ease;
+
+
+    /* --------------------------------------------------------
+       1.18 Z-INDEX
+       -------------------------------------------------------- */
+
+    --app-z-base: 1;
+    --app-z-dropdown: 1000;
+    --app-z-sticky: 1020;
+    --app-z-navbar: 1030;
+    --app-z-sidebar: 1040;
+    --app-z-overlay: 1050;
+    --app-z-modal: 1060;
+    --app-z-popover: 1070;
+    --app-z-tooltip: 1080;
+
+
+    /* ========================================================
+       1.19 TABLER COMPATIBILITY
+       ======================================================== */
+
+    --tblr-body-bg: var(--app-page-bg);
+    --tblr-bg-surface: var(--app-surface);
+    --tblr-bg-surface-secondary: var(--app-surface-soft);
+    --tblr-bg-surface-hover: var(--app-surface-muted);
+    --tblr-bg-forms: var(--app-input-bg);
+
+    --tblr-table-bg: var(--app-table-bg);
+    --tblr-table-color: var(--app-text);
+    --tblr-table-border-color: var(--app-border);
+
+    --tblr-card-bg: var(--app-card-bg);
+    --tblr-card-cap-bg: var(--app-surface-soft);
+
+    --tblr-body-color: var(--app-text);
+    --tblr-muted: var(--app-text-muted);
+    --tblr-secondary: var(--app-text-muted);
+
+    --tblr-border-color: var(--app-border);
+    --tblr-primary: var(--app-primary);
+    --tblr-primary-lt: var(--app-primary-soft);
+
+
+    /* ========================================================
+       1.20 PORTAL JOKI COMPATIBILITY
+       ======================================================== */
+
+    --pj-page-bg: var(--app-page-bg);
+    --pj-text: var(--app-text);
+    --pj-brand: var(--app-primary);
+    --pj-transition: var(--app-transition);
+
+
+    /* ========================================================
+       1.21 LEGACY SIDEBAR COMPATIBILITY
+       ======================================================== */
+
+    --color-text-primary: var(--app-text);
+    --color-text-placeholder: var(--app-text-muted);
+
+    --color-bg-primary: var(--app-page-bg);
+    --color-bg-secondary: var(--app-surface-muted);
+    --color-bg-sidebar: var(--app-surface);
+
+    --color-border-hr: var(--app-border);
+
+    --color-hover-primary: var(--app-primary);
+    --color-hover-secondary: var(--app-primary-soft);
+
+    --color-shadow: rgba(0, 0, 0, .06);
+}
+
+
+/* ============================================================
+   2. DARK THEME
+   ============================================================ */
+
+html[data-theme="dark"],
+body.dark-theme {
+
+    color-scheme: dark;
+
+
+    /* --------------------------------------------------------
+       2.1 COLOR — BACKGROUND & SURFACE
+       -------------------------------------------------------- */
+
+    --app-page-bg: #101a2b;
+
+    --app-surface: #192638;
+    --app-surface-soft: #1e2d42;
+    --app-surface-muted: #29394f;
+    --app-surface-hover: #26374d;
+    --app-surface-active: #30445d;
+
+
+    /* --------------------------------------------------------
+       2.2 COLOR — TEXT
+       -------------------------------------------------------- */
+
+    --app-text: #e7edf5;
+    --app-text-secondary: #d0dae7;
+    --app-text-muted: #a6b4c6;
+    --app-text-subtle: #8292a8;
+    --app-text-inverse: #101a2b;
+
+    --app-heading: #f1f5f9;
+    --app-link: #8bbaff;
+    --app-link-hover: #b2d1ff;
+
+
+    /* --------------------------------------------------------
+       2.3 COLOR — BORDER
+       -------------------------------------------------------- */
+
+    --app-border: #34445b;
+    --app-border-strong: #455872;
+    --app-border-subtle: #29394f;
+    --app-border-focus: #6ea8f5;
+
+
+    /* --------------------------------------------------------
+       2.4 COLOR — BRAND / PRIMARY
+       -------------------------------------------------------- */
+
+    --app-primary: #6ea8f5;
+    --app-primary-hover: #8bbaff;
+    --app-primary-active: #a7c9ff;
+    --app-primary-soft: #263d5b;
+    --app-primary-border: #38577d;
+    --app-primary-text: #101a2b;
+
+
+    /* --------------------------------------------------------
+       2.5 COLOR — SEMANTIC
+       -------------------------------------------------------- */
+
+    /* Success */
+    --app-success: #55c878;
+    --app-success-soft: #193d30;
+    --app-success-border: #286447;
+    --app-success-text: #8de2a7;
+
+    /* Warning */
+    --app-warning: #ffc04d;
+    --app-warning-soft: #46391f;
+    --app-warning-border: #705729;
+    --app-warning-text: #ffda8a;
+
+    /* Danger */
+    --app-danger: #f07878;
+    --app-danger-soft: #472a32;
+    --app-danger-border: #733e48;
+    --app-danger-text: #ffaaaa;
+
+    /* Info */
+    --app-info: #72b7ef;
+    --app-info-soft: #203c55;
+    --app-info-border: #345d7c;
+    --app-info-text: #a6d7ff;
+
+
+    /* --------------------------------------------------------
+       2.6 COLOR — SPECIAL
+       -------------------------------------------------------- */
+
+    --app-overlay: rgba(0, 0, 0, .68);
+
+    --app-input-bg: #192638;
+    --app-input-disabled-bg: #263448;
+
+    --app-table-bg: #192638;
+    --app-table-stripe: #1e2d42;
+    --app-table-hover: #29394f;
+    --app-table-header-bg: #1e2d42;
+
+    --app-scrollbar-track: #192638;
+    --app-scrollbar-thumb: #455872;
+    --app-scrollbar-thumb-hover: #617590;
+
+
+    /* --------------------------------------------------------
+       2.7 INPUT INTERACTION
+       -------------------------------------------------------- */
+
+    --app-input-border: var(--app-border-strong);
+    --app-input-focus-border: var(--app-primary);
+    --app-input-focus-ring: rgba(110, 168, 245, .2);
+
+
+    /* --------------------------------------------------------
+       2.8 SHADOW
+       -------------------------------------------------------- */
+
+    --app-shadow-xs:
+        0 1px 2px rgba(0, 0, 0, .12);
+
+    --app-shadow:
+        0 3px 12px rgba(0, 0, 0, .18);
+
+    --app-shadow-md:
+        0 4px 14px rgba(0, 0, 0, .2);
+
+    --app-shadow-lg:
+        0 8px 24px rgba(0, 0, 0, .28);
+
+    --app-shadow-hover:
+        0 8px 20px rgba(0, 0, 0, .24);
+
+
+    /* --------------------------------------------------------
+       2.9 TABLER COMPATIBILITY
+       -------------------------------------------------------- */
+
+    --tblr-body-bg: var(--app-page-bg);
+    --tblr-bg-surface: var(--app-surface);
+    --tblr-bg-surface-secondary: var(--app-surface-soft);
+    --tblr-bg-surface-hover: var(--app-surface-muted);
+    --tblr-bg-forms: var(--app-input-bg);
+
+    --tblr-table-bg: var(--app-table-bg);
+    --tblr-table-color: var(--app-text);
+    --tblr-table-border-color: var(--app-border);
+
+    --tblr-card-bg: var(--app-card-bg);
+    --tblr-card-cap-bg: var(--app-surface-soft);
+
+    --tblr-body-color: var(--app-text);
+    --tblr-muted: var(--app-text-muted);
+    --tblr-secondary: var(--app-text-muted);
+
+    --tblr-border-color: var(--app-border);
+    --tblr-primary: var(--app-primary);
+    --tblr-primary-lt: var(--app-primary-soft);
+
+
+    /* --------------------------------------------------------
+       2.10 PORTAL JOKI COMPATIBILITY
+       -------------------------------------------------------- */
+
+    --pj-page-bg: var(--app-page-bg);
+    --pj-text: var(--app-text);
+    --pj-brand: var(--app-primary);
+
+
+    /* --------------------------------------------------------
+       2.11 LEGACY SIDEBAR COMPATIBILITY
+       -------------------------------------------------------- */
+
+    --color-text-primary: var(--app-text);
+    --color-text-placeholder: var(--app-text-muted);
+
+    --color-bg-primary: var(--app-page-bg);
+    --color-bg-secondary: var(--app-surface-muted);
+    --color-bg-sidebar: var(--app-surface);
+
+    --color-border-hr: var(--app-border);
+
+    --color-hover-primary: var(--app-primary);
+    --color-hover-secondary: var(--app-surface-muted);
+
+    --color-shadow: rgba(0, 0, 0, .28);
+}
+
+
+/* ============================================================
+   3. TABLET RESPONSIVE TOKENS
+   ============================================================ */
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+
+    :root,
+    html[data-theme="light"],
+    html[data-theme="dark"] {
+
+        --app-content-padding: 1.25rem;
+        --app-content-padding-x: 1.25rem;
+        --app-content-padding-y: 1.25rem;
+
+        --app-section-gap: 1.25rem;
+        --app-element-gap: 0.875rem;
+
+        --app-card-padding: 1.125rem;
+        --app-card-padding-sm: 0.875rem;
+
+        --app-sidebar-width: 240px;
+        --app-navbar-height: 60px;
+
+        --app-table-cell-padding-x: 0.875rem;
+        --app-table-cell-padding-y: 0.7rem;
+    }
+}
+
+
+/* ============================================================
+   4. MOBILE RESPONSIVE TOKENS
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+
+    :root,
+    html[data-theme="light"],
+    html[data-theme="dark"] {
+
+        /* Layout */
+        --app-content-padding: 1rem;
+        --app-content-padding-x: 1rem;
+        --app-content-padding-y: 1rem;
+
+        --app-section-gap: 1rem;
+        --app-element-gap: 0.75rem;
+
+        --app-sidebar-width: 280px;
+        --app-navbar-height: 56px;
+
+        --app-page-header-gap: 0.75rem;
+
+
+        /* Typography */
+        --app-font-size-xs: 0.6875rem;
+        --app-font-size-sm: 0.75rem;
+        --app-font-size-base: 0.8125rem;
+        --app-font-size-md: 0.875rem;
+        --app-font-size-lg: 0.9375rem;
+        --app-font-size-xl: 1.0625rem;
+        --app-font-size-2xl: 1.25rem;
+        --app-font-size-3xl: 1.5rem;
+
+
+        /* Card */
+        --app-card-padding: 1rem;
+        --app-card-padding-sm: 0.875rem;
+
+        --app-card-radius: 10px;
+
+
+        /* Form */
+        --app-input-height: 40px;
+        --app-input-height-sm: 36px;
+        --app-input-height-lg: 44px;
+
+        --app-input-padding-x: 0.75rem;
+        --app-input-padding-y: 0.5rem;
+
+
+        /* Button */
+        --app-button-height: 40px;
+        --app-button-height-sm: 36px;
+        --app-button-height-lg: 44px;
+
+        --app-button-padding-x: 0.875rem;
+
+
+        /* Table */
+        --app-table-cell-padding-x: 0.75rem;
+        --app-table-cell-padding-y: 0.625rem;
+
+        --app-table-font-size: 0.75rem;
+        --app-table-header-font-size: 0.6875rem;
+
+
+        /* Modal */
+        --app-modal-radius: 12px;
+        --app-modal-padding: 1rem;
+
+        --app-modal-width-sm: calc(100vw - 2rem);
+        --app-modal-width-md: calc(100vw - 2rem);
+        --app-modal-width-lg: calc(100vw - 2rem);
+        --app-modal-width-xl: calc(100vw - 2rem);
+
+
+        /* Radius */
+        --app-radius-lg: 12px;
+        --app-radius-xl: 14px;
+    }
+}
+
+
+/* ============================================================
+   5. EXTRA SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 575.98px) {
+
+    :root,
+    html[data-theme="light"],
+    html[data-theme="dark"] {
+
+        --app-content-padding: 0.875rem;
+        --app-content-padding-x: 0.875rem;
+        --app-content-padding-y: 0.875rem;
+
+        --app-section-gap: 0.875rem;
+
+        --app-card-padding: 0.875rem;
+        --app-card-padding-sm: 0.75rem;
+
+        --app-page-header-gap: 0.625rem;
+
+        --app-table-cell-padding-x: 0.625rem;
+        --app-table-cell-padding-y: 0.5rem;
+    }
+}
+
+
+/* ============================================================
+   6. ACCESSIBILITY — REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    :root,
+    html[data-theme="light"],
+    html[data-theme="dark"] {
+
+        --app-transition-fast: 0ms;
+        --app-transition: 0ms;
+        --app-transition-slow: 0ms;
+    }
+}
+
+
+/* ============================================================
+   END OF PORTAL JOKI GLOBAL THEME TOKENS
+   ============================================================ */

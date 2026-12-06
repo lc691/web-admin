@@ -1,0 +1,38 @@
+{# Upload preview modal. IDs are used by the existing preview JavaScript. #}
+{% if latest_upload %}
+<div class="modal fade" id="pjUploadPreviewModal" tabindex="-1" aria-labelledby="pjUploadPreviewTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="min-w-0">
+                    <h5 class="modal-title" id="pjUploadPreviewTitle">Preview Upload</h5>
+                    <div class="text-secondary small text-truncate" id="pjUploadPreviewName"></div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-3">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="pjPreviewZoomOut" aria-label="Perkecil preview" title="Perkecil">
+                        <i class="ti ti-zoom-out" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="pjPreviewZoomReset">
+                        Reset zoom
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="pjPreviewZoomIn" aria-label="Perbesar preview" title="Perbesar">
+                        <i class="ti ti-zoom-in" aria-hidden="true"></i>
+                    </button>
+                    <a class="btn btn-sm btn-primary ms-sm-2" id="pjPreviewOpenNew" href="#" target="_blank" rel="noopener">
+                        <i class="ti ti-external-link me-1" aria-hidden="true"></i>
+                        Buka tab baru
+                    </a>
+                </div>
+
+                <div class="pj-upload-preview-stage" id="pjUploadPreviewStage">
+                    <img id="pjUploadPreviewImage" src="" alt="Preview dokumen upload" class="pj-upload-preview-image">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}

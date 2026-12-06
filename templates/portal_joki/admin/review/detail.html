@@ -10,7 +10,7 @@
 
 {% block content %}
 <div class="review-page">
-{% from "portal_joki/admin/components/_macros.html" import page_header %}
+{% from "templates/components/_macros.html" import page_header %}
 {% call page_header("Detail Review", '', 'PORTAL JOKI', class_name='d-print-none') %}
   <div class="btn-list">
                 <a href="{{ url_for('portal_joki_admin_review') }}" class="btn btn-outline-secondary btn-sm">

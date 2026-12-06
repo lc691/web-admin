@@ -1,7 +1,81 @@
-.notification-menu { width: 360px; max-width: calc(100vw - 1.5rem); }
-.notification-list { max-height: 390px; overflow-y: auto; }
-.notification-item:hover { background: var(--tblr-bg-surface-secondary, #f6f8fb); }
-.notification-item.is-unread { background: #f0f6ff; }
-.notification-item.is-unread::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #206bc4; margin-right: 6px; vertical-align: middle; }
-.notification-date { font-size: .72rem; }
-.notification-badge { position: absolute; top: -4px; right: -5px; min-width: 1.1rem; padding: .2rem .3rem; }
+/* ============================================================
+   PORTAL JOKI — NOTIFICATION SYSTEM
+   Shared Admin dan Joki.
+============================================================ */
+
+.portal-joki-navbar [data-notification-widget] {
+    position: relative;
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-menu {
+    width: min(22.5rem, calc(100vw - 2rem));
+    max-height: min(32rem, calc(100vh - 6rem));
+    overflow: hidden;
+    color: var(--app-text);
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    box-shadow: var(--app-shadow);
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-list {
+    max-height: 26rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-item {
+    color: var(--app-text);
+    border-color: var(--app-border) !important;
+    transition: background-color .15s ease;
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-item:hover,
+.portal-joki-navbar [data-notification-widget] .notification-item:focus-visible {
+    color: var(--app-text);
+    background: var(--app-surface-muted);
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-item.is-unread {
+    background: var(--app-primary-soft);
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-item.is-unread:hover,
+.portal-joki-navbar [data-notification-widget] .notification-item.is-unread:focus-visible {
+    background: var(--app-surface-muted);
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-item.is-unread::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--app-primary);
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-date {
+    font-size: .72rem;
+    color: var(--app-text-muted) !important;
+}
+
+.portal-joki-navbar [data-notification-widget] .notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -5px;
+    min-width: 1.1rem;
+    padding: .2rem .3rem;
+}
+
+@media (max-width: 575.98px) {
+    .portal-joki-navbar [data-notification-widget] .notification-menu {
+        width: min(22.5rem, calc(100vw - 1rem));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-joki-navbar [data-notification-widget] .notification-item {
+        transition: none;
+    }
+}

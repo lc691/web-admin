@@ -15,6 +15,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+     <script >
+       (function() {
+         try {
+           var saved = localStorage.getItem('theme');
+           var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+           var theme = saved === 'dark' || (!saved && systemDark) ? 'dark' : 'light';
+           document.documentElement.dataset.theme = theme;
+           document.documentElement.setAttribute('data-bs-theme', theme);
+           document.documentElement.classList.toggle('dark-theme', theme === 'dark');
+         } catch (e) {
+           document.documentElement.dataset.theme = 'light';
+         }
+       })();
+     </script>
+
     <meta name="description" content="{% block meta_description %}DramaStream Admin{% endblock %}">
     <meta name="author" content="DramaStream">
 
@@ -112,6 +127,8 @@
 
     <!-- Navbar Theme -->
     <link rel="stylesheet" href="/assets/css/themes/tabler/navbar.css">
+    <link rel="stylesheet" href="/assets/css/themes/shared/tokens.css">
+
 
 
     <!-- =========================================================
@@ -142,6 +159,8 @@
 
     {% block extra_styles %}{% endblock %}
 
+
+    <link rel="stylesheet" href="/assets/css/themes/shared/global-theme.css">
 
     <!-- =========================================================
          09. CUSTOM HEAD

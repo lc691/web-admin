@@ -250,6 +250,7 @@ class ProgressService:
                 message=f"Status berhasil diperbarui dari '{old_status_label}' ke '{ProgressService.STATUS_LABELS.get(status)}'.",
                 data={
                     "penugasan_id": penugasan_id,
+                    "joki_id": int(penugasan.get("joki_id")),
                     "status": status,
                     "old_status": old_status,
                     "status_label": ProgressService.STATUS_LABELS.get(status),

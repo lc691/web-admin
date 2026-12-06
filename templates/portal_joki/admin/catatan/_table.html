@@ -1,61 +1,369 @@
+{# ============================================================
+   CATATAN HARIAN - RIWAYAT CATATAN
+
+   Fungsi:
+   - Menampilkan riwayat transaksi berdasarkan tanggal.
+   - Menampilkan informasi joki dan kloter.
+   - Menampilkan jumlah judul dan harga transaksi.
+   - Menampilkan total pendapatan setiap transaksi.
+   - Menyediakan informasi keterangan transaksi.
+   - Menyediakan aksi edit dan hapus catatan.
+   - Menampilkan ringkasan total seluruh transaksi.
+   - Menampilkan empty state jika belum ada transaksi.
+
+   Data dependencies:
+   - data       : Daftar transaksi.
+   - pagination : Informasi halaman aktif.
+   - summary    : Ringkasan total transaksi.
+   - tanggal    : Tanggal transaksi yang dipilih.
+
+   Backend:
+   - GET  /admin/portal-joki/catatan/edit/{id}
+   - POST /admin/portal-joki/catatan/delete/{id}
+   ============================================================ #}
+
+
 <section class="card catatan-card catatan-history-card">
+
+
+    {# ========================================================
+       1. CARD HEADER
+       Menampilkan judul riwayat, deskripsi, dan tanggal aktif.
+       ======================================================== #}
     <div class="card-header">
-        <div class="section-heading">
-            <span class="section-icon section-icon-muted"><i class="ti ti-history"></i></span>
-            <div><h2>Riwayat Catatan</h2><p>Transaksi pada tanggal terpilih</p></div>
-        </div>
-        <span class="badge bg-primary-lt"><i class="ti ti-calendar-event me-1"></i>{{ tanggal }}</span>
+
+        {# Heading menggunakan komponen reusable. #}
+        {% with
+            title='Riwayat Catatan',
+            description='Transaksi pada tanggal terpilih',
+            icon='ti-history',
+            muted=true
+        %}
+            {% include "components/cards/_section_heading.html" %}
+        {% endwith %}
+
+
+        {# Badge informasi tanggal transaksi. #}
+        <span class="badge bg-primary-lt">
+
+            <i
+                class="ti ti-calendar-event me-1"
+                aria-hidden="true"
+            ></i>
+
+            {{ tanggal }}
+
+        </span>
+
     </div>
+
+
+    {# ========================================================
+       2. TABLE CONTAINER
+       Membungkus tabel agar responsif pada berbagai ukuran layar.
+       ======================================================== #}
     <div class="table-responsive pj-table-scroll">
-        <table class="table table-vcenter table-hover catatan-table mb-0">
+
+
+        <table class="table table-vcenter table-hover catatan-table pj-table--comfortable mb-0">
+
+
+            {# =================================================
+               3. TABLE HEADER
+               Menentukan kolom informasi riwayat transaksi.
+               ================================================= #}
             <thead>
+
                 <tr>
-                    <th class="text-center">No</th><th>Joki</th><th>Kloter</th>
-                    <th class="text-center">Judul</th><th class="text-end">Harga</th>
-                    <th class="text-end">Total</th><th>Keterangan</th><th class="text-center">Aksi</th>
+
+                    <th class="text-center">No</th>
+
+                    <th>Joki</th>
+
+                    <th>Kloter</th>
+
+                    <th class="text-center">Judul</th>
+
+                    <th class="text-end">Harga</th>
+
+                    <th class="text-end">Total</th>
+
+                    <th>Keterangan</th>
+
+                    <th class="text-center">Aksi</th>
+
                 </tr>
+
             </thead>
+
+
+            {# =================================================
+               4. TABLE BODY
+               Menampilkan daftar transaksi berdasarkan data
+               yang diterima dari backend.
+               ================================================= #}
             <tbody>
+
                 {% for item in data %}
-                <tr>
-                    <td class="text-center text-muted">{{ ((pagination.page - 1) * pagination.per_page) + loop.index }}</td>
-                    <td><span class="fw-semibold">{{ item.nama_joki }}</span></td>
-                    <td><span class="badge bg-azure-lt">{{ item.nama_kloter }}</span></td>
-                    <td class="text-center"><span class="badge bg-secondary-lt">{{ item.jumlah_judul }}</span></td>
-                    <td class="text-end text-nowrap">Rp {{ "{:,.0f}".format(item.harga_per_judul) }}</td>
-                    <td class="text-end text-nowrap fw-bold text-success">Rp {{ "{:,.0f}".format(item.total) }}</td>
-                    <td class="catatan-keterangan">
-                        {% if item.keterangan %}<span title="{{ item.keterangan }}">{{ item.keterangan|truncate(24) }}</span>{% else %}<span class="text-muted">—</span>{% endif %}
-                    </td>
-                    <td>
-                        <div class="d-flex justify-content-center gap-1">
-                            <a href="/admin/portal-joki/catatan/edit/{{ item.id }}" class="btn btn-icon btn-sm btn-outline-secondary" title="Edit catatan" aria-label="Edit"><i class="ti ti-edit"></i></a>
-                            <form action="/admin/portal-joki/catatan/delete/{{ item.id }}" method="post" class="delete-form">
-                                {% include "portal_joki/admin/_csrf_field.html" %}
-                                <button type="submit" class="btn btn-icon btn-sm btn-outline-danger" title="Hapus catatan" aria-label="Hapus"><i class="ti ti-trash"></i></button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
+
+                    <tr>
+
+
+                        {# -------------------------------------
+                           4.1 NOMOR URUT
+
+                           Nomor transaksi mengikuti pagination
+                           sehingga tidak dimulai ulang dari 1
+                           pada setiap halaman.
+                           ------------------------------------- #}
+                        <td class="text-center text-muted">
+
+                            {{ ((pagination.page - 1) * pagination.per_page) + loop.index }}
+
+                        </td>
+
+
+                        {# -------------------------------------
+                           4.2 NAMA JOKI
+
+                           Menampilkan nama joki yang mengerjakan
+                           penugasan.
+                           ------------------------------------- #}
+                        <td>
+
+                            <span class="fw-semibold">
+                                {{ item.nama_joki }}
+                            </span>
+
+                        </td>
+
+
+                        {# -------------------------------------
+                           4.3 NAMA KLOTER
+
+                           Menampilkan identitas kloter dalam
+                           bentuk badge.
+                           ------------------------------------- #}
+                        <td>
+
+                            <span class="badge bg-azure-lt">
+                                {{ item.nama_kloter }}
+                            </span>
+
+                        </td>
+
+
+                        {# -------------------------------------
+                           4.4 JUMLAH JUDUL
+
+                           Menampilkan jumlah judul yang
+                           dikerjakan oleh joki.
+                           ------------------------------------- #}
+                        <td class="text-center">
+
+                            <span class="badge bg-secondary-lt">
+                                {{ item.jumlah_judul }}
+                            </span>
+
+                        </td>
+
+
+                        {# -------------------------------------
+                           4.5 HARGA PER JUDUL
+
+                           Format nominal menggunakan pemisah
+                           ribuan tanpa angka desimal.
+                           ------------------------------------- #}
+                        <td class="text-end text-nowrap">
+
+                            Rp {{ "{:,.0f}".format(item.harga_per_judul) }}
+
+                        </td>
+
+
+                        {# -------------------------------------
+                           4.6 TOTAL TRANSAKSI
+
+                           Menampilkan total nilai transaksi
+                           berdasarkan jumlah judul dan harga.
+                           ------------------------------------- #}
+                        <td class="text-end text-nowrap fw-bold text-success">
+
+                            Rp {{ "{:,.0f}".format(item.total) }}
+
+                        </td>
+
+
+                        {# -------------------------------------
+                           4.7 KETERANGAN
+
+                           Menampilkan keterangan transaksi.
+                           Teks panjang dipotong maksimal
+                           sesuai filter truncate(24).
+
+                           Teks lengkap tetap tersedia melalui
+                           atribut title ketika diarahkan mouse.
+                           ------------------------------------- #}
+                        <td class="catatan-keterangan">
+
+                            {% if item.keterangan %}
+
+                                <span title="{{ item.keterangan }}">
+                                    {{ item.keterangan|truncate(24) }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">—</span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        {# -------------------------------------
+                           4.8 AKSI TRANSAKSI
+
+                           Menyediakan dua tindakan:
+                           - Hapus catatan.
+                           ------------------------------------- #}
+                        <td>
+
+                            <div class="d-flex justify-content-center gap-1">
+
+                                {# Form hapus catatan dengan perlindungan CSRF. #}
+                                <form
+                                    action="/admin/portal-joki/catatan/delete/{{ item.id }}"
+                                    method="post"
+                                    class="delete-form"
+                                >
+
+                                    {% include "portal_joki/admin/_csrf_field.html" %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-icon btn-sm btn-outline-danger"
+                                        title="Hapus catatan"
+                                        aria-label="Hapus catatan"
+                                    >
+
+                                        <i
+                                            class="ti ti-trash"
+                                            aria-hidden="true"
+                                        ></i>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                {# =================================================
+                   5. EMPTY STATE
+                   Ditampilkan jika data transaksi kosong.
+                   ================================================= #}
                 {% else %}
-                <tr><td colspan="8">
-                    <div class="catatan-empty-state">
-                        <span class="empty-icon"><i class="ti ti-folder-open"></i></span>
-                        <h3>Belum ada catatan</h3>
-                        <p>Belum ada transaksi untuk tanggal ini. Tambahkan catatan melalui form di samping.</p>
-                    </div>
-                </td></tr>
+
+                    <tr>
+
+                        <td colspan="8">
+
+                            <div class="catatan-empty-state pj-empty-state">
+
+
+                                {# Ikon ilustrasi kondisi kosong. #}
+                                <span class="empty-icon pj-empty-state__icon">
+
+                                    <i
+                                        class="ti ti-folder-open"
+                                        aria-hidden="true"
+                                    ></i>
+
+                                </span>
+
+
+                                {# Judul empty state. #}
+                                <h3>Belum ada catatan</h3>
+
+
+                                {# Penjelasan dan arahan kepada pengguna. #}
+                                <p>
+                                    Belum ada transaksi untuk tanggal ini.
+                                    Tambahkan catatan melalui form di samping.
+                                </p>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
                 {% endfor %}
+
             </tbody>
+
+
+            {# =================================================
+               6. TABLE FOOTER / SUMMARY
+
+               Hanya ditampilkan jika terdapat transaksi.
+
+               Menampilkan:
+               - Total seluruh judul.
+               - Total seluruh pendapatan.
+               ================================================= #}
             {% if data %}
-            <tfoot><tr>
-                <td colspan="3" class="text-end fw-semibold">TOTAL</td>
-                <td class="text-center fw-bold">{{ summary.total_judul or 0 }}</td>
-                <td></td>
-                <td class="text-end fw-bold text-success text-nowrap">Rp {{ "{:,.0f}".format(summary.total_pendapatan or 0) }}</td>
-                <td colspan="2"></td>
-            </tr></tfoot>
+
+                <tfoot>
+
+                    <tr>
+
+
+                        {# Label total ringkasan. #}
+                        <td
+                            colspan="3"
+                            class="text-end fw-semibold"
+                        >
+                            TOTAL
+                        </td>
+
+
+                        {# Akumulasi jumlah seluruh judul. #}
+                        <td class="text-center fw-bold">
+
+                            {{ summary.total_judul or 0 }}
+
+                        </td>
+
+
+                        {# Kolom harga tidak menampilkan akumulasi. #}
+                        <td></td>
+
+
+                        {# Akumulasi seluruh pendapatan. #}
+                        <td class="text-end fw-bold text-success text-nowrap">
+
+                            Rp {{ "{:,.0f}".format(summary.total_pendapatan or 0) }}
+
+                        </td>
+
+
+                        {# Kolom keterangan dan aksi dikosongkan. #}
+                        <td colspan="2"></td>
+
+                    </tr>
+
+                </tfoot>
+
             {% endif %}
+
         </table>
+
     </div>
+
 </section>

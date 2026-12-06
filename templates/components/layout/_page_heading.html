@@ -1,0 +1,8 @@
+{# Shared page heading. Optional classes preserve module-specific visual hooks. #}
+<div class="app-page-heading catatan-heading-copy {{ wrapper_class|default('') }}">
+    <div class="app-page-heading__icon catatan-title-icon {{ icon_class|default('') }}"><i class="ti {{ icon|default('ti-layout-dashboard') }}"></i></div>
+    <div class="app-page-heading__content {{ content_class|default('') }}">
+        <h1>{{ title }}</h1>
+        {% if description %}<p>{{ description }}</p>{% endif %}
+    </div>
+</div>

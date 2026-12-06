@@ -1,5 +1,14 @@
 <div class="card pj-detail-card mb-3">
-    <div class="card-header"><div><h3 class="card-title mb-1">Informasi Pekerjaan</h3><div class="text-secondary small">Ringkasan penugasan yang diberikan.</div></div><span class="badge bg-{{ get_status_color(status_value) }}-lt text-{{ get_status_color(status_value) }}">{{ get_status_label(status_value) }}</span></div>
+    <div class="card-header">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+            <span class="avatar avatar-sm bg-primary-lt text-primary"><i class="ti ti-clipboard-text"></i></span>
+            <div class="min-w-0">
+                <h3 class="card-title mb-0">Informasi Pekerjaan</h3>
+                <div class="text-secondary small">Ringkasan penugasan yang diberikan.</div>
+            </div>
+        </div>
+        <span class="badge bg-{{ get_status_color(status_value) }}-lt text-{{ get_status_color(status_value) }}">{{ get_status_label(status_value) }}</span>
+    </div>
     <div class="card-body">
         <div class="pj-detail-grid">
             <div><div class="text-secondary small">Tanggal Penugasan</div><div class="fw-semibold">{{ p.tanggal.strftime('%d %B %Y') if p.tanggal and p.tanggal.strftime is defined else p.tanggal|default('-') }}</div></div>

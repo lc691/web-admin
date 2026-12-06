@@ -2,13 +2,15 @@
 (function () {
     'use strict';
     var form = document.getElementById('penugasanForm');
+    if (!form) return;
+
     var button = document.getElementById('submitPenugasan');
     var awal = document.getElementById('absen_awal');
     var akhir = document.getElementById('absen_akhir');
     var deadline = document.getElementById('deadline');
     var tanggal = document.getElementById('tanggal');
     var joki = document.getElementById('joki_id');
-    var isEdit = {{ 'true' if mode|default('create') == 'edit' else 'false' }};
+    var isEdit = form.dataset.isEdit === 'true';
 
     function updateDeadline(force) {
         if (!tanggal || !deadline || !tanggal.value) return;
@@ -20,7 +22,7 @@
     }
 
     async function updateAbsen() {
-        if (isEdit || !joki || !joki.value || !tanggal || !tanggal.value) return;
+        if (isEdit || !joki || !joki.value || !tanggal || !tanggal.value || !awal || !akhir) return;
         try {
             var url = '/admin/portal-joki/penugasan/next-absen?joki_id=' + encodeURIComponent(joki.value) + '&tanggal=' + encodeURIComponent(tanggal.value);
             var response = await fetch(url, {headers: {'Accept': 'application/json'}});
@@ -58,7 +60,7 @@
                 return;
             }
             if (akhir && akhir.validationMessage && akhir.value) akhir.setCustomValidity('');
-            if (deadline && document.getElementById('tanggal').value && deadline.value && deadline.value < document.getElementById('tanggal').value) {
+            if (deadline && tanggal && tanggal.value && deadline.value && deadline.value < tanggal.value) {
                 event.preventDefault();
                 deadline.setCustomValidity('Deadline tidak boleh sebelum tanggal penugasan.');
                 deadline.reportValidity();

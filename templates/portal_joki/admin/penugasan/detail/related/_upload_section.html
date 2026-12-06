@@ -1,0 +1,119 @@
+{# Upload information section. #}
+<section class="pj-sec" aria-label="Informasi Upload">
+    <div class="pj-sec__head">
+        {% set title = 'Informasi Upload' %}
+        {% set description = 'Dokumen hasil pekerjaan Joki' %}
+        {% set icon = 'ti-cloud-upload' %}
+        {% set wrapper_class = 'pj-sec__heading' %}
+        {% set icon_class = 'pj-sec__icon--upload' %}
+        {% set content_class = 'pj-sec__copy' %}
+        {% include 'components/cards/_section_heading.html' %}
+
+        <span class="badge pj-pill">
+            {{ related.get('upload_count', uploads|length) }} file
+        </span>
+    </div>
+
+    {% if latest_upload %}
+        {% if latest_upload is mapping %}
+            {% set latest_name = latest_upload.get('original_filename') or 'File upload' %}
+            {% set latest_date = latest_upload.get('uploaded_at') %}
+            {% set latest_mime = latest_upload.get('mime_type') or '-' %}
+            {% set latest_size = latest_upload.get('file_size') %}
+            {% set latest_number = latest_upload.get('nomor') %}
+            {% set latest_upload_id = latest_upload.get('id') %}
+        {% else %}
+            {% set latest_name = latest_upload[5] if latest_upload|length > 5 and latest_upload[5] else 'File upload' %}
+            {% set latest_date = latest_upload[4] if latest_upload|length > 4 else none %}
+            {% set latest_mime = latest_upload[6] if latest_upload|length > 6 else '-' %}
+            {% set latest_size = latest_upload[7] if latest_upload|length > 7 else none %}
+            {% set latest_number = latest_upload[8] if latest_upload|length > 8 else none %}
+            {% set latest_upload_id = latest_upload[0] if latest_upload|length > 0 else none %}
+        {% endif %}
+
+        {% set preview_url = '/admin/portal-joki/penugasan/' ~ p.id ~ '/upload/' ~ latest_upload_id ~ '/preview' if latest_upload_id else '' %}
+        {% set is_image = latest_mime.startswith('image/') %}
+
+        <div class="pj-upload-split">
+            <div
+                class="pj-upload-thumb"
+                {% if preview_url %}
+                    data-pj-preview-url="{{ preview_url }}"
+                    data-pj-preview-name="{{ latest_name|e }}"
+                    data-bs-toggle="modal"
+                    data-bs-target="#pjUploadPreviewModal"
+                {% endif %}
+            >
+                {% if is_image and preview_url %}
+                    <img src="{{ preview_url }}" alt="{{ latest_name|e }}" loading="lazy">
+                {% else %}
+                    <div class="text-secondary text-center p-2">
+                        <i class="ti ti-file-type-pdf" aria-hidden="true"></i>
+                        <div class="pj-upload-thumb__type">{{ latest_mime|upper }}</div>
+                    </div>
+                {% endif %}
+
+                {% if preview_url %}
+                    <span class="pj-thumb-overlay">
+                        <i class="ti ti-zoom-in" aria-hidden="true"></i>
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="pj-upload-info">
+                <div>
+                    <div class="pj-upload-title text-truncate" title="{{ latest_name }}">
+                        {{ latest_name }}
+                    </div>
+
+                    <div class="pj-upload-meta-list">
+                        <div>
+                            <i class="ti ti-calendar me-1" aria-hidden="true"></i>
+                            {% if latest_date %}
+                                {{ latest_date.strftime('%d %b %Y, %H:%M') if latest_date.strftime is defined else latest_date }}
+                            {% else %}
+                                Waktu tidak tersedia
+                            {% endif %}
+                        </div>
+
+                        {% if latest_number %}
+                            <div>
+                                <i class="ti ti-hash me-1" aria-hidden="true"></i>
+                                Upload ke-{{ latest_number }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="pj-upload-badges">
+                    <span class="badge pj-upload-badge">
+                        <i class="ti ti-file-description" aria-hidden="true"></i>
+                        {{ latest_mime }}
+                    </span>
+
+                    <span class="badge pj-upload-badge">
+                        <i class="ti ti-scale" aria-hidden="true"></i>
+                        {% if latest_size is not none %}
+                            {% if latest_size|int >= 1048576 %}
+                                {{ '%.2f'|format(latest_size|int / 1048576) }} MB
+                            {% elif latest_size|int >= 1024 %}
+                                {{ '%.1f'|format(latest_size|int / 1024) }} KB
+                            {% else %}
+                                {{ latest_size }} byte
+                            {% endif %}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="pj-empty-state pj-empty-state--inline">
+            <span class="pj-empty-state__icon">
+                <i class="ti ti-cloud-off" aria-hidden="true"></i>
+            </span>
+            <h3>Belum ada file yang diunggah.</h3>
+        </div>
+    {% endif %}
+</section>

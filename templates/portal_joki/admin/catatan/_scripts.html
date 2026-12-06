@@ -1,56 +1,364 @@
 <script>
+/* ============================================================
+   PORTAL JOKI - CATATAN HARIAN
+
+   Fungsi utama:
+   1. Filter data berdasarkan tanggal.
+   2. Refresh data Catatan Harian.
+   3. Preview informasi penugasan.
+   4. Format nominal ke Rupiah.
+   5. Validasi form pencatatan.
+   6. Konfirmasi penghapusan catatan.
+
+   Dependencies:
+   - DOMContentLoaded
+   - SweetAlert2 (opsional)
+
+   HTML dependencies:
+   - #catatanDateFilter
+   - #filter-tanggal
+   - #refreshCatatanBtn
+   - #penugasan_id
+   - #preview_target
+   - #preview_harga
+   - #preview_total
+   - #catatanForm
+   - .delete-form
+
+   ============================================================ */
+
 document.addEventListener("DOMContentLoaded", function () {
-    const joki = document.getElementById("joki_id");
-    const jumlah = document.getElementById("jumlah_judul");
-    const harga = document.getElementById("harga_per_judul");
-    const total = document.getElementById("total_pendapatan");
-    const form = document.getElementById("catatanForm");
-    const rupiah = value => "Rp " + Number(value || 0).toLocaleString("id-ID", {maximumFractionDigits: 0});
 
-    function hitungTotal() {
-        const qty = Math.max(0, Number.parseInt(jumlah?.value || "0", 10) || 0);
-        const price = Math.max(0, Number.parseFloat(harga?.value || "0") || 0);
-        if (total) total.textContent = rupiah(qty * price);
-    }
-    function updateHarga() {
-        const selected = joki?.selectedOptions?.[0];
-        if (harga) harga.value = selected?.dataset?.harga || "0";
-        hitungTotal();
-    }
-    joki?.addEventListener("change", updateHarga);
-    jumlah?.addEventListener("input", hitungTotal);
-    updateHarga();
+    "use strict";
 
-    form?.addEventListener("submit", function (event) {
-        let valid = true;
-        form.querySelectorAll(".is-invalid").forEach(el => el.classList.remove("is-invalid"));
-        ["tanggal", "joki_id", "kloter_id", "jumlah_judul"].forEach(id => {
-            const field = document.getElementById(id);
-            const invalid = !field?.value || (id === "jumlah_judul" && (!Number.isInteger(Number(field.value)) || Number(field.value) < 1));
-            if (invalid) { field?.classList.add("is-invalid"); valid = false; }
+
+    /* ========================================================
+       1. DOM ELEMENTS
+       Mengambil seluruh elemen HTML yang digunakan modul.
+       ======================================================== */
+
+    const elements = {
+        dateFilter: document.getElementById("catatanDateFilter"),
+        dateInput: document.getElementById("filter-tanggal"),
+        refreshButton: document.getElementById("refreshCatatanBtn"),
+
+        assignment: document.getElementById("penugasan_id"),
+
+        previewTarget: document.getElementById("preview_target"),
+        previewHarga: document.getElementById("preview_harga"),
+        previewTotal: document.getElementById("preview_total"),
+
+        form: document.getElementById("catatanForm")
+    };
+
+
+    /* ========================================================
+       2. UTILITY FUNCTIONS
+       Fungsi bantuan yang dapat digunakan oleh beberapa proses.
+       ======================================================== */
+
+    /**
+     * Mengubah angka menjadi format mata uang Rupiah.
+     *
+     * Contoh:
+     * 1500000 => Rp 1.500.000
+     *
+     * @param {number|string} value
+     * @returns {string}
+     */
+    const formatRupiah = (value) => {
+
+        const amount = Number(value || 0);
+
+        return "Rp " + amount.toLocaleString("id-ID", {
+            maximumFractionDigits: 0
         });
-        if (!valid) {
-            event.preventDefault();
-            form.querySelector(".is-invalid")?.focus();
+
+    };
+
+
+    /* ========================================================
+       3. DATE FILTER
+       Menerapkan filter tanggal secara otomatis ketika
+       pengguna memilih tanggal baru.
+       ======================================================== */
+
+    function initDateFilter() {
+
+        const { dateFilter, dateInput } = elements;
+
+        if (!dateInput || !dateFilter) return;
+
+        dateInput.addEventListener("change", function () {
+
+            // Pastikan tanggal sudah dipilih.
+            if (!this.value) return;
+
+            // Kirim form GET untuk menerapkan filter.
+            dateFilter.submit();
+
+        });
+
+    }
+
+
+    /* ========================================================
+       4. REFRESH DATA
+       Memuat ulang halaman berdasarkan tanggal aktif.
+       ======================================================== */
+
+    function initRefreshButton() {
+
+        const { refreshButton } = elements;
+
+        if (!refreshButton) return;
+
+        refreshButton.addEventListener("click", function () {
+
+            // Mencegah klik berulang.
+            if (this.disabled) return;
+
+            this.disabled = true;
+
+            // Muat ulang halaman dengan parameter URL saat ini.
+            window.location.reload();
+
+        });
+
+    }
+
+
+    /* ========================================================
+       5. ASSIGNMENT PREVIEW
+       Memperbarui informasi penugasan ketika pengguna
+       memilih penugasan dari dropdown.
+
+       Data yang digunakan:
+       - data-target
+       - data-harga
+       - data-total
+       ======================================================== */
+
+    function updateAssignmentPreview() {
+
+        const {
+            assignment,
+            previewTarget,
+            previewHarga,
+            previewTotal
+        } = elements;
+
+        // Ambil option yang sedang dipilih.
+        const selected = assignment?.selectedOptions?.[0];
+
+        // Target jumlah judul.
+        if (previewTarget) {
+
+            previewTarget.value = selected?.dataset?.target || "0";
+
         }
-    });
 
-    document.querySelectorAll(".delete-form").forEach(deleteForm => {
-        deleteForm.addEventListener("submit", function (event) {
-            if (typeof Swal === "undefined") {
-                if (!window.confirm("Yakin ingin menghapus catatan ini?")) event.preventDefault();
-                return;
+        // Harga per judul.
+        if (previewHarga) {
+
+            previewHarga.value = formatRupiah(
+                selected?.dataset?.harga
+            );
+
+        }
+
+        // Estimasi total pembayaran.
+        if (previewTotal) {
+
+            previewTotal.textContent = formatRupiah(
+                selected?.dataset?.total
+            );
+
+        }
+
+    }
+
+
+    /**
+     * Inisialisasi dropdown penugasan.
+     * Preview juga diperbarui ketika halaman pertama kali dibuka.
+     */
+    function initAssignmentPreview() {
+
+        const { assignment } = elements;
+
+        if (!assignment) return;
+
+        assignment.addEventListener("change", updateAssignmentPreview);
+
+        updateAssignmentPreview();
+
+    }
+
+
+    /* ========================================================
+       6. FORM VALIDATION
+       Memvalidasi penugasan sebelum form dikirim.
+
+       Ketentuan:
+       - Penugasan wajib dipilih.
+       - Menampilkan class is-invalid jika belum dipilih.
+       - Mengarahkan fokus ke input yang bermasalah.
+       ======================================================== */
+
+    function initFormValidation() {
+
+        const { form, assignment } = elements;
+
+        if (!form || !assignment) return;
+
+        form.addEventListener("submit", function (event) {
+
+            let isValid = true;
+
+            // Bersihkan status validasi sebelumnya.
+            form.querySelectorAll(".is-invalid").forEach(field => {
+
+                field.classList.remove("is-invalid");
+
+            });
+
+
+            // Validasi pilihan penugasan.
+            if (!assignment.value) {
+
+                assignment.classList.add("is-invalid");
+
+                isValid = false;
+
             }
-            event.preventDefault();
-            const name = this.closest("tr")?.querySelector("td:nth-child(2)")?.textContent?.trim() || "catatan ini";
-            Swal.fire({
-                title: "Hapus catatan?",
-                text: `Catatan untuk ${name} akan dihapus.`,
-                icon: "warning", showCancelButton: true,
-                confirmButtonText: "Ya, hapus", cancelButtonText: "Batal",
-                confirmButtonColor: "#d63939"
-            }).then(result => { if (result.isConfirmed) this.submit(); });
+
+
+            // Hentikan submit jika validasi gagal.
+            if (!isValid) {
+
+                event.preventDefault();
+
+                form.querySelector(".is-invalid")?.focus();
+
+            }
+
         });
-    });
+
+    }
+
+
+    /* ========================================================
+       7. DELETE CONFIRMATION
+       Menampilkan konfirmasi sebelum menghapus catatan.
+
+       Mendukung:
+       - SweetAlert2 jika tersedia.
+       - Native window.confirm sebagai fallback.
+       ======================================================== */
+
+    function initDeleteConfirmation() {
+
+        const deleteForms = document.querySelectorAll(".delete-form");
+
+        if (!deleteForms.length) return;
+
+        deleteForms.forEach(deleteForm => {
+
+            deleteForm.addEventListener("submit", function (event) {
+
+                // Jika SweetAlert2 tidak tersedia,
+                // gunakan konfirmasi bawaan browser.
+                if (typeof Swal === "undefined") {
+
+                    const confirmed = window.confirm(
+                        "Yakin ingin menghapus catatan ini?"
+                    );
+
+                    if (!confirmed) {
+
+                        event.preventDefault();
+
+                    }
+
+                    return;
+
+                }
+
+
+                // Ambil nama joki dari baris transaksi.
+                const name =
+                    this.closest("tr")
+                        ?.querySelector("td:nth-child(2)")
+                        ?.textContent
+                        ?.trim() || "catatan ini";
+
+
+                // Tahan submit sampai pengguna memberikan konfirmasi.
+                event.preventDefault();
+
+
+                // Tampilkan dialog konfirmasi SweetAlert2.
+                Swal.fire({
+
+                    title: "Hapus catatan?",
+
+                    text: `Catatan untuk ${name} akan dihapus.`,
+
+                    icon: "warning",
+
+                    showCancelButton: true,
+
+                    confirmButtonText: "Ya, hapus",
+
+                    cancelButtonText: "Batal",
+
+                    confirmButtonColor: "#d63939"
+
+                }).then(result => {
+
+                    // Kirim form hanya jika pengguna mengonfirmasi.
+                    if (result.isConfirmed) {
+
+                        this.submit();
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    }
+
+
+    /* ========================================================
+       8. MODULE INITIALIZATION
+       Menjalankan seluruh fitur Catatan Harian.
+
+       Setiap fungsi memiliki tanggung jawab tersendiri
+       agar mudah dikembangkan dan diperbaiki.
+       ======================================================== */
+
+    function initCatatanModule() {
+
+        initDateFilter();
+
+        initRefreshButton();
+
+        initAssignmentPreview();
+
+        initFormValidation();
+
+        initDeleteConfirmation();
+
+    }
+
+
+    // Jalankan seluruh inisialisasi modul.
+    initCatatanModule();
+
+
 });
 </script>

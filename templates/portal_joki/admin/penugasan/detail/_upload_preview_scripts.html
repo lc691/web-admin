@@ -8,6 +8,11 @@
     var name = document.getElementById('pjUploadPreviewName');
     var openNew = document.getElementById('pjPreviewOpenNew');
     var zoom = 1;
+    var zoomIn = document.getElementById('pjPreviewZoomIn');
+    var zoomOut = document.getElementById('pjPreviewZoomOut');
+    var zoomReset = document.getElementById('pjPreviewZoomReset');
+
+    if (!image || !name || !openNew) return;
 
     function applyZoom() {
         image.style.transform = 'scale(' + zoom + ')';
@@ -26,15 +31,15 @@
         applyZoom();
     });
 
-    document.getElementById('pjPreviewZoomIn').addEventListener('click', function () {
+    if (zoomIn) zoomIn.addEventListener('click', function () {
         zoom = Math.min(zoom + 0.25, 4);
         applyZoom();
     });
-    document.getElementById('pjPreviewZoomOut').addEventListener('click', function () {
+    if (zoomOut) zoomOut.addEventListener('click', function () {
         zoom = Math.max(zoom - 0.25, 0.5);
         applyZoom();
     });
-    document.getElementById('pjPreviewZoomReset').addEventListener('click', function () {
+    if (zoomReset) zoomReset.addEventListener('click', function () {
         zoom = 1;
         applyZoom();
     });
