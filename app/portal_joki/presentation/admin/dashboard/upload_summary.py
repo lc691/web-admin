@@ -6,13 +6,11 @@ Recent uploads endpoint.
 
 from datetime import datetime
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.dashboard.dashboard_service import (
-    DashboardService,
-)
+from app.portal_joki.modules.dashboard.service import DashboardFeatureService as DashboardService
 from app.utils.logger import log
 
 router = APIRouter()
@@ -55,6 +53,8 @@ async def uploads(
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get uploads: {e}")
 

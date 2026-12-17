@@ -177,42 +177,34 @@ class ProfileRepository:
     @staticmethod
     def update(
         joki_id: int,
-        nama: str,
+        nama: Optional[str] = None,
         no_hp: Optional[str] = None,
         keterangan: Optional[str] = None,
     ) -> bool:
         """
-        Update profile joki.
+        Update profile joki secara parsial.
 
-        Args:
-            joki_id: ID joki
-            nama: Nama joki
-            no_hp: Nomor HP (opsional)
-            keterangan: Keterangan (opsional)
-
-        Returns:
-            bool: True jika berhasil
+        Field bernilai None tidak akan diubah.
+        String kosong tetap dianggap sebagai nilai yang ingin disimpan.
         """
-        try:
-            with get_clean_dict_cursor(commit=True) as cur:
-                cur.execute(
-                    """
-                    UPDATE joki
-                    SET
-                        nama = %s,
-                        no_hp = %s,
-                        keterangan = %s,
-                        updated_at = NOW()
-                    WHERE id = %s
-                    """,
-                    (nama, no_hp, keterangan, joki_id),
-                )
-                affected = cur.rowcount
-                log.info(f"Updated profile: joki_id={joki_id}, affected={affected}")
-                return affected > 0
-        except Exception as e:
-            log.error(f"Failed to update profile for joki_id {joki_id}: {e}")
+        data = {}
+
+        if nama is not None:
+            data["nama"] = nama
+
+        if no_hp is not None:
+            data["no_hp"] = no_hp
+
+        if keterangan is not None:
+            data["keterangan"] = keterangan
+
+        if not data:
+            log.warning(
+                f"No profile fields provided for update: joki_id={joki_id}"
+            )
             return False
+
+        return ProfileRepository.update_full(joki_id, data)
 
     @staticmethod
     def update_full(

@@ -184,22 +184,14 @@ class ProfileService:
         keterangan: Optional[str] = None,
     ) -> ProfileResult:
         """
-        Update profile joki.
+        Update profile joki secara parsial.
 
-        Args:
-            joki_id: ID joki
-            nama: Nama baru (opsional)
-            no_hp: Nomor HP baru (opsional)
-            keterangan: Keterangan baru (opsional)
-
-        Returns:
-            ProfileResult: Result status
+        Field bernilai None tidak akan diubah.
+        String kosong tetap dianggap sebagai nilai yang ingin disimpan.
         """
         log.info(f"Update profile: joki_id={joki_id}")
 
-        # ==========================================================
-        # 1. VALIDASI JOKI
-        # ==========================================================
+        # 1. Validasi keberadaan joki
         try:
             if not ProfileRepository.exists(joki_id):
                 log.warning(f"Joki not found: joki_id={joki_id}")
@@ -208,13 +200,13 @@ class ProfileService:
             log.error(f"Failed to check joki exists: {e}")
             return ProfileResult.error(f"Gagal mengecek joki: {str(e)}")
 
-        # ==========================================================
-        # 2. VALIDASI NAMA
-        # ==========================================================
         errors = []
+        update_data = {}
 
+        # 2. Validasi nama jika dikirim
         if nama is not None:
             nama = nama.strip()
+
             if not nama:
                 errors.append("Nama tidak boleh kosong.")
             elif len(nama) < 3:
@@ -222,39 +214,58 @@ class ProfileService:
             elif len(nama) > 100:
                 errors.append("Nama maksimal 100 karakter.")
             else:
-                # Cek duplikat nama (jika berubah)
                 try:
                     current = ProfileRepository.get(joki_id)
+
                     if current and current.get("nama") != nama:
                         if AuthRepository.exists_nama(nama):
-                            errors.append(f"Nama '{nama}' sudah digunakan oleh joki lain.")
+                            errors.append(
+                                f"Nama '{nama}' sudah digunakan oleh joki lain."
+                            )
+                        else:
+                            update_data["nama"] = nama
+                    else:
+                        update_data["nama"] = nama
+
                 except Exception as e:
                     log.warning(f"Failed to check nama duplicate: {e}")
+                    update_data["nama"] = nama
 
-        # ==========================================================
-        # 3. VALIDASI NO HP
-        # ==========================================================
+        # 3. Validasi nomor HP jika dikirim
         if no_hp is not None:
             no_hp = no_hp.strip()
-            if no_hp:
-                # Validate phone number format
-                # Indonesian phone number format
-                phone_pattern = r'^(\+62|62|0)8[1-9][0-9]{6,10}$'
-                if not re.match(phone_pattern, no_hp):
-                    errors.append("Format nomor HP tidak valid. Contoh: 08123456789")
 
+            if no_hp:
+                phone_pattern = r'^(\+62|62|0)8[1-9][0-9]{6,10}$'
+
+                if not re.match(phone_pattern, no_hp):
+                    errors.append(
+                        "Format nomor HP tidak valid. Contoh: 08123456789"
+                    )
+                else:
+                    update_data["no_hp"] = no_hp
+            else:
+                update_data["no_hp"] = ""
+
+        # 4. Keterangan hanya diperbarui jika dikirim
+        if keterangan is not None:
+            update_data["keterangan"] = keterangan
+
+        # 5. Hentikan jika validasi gagal
         if errors:
             return ProfileResult.error("Validasi gagal.", errors)
 
-        # ==========================================================
-        # 4. UPDATE
-        # ==========================================================
+        # Tidak ada field yang diminta untuk diperbarui
+        if not update_data:
+            return ProfileResult.error(
+                "Tidak ada data profile yang diperbarui."
+            )
+
+        # 6. Simpan perubahan secara parsial
         try:
             success = ProfileRepository.update(
                 joki_id=joki_id,
-                nama=nama if nama is not None else "",
-                no_hp=no_hp if no_hp is not None else "",
-                keterangan=keterangan if keterangan is not None else "",
+                **update_data,
             )
 
             if not success:
@@ -263,8 +274,9 @@ class ProfileService:
 
             log.info(f"Profile updated: joki_id={joki_id}")
 
-            # Get updated profile
+            # Ambil ulang profile setelah update
             updated = ProfileRepository.get(joki_id)
+
             if updated and "password_hash" in updated:
                 updated.pop("password_hash")
 
@@ -275,7 +287,9 @@ class ProfileService:
 
         except Exception as e:
             log.error(f"Failed to update profile: {e}")
-            return ProfileResult.error(f"Gagal memperbarui profile: {str(e)}")
+            return ProfileResult.error(
+                f"Gagal memperbarui profile: {str(e)}"
+            )
 
     @staticmethod
     def update_nama(

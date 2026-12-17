@@ -1,20 +1,12 @@
 from datetime import datetime
 from typing import Optional
 
-from fastapi import APIRouter, Request, Query
+from fastapi import APIRouter, HTTPException, Request, Query
 
 from app.core.templates import templates
 from app.dependencies.auth import require_admin
 
-from app.portal_joki.repositories.reviews.review_repository import (
-    ReviewRepository,
-)
-from app.portal_joki.repositories.assignments.assignment_repository import (
-    PenugasanRepository,
-)
-from app.portal_joki.repositories.uploads.upload_repository import (
-    UploadRepository,
-)
+from app.portal_joki.modules.reviews.service import ReviewFeatureService
 
 from app.portal_joki.presentation.admin.reviews.helpers import (
     get_review_status_label,
@@ -80,13 +72,13 @@ async def review_list(
             # Antrean upload berdasarkan penugasan.
             is_pending_queue = True
 
-            data = ReviewRepository.get_pending_uploads(
+            data = ReviewFeatureService.get_pending_uploads(
                 limit=limit,
                 offset=offset,
                 penugasan_id=penugasan_id,
             )
 
-            total = ReviewRepository.count_pending_uploads(
+            total = ReviewFeatureService.count_pending_uploads(
                 penugasan_id=penugasan_id,
             )
 
@@ -94,13 +86,13 @@ async def review_list(
             # Riwayat review berdasarkan status.
             is_pending_queue = False
 
-            data = ReviewRepository.get_by_status(
+            data = ReviewFeatureService.get_by_status(
                 status=status,
                 limit=limit,
                 offset=offset,
             )
 
-            total = ReviewRepository.count(
+            total = ReviewFeatureService.count_reviews(
                 status=status,
             )
 
@@ -108,12 +100,12 @@ async def review_list(
             # Seluruh upload yang belum direview.
             is_pending_queue = True
 
-            data = ReviewRepository.get_pending_uploads(
+            data = ReviewFeatureService.get_pending_uploads(
                 limit=limit,
                 offset=offset,
             )
 
-            total = ReviewRepository.count_pending_uploads()
+            total = ReviewFeatureService.count_pending_uploads()
 
         # --------------------------------------------------------------------
         # STATUS LABEL
@@ -178,6 +170,8 @@ async def review_list(
             },
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.exception(
             f"Failed to load review list: {e}"
@@ -243,7 +237,7 @@ async def review_detail(
         # REVIEW DATA
         # --------------------------------------------------------------------
 
-        review = ReviewRepository.get(review_id)
+        review = ReviewFeatureService.get_review(review_id)
 
         if not review:
             return templates.TemplateResponse(
@@ -260,7 +254,7 @@ async def review_detail(
         # ASSIGNMENT DATA
         # --------------------------------------------------------------------
 
-        penugasan = PenugasanRepository.get(
+        penugasan = ReviewFeatureService.get_assignment(
             review.get("penugasan_id")
         )
 
@@ -269,7 +263,7 @@ async def review_detail(
         # Ambil upload sesuai siklus review, bukan upload terbaru.
         # --------------------------------------------------------------------
 
-        upload = UploadRepository.get_by_cycle(
+        upload = ReviewFeatureService.get_upload_by_cycle(
             penugasan_id=review["penugasan_id"],
             nomor=review["nomor"],
         )
@@ -305,6 +299,8 @@ async def review_detail(
             },
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.exception(
             f"Failed to load review detail: {e}"

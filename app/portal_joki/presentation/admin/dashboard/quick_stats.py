@@ -6,13 +6,11 @@ Quick statistics endpoint.
 
 from datetime import datetime
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.dashboard.dashboard_service import (
-    DashboardService,
-)
+from app.portal_joki.modules.dashboard.service import DashboardFeatureService as DashboardService
 from app.utils.logger import log
 
 router = APIRouter()
@@ -43,6 +41,8 @@ async def quick_stats(
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get quick stats: {e}")
 

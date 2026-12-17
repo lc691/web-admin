@@ -1,21 +1,23 @@
 from typing import Optional
 
-from fastapi import APIRouter, Request, Form
+from fastapi import APIRouter, Form, Request
 
 from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.auth.auth_repository import AuthRepository
+from app.portal_joki.modules.master_joki.service import (
+    MasterJokiError,
+    MasterJokiService,
+)
 from app.utils.logger import log
 from app.portal_joki.presentation.admin.master_joki.helpers import redirect_joki
+
 
 router = APIRouter()
 
 
-@router.api_route(
-    "/{joki_id}/update",
-    methods=["POST", "PUT", "PATCH"],
-    name="portal_joki_admin_joki_update",
-)
+@router.post("/{joki_id}/update", name="portal_joki_admin_joki_update")
+@router.put("/{joki_id}/update", name="portal_joki_admin_joki_update_put")
+@router.patch("/{joki_id}/update", name="portal_joki_admin_joki_update_patch")
 async def update_joki(
     request: Request,
     joki_id: int,
@@ -35,26 +37,23 @@ async def update_joki(
         require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
 
     try:
-        kode = kode.strip().upper()
-        if not kode:
-            return redirect_joki(error="invalid_data")
-
-        data = {
-            "kode": kode,
-            "nama": nama.strip(),
-            "no_hp": no_hp,
-            "keterangan": keterangan,
-            "harga_per_judul": harga_per_judul,
-            "max_absen": max_absen,
-            "aktif": aktif,
-        }
-
-        success = AuthRepository.update_profile(joki_id, data)
-
-        if success:
-            return redirect_joki(success="updated")
-        return redirect_joki(error="update_failed")
-
-    except Exception as e:
-        log.exception(f"Gagal mengubah joki {joki_id}: {e}")
+        MasterJokiService.update(
+            joki_id,
+            {
+                "kode": kode,
+                "nama": nama,
+                "no_hp": no_hp,
+                "keterangan": keterangan,
+                "harga_per_judul": harga_per_judul,
+                "max_absen": max_absen,
+                "aktif": aktif,
+            },
+        )
+        return redirect_joki(success="updated")
+    except MasterJokiError as exc:
+        return redirect_joki(
+            error="invalid_data" if exc.code == "validation" else "update_failed"
+        )
+    except Exception as exc:
+        log.exception("Gagal mengubah joki %s: %s", joki_id, exc)
         return redirect_joki(error="update")

@@ -2,12 +2,12 @@
 Portal Joki - Admin Laporan Trend Routes
 """
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.reports.monthly_report_service import (
+from app.portal_joki.modules.reports.service import (
     BulananService,
 )
 from app.utils.logger import log
@@ -54,6 +54,8 @@ async def laporan_trend(
             })
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get trend: {e}")
 

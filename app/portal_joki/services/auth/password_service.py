@@ -5,18 +5,13 @@ Service untuk manajemen password joki.
 """
 
 from typing import Dict, Any, Optional
-from passlib.context import CryptContext
+from app.core.security import (
+    hash_password as security_hash_password,
+    verify_password as security_verify_password,
+)
 
 from app.portal_joki.repositories.auth.auth_repository import AuthRepository
 from app.utils.logger import log
-
-# ==========================================================
-# PASSWORD CONTEXT
-# ==========================================================
-pwd_context = CryptContext(
-    schemes=["bcrypt"],
-    deprecated="auto",
-)
 
 
 # ==========================================================
@@ -39,19 +34,15 @@ class PasswordService:
         plain_password: str,
         password_hash: str,
     ) -> bool:
-        """
-        Verifikasi password plain text terhadap hash.
-
-        Args:
-            plain_password: Password plain text
-            password_hash: Password hash
-
-        Returns:
-            bool: True jika valid
-        """
+        """Verifikasi password menggunakan security core."""
         try:
-            result = pwd_context.verify(plain_password, password_hash)
-            log.debug(f"Password verification: {'success' if result else 'failed'}")
+            result = security_verify_password(
+                plain_password,
+                password_hash,
+            )
+            log.debug(
+                f"Password verification: {'success' if result else 'failed'}"
+            )
             return result
         except Exception as e:
             log.error(f"Password verification error: {e}")
@@ -59,17 +50,9 @@ class PasswordService:
 
     @staticmethod
     def hash(password: str) -> str:
-        """
-        Hash password menggunakan bcrypt.
-
-        Args:
-            password: Password plain text
-
-        Returns:
-            str: Password hash
-        """
+        """Hash password menggunakan security core."""
         try:
-            hashed = pwd_context.hash(password)
+            hashed = security_hash_password(password)
             log.debug("Password hashed successfully")
             return hashed
         except Exception as e:

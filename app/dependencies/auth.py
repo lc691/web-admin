@@ -1,4 +1,5 @@
 from fastapi import Depends, HTTPException, Request, status
+from app.portal_joki.repositories.auth.auth_repository import AuthRepository
 
 
 # ==========================================================
@@ -75,14 +76,33 @@ def get_current_joki(
     # Normalize the Joki identifier across old and new signed sessions.
     # Older cookies may contain `joki_id`/`user_id` without the `id` alias.
     normalized = dict(user)
-    joki_id = normalized.get("joki_id") or normalized.get("id") or normalized.get("user_id")
-    if joki_id is None:
+    raw_joki_id = (
+        normalized.get("joki_id")
+        or normalized.get("id")
+        or normalized.get("user_id")
+    )
+
+    try:
+        joki_id = int(raw_joki_id)
+        if joki_id <= 0:
+            raise ValueError
+    except (TypeError, ValueError):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Session Joki tidak memiliki identitas yang valid.",
         )
-    normalized.setdefault("id", joki_id)
-    normalized.setdefault("joki_id", joki_id)
+
+    # Database errors intentionally propagate.
+    # Do not interpret infrastructure failures as inactive accounts.
+    if not AuthRepository.is_active(joki_id):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Akun Joki tidak aktif atau tidak ditemukan.",
+        )
+
+    normalized["id"] = joki_id
+    normalized["joki_id"] = joki_id
+
     return normalized
 
 

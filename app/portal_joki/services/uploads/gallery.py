@@ -7,9 +7,7 @@ Service untuk menampilkan gallery upload portal joki.
 from typing import Optional, List, Dict, Any
 from datetime import date, datetime, timedelta
 
-from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PenugasanRepository,
-)
+from app.portal_joki.repositories.assignments.assignment_repository import PenugasanRepository
 from app.portal_joki.repositories.uploads.upload_repository import (
     UploadRepository,
 )

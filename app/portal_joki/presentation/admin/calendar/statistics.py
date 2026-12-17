@@ -2,12 +2,12 @@
 Portal Joki - Admin Calendar Stats
 """
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.calendar.calendar_service import (
-    CalendarService,
+from app.portal_joki.modules.calendar.service import (
+    CalendarFeatureService as CalendarService,
 )
 from app.utils.logger import log
 
@@ -20,8 +20,8 @@ router = APIRouter()
 )
 async def month_stats(
     request: Request,
-    year: int = Query(..., description="Tahun"),
-    month: int = Query(..., description="Bulan"),
+    year: int = Query(..., ge=1, le=9999, description="Tahun"),
+    month: int = Query(..., ge=1, le=12, description="Bulan"),
 ):
     """
     Get calendar month statistics (AJAX).
@@ -48,6 +48,7 @@ async def month_stats(
             }
         )
 
+        raise
     except Exception as e:
         log.exception(
             "Failed to get admin calendar stats"

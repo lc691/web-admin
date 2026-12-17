@@ -6,13 +6,11 @@ Dashboard summary endpoint.
 
 from datetime import datetime
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.dashboard.dashboard_service import (
-    DashboardService,
-)
+from app.portal_joki.modules.dashboard.service import DashboardFeatureService as DashboardService
 from app.utils.logger import log
 
 router = APIRouter()
@@ -34,7 +32,7 @@ async def summary(
         require_admin(request)
 
         result = DashboardService.execute_admin()
-        summary = result.summary or {}
+        summary = dict(result.summary or {})
 
         total = summary.get("total_penugasan", 0)
         completed = summary.get("selesai", 0)
@@ -52,6 +50,8 @@ async def summary(
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get dashboard summary: {e}")
 

@@ -2,9 +2,13 @@ from fastapi import APIRouter, Form, Request
 
 from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.auth.auth_repository import AuthRepository
+from app.portal_joki.modules.master_joki.service import (
+    MasterJokiError,
+    MasterJokiService,
+)
 from app.utils.logger import log
 from app.portal_joki.presentation.admin.master_joki.helpers import redirect_joki
+
 
 router = APIRouter()
 
@@ -22,16 +26,12 @@ async def deactivate_joki(
     require_csrf_token(request, csrf_token)
 
     try:
-        success = AuthRepository.delete(
-            joki_id,
-            hard_delete=False,
-        )
-        if success:
-            return redirect_joki(success="deactivated")
+        MasterJokiService.set_status(joki_id, False)
+        return redirect_joki(success="deactivated")
+    except MasterJokiError:
         return redirect_joki(error="deactivate_failed")
-
-    except Exception as e:
-        log.exception(f"Gagal menonaktifkan joki {joki_id}: {e}")
+    except Exception as exc:
+        log.exception("Gagal menonaktifkan joki %s: %s", joki_id, exc)
         return redirect_joki(error="deactivate_failed")
 
 
@@ -48,11 +48,10 @@ async def restore_joki(
     require_csrf_token(request, csrf_token)
 
     try:
-        success = AuthRepository.restore(joki_id)
-        if success:
-            return redirect_joki(success="restored")
+        MasterJokiService.set_status(joki_id, True)
+        return redirect_joki(success="restored")
+    except MasterJokiError:
         return redirect_joki(error="restore_failed")
-
-    except Exception as e:
-        log.exception(f"Gagal mengaktifkan kembali joki {joki_id}: {e}")
+    except Exception as exc:
+        log.exception("Gagal mengaktifkan kembali joki %s: %s", joki_id, exc)
         return redirect_joki(error="restore_failed")

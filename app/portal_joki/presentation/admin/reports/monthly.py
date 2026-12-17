@@ -2,12 +2,12 @@
 Portal Joki - Admin Laporan Rekap Bulanan Routes
 """
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.encoders import jsonable_encoder
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.reports.monthly_report_service import (
+from app.portal_joki.modules.reports.service import (
     BulananService,
 )
 from app.utils.logger import log
@@ -57,6 +57,8 @@ async def rekap_bulanan(
             })
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(
             f"Failed to get monthly recap: {e}"

@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.templating import Jinja2Templates
 
 from app.dependencies.auth import get_current_joki
-from app.portal_joki.services.dashboard.dashboard_service import DashboardService
+from app.portal_joki.modules.dashboard.service import DashboardFeatureService as DashboardService
 from app.core.templates import templates
 
 router = APIRouter(tags=["Portal Joki Dashboard"])

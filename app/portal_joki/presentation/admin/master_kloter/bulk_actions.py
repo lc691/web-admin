@@ -1,8 +1,13 @@
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from app.core.csrf import require_csrf_token
 
-from app.portal_joki.presentation.admin.master_kloter.dependencies import KloterRepository, logger
+from app.core.csrf import require_csrf_token
+from app.portal_joki.modules.master_kloter.service import KloterError, KloterService
+from app.portal_joki.presentation.admin.master_kloter.http_errors import (
+    web_http_exception,
+)
+from app.utils.logger import log
+
 
 router = APIRouter()
 
@@ -15,7 +20,6 @@ def _parse_ids(ids: str) -> list[int]:
     if not parts or any(not value.isdigit() for value in parts):
         raise HTTPException(status_code=400, detail="IDs tidak valid")
 
-    # Hindari pemrosesan ID ganda dari payload form.
     return list(dict.fromkeys(int(value) for value in parts))
 
 
@@ -27,16 +31,22 @@ def bulk_delete(
 ):
     require_csrf_token(request, csrf_token)
     id_list = _parse_ids(ids)
-    deleted = 0
+    try:
+        result = KloterService.bulk_delete(id_list)
+    except KloterError as error:
+        raise web_http_exception(error)
+    except Exception as exc:
+        log.exception("Bulk delete Kloter failed")
+        raise HTTPException(
+            status_code=500,
+            detail="Gagal menghapus data Kloter.",
+        ) from exc
 
-    for kloter_id in id_list:
-        try:
-            KloterRepository.delete(kloter_id)
-            deleted += 1
-        except Exception:
-            logger.exception("Error deleting kloter %s", kloter_id)
-
-    return RedirectResponse(f"/admin/portal-joki/kloter/?deleted={deleted}", status_code=303)
+    deleted = result["deleted"]
+    return RedirectResponse(
+        f"/admin/portal-joki/kloter/?deleted={deleted}",
+        status_code=303,
+    )
 
 
 @router.post("/bulk-status")
@@ -48,6 +58,18 @@ def bulk_status(
 ):
     require_csrf_token(request, csrf_token)
     id_list = _parse_ids(ids)
-    updated = KloterRepository.bulk_update_status(id_list, aktif)
+    try:
+        updated = KloterService.bulk_update_status(id_list, aktif)
+    except KloterError as error:
+        raise web_http_exception(error)
+    except Exception as exc:
+        log.exception("Bulk status update failed for Kloter")
+        raise HTTPException(
+            status_code=500,
+            detail="Gagal mengubah status Kloter.",
+        ) from exc
 
-    return RedirectResponse(f"/admin/portal-joki/kloter/?updated={updated}", status_code=303)
+    return RedirectResponse(
+        f"/admin/portal-joki/kloter/?updated={updated}",
+        status_code=303,
+    )

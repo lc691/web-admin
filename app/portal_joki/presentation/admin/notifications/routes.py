@@ -6,8 +6,7 @@ from fastapi.responses import JSONResponse
 
 from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.notifications.notifications_repository import NotificationRepository
-from app.portal_joki.services.notifications.notifications_service import NotificationService
+from app.portal_joki.modules.notifications.service import NotificationFeatureService as NotificationService
 from app.utils.logger import log
 
 router = APIRouter(tags=["Portal Joki Admin Notifications"])
@@ -37,7 +36,7 @@ async def notifications_mark_read(notification_id: int, request: Request):
     admin = require_admin(request)
     require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
     try:
-        updated = NotificationRepository.mark_read(notification_id, "admin", _admin_id(admin))
+        updated = NotificationService.mark_read(notification_id, "admin", _admin_id(admin))
         if not updated:
             raise HTTPException(status_code=404, detail="Notifikasi tidak ditemukan.")
         return {"success": True}

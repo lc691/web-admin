@@ -24,13 +24,13 @@ class CalendarHolidayTests(unittest.TestCase):
             {"tanggal": "2026-12-31", "nama": "Libur Akhir Tahun"},
         ]
         with patch(
-            "app.portal_joki.services.calendar.calendar_service.CalendarRepository.get_admin_month",
+            "app.portal_joki.modules.calendar.service.CalendarRepository.get_admin_month",
             return_value=[],
         ), patch(
-            "app.portal_joki.services.calendar.calendar_service.CalendarRepository.get_admin_stats",
+            "app.portal_joki.modules.calendar.service.CalendarRepository.get_admin_stats",
             return_value={},
         ), patch(
-            "app.portal_joki.services.calendar.calendar_service.HolidayRepository.get_month",
+            "app.portal_joki.modules.calendar.service.HolidayRepository.get_month",
             return_value=holidays,
         ):
             result = CalendarService.month_admin(tahun=2026, bulan=12)
@@ -53,13 +53,13 @@ class CalendarHolidayTests(unittest.TestCase):
             {"tanggal": date(2026, 12, 25), "nama": "Libur Natal"},
         ]
         with patch(
-            "app.portal_joki.services.calendar.calendar_service.CalendarRepository.get_month",
+            "app.portal_joki.modules.calendar.service.CalendarRepository.get_month",
             return_value=[],
         ), patch(
-            "app.portal_joki.services.calendar.calendar_service.CalendarRepository.get_joki_stats",
+            "app.portal_joki.modules.calendar.service.CalendarRepository.get_joki_stats",
             return_value={},
         ), patch(
-            "app.portal_joki.services.calendar.calendar_service.HolidayRepository.get_month",
+            "app.portal_joki.modules.calendar.service.HolidayRepository.get_month",
             return_value=holidays,
         ):
             result = CalendarService.month(

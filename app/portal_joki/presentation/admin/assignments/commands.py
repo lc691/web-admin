@@ -9,7 +9,6 @@ Tanggung jawab:
 - Mengirim notifikasi berdasarkan perubahan status.
 """
 
-import uuid
 from datetime import timedelta
 
 from fastapi import APIRouter, Form, Request
@@ -18,13 +17,7 @@ from fastapi.responses import JSONResponse
 from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
 
-from app.portal_joki.services.assignments.create_service import CreateService
-from app.portal_joki.services.assignments.delete_service import DeleteService
-from app.portal_joki.services.assignments.progress_service import ProgressService
-from app.portal_joki.services.assignments.update_service import UpdateService
-from app.portal_joki.services.notifications.notifications_service import (
-    NotificationService,
-)
+from app.portal_joki.modules.assignments.service import AssignmentService
 
 from app.portal_joki.presentation.admin.assignments.helpers import (
     get_status_color,
@@ -91,7 +84,7 @@ async def penugasan_create(
             )
 
         # Jalankan proses pembuatan penugasan.
-        result = CreateService.execute(
+        result = AssignmentService.create(
             tanggal=tanggal_date,
             joki_id=joki_id,
             kloter_id=kloter_id,
@@ -104,12 +97,6 @@ async def penugasan_create(
         )
 
         if result.success:
-
-            # Kirim notifikasi kepada Joki setelah penugasan berhasil dibuat.
-            NotificationService.notify_assignment(
-                result.penugasan_id,
-                joki_id,
-            )
 
             return redirect_with_message(
                 f"/admin/portal-joki/penugasan/{result.penugasan_id}",
@@ -191,7 +178,7 @@ async def penugasan_update(
             )
 
         # Jalankan proses pembaruan penugasan.
-        result = UpdateService.execute(
+        result = AssignmentService.update(
             penugasan_id=penugasan_id,
             tanggal=tanggal_date,
             joki_id=joki_id,
@@ -258,7 +245,7 @@ async def penugasan_delete(
 
     try:
         # Jalankan proses penghapusan beserta data terkait.
-        result = DeleteService.execute(
+        result = AssignmentService.delete(
             penugasan_id=penugasan_id,
             force=True,
             delete_related=True,
@@ -332,7 +319,7 @@ async def penugasan_update_status(
 
         admin_username = admin.get("username", "admin")
 
-        result = ProgressService.execute(
+        result = AssignmentService.update_status(
             penugasan_id=penugasan_id,
             status=status,
             updated_by=admin_username,
@@ -347,46 +334,6 @@ async def penugasan_update_status(
                 },
                 status_code=400,
             )
-
-        # ============================================================
-        # 3. AMBIL INFORMASI PERUBAHAN
-        # ============================================================
-
-        old_status = result.old_status
-        new_status = result.status
-
-        data = getattr(result, "data", None) or {}
-
-        joki_id = data.get("joki_id")
-
-        # ============================================================
-        # 4. NOTIFIKASI
-        # ============================================================
-
-        # Hanya kirim jika status benar-benar berubah.
-        if old_status != new_status and joki_id:
-
-            # ID unik untuk setiap transisi status.
-            # Memungkinkan Revisi berulang menghasilkan notifikasi baru.
-            transition_id = uuid.uuid4().hex
-
-            # Admin meminta Joki melakukan revisi.
-            if new_status == ProgressService.STATUS_REVISI:
-
-                NotificationService.notify_status_revision(
-                    assignment_id=penugasan_id,
-                    joki_id=int(joki_id),
-                    transition_id=transition_id,
-                )
-
-            # Admin menyetujui pekerjaan.
-            elif new_status == ProgressService.STATUS_SELESAI:
-
-                NotificationService.notify_status_approval(
-                    assignment_id=penugasan_id,
-                    joki_id=int(joki_id),
-                    transition_id=transition_id,
-                )
 
         # ============================================================
         # 5. RESPONSE

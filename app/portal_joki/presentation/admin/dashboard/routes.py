@@ -7,13 +7,11 @@ Dashboard utama.
 from datetime import datetime
 from typing import Optional
 
-from fastapi import APIRouter, Request, Query
+from fastapi import APIRouter, HTTPException, Request, Query
 from app.core.templates import templates
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.dashboard.dashboard_service import (
-    DashboardService,
-)
+from app.portal_joki.modules.dashboard.service import DashboardFeatureService as DashboardService
 from app.portal_joki.presentation.admin.dashboard.helpers import format_dashboard_result, format_calendar_data
 from app.utils.logger import log
 
@@ -80,6 +78,8 @@ async def dashboard(
             },
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to load admin dashboard: {e}")
         return templates.TemplateResponse(

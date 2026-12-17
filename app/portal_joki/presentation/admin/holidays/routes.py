@@ -7,7 +7,9 @@ from fastapi import APIRouter, Query, Request
 
 from app.core.templates import templates
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.calendar.holiday_service import HolidayService
+from app.portal_joki.modules.holidays.service import (
+    HolidayFeatureService as HolidayService,
+)
 from app.utils.logger import log
 
 from app.portal_joki.presentation.admin.holidays.helpers import extract_rows, get_month_name
@@ -19,7 +21,7 @@ router = APIRouter()
 @router.get("/", name="portal_joki_admin_holiday")
 async def holiday_list(
     request: Request,
-    year: Optional[int] = Query(None, description="Tahun"),
+    year: Optional[int] = Query(None, ge=1, le=9999, description="Tahun"),
     month: Optional[int] = Query(None, description="Bulan"),
 ):
     """Render admin holiday list page."""

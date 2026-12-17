@@ -4,11 +4,11 @@ Portal Joki - Admin Laporan Harian Routes
 
 from datetime import datetime
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.reports.daily_report_service import (
+from app.portal_joki.modules.reports.service import (
     HarianService,
 )
 from app.utils.logger import log
@@ -66,6 +66,8 @@ async def laporan_harian(
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get daily report: {e}")
 

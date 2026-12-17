@@ -5,11 +5,11 @@ Portal Joki - Admin Calendar Page
 from datetime import date, datetime
 from typing import Optional
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.calendar.calendar_service import (
-    CalendarService,
+from app.portal_joki.modules.calendar.service import (
+    CalendarFeatureService as CalendarService,
 )
 from app.core.templates import templates
 from app.utils.logger import log
@@ -23,7 +23,7 @@ router = APIRouter()
 )
 async def calendar_page(
     request: Request,
-    year: Optional[int] = Query(None, description="Tahun"),
+    year: Optional[int] = Query(None, ge=1, le=9999, description="Tahun"),
     month: Optional[int] = Query(None, description="Bulan"),
     today: bool = Query(False, description="Buka hari ini"),
 ):
@@ -74,6 +74,7 @@ async def calendar_page(
             },
         )
 
+        raise
     except Exception as e:
         log.exception(
             "Failed to load admin calendar page"

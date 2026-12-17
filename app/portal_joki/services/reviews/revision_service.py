@@ -104,6 +104,7 @@ class RevisiService:
         komentar: str,
         reviewed_by: str = "admin",
         skip_upload_check: bool = False,
+        nomor: Optional[int] = None,
     ) -> RevisiResult:
         """
         Kirim revisi penugasan.
@@ -182,9 +183,17 @@ class RevisiService:
         # ==========================================================
         # 4. SIMPAN REVIEW + STATUS DALAM SATU TRANSAKSI
         # ==========================================================
+        if nomor is None:
+            latest_upload = UploadRepository.get_latest_by_penugasan(penugasan_id)
+            if latest_upload:
+                nomor = latest_upload.get("nomor")
+        if not nomor:
+            return RevisiResult.error("Belum ada upload untuk penugasan ini. Upload terlebih dahulu.")
+
         try:
             review_id, transaction_error = create_review_and_update_status(
                 penugasan_id=penugasan_id,
+                nomor=int(nomor),
                 review_status=RevisiService.STATUS_REVISI,
                 assignment_status=RevisiService.STATUS_REVISI,
                 komentar=komentar,

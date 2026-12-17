@@ -14,8 +14,8 @@ router = APIRouter(
     tags=["Portal Joki Admin"],
 )
 
-router.include_router(pages_router)
-router.include_router(mutations_router)
 router.include_router(queries_router)
+router.include_router(mutations_router)
+router.include_router(pages_router)
 
 __all__ = ["router"]

@@ -8,7 +8,6 @@ from app.portal_joki.presentation.admin.reports.routes import router as page_rou
 from app.portal_joki.presentation.admin.reports.daily import router as harian_router
 from app.portal_joki.presentation.admin.reports.monthly import router as bulanan_router
 from app.portal_joki.presentation.admin.reports.statistics import router as statistik_router
-from app.portal_joki.presentation.admin.reports.summary import router as rekap_router
 from app.portal_joki.presentation.admin.reports.trends import router as trend_router
 from app.portal_joki.presentation.admin.reports.yearly import router as tahunan_router
 from app.portal_joki.presentation.admin.reports.comparison import router as perbandingan_router
@@ -24,7 +23,6 @@ router.include_router(page_router)
 router.include_router(harian_router)
 router.include_router(bulanan_router)
 router.include_router(statistik_router)
-router.include_router(rekap_router)
 router.include_router(trend_router)
 router.include_router(tahunan_router)
 router.include_router(perbandingan_router)

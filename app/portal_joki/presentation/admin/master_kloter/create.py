@@ -1,8 +1,13 @@
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from app.core.csrf import require_csrf_token
 
-from app.portal_joki.presentation.admin.master_kloter.dependencies import KloterRepository, logger
+from app.core.csrf import require_csrf_token
+from app.portal_joki.modules.master_kloter.service import KloterError, KloterService
+from app.portal_joki.presentation.admin.master_kloter.http_errors import (
+    web_http_exception,
+)
+from app.utils.logger import log
+
 
 router = APIRouter()
 
@@ -19,26 +24,20 @@ def add(
 ):
     require_csrf_token(request, csrf_token)
     try:
-        if KloterRepository.exists_kode(kode):
-            raise HTTPException(status_code=400, detail="Kode sudah digunakan.")
-
-        if KloterRepository.exists_nama(nama):
-            raise HTTPException(status_code=400, detail="Nama sudah digunakan.")
-
-        KloterRepository.create(
+        KloterService.create(
             kode=kode,
             nama=nama,
             keterangan=keterangan,
             urutan=urutan,
             aktif=aktif,
         )
-    except HTTPException:
-        raise
+    except KloterError as error:
+        raise web_http_exception(error)
     except Exception as exc:
-        logger.exception("Error adding kloter")
+        log.exception("Error adding Kloter")
         raise HTTPException(
             status_code=500,
-            detail=f"Gagal menambah data kloter: {str(exc)}",
+            detail="Gagal menambah data Kloter.",
         ) from exc
 
     return RedirectResponse("/admin/portal-joki/kloter/?success=1", status_code=303)

@@ -5,10 +5,7 @@ from fastapi import APIRouter, Form, Request
 from fastapi.responses import JSONResponse
 from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.reviews.review_transaction_repository import create_review_and_update_status
-from app.portal_joki.services.reviews.comment_service import CommentService
-from app.portal_joki.repositories.assignments.assignment_repository import PenugasanRepository
-from app.portal_joki.services.notifications.notifications_service import NotificationService
+from app.portal_joki.modules.reviews.service import ReviewFeatureService
 from app.utils.logger import log
 
 router = APIRouter()
@@ -20,24 +17,22 @@ def _cycle_action(request: Request, penugasan_id: int, nomor: int, status: int,
     if status in (2, 3) and not (komentar and komentar.strip()):
         return JSONResponse({"success": False, "error": "Komentar wajib diisi."}, status_code=400)
     try:
-        review_id, error = create_review_and_update_status(
-            penugasan_id=penugasan_id, nomor=nomor, review_status=status,
-            assignment_status=assignment_status, komentar=(komentar.strip() if komentar else None),
+        review_id, error = ReviewFeatureService.process_cycle(
+            penugasan_id=penugasan_id,
+            nomor=nomor,
+            review_status=status,
+            assignment_status=assignment_status,
+            komentar=komentar,
             reviewed_by=admin.get("username", "admin"),
         )
         if error:
             return JSONResponse({"success": False, "error": error}, status_code=400)
-        if status == 1:
-            try:
-                assignment = PenugasanRepository.get(penugasan_id)
-                if assignment and assignment.get("joki_id"):
-                    NotificationService.notify_approval(
-                        assignment_id=penugasan_id, review_id=review_id,
-                        joki_id=int(assignment["joki_id"]),
-                    )
-            except Exception:
-                log.exception("Gagal mengirim notifikasi approval")
-        return JSONResponse({"success": True, "message": {1: "Upload berhasil disetujui.", 2: "Revisi berhasil dikirim.", 3: "Upload berhasil ditolak."}[status], "review_id": review_id})
+        message = {
+            1: "Upload berhasil disetujui.",
+            2: "Revisi berhasil dikirim.",
+            3: "Upload berhasil ditolak.",
+        }[status]
+        return JSONResponse({"success": True, "message": message, "review_id": review_id})
     except Exception as exc:
         log.exception("Gagal memproses review siklus")
         return JSONResponse({"success": False, "error": str(exc)}, status_code=500)
@@ -77,7 +72,7 @@ async def review_comment(
                 "error": "Komentar tidak boleh kosong.",
             }, status_code=400)
 
-        result = CommentService.execute(
+        result = ReviewFeatureService.update_comment(
             review_id=review_id,
             komentar=komentar,
             updated_by=admin.get("username", "admin"),

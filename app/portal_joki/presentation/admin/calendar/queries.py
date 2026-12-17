@@ -2,12 +2,13 @@
 Portal Joki - Admin Calendar Data
 """
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.calendar.calendar_service import (
-    CalendarService,
+from app.portal_joki.modules.calendar.service import (
+    CalendarFeatureService as CalendarService,
 )
 from app.utils.logger import log
 
@@ -20,8 +21,8 @@ router = APIRouter()
 )
 async def calendar_data(
     request: Request,
-    year: int = Query(..., description="Tahun"),
-    month: int = Query(..., description="Bulan"),
+    year: int = Query(..., ge=1, le=9999, description="Tahun"),
+    month: int = Query(..., ge=1, le=12, description="Bulan"),
 ):
     """
     Get calendar data (AJAX).
@@ -39,17 +40,20 @@ async def calendar_data(
         )
 
         return JSONResponse(
-            {
-                "success": True,
-                "year": result.tahun,
-                "month": result.bulan,
-                "month_name": result.month_name,
-                "calendar": result.calendar,
-                "holidays": result.holidays,
-                "stats": result.stats,
-            }
+            jsonable_encoder(
+                {
+                    "success": True,
+                    "year": result.tahun,
+                    "month": result.bulan,
+                    "month_name": result.month_name,
+                    "calendar": result.calendar,
+                    "holidays": result.holidays,
+                    "stats": result.stats,
+                }
+            )
         )
 
+        raise
     except Exception as e:
         log.exception(
             "Failed to get admin calendar data"

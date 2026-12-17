@@ -1,11 +1,12 @@
 from typing import Optional
 
-from fastapi import APIRouter, Request, Query
+from fastapi import APIRouter, Query, Request
 
 from app.core.templates import templates
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.auth.auth_repository import AuthRepository
+from app.portal_joki.modules.master_joki.service import MasterJokiService
 from app.utils.logger import log
+
 
 router = APIRouter()
 
@@ -18,10 +19,6 @@ async def master_joki_list(
     page: int = Query(1, ge=1),
 ):
     admin = require_admin(request)
-    limit = 20
-    offset = (page - 1) * limit
-    active_only = status == "active"
-
     context = {
         "request": request,
         "admin": admin,
@@ -33,28 +30,14 @@ async def master_joki_list(
     }
 
     try:
-        joki_list = AuthRepository.get_all(
-            limit=limit,
-            offset=offset,
-            active_only=active_only,
-            order_by="id",
-            order_dir="DESC",
+        context["joki_list"] = MasterJokiService.list(
+            q=q,
+            status=status,
+            page=page,
+            limit=20,
         )
-
-        # Pertahankan perilaku pencarian yang sebelumnya dilakukan di Python.
-        if q:
-            keyword = q.lower().strip()
-            joki_list = [
-                j for j in joki_list
-                if keyword in str(j.get("nama", "")).lower()
-                or keyword in str(j.get("kode", "")).lower()
-                or keyword in str(j.get("no_hp", "")).lower()
-            ]
-
-        context["joki_list"] = joki_list
-
-    except Exception as e:
-        log.exception(f"Gagal memuat Master Joki: {e}")
+    except Exception as exc:
+        log.exception("Gagal memuat Master Joki: %s", exc)
         context["error"] = "Gagal memuat data joki."
 
     return templates.TemplateResponse(

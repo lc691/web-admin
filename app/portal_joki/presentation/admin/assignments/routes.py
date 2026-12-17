@@ -8,11 +8,7 @@ from fastapi.responses import RedirectResponse, JSONResponse
 
 from app.core.templates import templates
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.auth.auth_repository import AuthRepository
-from app.portal_joki.repositories.assignments.kloter_repository import KloterRepository
-from app.portal_joki.repositories.assignments.assignment_repository import PenugasanRepository
-from app.portal_joki.services.assignments.detail_service import DetailService
-from app.portal_joki.services.assignments.list_service import ListService
+from app.portal_joki.modules.assignments.service import AssignmentService
 from app.utils.logger import log
 
 from app.portal_joki.presentation.admin.assignments.helpers import get_status_color, get_status_label, parse_date, redirect_with_message
@@ -40,7 +36,7 @@ async def penugasan_list(
     try:
         admin = require_admin(request)
         selected_date = parse_date(tanggal)
-        result = ListService.all(
+        result = AssignmentService.list_all(
             limit=limit,
             offset=(page - 1) * limit,
             status=status,
@@ -53,8 +49,8 @@ async def penugasan_list(
         if not result.success:
             raise RuntimeError(result.message)
 
-        joki_list = AuthRepository.get_active()
-        kloter_list = KloterRepository.get_active()
+        joki_list = AssignmentService.get_active_joki()
+        kloter_list = AssignmentService.get_active_kloter()
         total = result.total
         total_pages = max(1, (total + limit - 1) // limit)
 
@@ -125,8 +121,8 @@ async def penugasan_create_page(request: Request):
                 "admin": admin,
                 "mode": "create",
                 "today": datetime.now().date().isoformat(),
-                "joki_list": AuthRepository.get_active(),
-                "kloter_list": KloterRepository.get_active(),
+                "joki_list": AssignmentService.get_active_joki(),
+                "kloter_list": AssignmentService.get_active_kloter(),
                 "generated_at": datetime.now(),
             },
         )
@@ -143,11 +139,9 @@ async def penugasan_next_absen(request: Request, joki_id: int, tanggal: str):
     try:
         require_admin(request)
         selected_date = parse_date(tanggal)
-        joki = next((item for item in AuthRepository.get_active() if int(item["id"]) == joki_id), None)
-        if not joki:
+        result = AssignmentService.get_next_absen(selected_date, joki_id)
+        if result is None:
             return JSONResponse({"success": False, "message": "Joki tidak ditemukan atau tidak aktif."}, status_code=404)
-        max_absen = int(joki.get("max_absen") or 4)
-        result = PenugasanRepository.get_next_absen(selected_date, joki_id, max_absen)
         return JSONResponse({"success": True, **result})
     except ValueError:
         return JSONResponse({"success": False, "message": "Format tanggal tidak valid."}, status_code=422)
@@ -161,7 +155,7 @@ async def penugasan_edit_page(request: Request, penugasan_id: int):
     """Menampilkan form edit penugasan."""
     try:
         admin = require_admin(request)
-        result = DetailService.execute(
+        result = AssignmentService.detail(
             penugasan_id=penugasan_id,
             include_related=False,
         )
@@ -179,8 +173,8 @@ async def penugasan_edit_page(request: Request, penugasan_id: int):
                 "admin": admin,
                 "mode": "edit",
                 "penugasan": result.data,
-                "joki_list": AuthRepository.get_active(),
-                "kloter_list": KloterRepository.get_active(),
+                "joki_list": AssignmentService.get_active_joki(),
+                "kloter_list": AssignmentService.get_active_kloter(),
                 "generated_at": datetime.now(),
             },
         )
@@ -209,7 +203,7 @@ async def penugasan_detail(request: Request, penugasan_id: int):
 
     try:
         admin = require_admin(request)
-        result = DetailService.execute(
+        result = AssignmentService.detail(
             penugasan_id=penugasan_id,
             include_related=True,
         )

@@ -1,12 +1,16 @@
 from typing import Optional
 
-from fastapi import APIRouter, Request, Form
+from fastapi import APIRouter, Form, Request
 
 from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.auth.password_service import PasswordService
+from app.portal_joki.modules.master_joki.service import (
+    MasterJokiError,
+    MasterJokiService,
+)
 from app.utils.logger import log
 from app.portal_joki.presentation.admin.master_joki.helpers import redirect_joki
+
 
 router = APIRouter()
 
@@ -25,17 +29,13 @@ async def reset_joki_password(
     require_csrf_token(request, csrf_token)
 
     try:
-        result = PasswordService.reset(
+        MasterJokiService.reset_password(
             joki_id,
             new_password.strip() if new_password else None,
         )
-
-        if result.get("success"):
-            # Password tidak pernah dikirim melalui URL/query string.
-            return redirect_joki(success="password_reset")
-
+        return redirect_joki(success="password_reset")
+    except MasterJokiError:
         return redirect_joki(error="password_reset")
-
-    except Exception as e:
-        log.exception(f"Gagal reset password joki {joki_id}: {e}")
+    except Exception as exc:
+        log.exception("Gagal reset password joki %s: %s", joki_id, exc)
         return redirect_joki(error="password_reset")

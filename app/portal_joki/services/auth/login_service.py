@@ -1,22 +1,28 @@
 """
 Portal Joki - Login Service
 
-Service untuk proses login, logout, dan manajemen password joki.
+Tanggung jawab:
+- Autentikasi login Joki.
+- Memeriksa status aktif.
+- Memverifikasi password melalui PasswordService.
+- Memperbarui informasi login.
+- Menyediakan compatibility method untuk pemanggilan lama.
 """
 
 from typing import Optional, Dict, Any
 from datetime import datetime
-from app.core.security import hash_password, verify_password
+
 from app.portal_joki.repositories.auth.auth_repository import AuthRepository
+from app.portal_joki.services.auth.password_service import PasswordService
 from app.utils.logger import log
 
+
 # ==========================================================
-# RESULT CLASS
+# RESULT
 # ==========================================================
+
 class LoginResult:
-    """
-    Result object untuk proses login.
-    """
+    """Hasil proses autentikasi."""
 
     def __init__(
         self,
@@ -31,7 +37,6 @@ class LoginResult:
         self.data = data or {}
 
     def to_dict(self) -> Dict[str, Any]:
-        """Convert result to dictionary."""
         return {
             "success": self.success,
             "message": self.message,
@@ -40,30 +45,24 @@ class LoginResult:
         }
 
     @classmethod
-    def success(cls, message: str, user: Dict[str, Any]) -> "LoginResult":
-        """Create success result."""
+    def success_result(
+        cls,
+        message: str,
+        user: Optional[Dict[str, Any]] = None,
+    ) -> "LoginResult":
         return cls(True, message, user)
 
     @classmethod
     def error(cls, message: str) -> "LoginResult":
-        """Create error result."""
         return cls(False, message)
 
 
 # ==========================================================
 # LOGIN SERVICE
 # ==========================================================
-class LoginService:
-    """
-    Service Login Portal Joki.
 
-    Business Flow:
-    1. Cek kode joki
-    2. Cek aktif
-    3. Cek password
-    4. Update last_login
-    5. Return user
-    """
+class LoginService:
+    """Service autentikasi Joki."""
 
     @staticmethod
     def login(
@@ -71,86 +70,89 @@ class LoginService:
         password: str,
         ip_address: Optional[str] = None,
     ) -> LoginResult:
-        """
-        Proses login joki.
 
-        Args:
-            kode: Kode login joki
-            password: Password plain text
-            ip_address: IP address (untuk logging)
+        if not isinstance(kode, str) or not kode.strip():
+            return LoginResult.error("Kode joki harus diisi.")
 
-        Returns:
-            LoginResult: Hasil login
-        """
+        if not isinstance(password, str) or not password:
+            return LoginResult.error("Password harus diisi.")
+
         kode = kode.strip().upper()
-        log.info(f"Login attempt: {kode} | IP: {ip_address or 'unknown'}")
 
-        # ==========================================================
-        # 1. Cari Joki
-        # ==========================================================
+        log.info(
+            "Login attempt: %s | IP: %s",
+            kode,
+            ip_address or "unknown",
+        )
+
+        # 1. Cari pengguna
         user = AuthRepository.get_by_kode(kode)
 
         if not user:
-            log.warning(f"Login failed: kode not found - {kode}")
+            log.warning("Login failed: kode not found - %s", kode)
             return LoginResult.error("Kode joki tidak ditemukan.")
 
-        # ==========================================================
-        # 2. Status Aktif
-        # ==========================================================
+        # 2. Periksa status aktif
         if not user.get("aktif", False):
-            log.warning(f"Login failed: inactive user - {kode}")
-            return LoginResult.error("Joki sudah dinonaktifkan. Hubungi admin.")
+            log.warning("Login failed: inactive user - %s", kode)
+            return LoginResult.error(
+                "Joki sudah dinonaktifkan. Hubungi admin."
+            )
 
-        # ==========================================================
-        # 3. Password Validation
-        # ==========================================================
-        if not user.get("password_hash"):
-            log.warning(f"Login failed: no password set - {kode}")
-            return LoginResult.error("Password belum dibuat. Hubungi admin.")
+        # 3. Periksa keberadaan password
+        password_hash = user.get("password_hash")
 
-        # ==========================================================
-        # 4. Verifikasi Password
-        # ==========================================================
-        try:
-            password_valid = verify_password(password, user["password_hash"])
-        except Exception as e:
-            log.error(f"Password verification error for {kode}: {e}")
-            return LoginResult.error("Terjadi kesalahan verifikasi password.")
+        if not password_hash:
+            log.warning("Login failed: no password set - %s", kode)
+            return LoginResult.error(
+                "Password belum dibuat. Hubungi admin."
+            )
 
-        if not password_valid:
-            log.warning(f"Login failed: wrong password - {kode}")
+        # 4. Verifikasi password
+        if not PasswordService.verify(password, password_hash):
+            log.warning("Login failed: wrong password - %s", kode)
             return LoginResult.error("Password salah.")
 
-        # ==========================================================
-        # 5. Update Last Login
-        # ==========================================================
+        # 5. Update waktu login
+        user_id = user["id"]
+
         try:
-            AuthRepository.update_last_login(user["id"])
-            log.info(f"Updated last_login for: {kode}")
-        except Exception as e:
-            log.error(f"Failed to update last_login for {kode}: {e}")
-            # Non-critical, continue
+            AuthRepository.update_last_login(user_id)
+        except Exception:
+            # Tetap mempertahankan perilaku lama:
+            # kegagalan update last_login tidak membatalkan login.
+            log.exception(
+                "Failed to update last_login for %s",
+                kode,
+            )
 
-        # ==========================================================
-        # 6. Refresh Data
-        # ==========================================================
-        original_user_id = user["id"]
-        refreshed_user = AuthRepository.get_by_id(original_user_id)
-        user = refreshed_user or user
+        # 6. Ambil data terbaru
+        refreshed_user = AuthRepository.get_by_id(user_id)
 
-        # Remove sensitive data for return
-        if user and "password_hash" in user:
-            user_copy = user.copy()
-            user_copy.pop("password_hash", None)
-        else:
-            user_copy = user
+        if refreshed_user:
+            user = refreshed_user
 
-        log.info(f"Login successful: {kode} | ID: {original_user_id}")
+        # 7. Hilangkan informasi sensitif
+        safe_user = {
+            key: value
+            for key, value in user.items()
+            if key != "password_hash"
+        }
 
-        return LoginResult.success(
-            "Login berhasil.",
-            user_copy,
+        log.info(
+            "Login successful: %s | ID: %s",
+            kode,
+            user_id,
         )
+
+        return LoginResult.success_result(
+            "Login berhasil.",
+            safe_user,
+        )
+
+    # ======================================================
+    # COMPATIBILITY METHODS
+    # ======================================================
 
     @staticmethod
     def change_password(
@@ -158,217 +160,83 @@ class LoginService:
         password_baru: str,
         old_password: Optional[str] = None,
     ) -> LoginResult:
-        """
-        Change password for joki.
 
-        Args:
-            joki_id: ID joki
-            password_baru: Password baru
-            old_password: Password lama (opsional, untuk verifikasi)
+        result = PasswordService.change(
+            joki_id=joki_id,
+            password_baru=password_baru,
+            password_lama=old_password,
+        )
 
-        Returns:
-            LoginResult: Hasil perubahan password
-        """
-        log.info(f"Change password attempt for joki_id: {joki_id}")
+        if result.get("success"):
+            return LoginResult.success_result(
+                result.get("message", "Password berhasil diubah.")
+            )
 
-        # ==========================================================
-        # 1. Validate user exists
-        # ==========================================================
-        user = AuthRepository.get_by_id(joki_id)
-
-        if not user:
-            log.warning(f"Change password failed: user not found - {joki_id}")
-            return LoginResult.error("Joki tidak ditemukan.")
-
-        # ==========================================================
-        # 2. Verify old password if provided
-        # ==========================================================
-        if old_password is not None:
-            if not user.get("password_hash"):
-                return LoginResult.error("Password belum dibuat.")
-
-            if not verify_password(old_password, user["password_hash"]):
-                log.warning(f"Change password failed: wrong old password - {joki_id}")
-                return LoginResult.error("Password lama salah.")
-
-        # ==========================================================
-        # 3. Validate new password
-        # ==========================================================
-        password_validation = LoginService.validate_password(password_baru)
-        if not password_validation["valid"]:
-            return LoginResult.error(password_validation["message"])
-
-        # ==========================================================
-        # 4. Update password
-        # ==========================================================
-        try:
-            password_hash = hash_password(password_baru)
-            updated = AuthRepository.update_password(joki_id, password_hash)
-            if not updated:
-                return LoginResult.error("Gagal mengubah password.")
-
-            log.info(f"Password changed successfully for joki_id: {joki_id}")
-            return LoginResult.success("Password berhasil diubah.", None)
-
-        except Exception as e:
-            log.error(f"Failed to change password for joki_id {joki_id}: {e}")
-            return LoginResult.error("Gagal mengubah password.")
+        return LoginResult.error(
+            result.get("message", "Gagal mengubah password.")
+        )
 
     @staticmethod
     def verify_password(
         plain_password: str,
         password_hash: str,
     ) -> bool:
-        """
-        Verify plain password against hash.
-
-        Args:
-            plain_password: Password plain text
-            password_hash: Password hash
-
-        Returns:
-            bool: True jika valid
-        """
-        try:
-            return verify_password(plain_password, password_hash)
-        except Exception as e:
-            log.error(f"Password verification error: {e}")
-            return False
+        return PasswordService.verify(
+            plain_password,
+            password_hash,
+        )
 
     @staticmethod
-    def hash_password(
-        password: str,
-    ) -> str:
-        """
-        Hash password using bcrypt.
-
-        Args:
-            password: Password plain text
-
-        Returns:
-            str: Password hash
-        """
-        return hash_password(password)
+    def hash_password(password: str) -> str:
+        return PasswordService.hash(password)
 
     @staticmethod
     def validate_password(
         password: str,
         min_length: int = 8,
     ) -> Dict[str, Any]:
-        """
-        Validate password strength.
 
-        Args:
-            password: Password to validate
-            min_length: Minimum length
-
-        Returns:
-            dict: Validation result
-        """
-        errors = []
-
-        if len(password) < min_length:
-            errors.append(f"Password minimal {min_length} karakter.")
-
-        if not any(c.isupper() for c in password):
-            errors.append("Password harus mengandung huruf kapital.")
-
-        if not any(c.islower() for c in password):
-            errors.append("Password harus mengandung huruf kecil.")
-
-        if not any(c.isdigit() for c in password):
-            errors.append("Password harus mengandung angka.")
-
-        # Cek common passwords
-        common_passwords = {
-            "password", "12345678", "qwerty123", "admin123",
-            "password123", "123456789", "admin", "root",
-            "joki123", "abcdefgh", "11111111", "test1234"
-        }
-
-        if password.lower() in common_passwords:
-            errors.append("Password terlalu umum/lemah.")
-
-        return {
-            "valid": len(errors) == 0,
-            "errors": errors,
-            "message": "Password valid." if len(errors) == 0 else " ".join(errors),
-        }
+        return PasswordService.validate(
+            password,
+            min_length=min_length,
+        )
 
     @staticmethod
     def reset_password(
         joki_id: int,
         new_password: Optional[str] = None,
     ) -> LoginResult:
-        """
-        Reset password (admin function).
 
-        Args:
-            joki_id: ID joki
-            new_password: Password baru (opsional, akan generate jika None)
+        result = PasswordService.reset(
+            joki_id=joki_id,
+            new_password=new_password,
+        )
 
-        Returns:
-            LoginResult: Hasil reset password
-        """
-        import secrets
-        import string
-
-        log.info(f"Reset password attempt for joki_id: {joki_id}")
-
-        # ==========================================================
-        # 1. Validate user exists
-        # ==========================================================
-        user = AuthRepository.get_by_id(joki_id)
-
-        if not user:
-            log.warning(f"Reset password failed: user not found - {joki_id}")
-            return LoginResult.error("Joki tidak ditemukan.")
-
-        # ==========================================================
-        # 2. Generate or use provided password
-        # ==========================================================
-        if new_password is None:
-            # Generate random password: 12 chars with upper, lower, digits
-            alphabet = string.ascii_letters + string.digits
-            new_password = ''.join(secrets.choice(alphabet) for _ in range(12))
-
-        # Validate password (if provided manually)
-        if new_password:
-            validation = LoginService.validate_password(new_password)
-            if not validation["valid"]:
-                return LoginResult.error(validation["message"])
-
-        # ==========================================================
-        # 3. Update password
-        # ==========================================================
-        try:
-            password_hash = hash_password(new_password)
-            updated = AuthRepository.update_password(joki_id, password_hash)
-            if not updated:
-                return LoginResult.error("Gagal mereset password.")
-
-            log.info(f"Password reset successfully for joki_id: {joki_id}")
-
-            return LoginResult.success(
-                f"Password berhasil direset. Password baru: {new_password}",
-                {"new_password": new_password},
+        if not result.get("success"):
+            return LoginResult.error(
+                result.get("message", "Gagal mereset password.")
             )
 
-        except Exception as e:
-            log.error(f"Failed to reset password for joki_id {joki_id}: {e}")
-            return LoginResult.error("Gagal mereset password.")
+        new_password_result = (
+            result.get("new_password")
+            if result.get("generated")
+            else new_password
+        )
+
+        return LoginResult(
+            success=True,
+            message=result.get("message", "Password berhasil direset."),
+            user=result.get("user"),
+            data={
+                "new_password": new_password_result,
+            },
+        )
 
     @staticmethod
-    def get_joki_session_data(user: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Prepare session data for authenticated joki.
+    def get_joki_session_data(
+        user: Dict[str, Any],
+    ) -> Dict[str, Any]:
 
-        Args:
-            user: User data from repository
-
-        Returns:
-            dict: Session data (without password hash)
-        """
         if not user:
             return {}
 
@@ -383,6 +251,7 @@ class LoginService:
 
 
 # ==========================================================
-# SINGLETON INSTANCE
+# SINGLETON
 # ==========================================================
+
 login_service = LoginService()

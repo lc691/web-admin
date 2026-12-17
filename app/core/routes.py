@@ -44,7 +44,10 @@ class RouterRegistry:
             else:
                 app.include_router(router, tags=tags)
 
-            log.debug(f"   ✅ Router registered: {router.__class__.__name__ if hasattr(router, '__class__') else router.prefix if hasattr(router, 'prefix') else 'Unknown'}")
+            log.debug(
+                f"   ✅ Router registered: "
+                f"{router.__class__.__name__ if hasattr(router, '__class__') else router.prefix if hasattr(router, 'prefix') else 'Unknown'}"
+            )
 
         log.info(f"✅ Registered {self._router_count} routers")
         return app
@@ -69,6 +72,7 @@ def get_routers() -> list:
     # 1. AUTH & USERS
     # ================================
     from app.portal_joki.auth import router as auth_router
+
     from app.users.routes import router as user_router
     from app.admins.routes import router as admins_router
 
@@ -130,6 +134,7 @@ def get_routers() -> list:
     # ================================
     from app.portal_joki.presentation.admin import router as portal_joki_admin_router
     from app.portal_joki.presentation.joki import router as portal_joki_router
+    from app.portal_joki.presentation.android.routes import router as portal_joki_android_router
 
     # ================================
     # 9. DASHBOARD
@@ -143,9 +148,9 @@ def get_routers() -> list:
         # ===== PUBLIC WEBSITE =====
         (public_router, None, ["public"]),
 
-
         # ===== AUTH & USERS =====
         (auth_router, None, ["auth"]),
+        (portal_joki_android_router, None, ["api", "android"]),
         (user_router, None, ["users"]),
         (admins_router, None, ["admins"]),
 
@@ -178,7 +183,7 @@ def get_routers() -> list:
         (channels_page_router, None, ["soundon", "channels"]),
         (channels_api_router, "/api", ["soundon", "channels"]),
 
-        (artist_page_router, None,["soundon", "artists"]),
+        (artist_page_router, None, ["soundon", "artists"]),
         (artist_api_router, "/api", ["soundon", "artists"]),
 
         (songs_page_router, None, ["soundon", "songs"]),
@@ -190,11 +195,9 @@ def get_routers() -> list:
         (auto_name_page_router, None, ["soundon", "auto-name-generator"]),
         (auto_name_api_router, "/api", ["soundon", "auto-name-generator"]),
 
-
         # ===== JOKI =====
         (portal_joki_router, "/portal-joki", ["portal-joki"]),
         (portal_joki_admin_router, "/admin/portal-joki", ["admin", "portal-joki"]),
-
 
         # ===== DASHBOARD =====
         (dashboard_router, None, ["dashboard"]),
@@ -218,7 +221,7 @@ def register_routers(app: FastAPI):
 
     registry.apply_to_app(app)
 
-    log.info(f"✅ All routers registered successfully")
+    log.info("✅ All routers registered successfully")
 
 
 # ================================

@@ -2,11 +2,11 @@
 Portal Joki - Admin Laporan Statistik Routes
 """
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.reports.statistics_service import (
+from app.portal_joki.modules.reports.service import (
     StatistikService,
 )
 from app.utils.logger import log
@@ -47,6 +47,8 @@ async def laporan_statistik(
             }
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get statistics: {e}")
 

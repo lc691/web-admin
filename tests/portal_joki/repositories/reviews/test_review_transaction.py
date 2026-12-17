@@ -27,8 +27,10 @@ class FakeCursor:
 
         if "select id, status from portal_joki_penugasan" in normalized:
             self.result = (10, self.assignment_status)
-        elif "select exists" in normalized:
-            self.result = (self.has_upload,)
+        elif "select id from portal_joki_upload" in normalized:
+            self.result = (1,) if self.has_upload else None
+        elif "select id from portal_joki_review" in normalized:
+            self.result = None
         elif "insert into portal_joki_review" in normalized:
             self.insert_params = params
             self.result = (123,)
@@ -70,6 +72,7 @@ class ReviewTransactionTests(unittest.TestCase):
         review_status=1,
         assignment_status=3,
         require_upload=True,
+        nomor=1,
     ):
         with patch.object(
             repository,
@@ -78,6 +81,7 @@ class ReviewTransactionTests(unittest.TestCase):
         ):
             return repository.create_review_and_update_status(
                 penugasan_id=10,
+                nomor=nomor,
                 review_status=review_status,
                 assignment_status=assignment_status,
                 komentar="Pengujian",
@@ -99,7 +103,7 @@ class ReviewTransactionTests(unittest.TestCase):
         update_params = self.cursor.update_params
         if insert_params is None or update_params is None:
             self.fail("Parameter INSERT/UPDATE tidak terekam")
-        self.assertEqual(insert_params[1], 1)
+        self.assertEqual(insert_params[2], 1)
         self.assertEqual(update_params[0], 3)
 
     def test_revision_separates_review_and_assignment_status(self):
@@ -115,7 +119,7 @@ class ReviewTransactionTests(unittest.TestCase):
         update_params = self.cursor.update_params
         if insert_params is None or update_params is None:
             self.fail("Parameter INSERT/UPDATE tidak terekam")
-        self.assertEqual(insert_params[1], 2)
+        self.assertEqual(insert_params[2], 2)
         self.assertEqual(update_params[0], 2)
 
     def test_completed_assignment_is_rejected_before_review_insert(self):
@@ -138,6 +142,15 @@ class ReviewTransactionTests(unittest.TestCase):
             "Belum ada upload untuk penugasan ini. Upload terlebih dahulu.",
         )
         self.assertIsNone(self.cursor.insert_params)
+
+    def test_upload_check_can_be_skipped_for_an_explicit_cycle(self):
+        self.cursor.has_upload = False
+
+        review_id, error = self._execute(require_upload=False)
+
+        self.assertIsNone(error)
+        self.assertEqual(review_id, 123)
+        self.assertIsNotNone(self.cursor.insert_params)
 
     def test_failed_assignment_update_rolls_back_transaction(self):
         self.cursor.update_rowcount = 0

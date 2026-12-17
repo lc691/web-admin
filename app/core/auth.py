@@ -1,378 +1,683 @@
 """
-Authentication utilities untuk session management dan password handling
+Authentication utilities untuk session management dan password handling.
+
+Mendukung:
+- Web Portal
+- Android API
+- Signed-cookie session authentication
+- Session expiration
+- CSRF session token
+- Password bcrypt
+- Legacy MD5 password compatibility
 """
 
-from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
-from typing import Dict, Any, Optional
-from datetime import datetime, timezone
 import hashlib
+import hmac
+import math
+
+from datetime import datetime, timezone
+from functools import wraps
+from typing import Any, Dict, Optional
+
 import bcrypt
 
-from app.core.csrf import CSRF_SESSION_KEY, generate_csrf_token, get_csrf_token
+from itsdangerous import (
+    URLSafeTimedSerializer,
+    BadSignature,
+    SignatureExpired,
+)
+
+from fastapi import HTTPException, Request
+
+from app.core.csrf import (
+    CSRF_SESSION_KEY,
+    generate_csrf_token,
+    get_csrf_token,
+)
+
 from app.core.config import settings
 from app.utils.logger import log
 
-# ================================
-# Serializer (singleton)
-# ================================
-serializer = URLSafeTimedSerializer(settings.SECRET_KEY)
+
+# =========================================================
+# CONFIGURATION
+# =========================================================
+
+DEFAULT_SESSION_MAX_AGE = int(
+    settings.AUTH_COOKIE_MAX_AGE
+)
+
+# Remember Me maksimal 7 hari.
+REMEMBER_SESSION_MAX_AGE = 7 * 24 * 60 * 60
+
+# Batas maksimum masa berlaku signed session.
+MAX_SESSION_MAX_AGE = max(
+    DEFAULT_SESSION_MAX_AGE,
+    REMEMBER_SESSION_MAX_AGE,
+)
+
+# Signed session serializer.
+serializer = URLSafeTimedSerializer(
+    settings.SECRET_KEY
+)
 
 
-# ================================
-# Session Handling
-# ================================
-def create_session(user_data: Dict[str, Any], expires_in: Optional[int] = None) -> str:
+# =========================================================
+# SESSION HANDLING
+# =========================================================
+
+def create_session(
+    user_data: Dict[str, Any],
+    expires_in: Optional[int] = None,
+) -> str:
     """
-    Create signed session token.
-    
+    Membuat signed session token.
+
     Args:
-        user_data: Dictionary data user
-        expires_in: Expiry time in seconds (default from settings)
-        
-    Returns:
-        str: Encrypted session token
-    """
-    expires_in = expires_in or settings.AUTH_COOKIE_MAX_AGE
+        user_data:
+            Data user yang akan disimpan dalam session.
 
-    payload = {
-        **user_data,
-    }
+        expires_in:
+            Masa berlaku token dalam detik.
+            Default mengikuti AUTH_COOKIE_MAX_AGE.
+
+    Returns:
+        Signed session token.
+
+    Raises:
+        TypeError:
+            Jika tipe data tidak valid.
+
+        ValueError:
+            Jika masa berlaku tidak valid atau melebihi batas.
+    """
+
+    if not isinstance(user_data, dict):
+        raise TypeError(
+            "user_data harus berupa dictionary"
+        )
+
+    if expires_in is None:
+        expires_in = DEFAULT_SESSION_MAX_AGE
+
+    if (
+        not isinstance(expires_in, int)
+        or isinstance(expires_in, bool)
+    ):
+        raise TypeError(
+            "expires_in harus berupa integer"
+        )
+
+    if expires_in <= 0:
+        raise ValueError(
+            "expires_in harus lebih besar dari 0"
+        )
+
+    if expires_in > MAX_SESSION_MAX_AGE:
+        raise ValueError(
+            f"Masa berlaku session tidak boleh melebihi "
+            f"{MAX_SESSION_MAX_AGE} detik"
+        )
+
+    # Salin data agar dictionary asli tidak berubah.
+    payload = dict(user_data)
+
+    # Pastikan session memiliki CSRF token.
     if get_csrf_token(payload) is None:
         payload[CSRF_SESSION_KEY] = generate_csrf_token()
-    payload["exp"] = datetime.now(timezone.utc).timestamp() + expires_in
 
+    # Gunakan UTC untuk konsistensi waktu.
+    now = datetime.now(timezone.utc).timestamp()
+
+    # Simpan waktu kedaluwarsa.
+    payload["exp"] = now + expires_in
+
+    # Buat signed token.
     token = serializer.dumps(payload)
-    log.debug(f"✅ Session created for user: {user_data.get('username', 'unknown')}")
+
+    log.debug(
+        "Session created | username=%s | expires_in=%s",
+        payload.get("username", "unknown"),
+        expires_in,
+    )
+
     return token
 
 
-def read_session(token: str) -> Dict[str, Any]:
+def read_session(
+    token: str,
+) -> Dict[str, Any]:
     """
-    Validate and decode session token.
-    
-    Args:
-        token: Session token dari cookie
-        
-    Returns:
-        Dict: Session data
-        
+    Memvalidasi dan membaca signed session token.
+
+    Pemeriksaan:
+    - Format token.
+    - Signature token.
+    - Maksimum usia token.
+    - Format payload.
+    - Expiration timestamp.
+    - Batas maksimum masa berlaku session.
+
     Raises:
-        BadSignature: Jika token invalid atau expired
+        BadSignature:
+            Jika token invalid atau kedaluwarsa.
     """
+
+    if (
+        not isinstance(token, str)
+        or not token
+    ):
+        raise BadSignature(
+            "Invalid session token"
+        )
+
     try:
-        data = serializer.loads(token, max_age=settings.AUTH_COOKIE_MAX_AGE)
-    except SignatureExpired:
-        log.warning("⚠️ Session expired")
-        raise BadSignature("Token expired")
+        # Batas usia token berdasarkan timestamp
+        # penerbitan yang ditandatangani serializer.
+        data = serializer.loads(
+            token,
+            max_age=MAX_SESSION_MAX_AGE,
+        )
+
+    except SignatureExpired as exc:
+        log.warning(
+            "Session signature expired"
+        )
+
+        raise BadSignature(
+            "Token expired"
+        ) from exc
+
     except BadSignature:
-        log.warning("⚠️ Invalid session signature")
+        log.warning(
+            "Invalid session signature"
+        )
+
         raise
 
-    # Double check expiration (defensive)
+    # Pastikan payload berupa dictionary.
+    if not isinstance(data, dict):
+        raise BadSignature(
+            "Invalid session payload"
+        )
+
+    # Ambil expiration timestamp.
     exp = data.get("exp")
-    if exp and exp < datetime.now(timezone.utc).timestamp():
-        log.warning("⚠️ Session expired (defensive check)")
-        raise BadSignature("Token expired")
+
+    # bool merupakan subclass int di Python,
+    # sehingga harus ditolak secara eksplisit.
+    if (
+        not isinstance(exp, (int, float))
+        or isinstance(exp, bool)
+        or not math.isfinite(exp)
+    ):
+        raise BadSignature(
+            "Invalid session expiration"
+        )
+
+    now = datetime.now(timezone.utc).timestamp()
+
+    # Periksa apakah session sudah kedaluwarsa.
+    if exp <= now:
+        log.warning(
+            "Session expired | username=%s",
+            data.get("username", "unknown"),
+        )
+
+        raise BadSignature(
+            "Token expired"
+        )
+
+    # Pastikan sisa masa berlaku tidak melebihi
+    # batas maksimum yang diperbolehkan.
+    remaining_lifetime = exp - now
+
+    if remaining_lifetime > MAX_SESSION_MAX_AGE:
+        log.warning(
+            "Session expiration exceeds maximum | username=%s",
+            data.get("username", "unknown"),
+        )
+
+        raise BadSignature(
+            "Session expiration exceeds maximum lifetime"
+        )
 
     return data
 
 
-def destroy_session(token: str) -> bool:
+def destroy_session(
+    token: str,
+) -> bool:
     """
-    Destroy/invalidate session.
-    
-    Args:
-        token: Session token
-        
+    Memvalidasi token sebelum proses logout.
+
+    Catatan:
+    Fungsi ini belum melakukan pencabutan token di server.
+
+    Signed stateless token tetap dapat digunakan sampai
+    kedaluwarsa jika salinannya masih dimiliki pihak lain.
+
+    Penghapusan cookie dilakukan oleh endpoint logout.
+
     Returns:
-        bool: True jika berhasil
+        True jika proses validasi logout dapat dilanjutkan.
+        False jika terjadi kesalahan internal.
     """
+
     try:
-        # Coba read dulu untuk validasi
         read_session(token)
-        log.debug("✅ Session destroyed")
+
+        log.debug(
+            "Session validated for logout"
+        )
+
         return True
+
     except BadSignature:
-        # Token sudah invalid, tetap return True
+        # Token invalid atau sudah kedaluwarsa.
+        # Logout tetap dapat dilanjutkan karena cookie
+        # akan dihapus oleh endpoint logout.
         return True
-    except Exception as e:
-        log.error(f"❌ Error destroying session: {e}")
+
+    except Exception:
+        log.exception(
+            "Error while validating session for logout"
+        )
+
         return False
 
 
-def get_user_from_session(token: str) -> Optional[Dict[str, Any]]:
+def get_user_from_session(
+    token: str,
+) -> Optional[Dict[str, Any]]:
     """
-    Get user data from session.
-    
-    Args:
-        token: Session token
-        
+    Mengambil data user dari session token.
+
     Returns:
-        Dict: User data atau None
+        Data user jika session valid.
+        None jika token tidak valid atau terjadi kesalahan.
     """
+
     try:
         return read_session(token)
+
     except BadSignature:
         return None
-    except Exception as e:
-        log.error(f"❌ Error getting user from session: {e}")
+
+    except Exception:
+        log.exception(
+            "Error getting user from session"
+        )
+
         return None
 
 
-# ================================
-# Password Handling
-# ================================
-def verify_password(plain_password: str, hashed_password: str) -> bool:
+# =========================================================
+# PASSWORD HANDLING
+# =========================================================
+
+def verify_password(
+    plain_password: str,
+    hashed_password: str,
+) -> bool:
     """
-    Verify password dengan support bcrypt dan legacy MD5.
-    
-    Args:
-        plain_password: Password plain text
-        hashed_password: Password hash yang tersimpan
-        
-    Returns:
-        bool: True jika password valid
+    Verifikasi password dengan dukungan bcrypt
+    dan MD5 lama.
+
+    Password baru menggunakan bcrypt.
+    MD5 dipertahankan untuk kompatibilitas data lama.
     """
-    if not plain_password or not hashed_password:
+
+    if (
+        not isinstance(plain_password, str)
+        or not plain_password
+        or not isinstance(hashed_password, str)
+        or not hashed_password
+    ):
         return False
 
-    # Bcrypt (format: $2b$, $2a$, $2y$)
+    # Bcrypt: $2a$, $2b$, $2y$
     if hashed_password.startswith("$2"):
         try:
             return bcrypt.checkpw(
                 plain_password.encode("utf-8"),
                 hashed_password.encode("utf-8"),
             )
-        except Exception as e:
-            log.error(f"❌ Bcrypt verification error: {e}")
+
+        except Exception:
+            log.exception(
+                "Bcrypt verification error"
+            )
+
             return False
 
-    # Legacy MD5 fallback
-    return hashlib.md5(plain_password.encode()).hexdigest() == hashed_password
+    # Legacy MD5.
+    legacy_hash = hashlib.md5(
+        plain_password.encode("utf-8")
+    ).hexdigest()
+
+    return hmac.compare_digest(
+        legacy_hash,
+        hashed_password,
+    )
 
 
-def hash_password(password: str, use_bcrypt: bool = True) -> str:
+def hash_password(
+    password: str,
+    use_bcrypt: bool = True,
+) -> str:
     """
-    Hash password dengan bcrypt atau legacy MD5.
-    
+    Membuat password hash.
+
+    Default menggunakan bcrypt dengan cost factor 12.
+
+    MD5 hanya dipertahankan untuk kompatibilitas lama.
+
     Args:
-        password: Password plain text
-        use_bcrypt: True untuk bcrypt, False untuk MD5
-        
+        password:
+            Password asli.
+
+        use_bcrypt:
+            True menggunakan bcrypt.
+            False menggunakan MD5.
+
     Returns:
-        str: Password hash
+        Password hash.
     """
-    if not password:
-        raise ValueError("Password cannot be empty")
+
+    if (
+        not isinstance(password, str)
+        or not password
+    ):
+        raise ValueError(
+            "Password cannot be empty"
+        )
 
     if use_bcrypt:
         try:
             hashed = bcrypt.hashpw(
                 password.encode("utf-8"),
-                bcrypt.gensalt(rounds=12)  # 12 rounds = secure & fast enough
+                bcrypt.gensalt(rounds=12),
             ).decode("utf-8")
-            log.debug("✅ Password hashed with bcrypt")
+
+            log.debug(
+                "Password hashed with bcrypt"
+            )
+
             return hashed
-        except Exception as e:
-            log.error(f"❌ Bcrypt hashing error: {e}")
+
+        except Exception:
+            log.exception(
+                "Bcrypt hashing error"
+            )
+
             raise
 
-    # Legacy MD5
-    log.warning("⚠️ Using legacy MD5 hashing (not recommended)")
-    return hashlib.md5(password.encode()).hexdigest()
+    log.warning(
+        "Using legacy MD5 hashing"
+    )
+
+    return hashlib.md5(
+        password.encode("utf-8")
+    ).hexdigest()
 
 
-def is_password_weak(password: str) -> bool:
+def is_password_weak(
+    password: str,
+) -> bool:
     """
-    Cek apakah password lemah.
-    
-    Args:
-        password: Password plain text
-        
-    Returns:
-        bool: True jika password lemah
+    Memeriksa apakah password terlalu lemah.
     """
-    if len(password) < 8:
+
+    if (
+        not isinstance(password, str)
+        or len(password) < 8
+    ):
         return True
-    
-    # Cek common patterns
+
     common_passwords = {
-        "password", "12345678", "qwerty123", "admin123",
-        "password123", "123456789", "admin", "root"
+        "password",
+        "12345678",
+        "qwerty123",
+        "admin123",
+        "password123",
+        "123456789",
+        "admin",
+        "root",
     }
-    
-    if password.lower() in common_passwords:
-        return True
-    
-    return False
+
+    return password.lower() in common_passwords
 
 
-# ================================
-# Request Helpers
-# ================================
-def get_current_user(request) -> Optional[Dict[str, Any]]:
+def migrate_password_to_bcrypt(
+    plain_password: str,
+    md5_hash: str,
+) -> Optional[str]:
     """
-    Get current user dari request state.
-    
-    Args:
-        request: FastAPI Request object
-        
+    Migrasi password MD5 ke bcrypt jika password valid.
+
     Returns:
-        Dict: User data atau None
+        Hash bcrypt baru jika verifikasi berhasil.
+        None jika password tidak cocok.
     """
-    return getattr(request.state, "user", None)
+
+    if (
+        not isinstance(plain_password, str)
+        or not plain_password
+        or not isinstance(md5_hash, str)
+        or not md5_hash
+    ):
+        return None
+
+    legacy_hash = hashlib.md5(
+        plain_password.encode("utf-8")
+    ).hexdigest()
+
+    if not hmac.compare_digest(
+        legacy_hash,
+        md5_hash,
+    ):
+        return None
+
+    return hash_password(
+        plain_password,
+        use_bcrypt=True,
+    )
 
 
-def get_current_user_id(request) -> Optional[int]:
+# =========================================================
+# REQUEST HELPERS
+# =========================================================
+
+def get_current_user(
+    request: Request,
+) -> Optional[Dict[str, Any]]:
     """
-    Get current user ID dari request state.
-    
-    Args:
-        request: FastAPI Request object
-        
-    Returns:
-        int: User ID atau None
+    Mengambil user dari request.state.
     """
+
+    return getattr(
+        request.state,
+        "user",
+        None,
+    )
+
+
+def get_current_user_id(
+    request: Request,
+) -> Optional[int]:
+    """
+    Mengambil ID user yang sedang login.
+    """
+
     user = get_current_user(request)
-    return user.get("user_id") if user else None
+
+    if not user:
+        return None
+
+    return user.get("user_id")
 
 
-def get_current_username(request) -> Optional[str]:
+def get_current_username(
+    request: Request,
+) -> Optional[str]:
     """
-    Get current username dari request state.
-    
-    Args:
-        request: FastAPI Request object
-        
-    Returns:
-        str: Username atau None
+    Mengambil username user yang sedang login.
     """
+
     user = get_current_user(request)
-    return user.get("username") if user else None
+
+    if not user:
+        return None
+
+    return user.get("username")
 
 
-def is_authenticated(request) -> bool:
+def is_authenticated(
+    request: Request,
+) -> bool:
     """
-    Cek apakah request sudah terautentikasi.
-    
-    Args:
-        request: FastAPI Request object
-        
-    Returns:
-        bool: True jika authenticated
+    Memeriksa status autentikasi request.
     """
+
     return get_current_user(request) is not None
 
 
-def is_admin(request) -> bool:
+def is_admin(
+    request: Request,
+) -> bool:
     """
-    Cek apakah user adalah admin.
-    
-    Args:
-        request: FastAPI Request object
-        
-    Returns:
-        bool: True jika admin
+    Memeriksa apakah user merupakan Admin.
+
+    Pemeriksaan:
+    - Role eksplisit harus admin jika tersedia.
+    - User ID harus terdaftar sebagai Admin
+      atau username harus sesuai ADMIN_USERNAME.
     """
+
     user = get_current_user(request)
+
     if not user:
         return False
-    
+
+    # Role eksplisit harus Admin.
+    role = user.get("role")
+
+    if role:
+        if str(role).lower() != "admin":
+            return False
+
     user_id = user.get("user_id")
-    if user_id and user_id in settings.admin_ids_list:
-        return True
-    
+
+    if user_id is not None:
+        try:
+            if int(user_id) in settings.admin_ids_list:
+                return True
+
+        except (TypeError, ValueError):
+            pass
+
     username = user.get("username")
+
     return username == settings.ADMIN_USERNAME
 
 
-# ================================
-# Session Decorator (Optional)
-# ================================
+# =========================================================
+# SESSION DECORATORS
+# =========================================================
+
 def require_auth(func):
     """
     Decorator untuk endpoint yang membutuhkan autentikasi.
-    
-    Usage:
-        @app.get("/protected")
-        @require_auth
-        async def protected_endpoint(request: Request):
-            user = get_current_user(request)
-            return {"user": user}
     """
-    from functools import wraps
-    from fastapi import Request, HTTPException
-    
+
     @wraps(func)
-    async def wrapper(request: Request, *args, **kwargs):
+    async def wrapper(
+        request: Request,
+        *args,
+        **kwargs,
+    ):
+
         if not is_authenticated(request):
-            raise HTTPException(status_code=401, detail="Authentication required")
-        return await func(request, *args, **kwargs)
+            raise HTTPException(
+                status_code=401,
+                detail="Authentication required",
+            )
+
+        return await func(
+            request,
+            *args,
+            **kwargs,
+        )
+
     return wrapper
 
 
 def require_admin(func):
     """
-    Decorator untuk endpoint yang membutuhkan admin.
-    
-    Usage:
-        @app.get("/admin-only")
-        @require_admin
-        async def admin_endpoint(request: Request):
-            return {"message": "Admin only"}
+    Decorator untuk endpoint khusus Admin.
     """
-    from functools import wraps
-    from fastapi import Request, HTTPException
-    
+
     @wraps(func)
-    async def wrapper(request: Request, *args, **kwargs):
+    async def wrapper(
+        request: Request,
+        *args,
+        **kwargs,
+    ):
+
         if not is_authenticated(request):
-            raise HTTPException(status_code=401, detail="Authentication required")
+            raise HTTPException(
+                status_code=401,
+                detail="Authentication required",
+            )
+
         if not is_admin(request):
-            raise HTTPException(status_code=403, detail="Admin access required")
-        return await func(request, *args, **kwargs)
+            raise HTTPException(
+                status_code=403,
+                detail="Admin access required",
+            )
+
+        return await func(
+            request,
+            *args,
+            **kwargs,
+        )
+
     return wrapper
 
 
-# ================================
-# Utility Functions
-# ================================
-def generate_session_token(user_id: int, username: str, extra_data: dict = None) -> str:
+# =========================================================
+# SESSION TOKEN UTILITIES
+# =========================================================
+
+def generate_session_token(
+    user_id: int,
+    username: str,
+    extra_data: Optional[dict] = None,
+) -> str:
     """
-    Generate session token dengan data standar.
-    
+    Membuat session token dengan data standar.
+
     Args:
-        user_id: User ID
-        username: Username
-        extra_data: Data tambahan
-        
+        user_id:
+            ID user.
+
+        username:
+            Username user.
+
+        extra_data:
+            Data tambahan yang ingin disimpan dalam session.
+
     Returns:
-        str: Session token
+        Signed session token.
     """
+
     session_data = {
         "user_id": user_id,
         "username": username,
-        **(extra_data or {})
+        **(extra_data or {}),
     }
-    return create_session(session_data)
 
-
-# ================================
-# Legacy MD5 Support (untuk migrasi)
-# ================================
-def migrate_password_to_bcrypt(plain_password: str, md5_hash: str) -> str:
-    """
-    Migrasi password dari MD5 ke bcrypt.
-    
-    Args:
-        plain_password: Password plain text
-        md5_hash: MD5 hash yang tersimpan
-        
-    Returns:
-        str: Bcrypt hash baru jika valid
-    """
-    # Verifikasi MD5 dulu
-    if hashlib.md5(plain_password.encode()).hexdigest() == md5_hash:
-        # Hash ulang dengan bcrypt
-        return hash_password(plain_password, use_bcrypt=True)
-    return None
+    return create_session(
+        session_data
+    )

@@ -6,13 +6,12 @@ import csv
 from datetime import datetime
 from io import StringIO
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse, Response
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.reports.report_repository import (
-    LaporanRepository,
-)
+from app.portal_joki.modules.reports.service import ReportsFeatureService
 from app.utils.logger import log
 
 router = APIRouter()
@@ -91,23 +90,22 @@ async def laporan_export(
         # ==========================================================
         # AMBIL DATA
         # ==========================================================
-        data = LaporanRepository.get_for_export(
-            start,
-            end,
-        )
+        data = ReportsFeatureService.get_export_rows(start, end)
 
         # ==========================================================
         # JSON
         # ==========================================================
         if format.lower() == "json":
             return JSONResponse(
-                {
-                    "success": True,
-                    "data": data,
-                    "total": len(data),
-                    "start_date": start_date,
-                    "end_date": end_date,
-                }
+                jsonable_encoder(
+                    {
+                        "success": True,
+                        "data": data,
+                        "total": len(data),
+                        "start_date": start_date,
+                        "end_date": end_date,
+                    }
+                )
             )
 
         # ==========================================================
@@ -167,6 +165,8 @@ async def laporan_export(
             },
         )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to export report: {e}")
 

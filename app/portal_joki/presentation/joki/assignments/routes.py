@@ -3,8 +3,8 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import get_current_joki, get_current_joki_id
-from app.portal_joki.services.assignments.detail_service import DetailService
-from app.portal_joki.repositories.uploads.upload_repository import UploadRepository
+from app.portal_joki.modules.assignments.service import AssignmentService
+from app.portal_joki.modules.uploads.service import UploadFeatureService
 from app.core.templates import templates
 from app.portal_joki.presentation.joki.assignments.helpers import status_label, status_color
 
@@ -26,11 +26,11 @@ async def penugasan_detail(
     joki_id: int = Depends(get_current_joki_id),
     user=Depends(get_current_joki),
 ):
-    result = DetailService.execute(penugasan_id=penugasan_id, joki_id=joki_id)
+    result = AssignmentService.detail(penugasan_id=penugasan_id, joki_id=joki_id)
     if not result.success:
         return JSONResponse(status_code=404, content={"success": False, "message": result.message})
 
-    uploads = UploadRepository.get_by_penugasan(penugasan_id)
+    uploads = UploadFeatureService.list_by_assignment(penugasan_id)
 
     # Konversi RealDictRow psycopg2 menjadi dictionary Python biasa
     uploads = [dict(item) for item in uploads]

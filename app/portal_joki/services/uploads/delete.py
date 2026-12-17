@@ -11,10 +11,9 @@ import os
 from app.portal_joki.repositories.uploads.upload_repository import (
     UploadRepository,
 )
-from app.portal_joki.repositories.penugasan.penugasan_repo import (
-    PenugasanRepository,
-)
-from app.portal_joki.services.penugasan.progress import (
+from app.portal_joki.repositories.assignments.assignment_repository import PenugasanRepository
+
+from app.portal_joki.services.assignments.progress_service import (
     ProgressService,
 )
 from app.utils.logger import log

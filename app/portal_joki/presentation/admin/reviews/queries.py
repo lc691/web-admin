@@ -2,11 +2,12 @@
 
 from typing import Optional
 
-from fastapi import APIRouter, Request, Query
+from fastapi import APIRouter, HTTPException, Request, Query
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.reviews.review_repository import ReviewRepository
+from app.portal_joki.modules.reviews.service import ReviewFeatureService
 from app.utils.logger import log
 
 from app.portal_joki.presentation.admin.reviews.helpers import (
@@ -35,20 +36,24 @@ async def review_history(
     try:
         require_admin(request)
 
-        data = ReviewRepository.get_history(penugasan_id, limit)
+        data = ReviewFeatureService.get_history(penugasan_id, limit)
 
         # Add status labels
         for item in data:
             item["status_label"] = get_review_status_label(item.get("status", 0))
             item["status_color"] = get_review_status_color(item.get("status", 0))
 
-        return JSONResponse({
-            "success": True,
-            "data": data,
-            "total": len(data),
-            "penugasan_id": penugasan_id,
-        })
+        return JSONResponse(
+            jsonable_encoder({
+                "success": True,
+                "data": data,
+                "total": len(data),
+                "penugasan_id": penugasan_id,
+            })
+        )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get review history: {e}")
         return JSONResponse({
@@ -75,7 +80,7 @@ async def review_stats(
 
         if penugasan_id:
             # Stats for specific penugasan
-            counter = ReviewRepository.get_counter(penugasan_id)
+            counter = ReviewFeatureService.get_counter(penugasan_id)
             return JSONResponse({
                 "success": True,
                 "data": counter,
@@ -83,10 +88,10 @@ async def review_stats(
             })
 
         # Overall stats
-        total = ReviewRepository.count()
-        approved = ReviewRepository.count(status=1)
-        revision = ReviewRepository.count(status=2)
-        rejected = ReviewRepository.count(status=3)
+        total = ReviewFeatureService.count_reviews()
+        approved = ReviewFeatureService.count_reviews(status=1)
+        revision = ReviewFeatureService.count_reviews(status=2)
+        rejected = ReviewFeatureService.count_reviews(status=3)
 
         return JSONResponse({
             "success": True,
@@ -98,6 +103,8 @@ async def review_stats(
             },
         })
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get review stats: {e}")
         return JSONResponse({
@@ -122,19 +129,23 @@ async def review_pending(
     try:
         require_admin(request)
 
-        data = ReviewRepository.get_pending_uploads(limit)
+        data = ReviewFeatureService.get_pending_uploads(limit)
 
         for item in data:
             item["status_label"] = "Menunggu Review"
             item["status_color"] = "secondary"
 
-        return JSONResponse({
-            "success": True,
-            "data": data,
-            "total": len(data),
-            "limit": limit,
-        })
+        return JSONResponse(
+            jsonable_encoder({
+                "success": True,
+                "data": data,
+                "total": len(data),
+                "limit": limit,
+            })
+        )
 
+    except HTTPException:
+        raise
     except Exception as e:
         log.error(f"Failed to get pending reviews: {e}")
         return JSONResponse({

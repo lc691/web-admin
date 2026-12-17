@@ -4,12 +4,13 @@ Portal Joki - Admin Calendar Week
 
 from datetime import date
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.calendar.calendar_service import (
-    CalendarService,
+from app.portal_joki.modules.calendar.service import (
+    CalendarFeatureService as CalendarService,
 )
 from app.utils.logger import log
 
@@ -56,6 +57,7 @@ async def week_data(
             }
         )
 
+        raise
     except Exception as e:
         log.exception(
             "Failed to get admin calendar week"

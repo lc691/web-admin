@@ -7,7 +7,9 @@ from fastapi.responses import JSONResponse
 
 from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.calendar.holiday_service import HolidayService
+from app.portal_joki.modules.holidays.service import (
+    HolidayFeatureService as HolidayService,
+)
 from app.utils.logger import log
 
 from app.portal_joki.presentation.admin.holidays.helpers import parse_iso_date

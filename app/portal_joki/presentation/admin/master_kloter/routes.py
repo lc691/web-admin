@@ -3,7 +3,10 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 
-from app.portal_joki.presentation.admin.master_kloter.dependencies import KloterRepository, templates, logger
+from app.core.templates import templates
+from app.portal_joki.modules.master_kloter.service import KloterError, KloterService
+from app.utils.logger import log
+
 
 router = APIRouter()
 
@@ -16,20 +19,17 @@ def index(
     per_page: int = Query(10, ge=1, le=100),
 ):
     try:
-        result = KloterRepository.get_all_paginated(
+        result = KloterService.list_paginated(
             keyword=keyword if keyword else None,
             page=page,
             per_page=per_page,
         )
-        data = result["data"]
-        total = result["total"]
-        total_pages = result["total_pages"]
-        stats = KloterRepository.get_statistics()
+        stats = KloterService.statistics()
     except Exception as exc:
-        logger.exception("Error fetching kloter data")
+        log.exception("Error fetching Kloter data")
         raise HTTPException(
             status_code=500,
-            detail=f"Gagal mengambil data kloter: {str(exc)}",
+            detail="Gagal mengambil data Kloter.",
         ) from exc
 
     return templates.TemplateResponse(
@@ -37,13 +37,13 @@ def index(
         {
             "request": request,
             "title": "Master Kloter",
-            "data": data,
+            "data": result["data"],
             "stats": stats,
             "keyword": keyword,
             "page": page,
             "per_page": per_page,
-            "total": total,
-            "total_pages": total_pages,
+            "total": result["total"],
+            "total_pages": result["total_pages"],
         },
     )
 
@@ -64,19 +64,16 @@ def add_form(request: Request):
 @router.get("/edit/{kloter_id}", response_class=HTMLResponse)
 def edit_form(request: Request, kloter_id: int):
     try:
-        item = KloterRepository.get_by_id(kloter_id)
-        if not item:
-            raise HTTPException(
-                status_code=404,
-                detail=f"Data kloter dengan ID {kloter_id} tidak ditemukan.",
-            )
-    except HTTPException:
-        raise
+        item = KloterService.get(kloter_id)
+    except KloterError as error:
+        if error.code == "not_found":
+            raise HTTPException(status_code=404, detail=error.message)
+        raise HTTPException(status_code=500, detail=error.message)
     except Exception as exc:
-        logger.exception("Error fetching kloter by ID %s", kloter_id)
+        log.exception("Error fetching Kloter ID %s", kloter_id)
         raise HTTPException(
             status_code=500,
-            detail=f"Gagal mengambil data kloter: {str(exc)}",
+            detail="Gagal mengambil data Kloter.",
         ) from exc
 
     return templates.TemplateResponse(

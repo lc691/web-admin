@@ -102,6 +102,7 @@ class ApproveService:
         komentar: Optional[str] = None,
         reviewed_by: str = "admin",
         skip_upload_check: bool = False,
+        nomor: Optional[int] = None,
     ) -> ApproveResult:
         """
         Approve penugasan.
@@ -165,9 +166,17 @@ class ApproveService:
         # ==========================================================
         # 4. SIMPAN REVIEW + STATUS DALAM SATU TRANSAKSI
         # ==========================================================
+        if nomor is None:
+            latest_upload = UploadRepository.get_latest_by_penugasan(penugasan_id)
+            if latest_upload:
+                nomor = latest_upload.get("nomor")
+        if not nomor:
+            return ApproveResult.error("Belum ada upload untuk penugasan ini. Upload terlebih dahulu.")
+
         try:
             review_id, transaction_error = create_review_and_update_status(
                 penugasan_id=penugasan_id,
+                nomor=int(nomor),
                 review_status=ReviewRepository.STATUS_APPROVED,
                 assignment_status=ApproveService.STATUS_SELESAI,
                 komentar=komentar,

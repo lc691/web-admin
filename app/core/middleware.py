@@ -1,162 +1,267 @@
 """
-Middleware Configuration untuk SoundON Admin Dashboard
+Middleware Configuration untuk SoundON Admin Dashboard.
+
+Menangani:
+- Pemeriksaan public route.
+- Validasi session authentication.
+- Penyimpanan identitas pengguna pada request.state.
+- Penanganan unauthorized dan internal authentication error.
+- Konfigurasi CORS.
 """
 
 from time import time
 from typing import Optional
 
 from fastapi import FastAPI, Request
-from fastapi.responses import RedirectResponse, JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
 from itsdangerous import BadSignature
 
 from app.core.auth import read_session
-from app.core.policy_loader import get_policy
 from app.core.config import settings
+from app.core.policy_loader import get_policy
 from app.utils.logger import log
 
 
-def setup_middleware(app: FastAPI):
+# ============================================================
+# MIDDLEWARE REGISTRATION
+# ============================================================
+
+def setup_middleware(app: FastAPI) -> FastAPI:
     """
-    Setup semua middleware untuk aplikasi FastAPI.
-    
+    Mendaftarkan middleware utama aplikasi.
+
     Args:
-        app: FastAPI application instance
-        
+        app: Instance FastAPI.
+
     Returns:
-        FastAPI: App dengan middleware terpasang
+        Instance FastAPI yang telah dikonfigurasi.
     """
-    # Auth middleware (selalu dipasang)
     app.middleware("http")(auth_middleware)
-    
-    log.info("✅ Middleware setup completed")
+
+    log.info("Authentication middleware registered")
     return app
 
 
+# ============================================================
+# AUTHENTICATION MIDDLEWARE
+# ============================================================
+
 async def auth_middleware(request: Request, call_next):
     """
-    Middleware untuk autentikasi dan otorisasi.
-    
-    - Mengecek apakah path public
-    - Validasi session cookie
-    - Menambahkan user info ke request.state
+    Middleware autentikasi untuk seluruh request Web dan API.
+
+    Alur:
+    1. Periksa apakah endpoint termasuk public route.
+    2. Ambil session cookie.
+    3. Validasi session.
+    4. Simpan identitas pengguna ke request.state.
+    5. Teruskan request ke endpoint.
+
+    Unauthorized:
+        - API: HTTP 401 JSON.
+        - Web: Redirect ke halaman login.
+
+    Internal error:
+        - API: HTTP 500 JSON.
+        - Web: HTTP 500.
     """
-    start = time()
+    start_time = time()
     path = request.url.path
-    
-    # ================================
-    # 1. POLICY CHECK (FAST PATH)
-    # ================================
+
+    # --------------------------------------------------------
+    # 1. PUBLIC ROUTE CHECK
+    # --------------------------------------------------------
+
     policy = get_policy()
     is_public = policy.is_public(path)
-    
-    log.debug(f"[REQ] path={path} public={is_public} method={request.method}")
-    
+
+    log.debug(
+        f"[REQ] method={request.method} "
+        f"path={path} public={is_public}"
+    )
+
     if is_public:
         return await call_next(request)
-    
-    # ================================
-    # 2. AUTH CHECK (API & WEB)
-    # ================================
+
+    # --------------------------------------------------------
+    # 2. SESSION COOKIE CHECK
+    # --------------------------------------------------------
+
     token = request.cookies.get(settings.AUTH_COOKIE_NAME)
-    
+
     if not token:
-        if not is_public:  # Hanya log warning kalau path private
-            log.warning(f"[AUTH] No token found for path={path}")
+        log.warning(f"[AUTH] Missing session cookie: path={path}")
         return await handle_unauthorized(request, path)
-    
+
+    # --------------------------------------------------------
+    # 3. SESSION VALIDATION
+    # --------------------------------------------------------
+
     try:
         user = read_session(token)
-        
-        if not user or not user.get("username"):
-            raise ValueError("Invalid session data")
-        
-        # Set user data ke request state
-        request.state.user = user
-        request.state.user_id = user.get("user_id")
-        request.state.username = user.get("username")
-        request.state.is_authenticated = True
-        request.state.session_token = token
-        
-        log.debug(f"[AUTH] User authenticated: {user.get('username')}")
-        
+
+        if (
+            not isinstance(user, dict)
+            or not user.get("username")
+            or not user.get("role")
+        ):
+            raise ValueError("Invalid session payload")
+
     except BadSignature:
-        log.warning(f"[AUTH] Invalid signature for path={path}")
+        log.warning(f"[AUTH] Invalid or expired session: path={path}")
         return await handle_unauthorized(request, path)
-        
-    except Exception as e:
-        log.error(f"[AUTH] Error: {e} for path={path}", exc_info=True)
+
+    except (ValueError, TypeError):
+        log.warning(f"[AUTH] Invalid session payload: path={path}")
         return await handle_unauthorized(request, path)
-    
-    # ================================
-    # 3. PROCESS REQUEST
-    # ================================
+
+    except Exception:
+        log.exception(
+            f"[AUTH] Internal session validation error: path={path}"
+        )
+        return await handle_auth_internal_error(path)
+
+    # --------------------------------------------------------
+    # 4. REQUEST USER CONTEXT
+    # --------------------------------------------------------
+
+    request.state.user = user
+    request.state.user_id = user.get("user_id")
+    request.state.username = user.get("username")
+    request.state.is_authenticated = True
+    request.state.session_token = token
+
+    log.debug(
+        f"[AUTH] Authenticated user={user.get('username')} "
+        f"role={user.get('role')}"
+    )
+
+    # --------------------------------------------------------
+    # 5. PROCESS REQUEST
+    # --------------------------------------------------------
+
     response = await call_next(request)
-    
-    # ================================
-    # 4. LOGGING
-    # ================================
-    duration = round((time() - start) * 1000, 2)
-    log.info(f"[REQ DONE] path={path} ms={duration} status={response.status_code}")
-    
+
+    # --------------------------------------------------------
+    # 6. REQUEST LOGGING
+    # --------------------------------------------------------
+
+    duration_ms = round((time() - start_time) * 1000, 2)
+
+    log.info(
+        f"[REQ DONE] method={request.method} "
+        f"path={path} "
+        f"status={response.status_code} "
+        f"duration={duration_ms}ms"
+    )
+
     return response
 
 
-async def handle_unauthorized(request: Request, path: str):
+# ============================================================
+# AUTHENTICATION ERROR HANDLERS
+# ============================================================
+
+async def handle_unauthorized(
+    request: Request,
+    path: str,
+):
     """
-    Handler untuk unauthorized requests.
-    
-    - API requests: return JSON 401
-    - Web requests: redirect ke login
+    Menangani request tanpa session valid.
+
+    API:
+        HTTP 401 dengan format JSON standar.
+
+    Web:
+        Redirect HTTP 303 menuju halaman login.
     """
-    # Cek apakah request dari API (biasanya /api/*)
     if path.startswith("/api/"):
         return JSONResponse(
             status_code=401,
             content={
-                "status": "error",
-                "message": "Unauthorized. Please login first.",
-                "code": "UNAUTHORIZED"
-            }
+                "success": False,
+                "message": "Sesi tidak valid. Silakan login kembali.",
+                "code": "UNAUTHORIZED",
+            },
+            headers={
+                "Cache-Control": "no-store",
+            },
         )
-    
-    # Web request - redirect ke login
+
     return RedirectResponse(
         url="/login",
         status_code=303,
-        headers={"Cache-Control": "no-cache"}
+        headers={
+            "Cache-Control": "no-cache",
+        },
     )
 
 
-# ================================
-# MIDDLEWARE UTILITY FUNCTIONS
-# ================================
+async def handle_auth_internal_error(path: str):
+    """
+    Menangani kesalahan internal ketika validasi session.
+
+    Kesalahan internal tidak boleh dianggap sebagai
+    session tidak valid.
+    """
+    if path.startswith("/api/"):
+        return JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "message": "Terjadi kesalahan internal saat memvalidasi sesi.",
+                "code": "INTERNAL_ERROR",
+            },
+            headers={
+                "Cache-Control": "no-store",
+            },
+        )
+
+    return PlainTextResponse(
+        content="Terjadi kesalahan internal. Silakan coba kembali.",
+        status_code=500,
+        headers={
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+# ============================================================
+# REQUEST USER UTILITIES
+# ============================================================
+
 def get_current_user(request: Request) -> Optional[dict]:
-    """Get current user from request state"""
+    """Mengambil data pengguna dari request.state."""
     return getattr(request.state, "user", None)
 
 
 def get_user_id(request: Request) -> Optional[int]:
-    """Get current user ID from request state"""
+    """Mengambil ID pengguna dari request.state."""
     return getattr(request.state, "user_id", None)
 
 
 def get_username(request: Request) -> Optional[str]:
-    """Get current username from request state"""
+    """Mengambil username dari request.state."""
     return getattr(request.state, "username", None)
 
 
 def is_authenticated(request: Request) -> bool:
-    """Check if request is authenticated"""
+    """Memeriksa status autentikasi request."""
     return getattr(request.state, "is_authenticated", False)
 
 
-# ================================
+# ============================================================
 # CORS MIDDLEWARE
-# ================================
-def setup_cors_middleware(app: FastAPI):
-    """Setup CORS middleware (opsional)"""
+# ============================================================
+
+def setup_cors_middleware(app: FastAPI) -> FastAPI:
+    """
+    Mengaktifkan CORS middleware secara opsional.
+
+    Konfigurasi origin diambil dari settings.CORS_ORIGINS.
+    """
     from fastapi.middleware.cors import CORSMiddleware
-    
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.CORS_ORIGINS,
@@ -164,5 +269,6 @@ def setup_cors_middleware(app: FastAPI):
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    log.info("✅ CORS middleware configured")
+
+    log.info("CORS middleware configured")
     return app

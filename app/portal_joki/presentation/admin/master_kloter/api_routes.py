@@ -1,13 +1,14 @@
 from fastapi import APIRouter, HTTPException
 
-from app.portal_joki.presentation.admin.master_kloter.dependencies import KloterRepository
+from app.portal_joki.modules.master_kloter.service import KloterError, KloterService
+
 
 router = APIRouter()
 
 
 @router.get("/api")
 def api_get_all(keyword: str = ""):
-    data = KloterRepository.get_all(keyword)
+    data = KloterService.get_all(keyword=keyword or None)
     return {
         "success": True,
         "data": data,
@@ -15,17 +16,17 @@ def api_get_all(keyword: str = ""):
     }
 
 
-# Route statis harus dideklarasikan sebelum route dinamis /api/{kloter_id}.
 @router.get("/api/stats")
 def api_get_stats():
-    stats = KloterRepository.get_statistics()
-    return {"success": True, "data": stats}
+    return {"success": True, "data": KloterService.statistics()}
 
 
 @router.get("/api/{kloter_id}")
 def api_get_by_id(kloter_id: int):
-    item = KloterRepository.get_by_id(kloter_id)
-    if not item:
-        raise HTTPException(status_code=404, detail="Kloter tidak ditemukan")
-
-    return {"success": True, "data": item}
+    try:
+        item = KloterService.get(kloter_id)
+        return {"success": True, "data": item}
+    except KloterError as error:
+        if error.code == "not_found":
+            raise HTTPException(status_code=404, detail=error.message)
+        raise HTTPException(status_code=500, detail=error.message)
