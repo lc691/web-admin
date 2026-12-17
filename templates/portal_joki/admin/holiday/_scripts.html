@@ -2,9 +2,44 @@
 (function () {
     'use strict';
 
-    // =====================================================
-    // STATE & MODAL
-    // =====================================================
+    /*
+    ============================================================================
+    MODULE      : Hari Libur
+    FILE        : _scripts.html
+    FUNCTION    : Mengelola interaksi dan komunikasi API modul Hari Libur.
+
+    SCRIPT SECTIONS:
+    1. State & Modal
+    2. API Configuration
+    3. Helper Functions
+    4. Tambah Hari Libur
+    5. Edit Hari Libur
+    6. Simpan Hari Libur
+    7. Hapus Satu Hari Libur
+    8. Seleksi Data
+    9. Proses Penghapusan
+    10. Hapus Data Terpilih
+    11. Pencarian Hari Libur
+    12. Initialization
+
+    DEPENDENCIES:
+    - Bootstrap Modal
+    - SweetAlert2
+    - portalJokiAdminFetch()
+    - FormData API
+
+    NOTES:
+    - Mempertahankan endpoint, parameter, dan format respons backend.
+    - Mempertahankan seluruh ID dan class yang digunakan HTML.
+    - Fungsi global tetap tersedia melalui window.
+    - Tidak mengubah mekanisme autentikasi maupun CSRF.
+    ============================================================================
+    */
+
+
+    /* ==========================================================================
+       1. STATE & MODAL
+       ========================================================================== */
 
     var deleteTargetId = null;
 
@@ -20,9 +55,9 @@
         : null;
 
 
-    // =====================================================
-    // API CONFIGURATION
-    // =====================================================
+    /* ==========================================================================
+       2. API CONFIGURATION
+       ========================================================================== */
 
     var config = document.getElementById('holidayConfig');
 
@@ -40,10 +75,14 @@
     };
 
 
-    // =====================================================
-    // HELPER FUNCTIONS
-    // =====================================================
+    /* ==========================================================================
+       3. HELPER FUNCTIONS
+       ========================================================================== */
 
+    /**
+     * Menampilkan notifikasi menggunakan SweetAlert2
+     * dengan fallback ke alert bawaan browser.
+     */
     function notify(icon, title, message) {
         if (window.Swal) {
             Swal.fire({
@@ -57,6 +96,10 @@
     }
 
 
+    /**
+     * Menjalankan request API menggunakan helper fetch global.
+     * Memvalidasi respons JSON dan HTTP status.
+     */
     function request(url, options) {
         return portalJokiAdminFetch(url, options || {})
             .then(function (response) {
@@ -78,6 +121,9 @@
     }
 
 
+    /**
+     * Menampilkan notifikasi sukses kemudian memuat ulang halaman.
+     */
     function reloadWithSuccess(title, message) {
         if (window.Swal) {
             return Swal.fire({
@@ -93,6 +139,9 @@
     }
 
 
+    /**
+     * Mengaktifkan status loading pada tombol.
+     */
     function setButtonLoading(button, loadingText) {
         if (!button) return;
 
@@ -105,6 +154,9 @@
     }
 
 
+    /**
+     * Mengembalikan tampilan tombol setelah proses selesai.
+     */
     function resetButton(button) {
         if (!button) return;
 
@@ -117,9 +169,9 @@
     }
 
 
-    // =====================================================
-    // TAMBAH HARI LIBUR
-    // =====================================================
+    /* ==========================================================================
+       4. TAMBAH HARI LIBUR
+       ========================================================================== */
 
     window.openAddModal = function () {
         if (!holidayModal) return;
@@ -140,9 +192,9 @@
     };
 
 
-    // =====================================================
-    // EDIT HARI LIBUR
-    // =====================================================
+    /* ==========================================================================
+       5. EDIT HARI LIBUR
+       ========================================================================== */
 
     window.editHoliday = function (id) {
         var button = document.querySelector(
@@ -168,6 +220,7 @@
                 document.getElementById('holidayId').value = id;
                 document.getElementById('tanggal').value = item.tanggal || '';
                 document.getElementById('nama').value = item.nama || '';
+
                 document.getElementById('keterangan').value =
                     item.keterangan || '';
 
@@ -190,9 +243,9 @@
     };
 
 
-    // =====================================================
-    // SIMPAN HARI LIBUR
-    // =====================================================
+    /* ==========================================================================
+       6. SIMPAN HARI LIBUR
+       ========================================================================== */
 
     window.saveHoliday = function (event) {
         event.preventDefault();
@@ -241,9 +294,9 @@
     };
 
 
-    // =====================================================
-    // HAPUS SATU HARI LIBUR
-    // =====================================================
+    /* ==========================================================================
+       7. HAPUS SATU HARI LIBUR
+       ========================================================================== */
 
     window.deleteHoliday = function (id) {
         deleteTargetId = id;
@@ -255,10 +308,13 @@
     };
 
 
-    // =====================================================
-    // SELEKSI DATA
-    // =====================================================
+    /* ==========================================================================
+       8. SELEKSI DATA
+       ========================================================================== */
 
+    /**
+     * Mengambil seluruh ID hari libur yang dipilih.
+     */
     function selectedIds() {
         return Array.from(
             document.querySelectorAll('.holiday-checkbox:checked')
@@ -268,6 +324,10 @@
     }
 
 
+    /**
+     * Memperbarui jumlah pilihan, status tombol,
+     * dan kondisi checkbox pilih semua.
+     */
     function refreshSelection() {
         var checkboxes = Array.from(
             document.querySelectorAll('.holiday-checkbox')
@@ -299,7 +359,10 @@
     }
 
 
-    // Pilih Semua
+    /* --------------------------------------------------------------------------
+       Select All
+       -------------------------------------------------------------------------- */
+
     var selectAll = document.getElementById('selectAll');
 
     if (selectAll) {
@@ -314,7 +377,10 @@
     }
 
 
-    // Perubahan Checkbox
+    /* --------------------------------------------------------------------------
+       Individual Checkbox
+       -------------------------------------------------------------------------- */
+
     document.addEventListener('change', function (event) {
         if (event.target.matches('.holiday-checkbox')) {
             refreshSelection();
@@ -322,10 +388,13 @@
     });
 
 
-    // =====================================================
-    // PROSES PENGHAPUSAN
-    // =====================================================
+    /* ==========================================================================
+       9. PROSES PENGHAPUSAN
+       ========================================================================== */
 
+    /**
+     * Menjalankan proses penghapusan melalui endpoint API.
+     */
     function performDelete(url, formData, button) {
         if (!button || button.disabled) return;
 
@@ -358,9 +427,13 @@
     }
 
 
-    // =====================================================
-    // KONFIRMASI HAPUS SATU DATA
-    // =====================================================
+    /* ==========================================================================
+       10. HAPUS DATA TERPILIH
+       ========================================================================== */
+
+    /* --------------------------------------------------------------------------
+       Konfirmasi Hapus Satu Data
+       -------------------------------------------------------------------------- */
 
     var confirmButton = document.getElementById('confirmDeleteBtn');
 
@@ -383,9 +456,9 @@
     }
 
 
-    // =====================================================
-    // HAPUS DATA TERPILIH
-    // =====================================================
+    /* --------------------------------------------------------------------------
+       Bulk Delete
+       -------------------------------------------------------------------------- */
 
     window.bulkDelete = function () {
         var ids = selectedIds();
@@ -455,9 +528,9 @@
     };
 
 
-    // =====================================================
-    // PENCARIAN HARI LIBUR
-    // =====================================================
+    /* ==========================================================================
+       11. PENCARIAN HARI LIBUR
+       ========================================================================== */
 
     var search = document.getElementById('holidaySearch');
 
@@ -494,9 +567,9 @@
     }
 
 
-    // =====================================================
-    // INITIALIZATION
-    // =====================================================
+    /* ==========================================================================
+       12. INITIALIZATION
+       ========================================================================== */
 
     refreshSelection();
 

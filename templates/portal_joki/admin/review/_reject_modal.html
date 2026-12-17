@@ -1,0 +1,94 @@
+{#
+============================================================================
+MODULE      : Review
+FILE        : _reject_modal.html
+FUNCTION    : Menampilkan modal konfirmasi penolakan atau permintaan revisi.
+
+COMPONENTS:
+- Bootstrap Modal
+- Comment Textarea
+- Cancel Button
+- Confirm Reject Button
+
+NOTES:
+- Mempertahankan ID yang digunakan oleh JavaScript.
+- Logika pengiriman komentar ditangani melalui _scripts.html.
+- CSS dikelola melalui _styles.html.
+============================================================================
+#}
+
+<div
+    class="modal fade"
+    id="rejectModal"
+    tabindex="-1"
+    aria-labelledby="rejectModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            {# Modal Header #}
+            <div class="modal-header">
+                <h5 class="modal-title" id="rejectModalLabel">
+                    <i class="ti ti-message-exclamation me-2"></i>
+                    Berikan Catatan Review
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup"
+                ></button>
+            </div>
+
+
+            {# Modal Body #}
+            <div class="modal-body">
+
+                <p class="text-muted small mb-3">
+                    Tuliskan catatan revisi atau alasan penolakan permanen untuk upload ini.
+                </p>
+
+                <label for="rejectComment" class="form-label">
+                    Komentar Review
+                    <span class="text-danger">*</span>
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="rejectComment"
+                    rows="4"
+                    placeholder="Masukkan catatan revisi..."
+                ></textarea>
+
+            </div>
+
+
+            {# Modal Footer #}
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    Batal
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-danger"
+                    id="confirmRejectBtn"
+                >
+                    <i class="ti ti-send me-1"></i>
+                    Kirim Keputusan
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

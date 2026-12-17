@@ -1,0 +1,363 @@
+{#
+============================================================================
+MODULE      : Daftar Review
+FILE        : _pending_list.html
+FUNCTION    : Menampilkan antrean upload yang belum direview.
+
+DATA SOURCE:
+    ReviewRepository.get_pending_uploads()
+
+IDENTITAS SIKLUS:
+    (penugasan_id, nomor)
+
+DATA:
+    - upload_id
+    - penugasan_id
+    - nomor
+    - original_filename
+    - mime_type
+    - file_size
+    - catatan_upload
+    - uploaded_at
+    - tanggal
+    - kloter_nama
+    - target_judul
+    - absen_awal
+    - absen_akhir
+    - joki_nama
+    - joki_kode
+
+ACTIONS:
+    - approveReview(penugasan_id, nomor)
+    - revisionReview(penugasan_id, nomor)
+    - rejectCycle(penugasan_id, nomor)
+
+PREVIEW:
+    portal_joki_admin_upload_preview
+
+NOTES:
+    - Hanya menampilkan upload yang belum direview.
+    - Tidak menggunakan review_id.
+    - Tidak membuat URL download baru.
+    - Preview hanya untuk file gambar.
+============================================================================
+#}
+
+<div class="card">
+
+    {# ==================================================================
+       CARD HEADER
+       ================================================================== #}
+
+    <div class="card-header">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+
+            <div>
+                <h3 class="card-title mb-1">
+                    <i class="ti ti-clock-hour-4 me-2 text-warning"></i>
+                    Antrean Upload
+                </h3>
+
+                <div class="text-secondary small">
+                    Upload yang belum mendapatkan keputusan review.
+                </div>
+            </div>
+
+            <span class="badge bg-warning-lt text-warning">
+                {{ total }} Menunggu Review
+            </span>
+
+        </div>
+    </div>
+
+
+    {# ==================================================================
+       CARD BODY
+       ================================================================== #}
+
+    <div class="card-body p-0">
+
+        {% if reviews %}
+
+            <div class="table-responsive">
+
+                <table class="table table-vcenter card-table">
+
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">No.</th>
+                            <th>Joki / Penugasan</th>
+                            <th>File Upload</th>
+                            <th>Waktu Upload</th>
+                            <th>Status</th>
+                            <th class="text-end" style="min-width: 230px;">
+                                Aksi Review
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for review in reviews %}
+
+                            <tr>
+
+                                {# ==================================================
+                                   NOMOR
+                                   ================================================== #}
+
+                                <td class="text-secondary">
+                                    {{ (page - 1) * limit + loop.index }}
+                                </td>
+
+
+                                {# ==================================================
+                                   JOKI DAN PENUGASAN
+                                   ================================================== #}
+
+                                <td>
+
+                                    <div class="fw-semibold">
+                                        {{ review.joki_nama or '-' }}
+                                    </div>
+
+                                    <div class="text-secondary small">
+                                        Kode:
+                                        {{ review.joki_kode or '-' }}
+                                    </div>
+
+                                    <div class="text-secondary small mt-1">
+                                        {{ review.tanggal or '-' }}
+                                        {% if review.kloter_nama %}
+                                            · {{ review.kloter_nama }}
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="text-secondary small mt-1">
+                                        Target:
+                                        {{ review.target_judul or '-' }}
+                                    </div>
+
+                                    <div class="mt-2">
+                                        <span class="badge bg-blue-lt text-blue">
+                                            Siklus #{{ review.nomor }}
+                                        </span>
+                                    </div>
+
+                                </td>
+
+
+                                {# ==================================================
+                                   FILE UPLOAD
+                                   ================================================== #}
+
+                                <td style="min-width: 220px;">
+
+                                    {% if review.original_filename %}
+
+                                        <div class="d-flex align-items-start gap-2">
+
+                                            <div class="flex-shrink-0">
+                                                {% if review.mime_type and review.mime_type.startswith('image/') %}
+                                                    <i class="ti ti-photo text-primary fs-2"></i>
+                                                {% else %}
+                                                    <i class="ti ti-file-description text-secondary fs-2"></i>
+                                                {% endif %}
+                                            </div>
+
+                                            <div class="min-w-0">
+
+                                                <div
+                                                    class="fw-medium text-break"
+                                                    title="{{ review.original_filename }}"
+                                                >
+                                                    {{ review.original_filename }}
+                                                </div>
+
+                                                <div class="text-secondary small">
+                                                    {{ review.mime_type or 'Tipe file tidak diketahui' }}
+                                                </div>
+
+                                                {% if review.file_size %}
+                                                    <div class="text-secondary small">
+                                                        {{ "%.2f"|format(review.file_size / 1024 / 1024) }} MB
+                                                    </div>
+                                                {% endif %}
+
+                                                {% if review.mime_type and review.mime_type.startswith('image/') %}
+
+                                                    <a
+                                                        href="{{ url_for(
+                                                            'portal_joki_admin_upload_preview',
+                                                            penugasan_id=review.penugasan_id,
+                                                            upload_id=review.upload_id
+                                                        ) }}"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="btn btn-sm btn-outline-primary mt-2"
+                                                    >
+                                                        <i class="ti ti-eye me-1"></i>
+                                                        Lihat Gambar
+                                                    </a>
+
+                                                {% endif %}
+
+                                            </div>
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <span class="text-secondary">
+                                            File tidak tersedia
+                                        </span>
+
+                                    {% endif %}
+
+                                    {% if review.catatan_upload %}
+
+                                        <div class="mt-2 small text-secondary">
+                                            <i class="ti ti-message me-1"></i>
+                                            {{ review.catatan_upload }}
+                                        </div>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                {# ==================================================
+                                   WAKTU UPLOAD
+                                   ================================================== #}
+
+                                <td>
+
+                                    {% if review.uploaded_at %}
+
+                                        <div class="fw-medium">
+                                            {{ review.uploaded_at.strftime('%d-%m-%Y') }}
+                                        </div>
+
+                                        <div class="text-secondary small">
+                                            {{ review.uploaded_at.strftime('%H:%M:%S') }}
+                                        </div>
+
+                                    {% else %}
+
+                                        <span class="text-secondary">-</span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                {# ==================================================
+                                   STATUS
+                                   ================================================== #}
+
+                                <td>
+
+                                    <span class="badge bg-warning-lt text-warning">
+                                        <i class="ti ti-clock me-1"></i>
+                                        Menunggu Review
+                                    </span>
+
+                                </td>
+
+
+                                {# ==================================================
+                                   ACTIONS
+                                   ================================================== #}
+
+                                <td class="text-end">
+
+                                    <div class="d-flex justify-content-end gap-1 flex-wrap">
+
+                                        {# APPROVE #}
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-success"
+                                            onclick="approveReview(
+                                                {{ review.penugasan_id }},
+                                                {{ review.nomor }}
+                                            )"
+                                            title="Setujui upload"
+                                        >
+                                            <i class="ti ti-check me-1"></i>
+                                            Approve
+                                        </button>
+
+
+                                        {# REVISION #}
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-warning"
+                                            onclick="revisionReview(
+                                                {{ review.penugasan_id }},
+                                                {{ review.nomor }}
+                                            )"
+                                            title="Minta revisi upload"
+                                        >
+                                            <i class="ti ti-edit me-1"></i>
+                                            Revisi
+                                        </button>
+
+
+                                        {# REJECT #}
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="rejectCycle(
+                                                {{ review.penugasan_id }},
+                                                {{ review.nomor }}
+                                            )"
+                                            title="Tolak upload secara permanen"
+                                        >
+                                            <i class="ti ti-x me-1"></i>
+                                            Tolak
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            {# ==========================================================
+               EMPTY STATE
+               ========================================================== #}
+
+            <div class="empty py-5">
+
+                <div class="empty-icon">
+                    <i class="ti ti-clipboard-check"></i>
+                </div>
+
+                <p class="empty-title">
+                    Tidak Ada Antrean Review
+                </p>
+
+                <p class="empty-subtitle text-secondary">
+                    Semua upload sudah diproses atau belum ada upload baru.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>

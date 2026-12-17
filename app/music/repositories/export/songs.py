@@ -31,13 +31,19 @@ def get_available_songs(
     day: int,
     include_channel_ids: list[int] | None = None,
     exclude_channel_ids: list[int] | None = None,
+    exclude_song_ids: list[int] | None = None,
 ) -> list[SongRow]:
     """Ambil stok dengan prioritas cooldown.
 
     Lagu yang belum digunakan pada lima Day sebelum Day export menjadi
     prioritas pertama. Jika belum cukup, lagu yang masih cooldown tetap
     tersedia sebagai fallback, diurutkan dari penggunaan paling lama.
+
     Riwayat berlaku global lintas mode dan channel.
+
+    exclude_song_ids digunakan untuk mengecualikan lagu yang sudah
+    menjadi anggota batch aktif agar tidak terpilih kembali sebagai
+    kandidat replacement.
     """
     status_mapping = {
         "normal": "live",
@@ -46,30 +52,47 @@ def get_available_songs(
         "topic": "topic",
         "no_ads": "no_ads",
     }
+
     status = status_mapping.get(mode)
+
     if status is None:
         raise ValueError(f"Mode export tidak dikenal: {mode}")
 
-    # Urutan parameter harus mengikuti urutan placeholder di SQL:
-    # dua placeholder cooldown berada di SELECT, sebelum placeholder WHERE.
+    # Urutan parameter mengikuti placeholder SQL.
     params: list[Any] = [day, day]
+
     conditions = ["s.status = %s"]
     params.append(status)
 
     if mode == "clean":
         conditions.append("cb.channel_id IS NULL")
+
     elif mode == "blacklist":
         conditions.append("cb.channel_id IS NOT NULL")
 
     if include_channel_ids:
-        placeholders = ",".join(["%s"] * len(include_channel_ids))
-        conditions.append(f"c.id IN ({placeholders})")
+        placeholders = ",".join(
+            ["%s"] * len(include_channel_ids)
+        )
+        conditions.append(
+            f"c.id IN ({placeholders})"
+        )
         params.extend(include_channel_ids)
 
     if exclude_channel_ids:
-        placeholders = ",".join(["%s"] * len(exclude_channel_ids))
-        conditions.append(f"c.id NOT IN ({placeholders})")
+        placeholders = ",".join(
+            ["%s"] * len(exclude_channel_ids)
+        )
+        conditions.append(
+            f"c.id NOT IN ({placeholders})"
+        )
         params.extend(exclude_channel_ids)
+
+    if exclude_song_ids:
+        conditions.append(
+            "NOT (s.id = ANY(%s))"
+        )
+        params.append(exclude_song_ids)
 
     sql = f"""
         SELECT
@@ -92,7 +115,8 @@ def get_available_songs(
         FROM songs s
         JOIN artists a ON s.artist_id = a.id
         JOIN channels c ON a.channel_id = c.id
-        LEFT JOIN channel_blacklists cb ON cb.channel_id = c.id
+        LEFT JOIN channel_blacklists cb
+            ON cb.channel_id = c.id
         LEFT JOIN LATERAL (
             SELECT MAX(su.used_at) AS last_used_at
             FROM song_usage su
@@ -104,10 +128,10 @@ def get_available_songs(
             usage.last_used_at ASC NULLS FIRST,
             RANDOM()
     """
+
     with get_dict_cursor() as (cursor, _):
         cursor.execute(sql, params)
         return cursor.fetchall()
-
 
 # ==========================================================
 # EXPORTED SONGS

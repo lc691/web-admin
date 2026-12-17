@@ -2,15 +2,31 @@ from app.portal_joki.repositories.recaps.common_queries import build_join_filter
 
 
 def get_rekap(periode, tanggal=None, bulan=None, tahun=None, limit=None):
-    join_filter, params = build_join_filter(periode, tanggal, bulan, tahun, "c")
+    join_filter, params = build_join_filter(
+        periode,
+        tanggal,
+        bulan,
+        tahun,
+        "p",
+    )
     sql = f"""
-        SELECT j.id, j.kode, j.nama, j.harga_per_judul,
-               COUNT(c.id) AS total_transaksi,
-               COUNT(DISTINCT c.kloter_id) AS total_kloter,
-               COALESCE(SUM(c.jumlah_judul), 0) AS jumlah_judul,
-               COALESCE(SUM(c.jumlah_judul * c.harga_per_judul), 0) AS total_pendapatan
+        SELECT
+            j.id,
+            j.kode,
+            j.nama,
+            j.harga_per_judul,
+            COUNT(p.id) AS total_transaksi,
+            COUNT(DISTINCT p.kloter_id) AS total_kloter,
+            COALESCE(SUM(
+                p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+            ), 0) AS jumlah_judul,
+            COALESCE(SUM(
+                p.target_judul * (p.absen_akhir - p.absen_awal + 1)
+                * COALESCE(j.harga_per_judul, 0)
+            ), 0) AS total_pendapatan
         FROM joki j
-        LEFT JOIN catatan c ON c.joki_id = j.id {join_filter}
+        LEFT JOIN portal_joki_penugasan p
+            ON p.joki_id = j.id {join_filter}
         GROUP BY j.id, j.kode, j.nama, j.harga_per_judul
         ORDER BY total_pendapatan DESC, jumlah_judul DESC, j.nama ASC
     """

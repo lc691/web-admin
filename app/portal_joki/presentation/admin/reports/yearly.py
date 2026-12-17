@@ -34,7 +34,7 @@ async def laporan_tahunan(
         require_admin(request)
 
         result = BulananService.get_yearly_summary(
-            tahun=tahun,
+            year=tahun,
         )
 
         return JSONResponse(

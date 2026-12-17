@@ -1,132 +1,176 @@
+{#
+============================================================================
+MODULE      : Daftar Review
+FILE        : _scripts.html
+FUNCTION    : Mengelola interaksi dan proses JavaScript halaman Daftar Review.
+
+FEATURES:
+- Approve Review
+- Reject / Kirim Revisi
+- Auto Submit Filter
+- Success & Error Notifications
+- CSRF Protected Requests
+
+DEPENDENCIES:
+- SweetAlert2
+- Bootstrap Modal
+- portalJokiAdminFetch()
+- _csrf_ajax.html
+
+NOTES:
+- Mempertahankan endpoint dan format request.
+- Mempertahankan nama parameter komentar.
+- Tidak mengubah business logic backend.
+============================================================================
+#}
+
 <script>
-    // ==========================================================
-    // STATE
-    // ==========================================================
-    var currentReviewId = null;
+(function () {
+    'use strict';
 
-    // ==========================================================
-    // APPROVE REVIEW
-    // ==========================================================
-    function approveReview(reviewId) {
-        Swal.fire({
-            title: 'Konfirmasi Approve',
-            text: 'Apakah Anda yakin ingin menyetujui review ini?',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#22c55e',
-            confirmButtonText: 'Ya, Approve!',
-            cancelButtonText: 'Batal',
-            input: 'textarea',
-            inputPlaceholder: 'Masukkan komentar (opsional)',
-            inputLabel: 'Komentar',
-            inputAttributes: {
-                'aria-label': 'Komentar approve'
-            }
-        }).then(function(result) {
-            if (result.isConfirmed) {
-                var formData = new FormData();
-                if (result.value) {
-                    formData.append('komentar', result.value);
-                }
+    var currentCycle = null;
+    var rejectModalElement = document.getElementById('rejectModal');
+    var rejectCommentElement = document.getElementById('rejectComment');
+    var confirmRejectButton = document.getElementById('confirmRejectBtn');
 
-                portalJokiAdminFetch('/admin/portal-joki/review/' + reviewId + '/approve', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(function(response) { return response.json(); })
-                .then(function(data) {
-                    if (data.success) {
-                        Swal.fire('Sukses', data.message, 'success').then(function() {
-                            location.reload();
-                        });
-                    } else {
-                        Swal.fire('Error', data.error || 'Gagal approve review', 'error');
-                    }
-                })
-                .catch(function(error) {
-                    Swal.fire('Error', 'Gagal approve review: ' + error.message, 'error');
-                });
-            }
-        });
-    }
-
-    // ==========================================================
-    // REJECT REVIEW
-    // ==========================================================
-    function rejectReview(reviewId) {
-        currentReviewId = reviewId;
-        document.getElementById('rejectComment').value = '';
-        var modal = new bootstrap.Modal(document.getElementById('rejectModal'));
-        modal.show();
-    }
-
-    document.getElementById('confirmRejectBtn').addEventListener('click', function() {
-        var comment = document.getElementById('rejectComment').value.trim();
-
-        if (!comment) {
-            Swal.fire('Error', 'Komentar revisi wajib diisi.', 'error');
-            return;
-        }
-
-        var btn = this;
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Mengirim...';
-
+    function sendCycleAction(penugasanId, nomor, action, komentar) {
         var formData = new FormData();
-        formData.append('komentar', comment);
+        if (komentar) formData.append('komentar', komentar);
+        return portalJokiAdminFetch(
+            '/admin/portal-joki/review/cycles/' + penugasanId + '/' + nomor + '/' + action,
+            { method: 'POST', body: formData }
+        ).then(function (response) { return response.json(); });
+    }
 
-        portalJokiAdminFetch('/admin/portal-joki/review/' + currentReviewId + '/reject', {
-            method: 'POST',
-            body: formData
-        })
-        .then(function(response) { return response.json(); })
-        .then(function(data) {
+    function showResult(promise, fallback) {
+        promise.then(function (data) {
             if (data.success) {
-                var modal = bootstrap.Modal.getInstance(document.getElementById('rejectModal'));
-                modal.hide();
-                Swal.fire('Sukses', data.message, 'success').then(function() {
-                    location.reload();
-                });
-            } else {
-                Swal.fire('Error', data.error || 'Gagal kirim revisi', 'error');
+                Swal.fire('Sukses', data.message, 'success').then(function () { location.reload(); });
+            } else { Swal.fire('Error', data.error || fallback, 'error'); }
+        }).catch(function (error) { Swal.fire('Error', fallback + ': ' + error.message, 'error'); });
+    }
+
+    window.approveReview = function (penugasanId, nomor) {
+        Swal.fire({ title: 'Konfirmasi Approve', text: 'Setujui upload siklus #' + nomor + '?',
+            icon: 'question', showCancelButton: true, confirmButtonText: 'Ya, Approve', cancelButtonText: 'Batal',
+            input: 'textarea', inputLabel: 'Komentar (opsional)'
+        }).then(function (result) {
+            if (result.isConfirmed) showResult(sendCycleAction(penugasanId, nomor, 'approve', result.value), 'Gagal approve upload');
+        });
+    };
+
+    window.revisionReview = function (penugasanId, nomor) {
+        if (!rejectModalElement || !rejectCommentElement) return;
+        currentCycle = { penugasanId: penugasanId, nomor: nomor, action: 'revision' };
+        rejectCommentElement.value = '';
+        var label = document.getElementById('rejectModalLabel');
+        if (label) label.textContent = 'Berikan Catatan Revisi';
+        bootstrap.Modal.getOrCreateInstance(rejectModalElement).show();
+    };
+
+    window.rejectCycle = function (penugasanId, nomor) {
+        if (!rejectModalElement || !rejectCommentElement) return;
+        currentCycle = { penugasanId: penugasanId, nomor: nomor, action: 'reject' };
+        rejectCommentElement.value = '';
+        var label = document.getElementById('rejectModalLabel');
+        if (label) label.textContent = 'Alasan Rejected Permanen';
+        bootstrap.Modal.getOrCreateInstance(rejectModalElement).show();
+    };
+
+    if (confirmRejectButton) {
+        confirmRejectButton.addEventListener('click', function () {
+            if (!currentCycle) return;
+            var komentar = rejectCommentElement.value.trim();
+            if (!komentar) { Swal.fire('Error', 'Komentar wajib diisi.', 'error'); return; }
+            var button = this; var old = button.innerHTML; button.disabled = true;
+            button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Mengirim...';
+            sendCycleAction(currentCycle.penugasanId, currentCycle.nomor, currentCycle.action, komentar)
+                .then(function (data) {
+                    if (data.success) { bootstrap.Modal.getInstance(rejectModalElement).hide();
+                        Swal.fire('Sukses', data.message, 'success').then(function () { location.reload(); });
+                    } else Swal.fire('Error', data.error || 'Gagal memproses review', 'error');
+                }).catch(function (error) { Swal.fire('Error', 'Gagal memproses review: ' + error.message, 'error'); })
+                .finally(function () { button.disabled = false; button.innerHTML = old; currentCycle = null; });
+        });
+    }
+
+    /* ======================================================================
+       AUTO SUBMIT FILTER
+       ====================================================================== */
+
+    document.querySelectorAll(
+        '.filter-section input, .filter-section select'
+    ).forEach(function (element) {
+        element.addEventListener('keypress', function (event) {
+            if (event.key !== 'Enter') {
+                return;
             }
-        })
-        .catch(function(error) {
-            Swal.fire('Error', 'Gagal kirim revisi: ' + error.message, 'error');
-        })
-        .finally(function() {
-            btn.disabled = false;
-            btn.innerHTML = '<i class="ti ti-rotate me-1"></i> Kirim Revisi';
+
+            var form = this.closest('form');
+
+            if (form) {
+                form.submit();
+            }
         });
     });
 
-    // ==========================================================
-    // AUTO SUBMIT FILTER
-    // ==========================================================
-    document.querySelectorAll('.filter-section input, .filter-section select').forEach(function(el) {
-        el.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                this.closest('form').submit();
-            }
-        });
-    });
 
-    // ==========================================================
-    // SHOW SUCCESS/ERROR MESSAGES
-    // ==========================================================
+    /* ======================================================================
+       SUCCESS & ERROR NOTIFICATIONS
+       ====================================================================== */
+
     var urlParams = new URLSearchParams(window.location.search);
+
     var success = urlParams.get('success');
     var error = urlParams.get('error');
 
+
+    /* Success Notification */
     if (success) {
-        Swal.fire('Sukses', success, 'success');
-        var newUrl = window.location.pathname + window.location.search.replace(/[?&]success=[^&]*/, '');
-        window.history.replaceState({}, document.title, newUrl);
+        Swal.fire(
+            'Sukses',
+            success,
+            'success'
+        );
+
+        urlParams.delete('success');
+
+        var successUrl = window.location.pathname;
+
+        if (urlParams.toString()) {
+            successUrl += '?' + urlParams.toString();
+        }
+
+        window.history.replaceState(
+            {},
+            document.title,
+            successUrl
+        );
     }
 
+
+    /* Error Notification */
     if (error) {
-        Swal.fire('Error', error, 'error');
-        var newUrl = window.location.pathname + window.location.search.replace(/[?&]error=[^&]*/, '');
-        window.history.replaceState({}, document.title, newUrl);
+        Swal.fire(
+            'Error',
+            error,
+            'error'
+        );
+
+        urlParams.delete('error');
+
+        var errorUrl = window.location.pathname;
+
+        if (urlParams.toString()) {
+            errorUrl += '?' + urlParams.toString();
+        }
+
+        window.history.replaceState(
+            {},
+            document.title,
+            errorUrl
+        );
     }
+
+})();
 </script>

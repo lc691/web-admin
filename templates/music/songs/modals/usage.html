@@ -362,6 +362,49 @@
                         </div>
 
 
+                        <!-- BULK STATUS ACTIONS -->
+                        <div id="usage-bulk-toolbar"
+                             class="d-none d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 border-bottom">
+
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-primary text-white" id="usage-selected-count">0 dipilih</span>
+                                <span class="text-secondary small">Pilih lagu untuk mengubah status secara massal.</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <select id="usage-bulk-status"
+                                        class="form-select form-select-sm"
+                                        aria-label="Pilih status baru"
+                                        style="min-width: 160px;">
+                                    <option value="">Pilih status...</option>
+                                    <option value="draft">Draft</option>
+                                    <option value="review">Review</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="scheduled">Scheduled</option>
+                                    <option value="unreleased">Unreleased</option>
+                                    <option value="released">Released</option>
+                                    <option value="live">Live</option>
+                                    <option value="topic">Topic</option>
+                                    <option value="take_down">Take Down</option>
+                                    <option value="no_ads">No Ads</option>
+                                </select>
+
+                                <button type="button"
+                                        class="btn btn-sm btn-primary"
+                                        id="usage-bulk-apply"
+                                        disabled>
+                                    <i class="ti ti-check me-1"></i>
+                                    Terapkan
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        id="usage-bulk-clear">
+                                    Batalkan Pilihan
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="table-responsive">
 
                             <table class="table usage-table mb-0"
@@ -369,6 +412,12 @@
 
                                 <thead>
                                     <tr>
+                                        <th class="text-center" style="width: 42px;">
+                                            <input type="checkbox"
+                                                   class="form-check-input m-0"
+                                                   id="usage-select-all"
+                                                   aria-label="Pilih semua lagu yang ditampilkan">
+                                        </th>
                                         <th>#</th>
                                         <th>Channel</th>
                                         <th>Artist</th>
@@ -381,7 +430,7 @@
                                 <tbody>
 
                                     <tr>
-                                        <td colspan="6"
+                                        <td colspan="7"
                                             class="text-center text-secondary py-5">
 
                                             <div class="usage-empty-state">

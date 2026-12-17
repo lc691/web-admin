@@ -1,0 +1,106 @@
+{#
+============================================================================
+MODULE      : Review
+FILE        : _detail_edit_modal.html
+FUNCTION    : Modal untuk mengubah komentar review.
+
+COMPONENTS:
+- Modal Header
+- Textarea Komentar
+- Validasi Informasi
+- Modal Footer
+
+JAVASCRIPT CONTRACT:
+- editCommentModal
+- editCommentText
+- confirmEditCommentBtn
+
+NOTES:
+- Nilai awal diambil dari review.komentar.
+- Proses penyimpanan ditangani oleh _detail_scripts.html.
+- Styling mengikuti komponen Bootstrap dan tema Tabler.
+============================================================================
+#}
+
+<div
+    class="modal fade"
+    id="editCommentModal"
+    tabindex="-1"
+    aria-labelledby="editCommentModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="editCommentModalLabel">
+                    <i class="ti ti-edit me-2"></i>
+                    Edit Komentar Review
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup"
+                ></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+
+                <label
+                    for="editCommentText"
+                    class="form-label"
+                >
+                    Komentar
+                    <span class="text-danger">*</span>
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="editCommentText"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="Masukkan komentar review..."
+                    aria-describedby="editCommentHelp"
+                >{{ review.komentar if review and review.komentar else '' }}</textarea>
+
+                <div
+                    id="editCommentHelp"
+                    class="form-hint mt-2"
+                >
+                    Komentar minimal 3 karakter.
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    <i class="ti ti-x me-1"></i>
+                    Batal
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="confirmEditCommentBtn"
+                >
+                    <i class="ti ti-device-floppy me-1"></i>
+                    Simpan Perubahan
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

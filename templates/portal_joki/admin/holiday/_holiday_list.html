@@ -1,7 +1,201 @@
+{#
+============================================================================
+MODULE      : Hari Libur
+FILE        : _holiday_list.html
+FUNCTION    : Menampilkan tabel daftar hari libur dan kontrol aksi massal.
+
+COMPONENTS:
+- Holiday Table
+- Checkbox Selection
+- Row Actions
+- Bulk Delete Toolbar
+- Search Empty State
+- Initial Empty State
+
+JAVASCRIPT CONTRACTS:
+- selectAll
+- holidayTableBody
+- holiday-checkbox
+- selectedCount
+- bulkDeleteBtn
+- holidayNoSearch
+- editHoliday()
+- deleteHoliday()
+- bulkDelete()
+- openAddModal()
+
+NOTES:
+- Mempertahankan seluruh ID, class, dan fungsi JavaScript.
+- Tidak mengubah struktur data maupun logika backend.
+============================================================================
+#}
+
 {% if holidays %}
-<div class="table-responsive pj-table-scroll"><table class="table table-vcenter card-table holiday-table"><thead><tr><th class="holiday-check-col"><input class="form-check-input" type="checkbox" id="selectAll" aria-label="Pilih semua"></th><th>Tanggal</th><th>Nama Hari Libur</th><th>Keterangan</th><th class="text-end">Aksi</th></tr></thead><tbody id="holidayTableBody">{% for holiday in holidays %}<tr class="holiday-row"><td><input class="form-check-input holiday-checkbox" type="checkbox" value="{{ holiday.id }}" aria-label="Pilih {{ holiday.nama }}"></td><td><span class="holiday-date"><i class="ti ti-calendar-event text-secondary me-2"></i>{{ holiday.tanggal }}</span></td><td><div class="fw-semibold">{{ holiday.nama }}</div></td><td class="text-secondary">{{ holiday.keterangan or '—' }}</td><td><div class="holiday-row-actions"><button type="button" class="btn btn-sm btn-outline-primary" onclick="editHoliday({{ holiday.id }})"><i class="ti ti-edit me-1"></i>Edit</button><button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteHoliday({{ holiday.id }})"><i class="ti ti-trash me-1"></i>Hapus</button></div></td></tr>{% endfor %}</tbody></table></div>
-<div class="holiday-bulkbar"><div class="small text-secondary" id="selectedCount">0 dipilih</div><button type="button" class="btn btn-sm btn-outline-danger" id="bulkDeleteBtn" onclick="bulkDelete()" disabled><i class="ti ti-trash me-1"></i>Hapus terpilih</button></div>
-<div id="holidayNoSearch" class="holiday-no-search d-none"><i class="ti ti-search"></i><div class="fw-semibold">Tidak ada hasil</div><div class="text-secondary small">Coba kata kunci pencarian yang lain.</div></div>
+
+    {# ============================================================
+       HOLIDAY TABLE
+       ============================================================ #}
+    <div class="table-responsive pj-table-scroll">
+        <table class="table table-vcenter card-table holiday-table">
+
+            {# Table Header #}
+            <thead>
+                <tr>
+                    <th class="holiday-check-col">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="selectAll"
+                            aria-label="Pilih semua"
+                        >
+                    </th>
+                    <th>Tanggal</th>
+                    <th>Nama Hari Libur</th>
+                    <th>Keterangan</th>
+                    <th class="text-end">Aksi</th>
+                </tr>
+            </thead>
+
+            {# Table Body #}
+            <tbody id="holidayTableBody">
+
+                {% for holiday in holidays %}
+                    <tr class="holiday-row">
+
+                        {# Row Selection #}
+                        <td>
+                            <input
+                                class="form-check-input holiday-checkbox"
+                                type="checkbox"
+                                value="{{ holiday.id }}"
+                                aria-label="Pilih {{ holiday.nama }}"
+                            >
+                        </td>
+
+                        {# Holiday Date #}
+                        <td>
+                            <span class="holiday-date">
+                                <i class="ti ti-calendar-event text-secondary me-2"></i>
+                                {{ holiday.tanggal }}
+                            </span>
+                        </td>
+
+                        {# Holiday Name #}
+                        <td>
+                            <div class="fw-semibold">
+                                {{ holiday.nama }}
+                            </div>
+                        </td>
+
+                        {# Description #}
+                        <td class="text-secondary">
+                            {{ holiday.keterangan or '—' }}
+                        </td>
+
+                        {# Row Actions #}
+                        <td>
+                            <div class="holiday-row-actions">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-primary"
+                                    onclick="editHoliday({{ holiday.id }})"
+                                >
+                                    <i class="ti ti-edit me-1"></i>
+                                    Edit
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-danger"
+                                    onclick="deleteHoliday({{ holiday.id }})"
+                                >
+                                    <i class="ti ti-trash me-1"></i>
+                                    Hapus
+                                </button>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+
+    {# ============================================================
+       BULK ACTIONS
+       ============================================================ #}
+    <div class="holiday-bulkbar">
+
+        <div class="small text-secondary" id="selectedCount">
+            0 dipilih
+        </div>
+
+        <button
+            type="button"
+            class="btn btn-sm btn-outline-danger"
+            id="bulkDeleteBtn"
+            onclick="bulkDelete()"
+            disabled
+        >
+            <i class="ti ti-trash me-1"></i>
+            Hapus terpilih
+        </button>
+
+    </div>
+
+
+    {# ============================================================
+       SEARCH EMPTY STATE
+       Ditampilkan oleh JavaScript ketika pencarian tidak menemukan
+       baris yang cocok.
+       ============================================================ #}
+    <div id="holidayNoSearch" class="holiday-no-search d-none">
+
+        <i class="ti ti-search"></i>
+
+        <div class="fw-semibold">
+            Tidak ada hasil
+        </div>
+
+        <div class="text-secondary small">
+            Coba kata kunci pencarian yang lain.
+        </div>
+
+    </div>
+
 {% else %}
-<div class="holiday-empty"><span class="holiday-empty-icon"><i class="ti ti-calendar-off"></i></span><h3>Belum ada hari libur</h3><p>Belum ada data hari libur untuk {{ month_name }} {{ year }}. Tambahkan tanggal libur agar tercatat pada kalender.</p><button class="btn btn-primary" onclick="openAddModal()"><i class="ti ti-plus me-1"></i>Tambah Hari Libur</button></div>
+
+    {# ============================================================
+       INITIAL EMPTY STATE
+       Ditampilkan ketika belum ada data hari libur pada periode ini.
+       ============================================================ #}
+    <div class="holiday-empty">
+
+        <span class="holiday-empty-icon">
+            <i class="ti ti-calendar-off"></i>
+        </span>
+
+        <h3>Belum ada hari libur</h3>
+
+        <p>
+            Belum ada data hari libur untuk {{ month_name }} {{ year }}.
+            Tambahkan tanggal libur agar tercatat pada kalender.
+        </p>
+
+        <button
+            type="button"
+            class="btn btn-primary"
+            onclick="openAddModal()"
+        >
+            <i class="ti ti-plus me-1"></i>
+            Tambah Hari Libur
+        </button>
+
+    </div>
+
 {% endif %}

@@ -8,14 +8,18 @@
 
    Komponen:
    - components/layout/_page_heading.html
+
+   Standarisasi:
+   - pj-page-header
+   - pj-page-header__main
+   - pj-page-header__actions
    ============================================================ #}
 
 <div class="catatan-heading pj-page-header">
 
     {# ========================================================
        1. PAGE HEADING
-       Menggunakan komponen reusable agar tampilan heading
-       konsisten dengan halaman lain di Portal Joki.
+       Menggunakan komponen heading global.
        ======================================================== #}
     {% with
         title='Catatan Harian',
@@ -27,17 +31,15 @@
 
 
     {# ========================================================
-       2. DATE FILTER
-       Form filter tanggal untuk menentukan data Catatan Harian
-       yang akan ditampilkan.
+       2. DATE FILTER & ACTIONS
+       Filter tanggal tetap menggunakan parameter GET.
        ======================================================== #}
     <form
         method="get"
-        class="catatan-date-filter"
+        class="pj-page-header__actions catatan-date-filter"
         id="catatanDateFilter"
     >
 
-        {# Input tanggal dikirim melalui parameter GET: tanggal #}
         <label
             for="filter-tanggal"
             class="visually-hidden"
@@ -54,12 +56,6 @@
             aria-label="Pilih tanggal"
         >
 
-        {# ====================================================
-           3. REFRESH BUTTON
-           Tombol refresh diproses melalui JavaScript.
-           Menggunakan type="button" agar tidak mengirim form
-           secara langsung ketika diklik.
-           ==================================================== #}
         <button
             type="button"
             class="btn btn-outline-secondary"

@@ -1,0 +1,88 @@
+{#
+============================================================================
+MODULE      : Master Joki
+FILE        : _filter.html
+FUNCTION    : Menyediakan pencarian langsung dan filter status akun Joki.
+FEATURES    :
+    - Live search berdasarkan nama, kode login, dan nomor HP.
+    - Filter status akun secara langsung.
+    - Reset filter.
+NOTES       :
+    - Menggunakan metode GET.
+    - Mempertahankan parameter q dan status.
+    - Tidak memerlukan tombol Terapkan.
+============================================================================
+#}
+
+<section class="master-joki-card joki-filter-card">
+    <div class="card-body">
+
+        {# Filter Header #}
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="joki-section-icon">
+                <i class="ti ti-adjustments-horizontal"></i>
+            </span>
+
+            <div>
+                <h3 class="card-title mb-0">Data Joki</h3>
+                <p class="text-secondary small mb-0">
+                    Cari dan filter akun berdasarkan nama, kode login, nomor HP, atau status.
+                </p>
+            </div>
+        </div>
+
+        {# Search and Status Filter #}
+        <form
+            id="masterJokiFilterForm"
+            method="GET"
+            action="/admin/portal-joki/joki"
+            class="joki-filter-form"
+        >
+
+            <div class="joki-search-field">
+                <i class="ti ti-search"></i>
+
+                <input
+                    type="search"
+                    name="q"
+                    id="masterJokiSearch"
+                    class="form-control"
+                    placeholder="Cari nama, kode login, atau nomor HP..."
+                    value="{{ q or '' }}"
+                    aria-label="Cari joki"
+                    autocomplete="off"
+                >
+            </div>
+
+            <select
+                name="status"
+                id="masterJokiStatus"
+                class="form-select joki-status-filter"
+                aria-label="Filter status joki"
+            >
+                <option value="all" {% if status == 'all' or not status %}selected{% endif %}>
+                    Semua Status
+                </option>
+
+                <option value="active" {% if status == 'active' %}selected{% endif %}>
+                    Aktif
+                </option>
+
+                <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>
+                    Nonaktif
+                </option>
+            </select>
+
+            <a
+                href="/admin/portal-joki/joki"
+                class="btn btn-outline-secondary"
+                id="masterJokiResetFilter"
+            >
+                <i class="ti ti-refresh me-1"></i>
+                Reset
+            </a>
+
+        </form>
+
+    </div>
+</section>

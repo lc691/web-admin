@@ -1,37 +1,47 @@
 <style>
-  /* ====== BASE ADMIN THEME ====== */
-  .pj-detail-page {
+/* ====== BASE ADMIN THEME ====== */
+.pj-detail-page {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-  }
-  .pj-detail-header {
+    color: var(--tblr-body-color);
+}
+
+.pj-detail-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-  }
-  .pj-detail-card {
-    border: 1px solid var(--tblr-border-color);
-    border-radius: .75rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .035);
-  }
+}
 
-  /* ====== INFORMASI PEKERJAAN ====== */
-  .pj-detail-grid {
+.pj-detail-card {
+    overflow: hidden;
+    color: var(--app-text);
+    background: var(--tblr-card-bg, var(--tblr-bg-surface, #fff));
+    border: 1px solid var(--tblr-border-color);
+    border-radius: .65rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
+}
+
+/* ====== INFORMASI PEKERJAAN ====== */
+.pj-detail-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.35rem;
-  }
-  .pj-detail-grid > div { min-width: 0; }
-  .pj-detail-grid .fw-semibold {
+}
+
+.pj-detail-grid>div {
+    min-width: 0;
+}
+
+.pj-detail-grid .fw-semibold {
     margin-top: .3rem;
     overflow-wrap: anywhere;
-  }
+}
 
-  /* ====== INSTRUKSI ====== */
-  .pj-instruction {
+/* ====== INSTRUKSI ====== */
+.pj-instruction {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     line-height: 1.7;
@@ -39,77 +49,154 @@
     padding: 1rem;
     border-radius: .5rem;
     border: 1px solid var(--tblr-border-color);
-  }
-  .pj-instruction-toolbar {
+}
+
+.pj-instruction-toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: .75rem;
-  }
-  .pj-instruction-actions { gap: .4rem; }
-  .pj-instruction.is-collapsed {
+}
+
+.pj-instruction-actions {
+    gap: .4rem;
+}
+
+.pj-instruction.is-collapsed {
     max-height: 180px;
     overflow: hidden;
     position: relative;
-  }
-  .pj-instruction.is-collapsed:after {
+}
+
+.pj-instruction.is-collapsed:after {
     content: "";
     position: absolute;
-    left: 0; right: 0; bottom: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     height: 2.5rem;
     background: linear-gradient(transparent, var(--tblr-card-bg, #fff));
     pointer-events: none;
-  }
-  .pj-instruction.is-expanded {
+}
+
+.pj-instruction.is-expanded {
     max-height: none;
     overflow: visible;
-  }
+}
 
-  /* ====== INFORMASI TERKAIT: GLOBAL UI TOKENS ====== */
-  .pj-related-card {
+/* ====== INFORMASI TERKAIT: GLOBAL UI TOKENS ====== */
+.pj-related-card {
     overflow: hidden;
     color: var(--app-text);
     background: var(--app-surface);
     border: 1px solid var(--app-border);
     border-radius: var(--app-card-radius, 12px);
     box-shadow: var(--app-card-shadow, 0 2px 8px rgba(24, 36, 51, .04));
-  }
+}
 
-  .pj-sec {
+.pj-sec {
     min-width: 0;
     padding: var(--app-card-padding, 1.25rem);
     border-bottom: 1px solid var(--app-border);
-  }
-  .pj-sec:last-child { border-bottom: 0; }
-  .pj-sec--intro { padding-bottom: 1rem; }
-  .pj-sec__head {
+}
+
+.pj-sec:last-child {
+    border-bottom: 0;
+}
+
+.pj-sec--intro {
+    padding-bottom: 1rem;
+}
+
+/* Jarak khusus heading pada bagian intro. */
+.pj-sec__head {
+    margin-bottom: 1rem;
+}
+
+.pj-sec__heading {
+    flex: 1 1 auto;
+}
+
+/* Upload section header: heading dan jumlah file. */
+.pj-upload-section__header {
     display: flex;
     align-items: center;
     gap: .75rem;
     margin-bottom: 1rem;
     min-width: 0;
-  }
-  .pj-sec__heading { flex: 1 1 auto; }
-  .pj-sec__copy { min-width: 0; }
-  .pj-sec__copy h2 {
+}
+
+/* =========================================================
+REVIEW SECTION HEADER
+Heading dan jumlah review ditampilkan sejajar.
+========================================================= */
+
+.pj-review-section__header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1rem;
+    min-width: 0;
+}
+
+.pj-review-section__header .app-section-heading {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pj-review-section__header .pj-pill {
+    flex: 0 0 auto;
+}
+
+.pj-upload-section__header .app-section-heading {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pj-upload-section__header .pj-pill {
+    flex: 0 0 auto;
+}
+
+.pj-sec__copy {
+    min-width: 0;
+}
+
+.pj-sec__copy h2 {
     margin: 0;
     color: var(--app-heading);
     font-size: .9rem;
     font-weight: 700;
-  }
-  .pj-sec__copy p {
+}
+
+.pj-sec__copy p {
     margin: .15rem 0 0;
     color: var(--app-text-muted);
     font-size: .75rem;
-  }
-  .app-section-heading__icon.pj-sec__icon--info { color: var(--app-primary); background: var(--app-primary-soft); }
-  .app-section-heading__icon.pj-sec__icon--upload { color: var(--app-primary); background: var(--app-primary-soft); }
-  .app-section-heading__icon.pj-sec__icon--review { color: var(--app-info, #4299e1); background: var(--app-info-soft, rgba(66, 153, 225, .12)); }
-  .app-section-heading__icon.pj-sec__icon--progress { color: var(--app-success); background: var(--app-success-soft, rgba(47, 179, 68, .10)); }
+}
 
-  .pj-pill {
+.app-section-heading__icon.pj-sec__icon--info {
+    color: var(--app-primary);
+    background: var(--app-primary-soft);
+}
+
+.app-section-heading__icon.pj-sec__icon--upload {
+    color: var(--app-primary);
+    background: var(--app-primary-soft);
+}
+
+.app-section-heading__icon.pj-sec__icon--review {
+    color: var(--app-info, #4299e1);
+    background: var(--app-info-soft, rgba(66, 153, 225, .12));
+}
+
+.app-section-heading__icon.pj-sec__icon--progress {
+    color: var(--app-success);
+    background: var(--app-success-soft, rgba(47, 179, 68, .10));
+}
+
+.pj-pill {
     flex: 0 0 auto;
     margin-left: auto;
     padding: .3rem .6rem;
@@ -119,10 +206,10 @@
     background: var(--app-surface-soft);
     font-size: .7rem;
     font-weight: 600;
-  }
+}
 
-  /* Upload preview content remains module-specific; surfaces use global tokens. */
-  .pj-upload-split {
+/* Upload preview content remains module-specific; surfaces use global tokens. */
+.pj-upload-split {
     display: flex;
     align-items: stretch;
     gap: 1rem;
@@ -130,8 +217,9 @@
     border: 1px solid var(--app-border);
     border-radius: var(--app-card-radius, 12px);
     background: var(--app-surface-soft);
-  }
-  .pj-upload-thumb {
+}
+
+.pj-upload-thumb {
     position: relative;
     display: flex;
     flex: 0 0 140px;
@@ -145,22 +233,33 @@
     border-radius: 9px;
     background: var(--app-surface);
     transition: border-color .2s ease, box-shadow .2s ease;
-  }
-  .pj-upload-thumb:hover {
+}
+
+.pj-upload-thumb:hover {
     border-color: var(--app-primary);
     box-shadow: var(--app-shadow-sm, 0 4px 12px rgba(0, 0, 0, .08));
-  }
-  .pj-upload-thumb img {
+}
+
+.pj-upload-thumb img {
     display: block;
     width: 100%;
     height: 100%;
     padding: 4px;
     object-fit: contain;
     background: var(--app-surface-muted);
-  }
-  .pj-upload-thumb .ti-file-type-pdf { font-size: 2rem; }
-  .pj-upload-thumb__type { margin-top: 4px; font-size: .6rem; font-weight: 700; }
-  .pj-upload-thumb .pj-thumb-overlay {
+}
+
+.pj-upload-thumb .ti-file-type-pdf {
+    font-size: 2rem;
+}
+
+.pj-upload-thumb__type {
+    margin-top: 4px;
+    font-size: .6rem;
+    font-weight: 700;
+}
+
+.pj-upload-thumb .pj-thumb-overlay {
     position: absolute;
     inset: 0;
     display: flex;
@@ -171,30 +270,42 @@
     font-size: 1.5rem;
     opacity: 0;
     transition: opacity .2s ease;
-  }
-  .pj-upload-thumb:hover .pj-thumb-overlay { opacity: 1; }
-  .pj-upload-info {
+}
+
+.pj-upload-thumb:hover .pj-thumb-overlay {
+    opacity: 1;
+}
+
+.pj-upload-info {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
     justify-content: space-between;
     min-width: 0;
-  }
-  .pj-upload-title {
+}
+
+.pj-upload-title {
     margin-bottom: .25rem;
     color: var(--app-heading);
     font-size: .9rem;
     font-weight: 700;
     overflow-wrap: anywhere;
-  }
-  .pj-upload-meta-list {
+}
+
+.pj-upload-meta-list {
     margin-bottom: .75rem;
     color: var(--app-text-muted);
     font-size: .78rem;
     line-height: 1.5;
-  }
-  .pj-upload-badges { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .pj-upload-badge {
+}
+
+.pj-upload-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.pj-upload-badge {
     display: inline-flex;
     align-items: center;
     gap: .3rem;
@@ -205,93 +316,123 @@
     background: var(--app-surface);
     font-size: .7rem;
     font-weight: 600;
-  }
+}
 
-  /* Review panel follows shared surface, border, and semantic color tokens. */
-  .pj-review {
+/* Review panel follows shared surface, border, and semantic color tokens. */
+.pj-review {
     padding: .85rem;
     border: 1px solid var(--app-border);
     border-inline-start: 3px solid var(--app-info, #4299e1);
     border-radius: var(--app-card-radius, 12px);
     background: var(--app-surface-soft);
-  }
-  .pj-review__top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .5rem; }
-  .pj-review__label { color: var(--app-text-muted); font-size: .7rem; font-weight: 700; text-transform: uppercase; }
-  .pj-review__text { margin: 0; color: var(--app-text); font-size: .85rem; line-height: 1.55; white-space: pre-line; }
-  .pj-review__by { margin-top: .5rem; color: var(--app-text-muted); font-size: .75rem; }
+}
 
-  /* Compact statistics use the same global surface and typography tokens. */
-  .pj-progress {
+.pj-review__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .5rem;
+}
+
+.pj-review__label {
+    color: var(--app-text-muted);
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pj-review__text {
+    margin: 0;
+    color: var(--app-text);
+    font-size: .85rem;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+.pj-review__by {
+    margin-top: .5rem;
+    color: var(--app-text-muted);
+    font-size: .75rem;
+}
+
+/* Compact statistics use the same global surface and typography tokens. */
+.pj-progress {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: .75rem;
-  }
-  .pj-progress__item {
+}
+
+.pj-progress__item {
     min-width: 0;
     padding: .8rem;
     border: 1px solid var(--app-border);
     border-radius: 10px;
     background: var(--app-surface-soft);
     text-align: left;
-  }
-  .pj-progress__item span {
+}
+
+.pj-progress__item span {
     display: block;
     color: var(--app-text-muted);
     font-size: .7rem;
     font-weight: 600;
-  }
-  .pj-progress__item strong {
+}
+
+.pj-progress__item strong {
     display: block;
     margin-top: 2px;
     color: var(--app-heading);
     font-size: 1.2rem;
     font-weight: 800;
-  }
-  .pj-progress__item--ok strong { color: var(--app-success); }
-  .pj-progress__item--rev strong { color: var(--app-warning); }
-  .pj-progress__item--rej strong { color: var(--app-danger); }
+}
 
-  /* Inline variant of the shared empty-state component. */
-  .pj-empty-state--inline {
+.pj-progress__item--ok strong {
+    color: var(--app-success);
+}
+
+.pj-progress__item--rev strong {
+    color: var(--app-warning);
+}
+
+.pj-progress__item--rej strong {
+    color: var(--app-danger);
+}
+
+/* ============================================================
+   PROGRESS SECTION — HEADING SPACING
+   ============================================================ */
+
+.pj-sec[aria-label="Statistik Progress"] > .pj-sec__heading {
+    margin-bottom: 1.25rem;
+}
+
+/* ====== MODAL PREVIEW ====== */
+.pj-upload-preview-stage {
+    min-height: 260px;
+    max-height: 72vh;
+    overflow: auto;
     display: flex;
-    align-items: center;
-    gap: .75rem;
-    max-width: none;
-    margin: 0;
-    padding: .85rem 1rem;
-    border: 1px dashed var(--app-border);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12px;
+    background: var(--tblr-bg-surface-secondary);
+    border: 1px solid var(--tblr-border-color);
     border-radius: 10px;
-    background: var(--app-surface-soft);
-    text-align: left;
-  }
-  .pj-empty-state--inline .pj-empty-state__icon {
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
-    margin: 0;
-    border-radius: 9px;
-    font-size: 1.15rem;
-  }
-  .pj-empty-state--inline h3 {
-    margin: 0;
-    color: var(--app-text-muted);
-    font-size: .78rem;
-    font-weight: 600;
-  }
+}
 
-  /* ====== MODAL PREVIEW ====== */
-  .pj-upload-preview-stage {
-    min-height: 260px; max-height: 72vh; overflow: auto;
-    display: flex; align-items: flex-start; justify-content: center;
-    padding: 12px; background: var(--tblr-bg-surface-secondary);
-    border: 1px solid var(--tblr-border-color); border-radius: 10px;
-  }
-  .pj-upload-preview-image {
-    display: block; max-width: 100%; max-height: 68vh; width: auto; height: auto;
-    object-fit: contain; transform-origin: top center; transition: transform .15s ease;
-  }
+.pj-upload-preview-image {
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform-origin: top center;
+    transition: transform .15s ease;
+}
 
-  .pj-instruction-panel {
+.pj-instruction-panel {
     margin-top: .25rem;
     min-width: 0;
 }
@@ -339,38 +480,47 @@
     overflow: visible;
 }
 
-  /* ====== RESPONSIVE ====== */
-  @media(max-width: 575.98px) {
-    .pj-detail-grid, .pj-file__grid { grid-template-columns: 1fr; }
-    .pj-progress { grid-template-columns: repeat(2, 1fr); }
-    .pj-instruction-toolbar { align-items: flex-start; }
-    .pj-instruction-actions { width: 100%; }
-    .pj-instruction-actions .btn { flex: 1; }
+/* ====== RESPONSIVE ====== */
+@media(max-width: 575.98px) {
 
-    .pj-upload-split { flex-direction: column; }
-    .pj-upload-thumb { width: 100%; height: 200px; }
-  }
+    .pj-detail-grid,
+    .pj-file__grid {
+        grid-template-columns: 1fr;
+    }
 
-  /* ====== MASTER UI ALIGNMENT: CATATAN HARIAN ====== */
-  .pj-detail-page {
-    gap: 1rem;
-    color: var(--tblr-body-color);
-  }
+    .pj-progress {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
-  .pj-detail-header {
+    .pj-instruction-toolbar {
+        align-items: flex-start;
+    }
+
+    .pj-instruction-actions {
+        width: 100%;
+    }
+
+    .pj-instruction-actions .btn {
+        flex: 1;
+    }
+
+    .pj-upload-split {
+        flex-direction: column;
+    }
+
+    .pj-upload-thumb {
+        width: 100%;
+        height: 200px;
+    }
+}
+
+/* ====== MASTER UI ALIGNMENT: CATATAN HARIAN ====== */
+
+.pj-detail-header {
     margin-bottom: .15rem;
-  }
+}
 
-  .pj-detail-card {
-    overflow: hidden;
-    color: var(--app-text);
-    background: var(--app-surface);
-    border: 1px solid var(--app-border);
-    border-radius: var(--app-card-radius, 12px);
-    box-shadow: var(--app-card-shadow, 0 2px 8px rgba(24, 36, 51, .04));
-  }
-
-  .pj-detail-card > .card-header {
+.pj-detail-card>.card-header {
     min-height: 58px;
     display: flex;
     align-items: center;
@@ -379,194 +529,185 @@
     padding: .8rem 1rem;
     background: var(--tblr-bg-surface, var(--tblr-card-bg, #fff));
     border-bottom: 1px solid var(--tblr-border-color);
-  }
+}
 
-  .pj-detail-card > .card-header .card-title {
+.pj-detail-card>.card-header .card-title {
     margin: 0;
     color: var(--tblr-body-color);
     font-size: .9rem;
     font-weight: 700;
-  }
+}
 
-  .pj-detail-card > .card-body {
+.pj-detail-card>.card-body {
     padding: 1rem;
-  }
-
-  .pj-detail-grid {
-    gap: 1.15rem 1.5rem;
-  }
-
-  .pj-detail-grid .text-secondary,
-  .pj-upload-meta-list,
-  .pj-sec__hint,
-  .pj-progress__item span {
-    color: var(--tblr-secondary) !important;
-  }
-
-  .pj-detail-grid .fw-semibold,
-  .pj-sec__title,
-  .pj-progress__item strong,
-  .pj-upload-title {
     color: var(--tblr-body-color);
-  }
+}
 
-  .pj-instruction,
-  .pj-instruction-panel__content,
-  .pj-upload-split,
-  .pj-empty {
+.pj-detail-grid {
+    gap: 1.15rem 1.5rem;
+}
+
+.pj-detail-grid .text-secondary,
+.pj-upload-meta-list,
+.pj-sec__hint,
+.pj-progress__item span {
+    color: var(--tblr-secondary) !important;
+}
+
+.pj-detail-grid .fw-semibold,
+.pj-sec__title,
+.pj-progress__item strong,
+.pj-upload-title {
+    color: var(--tblr-body-color);
+}
+
+.pj-instruction,
+.pj-instruction-panel__content,
+.pj-upload-split,
+.pj-empty {
     background: var(--tblr-bg-surface-secondary);
     border-color: var(--tblr-border-color);
     color: var(--tblr-body-color);
-  }
+}
 
-  .pj-sec {
+.pj-sec {
     padding: 1rem;
     border-color: var(--tblr-border-color);
-  }
+}
 
-  .pj-sec__title {
+.pj-sec__title {
     font-size: .9rem;
     font-weight: 700;
-  }
+}
 
-  .pj-sec__icon {
+.pj-sec__icon {
     width: 34px;
     height: 34px;
     border-radius: .55rem;
-  }
+}
 
-  .pj-upload-badge {
+.pj-upload-badge {
     background: var(--tblr-card-bg, #fff);
     color: var(--tblr-body-color);
     border-color: var(--tblr-border-color);
-  }
+}
 
-  .pj-review {
+.pj-review {
     background: var(--tblr-bg-surface-secondary);
     border-color: var(--tblr-border-color);
-  }
+}
 
-  .pj-review__text {
+.pj-review__text {
     color: var(--tblr-body-color);
-  }
+}
 
-  .pj-upload-preview-stage {
+.pj-upload-preview-stage {
     background: var(--tblr-bg-surface-secondary);
-  }
+}
 
-  .pj-detail-card .card-footer {
+.pj-detail-card .card-footer {
     background: var(--tblr-bg-surface);
     border-top: 1px solid var(--tblr-border-color);
-  }
+}
 
-  @media (max-width: 767.98px) {
+@media (max-width: 767.98px) {
     .pj-detail-header {
-      align-items: flex-start;
+        align-items: flex-start;
     }
 
     .pj-detail-header .btn-list {
-      width: 100%;
+        width: 100%;
     }
 
     .pj-detail-header .btn-list .btn {
-      flex: 1;
+        flex: 1;
     }
 
     .pj-detail-grid {
-      grid-template-columns: 1fr;
-      gap: .9rem;
+        grid-template-columns: 1fr;
+        gap: .9rem;
     }
 
     .pj-progress {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .pj-sec {
-      padding: .85rem;
+        padding: .85rem;
     }
 
     .pj-upload-split {
-      flex-direction: column;
+        flex-direction: column;
     }
 
     .pj-upload-thumb {
-      width: 100%;
-      height: 190px;
+        width: 100%;
+        height: 190px;
     }
-  }
+}
 
-  @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+
     .pj-upload-thumb,
     .pj-upload-thumb img,
     .pj-upload-preview-image {
-      transition: none !important;
+        transition: none !important;
     }
-  }
+}
 
-  /* Shared Master UI alignment: detail cards and controls. */
-  .pj-detail-page {
-    color: var(--tblr-body-color);
-  }
-  .pj-detail-alert {
+/* Shared Master UI alignment: detail cards and controls. */
+
+.pj-detail-alert {
     margin: 0 0 .25rem;
     border-radius: .65rem;
-  }
-  .pj-detail-card {
-    border-radius: .65rem;
-    border-color: var(--tblr-border-color);
-    background: var(--tblr-card-bg, var(--tblr-bg-surface, #fff));
-    box-shadow: 0 1px 3px rgba(15, 23, 42, .04);
-    overflow: hidden;
-  }
-  .pj-detail-card > .card-header {
-    min-height: 58px;
-    padding: .8rem 1rem;
-    background: var(--tblr-bg-surface, var(--tblr-card-bg, #fff));
-    border-bottom: 1px solid var(--tblr-border-color);
-  }
-  .pj-detail-card > .card-body {
-    color: var(--tblr-body-color);
-  }
-  .pj-detail-card .form-control,
-  .pj-detail-card .form-select {
+}
+
+.pj-detail-card .form-control,
+.pj-detail-card .form-select {
     border-color: var(--tblr-border-color);
     color: var(--tblr-body-color);
     background-color: var(--tblr-bg-forms, var(--tblr-card-bg, #fff));
     border-radius: .5rem;
-  }
-  .pj-detail-card .form-control:focus,
-  .pj-detail-card .form-select:focus {
+}
+
+.pj-detail-card .form-control:focus,
+.pj-detail-card .form-select:focus {
     border-color: rgba(32, 107, 196, .55);
     box-shadow: 0 0 0 .2rem rgba(32, 107, 196, .10);
-  }
-  .pj-detail-empty {
+}
+
+.pj-detail-empty {
     text-align: center;
-  }
-  .pj-detail-empty h3 {
+}
+
+.pj-detail-empty h3 {
     color: var(--tblr-body-color);
     font-size: 1rem;
     font-weight: 700;
-  }
-  .pj-detail-empty .card-body {
-    padding: 2.5rem 1.25rem;
-  }
-  @media (max-width: 575.98px) {
-    .pj-detail-card > .card-header {
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-    .pj-detail-card > .card-body {
-      padding: .9rem;
-    }
-  }
+}
 
-  /* Related information layout */
+.pj-detail-empty .card-body {
+    padding: 2.5rem 1.25rem;
+}
+
+@media (max-width: 575.98px) {
+    .pj-detail-card>.card-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .pj-detail-card>.card-body {
+        padding: .9rem;
+    }
+}
+
+/* Related information layout */
 .pj-related-grid {
     margin: 0;
     padding: 1rem;
 }
 
-.pj-related-grid > div {
+.pj-related-grid>div {
     min-width: 0;
 }
 
@@ -581,38 +722,22 @@
     }
 }
 
-/* Review compact empty state */
-.pj-review-empty {
-    min-height: 110px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-    padding: 1rem;
-    color: var(--app-text-muted);
-    background: var(--app-surface-soft);
-    border: 1px dashed var(--app-border);
-    border-radius: var(--app-card-radius);
-    font-size: 0.875rem;
-}
-
-.pj-review-empty i {
-    font-size: 1.1rem;
-    opacity: 0.75;
-}
-
 /* =========================================================
-   EMPTY STATE — RELATED INFORMATION
-   Standar tampilan kosong Upload dan Review.
-   ========================================================= */
-
-.pj-empty-state--inline,
-.pj-review-empty {
+EMPTY STATE — RELATED INFORMATION
+Override global .pj-empty-state sizing for this inline layout.
+Global theme uses body.portal-joki .pj-empty-state (max-width: 420px).
+========================================================= */
+body.portal-joki .pj-sec .pj-empty-state--inline,
+body.portal-joki .pj-sec .pj-review-empty {
     box-sizing: border-box;
-    min-height: 110px;
     display: flex;
     align-items: center;
     justify-content: center;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 110px;
     gap: .75rem;
     margin: 0;
     padding: 1rem;
@@ -625,7 +750,7 @@
     line-height: 1.5;
 }
 
-.pj-empty-state--inline .pj-empty-state__icon {
+body.portal-joki .pj-sec .pj-empty-state--inline .pj-empty-state__icon {
     display: inline-flex;
     flex: 0 0 36px;
     align-items: center;
@@ -637,8 +762,8 @@
     font-size: 1.15rem;
 }
 
-.pj-empty-state--inline h3,
-.pj-review-empty span {
+body.portal-joki .pj-sec .pj-empty-state--inline h3,
+body.portal-joki .pj-sec .pj-review-empty span {
     margin: 0;
     color: var(--app-text-muted);
     font-size: .8125rem;
@@ -646,10 +771,65 @@
     line-height: 1.5;
 }
 
-.pj-review-empty i {
+body.portal-joki .pj-sec .pj-review-empty i {
     flex: 0 0 auto;
     color: var(--app-text-muted);
     font-size: 1.15rem;
     opacity: .85;
 }
+
+/* ============================================================
+   DANGER CARD
+   Layout horizontal untuk deskripsi dan tombol penghapusan.
+   ============================================================ */
+
+.pj-danger-card {
+    margin-top: 1rem;
+}
+
+.pj-danger-card__body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.pj-danger-card__description {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.pj-danger-card__form {
+    flex: 0 0 auto;
+}
+
+.pj-danger-card__form .btn {
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   RESPONSIVE DANGER CARD
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+
+    .pj-danger-card__body {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .75rem;
+    }
+
+    .pj-danger-card__form {
+        width: 100%;
+    }
+
+    .pj-danger-card__form .btn {
+        width: 100%;
+    }
+
+}
+
 </style>

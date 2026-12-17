@@ -181,6 +181,20 @@ class CalendarService:
             bulan=bulan,
         )
 
+        # ==========================================================
+        # HOLIDAYS
+        # ==========================================================
+
+        holidays = HolidayRepository.get_month(
+            tahun=tahun,
+            bulan=bulan,
+        )
+
+        calendar = CalendarService._merge_holidays_into_calendar(
+            calendar,
+            holidays,
+        )
+
         calendar = CalendarService._enrich_calendar(
             calendar,
         )
@@ -189,15 +203,6 @@ class CalendarService:
             tahun=tahun,
             bulan=bulan,
             calendar=calendar,
-        )
-
-        # ==========================================================
-        # HOLIDAYS
-        # ==========================================================
-
-        holidays = HolidayRepository.get_month(
-            tahun=tahun,
-            bulan=bulan,
         )
 
         # ==========================================================
@@ -374,6 +379,11 @@ class CalendarService:
             bulan=bulan,
         )
 
+        calendar = CalendarService._merge_holidays_into_calendar(
+            calendar,
+            holidays,
+        )
+
         calendar = CalendarService._enrich_calendar(
             calendar,
         )
@@ -512,6 +522,56 @@ class CalendarService:
             CalendarService._build_view_model(day)
             for day in calendar
         ]
+
+    @staticmethod
+    def _merge_holidays_into_calendar(
+        calendar: List[Dict[str, Any]],
+        holidays: List[Dict[str, Any]],
+    ) -> List[Dict[str, Any]]:
+        """Gabungkan metadata libur sebelum ViewModel dan tooltip dibentuk."""
+        items = [dict(day) for day in calendar or []]
+        day_indexes = {}
+
+        for index, day in enumerate(items):
+            tanggal = day.get("tanggal") or day.get("date")
+            if tanggal:
+                key = (
+                    tanggal.strftime("%Y-%m-%d")
+                    if hasattr(tanggal, "strftime")
+                    else str(tanggal)
+                )
+                day_indexes[key] = index
+
+        for holiday in holidays or []:
+            if not isinstance(holiday, dict):
+                continue
+
+            tanggal = holiday.get("tanggal")
+            if not tanggal:
+                continue
+
+            key = (
+                tanggal.strftime("%Y-%m-%d")
+                if hasattr(tanggal, "strftime")
+                else str(tanggal)
+            )
+            if key in day_indexes:
+                item = items[day_indexes[key]]
+            else:
+                item = {"tanggal": key}
+                items.append(item)
+                day_indexes[key] = len(items) - 1
+
+            item["holiday_name"] = (
+                holiday.get("nama")
+                or holiday.get("holiday_name")
+                or holiday.get("holiday")
+                or "Hari Libur"
+            )
+            if holiday.get("keterangan"):
+                item["holiday_description"] = holiday["keterangan"]
+
+        return items
 
     @staticmethod
     def _build_view_model(
@@ -1043,7 +1103,7 @@ class CalendarService:
             day
             for week in calendar
             for day in week
-            if day is not None
+            if day is not None and not day.get("is_padding", False)
         ]
 
         total_days = len(calendar_days)

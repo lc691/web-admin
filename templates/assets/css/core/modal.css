@@ -1,0 +1,144 @@
+/* ==========================================================
+   PORTAL JOKI — GLOBAL MODAL SYSTEM
+   Fondasi visual modal. Konten dan perilaku tetap milik modul.
+   Menggunakan token Tabler agar mengikuti Light/Dark Mode.
+========================================================== */
+
+.pj-modal {
+    --pj-modal-radius: 14px;
+    --pj-modal-padding-x: 1.25rem;
+    --pj-modal-padding-y: 1.125rem;
+}
+
+.pj-modal .modal-content {
+    overflow: hidden;
+    color: var(--tblr-body-color);
+    background: var(--tblr-bg-surface, var(--tblr-bg-forms));
+    border: 1px solid var(--tblr-border-color);
+    border-radius: var(--pj-modal-radius);
+    box-shadow: 0 1rem 3rem rgba(24, 36, 51, .16);
+}
+
+.pj-modal .pj-modal__header {
+    display: flex;
+    align-items: flex-start;
+    gap: .875rem;
+    padding: var(--pj-modal-padding-y) var(--pj-modal-padding-x);
+    border-bottom: 1px solid var(--tblr-border-color);
+}
+
+.pj-modal .pj-modal__heading {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pj-modal .pj-modal__title-row {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-width: 0;
+}
+
+.pj-modal .pj-modal__icon {
+    display: inline-flex;
+    flex: 0 0 2.25rem;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--tblr-primary);
+    background: var(--tblr-primary-lt);
+    border-radius: .65rem;
+    font-size: 1.15rem;
+}
+
+.pj-modal .pj-modal__title {
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.pj-modal .pj-modal__description {
+    margin: .35rem 0 0 2.875rem;
+    color: var(--tblr-secondary-color, var(--tblr-muted));
+    font-size: .8125rem;
+    line-height: 1.5;
+}
+
+.pj-modal .pj-modal__meta {
+    margin: .35rem 0 0 2.875rem;
+    color: var(--tblr-secondary-color, var(--tblr-muted));
+    font-size: .8125rem;
+    line-height: 1.5;
+}
+
+.pj-modal .pj-modal__header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: .5rem;
+}
+
+.pj-modal .pj-modal__close {
+    flex: 0 0 auto;
+    margin: .25rem 0 0 .125rem;
+}
+
+.pj-modal .pj-modal__body {
+    padding: var(--pj-modal-padding-y) var(--pj-modal-padding-x);
+}
+
+.pj-modal .pj-modal__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .625rem;
+    padding: .875rem var(--pj-modal-padding-x);
+    border-top: 1px solid var(--tblr-border-color);
+}
+
+.pj-modal .pj-modal__footer > .btn {
+    min-height: 2.25rem;
+}
+
+.pj-modal--confirm .pj-modal__icon--warning {
+    color: var(--tblr-warning);
+    background: var(--tblr-warning-lt);
+}
+
+@media (max-width: 575.98px) {
+    .pj-modal .modal-dialog {
+        margin: .5rem;
+    }
+
+    .pj-modal .pj-modal__header,
+    .pj-modal .pj-modal__body {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .pj-modal .pj-modal__header {
+        flex-wrap: wrap;
+    }
+
+    .pj-modal .pj-modal__meta {
+        margin-left: 2.875rem;
+    }
+
+    .pj-modal .pj-modal__header-actions {
+        order: 3;
+        width: 100%;
+        padding-left: 2.875rem;
+    }
+
+    .pj-modal .pj-modal__footer {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .pj-modal .pj-modal__footer > .btn {
+        flex: 1 1 auto;
+    }
+}

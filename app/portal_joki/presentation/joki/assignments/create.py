@@ -1,5 +1,7 @@
 """Assignment creation endpoints retained from the supplied source."""
 
+from datetime import datetime
+
 from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import JSONResponse
 
@@ -38,15 +40,31 @@ async def create_penugasan(
             },
         )
 
+    try:
+        tanggal_date = datetime.strptime(tanggal, "%Y-%m-%d").date()
+        deadline_date = (
+            datetime.strptime(deadline, "%Y-%m-%d").date()
+            if deadline
+            else None
+        )
+    except (TypeError, ValueError):
+        return JSONResponse(
+            status_code=400,
+            content={
+                "success": False,
+                "message": "Format tanggal atau deadline harus YYYY-MM-DD.",
+            },
+        )
+
     result = CreateService.execute(
-        tanggal=tanggal,
+        tanggal=tanggal_date,
         joki_id=joki_id,
         kloter_id=kloter_id,
         absen_awal=absen_awal,
         absen_akhir=absen_akhir,
         target_judul=target_judul,
         instruksi=instruksi,
-        deadline=deadline,
+        deadline=deadline_date,
         created_by=user["kode"],
     )
 

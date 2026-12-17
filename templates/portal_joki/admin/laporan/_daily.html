@@ -1,9 +1,81 @@
-<div class="card laporan-card">
-  <div class="card-header"><div><h3 class="card-title">Laporan Harian</h3><div class="text-secondary small">Data aktivitas pada tanggal yang dipilih.</div></div></div>
-  <div class="table-responsive pj-table-scroll"><table class="table table-vcenter card-table laporan-table">
-    <thead><tr><th>Joki</th><th>Kloter</th><th>Target Judul</th><th>Status</th></tr></thead><tbody>
-    {% for row in harian|default([]) %}
-      <tr><td>{{ row.get('joki_nama','-') }}</td><td>{{ row.get('kloter_nama','-') }}</td><td>{{ row.get('target_judul',0) }}</td><td><span class="badge bg-{{ get_status_color(row.get('status',-1)) }}-lt">{{ get_status_label(row.get('status',-1)) }}</span></td></tr>
-    {% else %}<tr><td colspan="4"><div class="laporan-empty">Pilih tanggal untuk melihat laporan harian atau belum ada data.</div></td></tr>{% endfor %}
-    </tbody></table></div>
+{#
+============================================================
+PORTAL JOKI ADMIN - LAPORAN HARIAN
+
+Fungsi:
+- Menampilkan aktivitas Joki berdasarkan tanggal.
+- Menampilkan Kloter, target judul, dan status.
+
+Standar:
+- Menggunakan Global CSS.
+- Mengikuti komponen Card dan Table Tabler.
+- Mempertahankan struktur data dan fungsi status.
+============================================================
+#}
+
+<div class="card">
+
+    {# Card Header #}
+    <div class="card-header">
+        <div>
+            <h3 class="card-title">
+                Laporan Harian
+            </h3>
+
+            <div class="text-secondary small">
+                Data aktivitas pada tanggal yang dipilih.
+            </div>
+        </div>
+    </div>
+
+    {# Table #}
+    <div class="table-responsive pj-table-scroll">
+        <table class="table table-vcenter card-table">
+            <thead>
+                <tr>
+                    <th>Joki</th>
+                    <th>Kloter</th>
+                    <th>Target Judul</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in harian|default([]) %}
+                    <tr>
+                        <td>
+                            {{ row.get('joki_nama', '-') }}
+                        </td>
+
+                        <td>
+                            {{ row.get('kloter_nama', '-') }}
+                        </td>
+
+                        <td>
+                            {{ row.get('target_judul', 0) }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-{{ get_status_color(row.get('status', -1)) }}-lt">
+                                {{ get_status_label(row.get('status', -1)) }}
+                            </span>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5">
+                            <div class="text-secondary">
+                                <i class="ti ti-database-off fs-1 d-block mb-2" aria-hidden="true"></i>
+
+                                <div class="fw-medium">
+                                    Pilih tanggal untuk melihat laporan harian atau belum ada data.
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
 </div>

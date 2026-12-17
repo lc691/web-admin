@@ -1,15 +1,171 @@
+{#
+============================================================
+PORTAL JOKI ADMIN - DANGER CARD
+
+Fungsi:
+- Menampilkan peringatan penghapusan penugasan.
+- Membuka modal konfirmasi sebelum penghapusan.
+- Mempertahankan endpoint POST dan CSRF.
+- Penghapusan hanya dilakukan setelah konfirmasi melalui modal.
+
+Komponen:
+- Danger Card.
+- Bootstrap Confirmation Modal.
+============================================================
+#}
+
 <div class="card pj-detail-card border-danger-lt">
-                <div class="card-header">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="avatar avatar-sm bg-danger-lt text-danger"><i class="ti ti-alert-triangle"></i></span>
-                        <h3 class="card-title text-danger mb-0">Zona Berbahaya</h3>
+
+    {# CARD HEADER #}
+    <div class="card-header">
+        <div class="d-flex align-items-center gap-2">
+            <span class="avatar avatar-sm bg-danger-lt text-danger">
+                <i class="ti ti-alert-triangle"></i>
+            </span>
+
+            <h3 class="card-title text-danger mb-0">
+                Zona Berbahaya
+            </h3>
+        </div>
+    </div>
+
+
+    {# CARD BODY #}
+    <div class="card-body">
+
+        {# STATUS LABEL #}
+        <label
+            class="form-label"
+            for="hapusPenugasan"
+        >
+            Hapus Penugasan
+        </label>
+
+        <p class="text-secondary small">
+            Menghapus penugasan dapat turut menghapus data terkait
+            sesuai aturan backend.
+        </p>
+
+        {# TOMBOL PEMBUKA MODAL #}
+        <button
+            type="button"
+            class="btn btn-outline-danger w-100"
+            data-bs-toggle="modal"
+            data-bs-target="#pjDeleteAssignmentModal"
+        >
+            <i class="ti ti-trash me-1"></i>
+            Hapus Penugasan
+        </button>
+
+    </div>
+
+</div>
+
+
+{# ============================================================
+   DELETE CONFIRMATION MODAL
+
+   Penghapusan baru dijalankan setelah admin menekan
+   tombol konfirmasi di dalam modal.
+============================================================ #}
+
+<div
+    class="modal fade"
+    id="pjDeleteAssignmentModal"
+    tabindex="-1"
+    aria-labelledby="pjDeleteAssignmentModalTitle"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            {# MODAL HEADER #}
+            <div class="modal-header">
+                <div class="d-flex align-items-center gap-2">
+
+                    <span class="avatar bg-danger-lt text-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                    </span>
+
+                    <h3
+                        class="modal-title fs-4"
+                        id="pjDeleteAssignmentModalTitle"
+                    >
+                        Konfirmasi Penghapusan
+                    </h3>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup"
+                ></button>
+            </div>
+
+
+            {# MODAL BODY #}
+            <div class="modal-body">
+
+                <p class="mb-2">
+                    Apakah kamu yakin ingin menghapus penugasan ini?
+                </p>
+
+                <div class="alert alert-danger mb-0">
+                    <div class="d-flex gap-2">
+
+                        <i class="ti ti-alert-circle fs-2"></i>
+
+                        <div>
+                            <div class="fw-semibold">
+                                Perhatian!
+                            </div>
+
+                            <div class="small">
+                                Tindakan ini tidak dapat dibatalkan.
+                                Data terkait penugasan juga dapat ikut
+                                terhapus sesuai aturan backend.
+                            </div>
+                        </div>
+
                     </div>
                 </div>
-                <div class="card-body">
-                    <p class="text-secondary small">Menghapus penugasan dapat turut menghapus data terkait sesuai aturan backend.</p>
-                    <form method="post" action="{{ url_for('portal_joki_admin_penugasan_delete_post', penugasan_id=pid) }}" onsubmit="return confirm('Yakin ingin menghapus penugasan ini? Tindakan ini tidak dapat dibatalkan.');">
-                        {% include "portal_joki/admin/_csrf_field.html" %}
-                        <button type="submit" class="btn btn-outline-danger w-100"><i class="ti ti-trash me-1"></i>Hapus Penugasan</button>
-                    </form>
-                </div>
+
             </div>
+
+
+            {# MODAL FOOTER #}
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    Batal
+                </button>
+
+                <form
+                    method="post"
+                    action="{{ url_for(
+                        'portal_joki_admin_penugasan_delete_post',
+                        penugasan_id=pid
+                    ) }}"
+                >
+
+                    {% include "portal_joki/admin/_csrf_field.html" %}
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="ti ti-trash me-1"></i>
+                        Ya, Hapus Penugasan
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>

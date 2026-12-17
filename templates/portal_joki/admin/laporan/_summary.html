@@ -1,14 +1,22 @@
-{% from "templates/components/_macros.html" import stat_card %}
-{% set s = statistik|default({}) %}
+{% from "components/_macros.html" import stat_card %}
+
+{% set s = statistik|default({}, true) %}
+
 <div class="row row-cards mb-3 laporan-summary">
-  {% for label, key, icon, tone in [
-    ('Total Penugasan','total_penugasan','ti ti-clipboard-list','primary'),
-    ('Total Target Judul','total_target','ti ti-music','info'),
-    ('Menunggu','pending','ti ti-clock','warning'),
-    ('Selesai','selesai','ti ti-circle-check','success')
-  ] %}
-  <div class="col-6 col-lg-3">
-    {{ stat_card(label, s.get(key, 0) if s is mapping else 0, '', icon, tone) }}
-  </div>
-  {% endfor %}
+    {% for label, key, icon, tone in [
+        ('Total Penugasan', 'total', 'ti ti-clipboard-list', 'primary'),
+        ('Total Target Judul', 'total_target', 'ti ti-music', 'info'),
+        ('Menunggu', 'pending', 'ti ti-clock', 'warning'),
+        ('Selesai', 'selesai', 'ti ti-circle-check', 'success')
+    ] %}
+        <div class="col-6 col-lg-3">
+            {{ stat_card(
+                label,
+                s.get(key, 0) if s is mapping else 0,
+                '',
+                icon,
+                tone
+            ) }}
+        </div>
+    {% endfor %}
 </div>

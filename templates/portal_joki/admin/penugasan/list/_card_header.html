@@ -1,12 +1,17 @@
-{# Header kartu daftar penugasan dan aksi tambah. #}
+{# ============================================================
+   PENUGASAN LIST — CARD HEADER
+   Fungsi:
+   - Menampilkan judul dan deskripsi daftar penugasan.
+   - Menggunakan Shared Card Section Heading.
+   - Styling dasar dikelola oleh global-theme.css.
+   ============================================================ #}
+
 <div class="card-header assignment-card-header">
 
     {% with
         title='Daftar Penugasan',
         description='Pantau dan kelola seluruh penugasan Joki.',
-        icon='ti-clipboard-list',
-        wrapper_class='section-heading',
-        icon_class='section-icon'
+        icon='ti-clipboard-list'
     %}
         {% include "components/cards/_section_heading.html" %}
     {% endwith %}

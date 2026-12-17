@@ -1,0 +1,267 @@
+{#
+============================================================================
+MODULE      : Review
+FILE        : _detail_styles.html
+FUNCTION    : Styling khusus halaman Detail Review.
+
+STYLE COMPONENTS:
+- Detail Container
+- Detail Section
+- Detail Item
+- Status Badge
+- Review Comment
+- Action Buttons
+- Related Penugasan
+- Empty State
+- Upload Preview
+- Responsive Layout
+
+NOTES:
+- Menggunakan CSS variables dari tema Tabler.
+- Mendukung Light Mode dan Dark Mode.
+- Styling hanya berlaku untuk halaman Detail Review.
+- Tidak mengubah struktur HTML maupun JavaScript.
+============================================================================
+#}
+
+<style>
+    /* ======================================================================
+       DETAIL CONTAINER
+       ====================================================================== */
+
+    .detail-container {
+        padding: 1.5rem;
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
+    }
+
+
+    /* ======================================================================
+       DETAIL SECTION
+       ====================================================================== */
+
+    .detail-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .detail-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .detail-section .section-title {
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--tblr-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid var(--tblr-border-color);
+    }
+
+
+    /* ======================================================================
+       DETAIL ITEM
+       ====================================================================== */
+
+    .detail-item {
+        display: flex;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--tblr-border-color-light);
+    }
+
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+
+    .detail-item .label {
+        flex-shrink: 0;
+        width: 150px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--tblr-muted);
+    }
+
+    .detail-item .value {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* ======================================================================
+       STATUS BADGE
+       ====================================================================== */
+
+    .detail-container .status-badge {
+        display: inline-block;
+        padding: 6px 20px;
+        font-size: 16px;
+        border-radius: 20px;
+    }
+
+
+    /* ======================================================================
+       REVIEW COMMENT
+       ====================================================================== */
+
+    .review-comment-box {
+        padding: 1rem;
+        margin-top: 8px;
+        background: var(--tblr-bg-surface-hover);
+        border-left: 4px solid var(--tblr-primary);
+        border-radius: var(--tblr-border-radius);
+    }
+
+    .review-comment-box .comment-text {
+        font-size: 15px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .review-comment-box .comment-meta {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--tblr-muted);
+    }
+
+
+    /* ======================================================================
+       ACTION BUTTONS
+       ====================================================================== */
+
+    .detail-container .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 0;
+    }
+
+    .detail-container .action-buttons .btn {
+        padding: 8px 20px;
+        font-weight: 500;
+    }
+
+
+    /* ======================================================================
+       RELATED PENUGASAN
+       ====================================================================== */
+
+    .related-penugasan {
+        padding: 1rem;
+        background: var(--tblr-bg-surface-hover);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
+    }
+
+    .related-penugasan .penugasan-item {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+
+    /* ======================================================================
+       EMPTY STATE
+       ====================================================================== */
+
+    .detail-container .empty-state {
+        padding: 2rem 1.5rem;
+        color: var(--tblr-muted);
+        text-align: center;
+    }
+
+    .detail-container .empty-state i {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 36px;
+        opacity: 0.3;
+    }
+
+
+    /* ======================================================================
+       REVIEW UPLOAD PREVIEW
+       ====================================================================== */
+
+    .review-upload-preview,
+    .review-upload-file-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 180px;
+        height: 140px;
+        flex-shrink: 0;
+        overflow: hidden;
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
+    }
+
+    .review-upload-preview img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .review-upload-file-icon {
+        color: var(--tblr-muted);
+    }
+
+    .review-upload-file-icon i {
+        font-size: 3rem;
+    }
+
+
+    /* ======================================================================
+       RESPONSIVE LAYOUT
+       ====================================================================== */
+
+    @media (max-width: 768px) {
+        .detail-container {
+            padding: 1rem;
+        }
+
+        .detail-item {
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px 0;
+        }
+
+        .detail-item .label {
+            width: 100%;
+            font-size: 13px;
+        }
+
+        .detail-item .value {
+            font-size: 13px;
+        }
+
+        .detail-container .action-buttons {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .detail-container .action-buttons .btn {
+            width: 100%;
+        }
+
+        .related-penugasan .penugasan-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .review-upload-preview,
+        .review-upload-file-icon {
+            width: 100%;
+            height: 180px;
+        }
+    }
+</style>

@@ -1,0 +1,88 @@
+{#
+============================================================================
+MODULE      : Master Joki
+FILE        : _modal_deactivate.html
+FUNCTION    : Konfirmasi penonaktifan akun joki.
+COMPONENT   : Global Modal Component
+============================================================================
+
+INTEGRATION :
+- Modal ID : modalDeactivateJoki
+- Form ID  : formDeactivateJoki
+- Nama ID  : deactivateNama
+- JavaScript:
+  Mengisi nama joki dan mengatur action form berdasarkan data-id.
+
+PRESERVED :
+- Form method POST.
+- Dynamic form action.
+- CSRF protection.
+- Seluruh ID JavaScript.
+- Konfirmasi penonaktifan.
+============================================================================
+#}
+
+{% from "components/modal/_modal.html" import modal_shell %}
+
+{# CSRF #}
+{% set csrf_html %}
+    {% include "portal_joki/admin/_csrf_field.html" %}
+{% endset %}
+
+{# MODAL BODY #}
+{% set modal_body %}
+
+<!-- Peringatan -->
+<div class="alert alert-warning" role="alert">
+
+    <i class="ti ti-alert-triangle me-2"></i>
+
+    Akun ini tidak dapat digunakan untuk login setelah dinonaktifkan.
+    Riwayat penugasan tetap tersimpan.
+
+</div>
+
+<!-- Konfirmasi Penonaktifan -->
+<p class="mb-0">
+
+    Apakah Anda yakin ingin menonaktifkan
+
+    <strong id="deactivateNama"></strong>?
+
+</p>
+
+{% endset %}
+
+{# MODAL FOOTER #}
+{% set modal_footer %}
+
+<button
+    type="button"
+    class="btn btn-outline-secondary"
+    data-bs-dismiss="modal"
+>
+    Batal
+</button>
+
+<button
+    type="submit"
+    class="btn btn-danger"
+>
+    <i class="ti ti-user-off me-1"></i>
+    Nonaktifkan
+</button>
+
+{% endset %}
+
+{# GLOBAL MODAL #}
+{{ modal_shell(
+    id="modalDeactivateJoki",
+    title="Nonaktifkan Akun Joki",
+    body=modal_body,
+    footer=modal_footer,
+    centered=true,
+    scrollable=false,
+    form_id="formDeactivateJoki",
+    form_method="POST",
+    csrf_html=csrf_html
+) }}

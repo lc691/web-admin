@@ -1,24 +1,94 @@
+{#
+============================================================================
+MODULE      : Master Kloter
+FILE        : index.html
+FUNCTION    : Halaman utama pengelolaan data Kloter.
+
+LAYOUT      : base/portal_joki/admin/global.html
+
+PARTIALS    :
+    - _header.html
+    - _alerts.html
+    - _stats.html
+    - _toolbar.html
+    - _table.html
+    - _pagination.html
+    - _styles.html
+    - _scripts.html
+
+NOTES       :
+    - Menggunakan Global Admin Layout.
+    - Mengikuti standar visual Catatan Harian Admin.
+    - Mempertahankan struktur dan kontrak seluruh partial.
+    - CSS dan JavaScript dimuat secara modular.
+============================================================================
+#}
+
+
+{# ========================================================================
+   PAGE TITLE
+   ======================================================================== #}
+
 {% extends "base/portal_joki/admin/global.html" %}
 
-{% block title %}Master Kloter{% endblock %}
+{% block title %}
+    Master Kloter
+{% endblock %}
+
+
+{# ========================================================================
+   MODULE STYLES
+   ======================================================================== #}
 
 {% block extra_styles %}
-{{ super() }}
+    {{ super() }}
+
     {% include "portal_joki/admin/master_kloter/partials/_styles.html" %}
 {% endblock %}
 
+
+{# ========================================================================
+   PAGE CONTENT
+   ======================================================================== #}
+
 {% block content %}
+
 <div class="kloter-page master-kloter-page">
+
+    {# Page Header dan aksi utama #}
     {% include "portal_joki/admin/master_kloter/partials/_header.html" %}
+
+
+    {# Pesan notifikasi dan feedback backend #}
     {% include "portal_joki/admin/master_kloter/partials/_alerts.html" %}
+
+
+    {# Ringkasan statistik Kloter #}
     {% include "portal_joki/admin/master_kloter/partials/_stats.html" %}
+
+
+    {# Toolbar, pencarian, filter, dan bulk action #}
     {% include "portal_joki/admin/master_kloter/partials/_toolbar.html" %}
+
+
+    {# Tabel data Kloter #}
     {% include "portal_joki/admin/master_kloter/partials/_table.html" %}
+
+
+    {# Navigasi pagination #}
     {% include "portal_joki/admin/master_kloter/partials/_pagination.html" %}
+
 </div>
+
 {% endblock %}
 
+
+{# ========================================================================
+   MODULE SCRIPTS
+   ======================================================================== #}
+
 {% block scripts %}
+    {{ super() }}
 
     {% include "portal_joki/admin/master_kloter/partials/_scripts.html" %}
 {% endblock %}

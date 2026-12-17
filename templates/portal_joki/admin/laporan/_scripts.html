@@ -1,22 +1,142 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const joki = document.getElementById('laporan-joki-filter');
-  const months = document.getElementById('laporan-trend-months');
-  const feedback = document.getElementById('laporan-trend-feedback');
-  if (!joki || !months || !feedback) return;
-  async function loadTrend() {
-    const params = new URLSearchParams({months: months.value});
-    if (joki.value) params.set('joki_id', joki.value);
-    feedback.textContent = 'Memuat data tren...';
-    try {
-      const response = await fetch(`{{ url_for('portal_joki_admin_laporan_trend') }}?${params}`);
-      const result = await response.json();
-      if (!response.ok || result.success === false) throw new Error(result.error || 'Gagal memuat tren.');
-      feedback.textContent = 'Data tren berhasil dimuat. Integrasikan hasil JSON ke komponen grafik bila diperlukan.';
-      document.dispatchEvent(new CustomEvent('laporan:trend-loaded', {detail: result}));
-    } catch (error) { feedback.textContent = error.message; }
-  }
-  joki.addEventListener('change', loadTrend);
-  months.addEventListener('change', loadTrend);
+    const jokiFilter = document.getElementById('laporan-joki-filter');
+    const monthsFilter = document.getElementById('laporan-trend-months');
+    const feedback = document.getElementById('laporan-trend-feedback');
+    const canvas = document.getElementById('laporan-trend-chart');
+
+    if (!jokiFilter || !monthsFilter || !feedback || !canvas) return;
+
+    let trendChart = null;
+    let activeController = null;
+
+    const formatNumber = (value) =>
+        new Intl.NumberFormat('id-ID').format(Number(value) || 0);
+
+    async function loadTrend() {
+        if (activeController) activeController.abort();
+        activeController = new AbortController();
+
+        const params = new URLSearchParams({ months: monthsFilter.value });
+        if (jokiFilter.value) params.set('joki_id', jokiFilter.value);
+
+        feedback.textContent = 'Memuat data tren...';
+
+        try {
+            const response = await fetch(
+                `{{ url_for('portal_joki_admin_laporan_trend') }}?${params.toString()}`,
+                { headers: { 'Accept': 'application/json' }, signal: activeController.signal }
+            );
+            const payload = await response.json();
+
+            if (!response.ok || payload.success === false) {
+                throw new Error(payload.error || payload.message || 'Gagal memuat data tren.');
+            }
+
+            // Endpoint membungkus hasil service pada payload.data.
+            const serviceResult = payload.data || {};
+            if (serviceResult.success === false) {
+                throw new Error(serviceResult.message || 'Gagal memproses data tren.');
+            }
+
+            const rows = Array.isArray(serviceResult.data) ? serviceResult.data : [];
+            renderTrend(rows);
+
+            const totalTasks = rows.reduce((sum, row) => sum + (Number(row.total) || 0), 0);
+            feedback.textContent = rows.length
+                ? `${rows.length} bulan ditampilkan · ${formatNumber(totalTasks)} penugasan dalam periode ini.`
+                : 'Tidak ada data tren untuk parameter yang dipilih.';
+
+            document.dispatchEvent(new CustomEvent('laporan:trend-loaded', {
+                detail: { ...payload, data: rows }
+            }));
+        } catch (error) {
+            if (error.name === 'AbortError') return;
+            feedback.textContent = error.message || 'Terjadi kesalahan saat memuat data tren.';
+            if (trendChart) {
+                trendChart.destroy();
+                trendChart = null;
+            }
+        }
+    }
+
+    function renderTrend(rows) {
+        if (typeof Chart === 'undefined') {
+            throw new Error('Chart.js belum tersedia pada halaman ini.');
+        }
+
+        const labels = rows.map(row => {
+            const [year, month] = String(row.bulan || '').split('-');
+            if (!year || !month) return row.bulan || '-';
+            return new Intl.DateTimeFormat('id-ID', {
+                month: 'short', year: 'numeric'
+            }).format(new Date(Number(year), Number(month) - 1, 1));
+        });
+
+        if (trendChart) trendChart.destroy();
+
+        trendChart = new Chart(canvas, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [
+                    {
+                        type: 'bar',
+                        label: 'Total Penugasan',
+                        data: rows.map(row => Number(row.total) || 0),
+                        yAxisID: 'y',
+                        borderRadius: 5,
+                        maxBarThickness: 42
+                    },
+                    {
+                        type: 'line',
+                        label: 'Tingkat Penyelesaian (%)',
+                        data: rows.map(row => Number(row.completion_rate) || 0),
+                        yAxisID: 'y1',
+                        tension: 0.3,
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        pointHoverRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { enabled: true }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Jumlah penugasan' },
+                        ticks: { precision: 0 }
+                    },
+                    y1: {
+                        beginAtZero: true,
+                        min: 0,
+                        max: 100,
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: 'Penyelesaian (%)' }
+                    }
+                }
+            }
+        });
+    }
+
+    jokiFilter.addEventListener('change', loadTrend);
+    monthsFilter.addEventListener('change', loadTrend);
+
+    // Muat data saat tab Statistik dibuka; jika tab sudah aktif, muat langsung.
+    const statisticsTab = document.querySelector('[data-bs-target="#view-statistik"]');
+    if (statisticsTab) {
+        statisticsTab.addEventListener('shown.bs.tab', loadTrend);
+    }
+    if (document.getElementById('view-statistik')?.classList.contains('active')) {
+        loadTrend();
+    }
 });
 </script>

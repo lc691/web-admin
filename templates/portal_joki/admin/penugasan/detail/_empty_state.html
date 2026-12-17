@@ -1,6 +1,41 @@
-<div class="card pj-detail-card pj-detail-empty"><div class="card-body py-5 text-center">
-        <span class="avatar avatar-xl bg-danger-lt text-danger mb-3"><i class="ti ti-alert-circle"></i></span>
+{#
+============================================================
+PORTAL JOKI ADMIN - DETAIL EMPTY STATE
+
+Fungsi:
+- Menampilkan informasi ketika data penugasan tidak tersedia.
+- Menyediakan navigasi kembali ke daftar penugasan.
+
+Kondisi:
+- Penugasan tidak ditemukan.
+- Data penugasan gagal dimuat.
+============================================================
+#}
+
+<div class="card pj-detail-card pj-detail-empty">
+
+    <div class="card-body py-5 text-center">
+
+        {# EMPTY STATE ICON #}
+        <span class="avatar avatar-xl bg-danger-lt text-danger mb-3">
+            <i class="ti ti-alert-circle"></i>
+        </span>
+
+        {# EMPTY STATE MESSAGE #}
         <h3>Data penugasan tidak tersedia</h3>
-        <p class="text-secondary">Penugasan tidak ditemukan atau gagal dimuat.</p>
-        <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-primary">Kembali ke daftar</a>
-    </div></div>
+
+        <p class="text-secondary">
+            Penugasan tidak ditemukan atau gagal dimuat.
+        </p>
+
+        {# BACK TO ASSIGNMENT LIST #}
+        <a
+            href="{{ url_for('portal_joki_admin_penugasan') }}"
+            class="btn btn-primary"
+        >
+            Kembali ke daftar
+        </a>
+
+    </div>
+
+</div>

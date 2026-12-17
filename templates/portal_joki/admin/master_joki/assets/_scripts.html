@@ -1,0 +1,456 @@
+{#
+============================================================================
+MODULE      : Master Joki
+FILE        : _scripts.html
+FUNCTION    : Mengelola interaksi JavaScript halaman Master Joki.
+FEATURES    :
+    1. Edit Joki
+    2. Reset Password
+    3. Deactivate Joki
+    4. Show / Hide Password
+    5. Flash Notification
+NOTES       :
+    - Mempertahankan seluruh ID dan kontrak HTML yang digunakan.
+    - Tidak mengubah endpoint maupun alur backend.
+============================================================================
+#}
+
+<script>
+(function () {
+    "use strict";
+
+    function initMasterJokiPage() {
+
+        // ============================================================
+        // 1. EDIT JOKI
+        // ============================================================
+
+        const editModal = document.getElementById("modalEditJoki");
+        const editForm = document.getElementById("formEditJoki");
+
+        if (editModal && editForm) {
+            editModal.addEventListener("show.bs.modal", function (event) {
+                const button = event.relatedTarget;
+
+                if (!button) {
+                    console.error("[Master Joki] Tombol pemicu modal tidak ditemukan.");
+                    return;
+                }
+
+                const data = button.dataset;
+                const id = data.id;
+
+                if (!id) {
+                    console.error("[Master Joki] data-id tidak ditemukan.", button);
+                    return;
+                }
+
+                const fields = {
+                    editNama: data.nama,
+                    editKode: data.kode,
+                    editHp: data.hp,
+                    editKeterangan: data.keterangan,
+                    editHarga: data.harga,
+                    editMaxAbsen: data.maxAbsen,
+                    editAktif: data.aktif
+                };
+
+                Object.entries(fields).forEach(([elementId, value]) => {
+                    const input = document.getElementById(elementId);
+
+                    if (!input) {
+                        console.error(`[Master Joki] Input ${elementId} tidak ditemukan.`);
+                        return;
+                    }
+
+                    input.value = value ?? "";
+
+                    input.dispatchEvent(
+                        new Event("input", { bubbles: true })
+                    );
+
+                    input.dispatchEvent(
+                        new Event("change", { bubbles: true })
+                    );
+                });
+
+                editForm.action =
+                    `/admin/portal-joki/joki/${encodeURIComponent(id)}/update`;
+
+                editForm.method = "POST";
+
+                console.info("[Master Joki] Form Edit berhasil dimuat:", id);
+            });
+        }
+
+
+        // ============================================================
+        // 2. RESET PASSWORD
+        // ============================================================
+
+        const resetModal = document.getElementById("modalResetPassword");
+
+        if (resetModal) {
+            resetModal.addEventListener("show.bs.modal", function (event) {
+                const button = event.relatedTarget;
+
+                if (!button || !button.dataset?.id) {
+                    return;
+                }
+
+                const id = button.dataset.id;
+                const resetForm = document.getElementById("formResetPassword");
+                const resetNama = document.getElementById("resetNama");
+                const resetKode = document.getElementById("resetKode");
+                const resetPasswordInput = document.getElementById("resetPasswordInput");
+
+                if (resetForm) {
+                    resetForm.action =
+                        `/admin/portal-joki/joki/${encodeURIComponent(id)}/reset-password`;
+                }
+
+                if (resetNama) {
+                    resetNama.textContent = button.dataset.nama || "";
+                }
+
+                if (resetKode) {
+                    resetKode.textContent =
+                        "Kode: " + (button.dataset.kode || "");
+                }
+
+                if (resetPasswordInput) {
+                    resetPasswordInput.value = "";
+                    resetPasswordInput.type = "password";
+
+                    const resetToggle = resetPasswordInput
+                        .closest(".input-group")
+                        ?.querySelector(".password-toggle");
+
+                    if (resetToggle) {
+                        resetToggle.setAttribute("aria-pressed", "false");
+                        resetToggle.setAttribute("aria-label", "Lihat password");
+                        resetToggle.title = "Lihat password";
+
+                        const icon = resetToggle.querySelector("i");
+
+                        if (icon) {
+                            icon.classList.remove("ti-eye-off");
+                            icon.classList.add("ti-eye");
+                        }
+                    }
+                }
+            });
+        }
+
+
+        // ============================================================
+        // 3. DEACTIVATE JOKI
+        // ============================================================
+
+        const deactivateModal = document.getElementById("modalDeactivateJoki");
+
+        if (deactivateModal) {
+            deactivateModal.addEventListener("show.bs.modal", function (event) {
+                const button = event.relatedTarget;
+
+                if (!button || !button.dataset?.id) {
+                    return;
+                }
+
+                const id = button.dataset.id;
+                const deactivateForm = document.getElementById("formDeactivateJoki");
+                const deactivateNama = document.getElementById("deactivateNama");
+
+                if (deactivateForm) {
+                    deactivateForm.action =
+                        `/admin/portal-joki/joki/${encodeURIComponent(id)}/deactivate`;
+                }
+
+                if (deactivateNama) {
+                    deactivateNama.textContent = button.dataset.nama || "";
+                }
+            });
+        }
+
+
+        // ============================================================
+        // 4. SHOW / HIDE PASSWORD
+        // ============================================================
+
+        document.addEventListener("click", function (event) {
+            const target = event.target;
+
+            if (!(target instanceof Element)) {
+                return;
+            }
+
+            const toggle = target.closest(".password-toggle");
+
+            if (!toggle) {
+                return;
+            }
+
+            const group = toggle.closest(".input-group");
+            const input = group
+                ? group.querySelector(
+                    'input[type="password"], input[type="text"]'
+                )
+                : null;
+
+            if (!input) {
+                return;
+            }
+
+            const showing = input.type === "password";
+
+            input.type = showing ? "text" : "password";
+
+            const icon = toggle.querySelector("i");
+
+            if (icon) {
+                icon.classList.toggle("ti-eye", !showing);
+                icon.classList.toggle("ti-eye-off", showing);
+            }
+
+            toggle.setAttribute(
+                "aria-pressed",
+                showing ? "true" : "false"
+            );
+
+            toggle.setAttribute(
+                "aria-label",
+                showing ? "Sembunyikan password" : "Lihat password"
+            );
+
+            toggle.title = showing
+                ? "Sembunyikan password"
+                : "Lihat password";
+        });
+
+        // ============================================================
+        // LIVE SEARCH AND STATUS FILTER
+        // ============================================================
+
+        const filterForm = document.getElementById("masterJokiFilterForm");
+        const searchInput = document.getElementById("masterJokiSearch");
+        const statusFilter = document.getElementById("masterJokiStatus");
+
+        if (filterForm) {
+            let searchTimer = null;
+
+            // Pencarian otomatis setelah pengguna berhenti mengetik.
+            if (searchInput) {
+                searchInput.addEventListener("input", function () {
+                    window.clearTimeout(searchTimer);
+
+                    searchTimer = window.setTimeout(() => {
+                        filterForm.requestSubmit();
+                    }, 350);
+                });
+            }
+
+            // Perubahan status langsung menerapkan filter.
+            if (statusFilter) {
+                statusFilter.addEventListener("change", function () {
+                    window.clearTimeout(searchTimer);
+                    filterForm.requestSubmit();
+                });
+            }
+        }
+
+        // ============================================================
+        // 5. FLASH NOTIFICATION
+        // ============================================================
+
+        const params = new URLSearchParams(window.location.search);
+        const notificationArea = document.getElementById("notificationArea");
+
+        const flashMessages = {
+            success: {
+                created: [
+                    "success",
+                    "Joki berhasil ditambahkan."
+                ],
+                updated: [
+                    "success",
+                    "Data joki berhasil diperbarui."
+                ],
+                password_reset: [
+                    "success",
+                    "Password joki berhasil direset."
+                ],
+                deactivated: [
+                    "success",
+                    "Akun joki berhasil dinonaktifkan."
+                ],
+                restored: [
+                    "success",
+                    "Akun joki berhasil diaktifkan kembali."
+                ]
+            },
+
+            error: {
+                password: [
+                    "danger",
+                    "Password tidak memenuhi persyaratan keamanan. Gunakan minimal 8 karakter dengan huruf besar, huruf kecil, dan angka."
+                ],
+                create: [
+                    "danger",
+                    "Gagal menambahkan joki. Pastikan seluruh data benar dan kode login belum digunakan."
+                ],
+                update: [
+                    "danger",
+                    "Gagal memperbarui data joki. Periksa kembali isian dan coba lagi."
+                ],
+                update_failed: [
+                    "warning",
+                    "Data joki tidak berubah atau akun tidak ditemukan."
+                ],
+                password_reset: [
+                    "danger",
+                    "Gagal mereset password joki. Periksa kembali password baru."
+                ],
+                deactivate_failed: [
+                    "danger",
+                    "Gagal menonaktifkan akun joki."
+                ],
+                restore_failed: [
+                    "danger",
+                    "Gagal mengaktifkan kembali akun joki."
+                ],
+                not_found: [
+                    "warning",
+                    "Data joki tidak ditemukan."
+                ],
+                invalid_data: [
+                    "warning",
+                    "Data yang dikirim tidak valid. Periksa kembali formulir."
+                ]
+            }
+        };
+
+
+        /**
+         * Menampilkan notifikasi pada notificationArea.
+         *
+         * @param {string} type Jenis alert Bootstrap.
+         * @param {string} message Isi pesan notifikasi.
+         * @param {Object} options Konfigurasi notifikasi.
+         */
+        function showNotification(type, message, options = {}) {
+            if (!notificationArea || !message) {
+                return;
+            }
+
+            const alert = document.createElement("div");
+
+            alert.className =
+                `alert alert-${type} alert-dismissible fade show`;
+
+            alert.setAttribute(
+                "role",
+                type === "danger" ? "alert" : "status"
+            );
+
+            const icon = document.createElement("i");
+
+            icon.className = type === "success"
+                ? "ti ti-circle-check me-2"
+                : type === "warning"
+                    ? "ti ti-alert-triangle me-2"
+                    : "ti ti-alert-circle me-2";
+
+            const text = document.createElement("span");
+            text.textContent = message;
+
+            const close = document.createElement("button");
+
+            close.type = "button";
+            close.className = "btn-close";
+            close.setAttribute("data-bs-dismiss", "alert");
+            close.setAttribute("aria-label", "Tutup");
+
+            alert.append(icon, text, close);
+            notificationArea.appendChild(alert);
+
+            if (options.autohide !== false) {
+                window.setTimeout(() => {
+                    if (!alert.isConnected) {
+                        return;
+                    }
+
+                    if (window.bootstrap?.Alert) {
+                        window.bootstrap.Alert
+                            .getOrCreateInstance(alert)
+                            .close();
+                    } else {
+                        alert.remove();
+                    }
+                }, options.delay || 6500);
+            }
+
+            alert.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
+
+
+        // ============================================================
+        // 6. PROSES FLASH MESSAGE DARI URL
+        // ============================================================
+
+        const successCode = params.get("success");
+        const errorCode = params.get("error");
+
+        if (successCode && flashMessages.success[successCode]) {
+            const [type, message] = flashMessages.success[successCode];
+
+            showNotification(type, message);
+        }
+
+        if (errorCode && flashMessages.error[errorCode]) {
+            const [type, message] = flashMessages.error[errorCode];
+
+            showNotification(type, message, {
+                autohide: false
+            });
+        }
+
+
+        // ============================================================
+        // 7. BERSIHKAN PARAMETER FLASH DARI URL
+        // ============================================================
+
+        if (successCode || errorCode || params.has("password")) {
+            const cleanUrl = new URL(window.location.href);
+
+            ["success", "error", "password"].forEach((key) => {
+                cleanUrl.searchParams.delete(key);
+            });
+
+            window.history.replaceState(
+                {},
+                document.title,
+                cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+            );
+        }
+    }
+
+
+    // ================================================================
+    // INITIALIZATION
+    // ================================================================
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initMasterJokiPage,
+            { once: true }
+        );
+    } else {
+        initMasterJokiPage();
+    }
+
+})();
+</script>

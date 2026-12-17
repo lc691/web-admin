@@ -348,6 +348,97 @@ class ReviewRepository:
             return result
 
     @staticmethod
+    def get_pending_uploads(
+        limit: int = 50,
+        offset: int = 0,
+        penugasan_id: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
+        """
+        Mengambil upload yang belum direview pada siklus yang sama.
+
+        Identitas siklus:
+        (penugasan_id, nomor)
+        """
+        with get_clean_dict_cursor() as cur:
+            query = """
+                SELECT
+                    u.id AS upload_id,
+                    u.penugasan_id,
+                    u.nomor,
+                    u.file_path,
+                    u.original_filename,
+                    u.mime_type,
+                    u.file_size,
+                    u.catatan AS catatan_upload,
+                    u.uploaded_at,
+                    p.tanggal,
+                    p.kloter_id,
+                    p.target_judul,
+                    p.absen_awal,
+                    p.absen_akhir,
+                    j.nama AS joki_nama,
+                    j.kode AS joki_kode,
+                    k.nama AS kloter_nama
+                FROM portal_joki_upload u
+                JOIN portal_joki_penugasan p
+                    ON p.id = u.penugasan_id
+                JOIN joki j
+                    ON j.id = p.joki_id
+                LEFT JOIN kloter k
+                    ON k.id = p.kloter_id
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM portal_joki_review r
+                    WHERE r.penugasan_id = u.penugasan_id
+                      AND r.nomor = u.nomor
+                )
+            """
+
+            params = []
+
+            if penugasan_id is not None:
+                query += " AND u.penugasan_id = %s"
+                params.append(penugasan_id)
+
+            query += """
+                ORDER BY u.uploaded_at ASC, u.id ASC
+                LIMIT %s OFFSET %s
+            """
+
+            params.extend([limit, offset])
+
+            cur.execute(query, tuple(params))
+            return cur.fetchall()
+
+    @staticmethod
+    def count_pending_uploads(
+        penugasan_id: Optional[int] = None,
+    ) -> int:
+        """Menghitung seluruh upload yang belum direview."""
+        with get_clean_dict_cursor() as cur:
+            query = """
+                SELECT COUNT(*) AS total
+                FROM portal_joki_upload u
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM portal_joki_review r
+                    WHERE r.penugasan_id = u.penugasan_id
+                      AND r.nomor = u.nomor
+                )
+            """
+
+            params = []
+
+            if penugasan_id is not None:
+                query += " AND u.penugasan_id = %s"
+                params.append(penugasan_id)
+
+            cur.execute(query, tuple(params))
+            row = cur.fetchone()
+
+            return int(row["total"] if row else 0)
+
+    @staticmethod
     def get_pending_reviews(limit: int = 50) -> List[Dict[str, Any]]:
         """
         Mendapatkan review yang perlu ditindaklanjuti.

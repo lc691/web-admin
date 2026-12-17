@@ -361,59 +361,29 @@ class BulananService:
         joki_id: Optional[int] = None,
         months: int = 6,
     ) -> Dict[str, Any]:
-        """
-        Mendapatkan trend performa.
-
-        Args:
-            joki_id: ID joki (opsional, untuk admin jika None)
-            months: Jumlah bulan ke belakang
-
-        Returns:
-            dict: Trend performa
-        """
+        """Mengambil tren bulanan dengan query agregasi yang konsisten."""
+        months = max(1, min(int(months), 24))
         log.info(f"Get trend: joki_id={joki_id}, months={months}")
 
         try:
-            if joki_id:
-                data = LaporanRepository.get_performance_trend(
-                    joki_id, months
-                )
-            else:
-                # Admin view - get data from bulanan
-                data = []
-                today = date.today()
-
-                for i in range(months):
-                    month = today.month - i
-                    year = today.year
-
-                    if month <= 0:
-                        month += 12
-                        year -= 1
-
-                    result = BulananService.execute(year, month)
-                    if result.success:
-                        data.append({
-                            "bulan": f"{year}-{month:02d}",
-                            "total": result.total_penugasan,
-                            "selesai": result.selesai,
-                            "completion_rate": result.completion_rate,
-                            "total_joki": result.total_joki,
-                        })
-
+            data = LaporanRepository.get_performance_trend(
+                joki_id=joki_id,
+                months=months,
+            )
             return {
                 "success": True,
                 "data": data,
                 "months": months,
                 "joki_id": joki_id,
             }
-
         except Exception as e:
             log.error(f"Failed to get trend: {e}")
             return {
                 "success": False,
                 "message": f"Gagal mengambil trend: {str(e)}",
                 "data": [],
+                "months": months,
+                "joki_id": joki_id,
             }
 
     @staticmethod

@@ -21,35 +21,114 @@ class UploadRepository:
     # ==========================================================
     # CREATE
     # ==========================================================
-
     @staticmethod
-    def create(
+    def create_atomic(
         *,
         penugasan_id: int,
         file_path: str,
         original_filename: str,
         mime_type: str,
         file_size: int,
-        nomor: int,
+        nomor: Optional[int] = None,
         catatan: Optional[str] = None,
-    ) -> Optional[int]:
+        skip_status_check: bool = False,
+        completed_status: int = 3,
+    ) -> Optional[Dict[str, Any]]:
         """
-        Membuat upload baru.
+        Membuat upload secara atomik.
 
-        Args:
-            penugasan_id: ID penugasan
-            file_path: Path file yang diupload
-            original_filename: Nama file asli
-            mime_type: Tipe MIME file
-            file_size: Ukuran file dalam bytes
-            nomor: Nomor urut upload
-            catatan: Catatan tambahan (opsional)
+        - Mengunci baris penugasan.
+        - Memvalidasi status penugasan.
+        - Menghasilkan nomor otomatis jika nomor tidak diberikan.
+        - Memvalidasi nomor eksplisit.
+        - Menyimpan upload dalam transaksi yang sama.
 
         Returns:
-            int: ID upload baru atau None jika gagal
+            {
+                "id": int,
+                "nomor": int,
+                "status": int
+            }
+
+            None jika proses gagal.
         """
         try:
             with get_clean_dict_cursor(commit=True) as cur:
+
+                # 1. Lock dan ambil status penugasan.
+                cur.execute(
+                    """
+                    SELECT id, status
+                    FROM portal_joki_penugasan
+                    WHERE id = %s
+                    FOR UPDATE
+                    """,
+                    (penugasan_id,),
+                )
+
+                assignment = cur.fetchone()
+
+                if not assignment:
+                    log.warning(
+                        f"Penugasan tidak ditemukan: ID={penugasan_id}"
+                    )
+                    return None
+
+                current_status = assignment["status"]
+
+                # 2. Validasi status dalam transaksi.
+                if (
+                    not skip_status_check
+                    and current_status == completed_status
+                ):
+                    log.warning(
+                        f"Penugasan sudah selesai: ID={penugasan_id}"
+                    )
+                    return None
+
+                # 3. Tentukan nomor upload.
+                if nomor is None:
+                    cur.execute(
+                        """
+                        SELECT COALESCE(MAX(nomor), 0) + 1 AS next_nomor
+                        FROM portal_joki_upload
+                        WHERE penugasan_id = %s
+                        """,
+                        (penugasan_id,),
+                    )
+
+                    row = cur.fetchone()
+                    nomor = int(row["next_nomor"])
+
+                else:
+                    nomor = int(nomor)
+
+                    if nomor < 1:
+                        log.warning(
+                            f"Nomor upload tidak valid: {nomor}"
+                        )
+                        return None
+
+                    # Pastikan nomor eksplisit belum digunakan.
+                    cur.execute(
+                        """
+                        SELECT 1
+                        FROM portal_joki_upload
+                        WHERE penugasan_id = %s
+                          AND nomor = %s
+                        LIMIT 1
+                        """,
+                        (penugasan_id, nomor),
+                    )
+
+                    if cur.fetchone():
+                        log.warning(
+                            "Nomor upload sudah digunakan: "
+                            f"penugasan_id={penugasan_id}, nomor={nomor}"
+                        )
+                        return None
+
+                # 4. Simpan upload.
                 cur.execute(
                     """
                     INSERT INTO portal_joki_upload (
@@ -61,9 +140,8 @@ class UploadRepository:
                         file_size,
                         nomor,
                         uploaded_at
-                    ) VALUES (
-                        %s, %s, %s, %s, %s, %s, %s, NOW()
                     )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, NOW())
                     RETURNING id
                     """,
                     (
@@ -76,32 +154,57 @@ class UploadRepository:
                         nomor,
                     ),
                 )
+
                 result = cur.fetchone()
-                upload_id = result["id"] if result else None
-                log.info(f"Created upload: ID={upload_id}, penugasan_id={penugasan_id}, file={original_filename}")
-                return upload_id
+
+                if not result:
+                    raise RuntimeError(
+                        "Gagal mendapatkan ID upload."
+                    )
+
+                upload_id = int(result["id"])
+
+                log.info(
+                    "Upload created atomically: "
+                    f"id={upload_id}, "
+                    f"penugasan_id={penugasan_id}, "
+                    f"nomor={nomor}"
+                )
+
+                return {
+                    "id": upload_id,
+                    "nomor": nomor,
+                    "status": current_status,
+                }
+
         except Exception as e:
-            log.error(f"Failed to create upload: {e}")
+            log.exception(
+                "Failed to create upload atomically: "
+                f"penugasan_id={penugasan_id}, error={e}"
+            )
             return None
 
     @staticmethod
     def create_bulk(uploads: List[Dict[str, Any]]) -> int:
         """
-        Bulk create multiple uploads.
-
-        Args:
-            uploads: List data upload
-
-        Returns:
-            int: Jumlah upload yang berhasil dibuat
+        Bulk create uploads menggunakan transaksi atomik
+        untuk setiap upload.
         """
         success_count = 0
 
         for data in uploads:
-            if UploadRepository.create(**data):
+            upload_data = UploadRepository.create_atomic(
+                **data
+            )
+
+            if upload_data:
                 success_count += 1
 
-        log.info(f"Bulk create uploads: {success_count}/{len(uploads)} created")
+        log.info(
+            f"Bulk create uploads: "
+            f"{success_count}/{len(uploads)} created"
+        )
+
         return success_count
 
     # ==========================================================
@@ -132,6 +235,43 @@ class UploadRepository:
             result = cur.fetchone()
             log.debug(f"Get upload: upload_id={upload_id} -> {'found' if result else 'not found'}")
             return result
+
+    @staticmethod
+    def get_by_cycle(
+        penugasan_id: int,
+        nomor: int,
+    ) -> Optional[Dict[str, Any]]:
+        """
+        Mendapatkan upload berdasarkan identitas siklus penugasan.
+
+        Identitas siklus:
+            (penugasan_id, nomor)
+        """
+        if penugasan_id < 1 or nomor < 1:
+            return None
+
+        try:
+            with get_clean_dict_cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT *
+                    FROM portal_joki_upload
+                    WHERE penugasan_id = %s
+                      AND nomor = %s
+                    LIMIT 1
+                    """,
+                    (penugasan_id, nomor),
+                )
+
+                return cur.fetchone()
+
+        except Exception as e:
+            log.exception(
+                "Failed to get upload by cycle: "
+                f"penugasan_id={penugasan_id}, "
+                f"nomor={nomor}, error={e}"
+            )
+            return None
 
     @staticmethod
     def get_by_penugasan(

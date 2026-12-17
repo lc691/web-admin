@@ -256,12 +256,20 @@ def load_existing_batch(
     if invalid_songs:
         replacement_count = len(invalid_songs)
 
+        # Semua lagu yang sudah ada dalam batch aktif tidak boleh
+        # dipilih kembali sebagai kandidat replacement.
+        existing_song_ids = [
+            song["id"]
+            for song in songs
+        ]
+
         stock_songs = get_available_songs(
             mode=mode,
             day=day,
             exclude_channel_ids=(
                 batch.get("excluded_channels") or []
             ),
+            exclude_song_ids=existing_song_ids,
         )
 
         if len(stock_songs) < replacement_count:

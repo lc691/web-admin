@@ -1,63 +1,145 @@
-{# Latest review information section. #}
-<section class="pj-sec pj-review-section" aria-label="Informasi Review">
-    <div class="pj-sec__head">
-        {% set title = 'Informasi Review' %}
-        {% set description = 'Riwayat pemeriksaan hasil pekerjaan' %}
-        {% set icon = 'ti-message-check' %}
-        {% set wrapper_class = 'pj-sec__heading' %}
-        {% set icon_class = 'pj-sec__icon--review' %}
-        {% set content_class = 'pj-sec__copy' %}
-        {% include 'components/cards/_section_heading.html' %}
+{#
+============================================================
+MODULE  : Portal Joki — Penugasan Detail
+FILE    : related/_review_section.html
+PURPOSE : Menampilkan informasi review terakhir penugasan.
+COMPONENT:
+    - components/cards/_section_heading.html
+    - Badge status review
+    - Review information panel
+    - Empty state
+NOTES:
+    - Mempertahankan struktur data mapping dan tuple.
+    - Mempertahankan pemetaan status review.
+    - Tidak mengubah backend, endpoint, maupun kontrak data.
+============================================================
+#}
+
+<section
+    class="pj-sec pj-review-section"
+    aria-label="Informasi Review"
+>
+
+    {# ========================================================
+       SECTION HEADER
+       Heading dan jumlah review ditampilkan sejajar.
+       ======================================================== #}
+    <div class="pj-review-section__header">
+
+        {% with
+            title='Informasi Review',
+            description='Riwayat pemeriksaan hasil pekerjaan',
+            icon='ti-message-check',
+            wrapper_class='pj-sec__heading',
+            icon_class='pj-sec__icon--review',
+            content_class='pj-sec__copy'
+        %}
+            {% include 'components/cards/_section_heading.html' %}
+        {% endwith %}
 
         <span class="badge pj-pill">
             {{ related.get('review_count', reviews|length) }} review
         </span>
+
     </div>
 
+
+    {# ========================================================
+       REVIEW CONTENT
+       Menampilkan informasi review terbaru.
+       ======================================================== #}
     {% if latest_review %}
+
+        {# Mendukung data berbentuk mapping maupun tuple/list. #}
         {% if latest_review is mapping %}
+
             {% set review_status = latest_review.get('status') %}
             {% set review_comment = latest_review.get('komentar') %}
             {% set review_by = latest_review.get('reviewed_by') %}
             {% set review_date = latest_review.get('reviewed_at') %}
+
         {% else %}
+
             {% set review_status = latest_review[2] if latest_review|length > 2 else none %}
             {% set review_comment = latest_review[3] if latest_review|length > 3 else none %}
             {% set review_by = latest_review[4] if latest_review|length > 4 else none %}
             {% set review_date = latest_review[5] if latest_review|length > 5 else none %}
+
         {% endif %}
 
+
+        {# ====================================================
+           REVIEW PANEL
+           ==================================================== #}
         <div class="pj-review">
+
             <div class="pj-review__top">
-                <span class="pj-review__label">Review Terakhir</span>
+
+                <span class="pj-review__label">
+                    Review Terakhir
+                </span>
 
                 {% if review_status == 3 %}
-                    <span class="badge bg-success">Disetujui</span>
+
+                    <span class="badge bg-success">
+                        Disetujui
+                    </span>
+
                 {% elif review_status == 2 %}
-                    <span class="badge bg-warning text-dark">Revisi</span>
+
+                    <span class="badge bg-warning text-dark">
+                        Revisi
+                    </span>
+
                 {% else %}
+
                     <span class="badge bg-secondary">
                         Status {{ review_status if review_status is not none else '-' }}
                     </span>
+
                 {% endif %}
+
             </div>
+
 
             {% if review_comment %}
                 <p class="pj-review__text">{{ review_comment }}</p>
             {% endif %}
 
+
             <div class="pj-review__by">
-                <i class="ti ti-user-circle me-1" aria-hidden="true"></i>
+
+                <i
+                    class="ti ti-user-circle me-1"
+                    aria-hidden="true"
+                ></i>
+
                 {{ review_by if review_by else 'Sistem' }}
+
                 {% if review_date %}
                     · {{ review_date.strftime('%d %b %Y · %H:%M') if review_date.strftime is defined else review_date }}
                 {% endif %}
+
             </div>
+
         </div>
+
     {% else %}
+
+        {# ====================================================
+           EMPTY STATE
+           ==================================================== #}
         <div class="pj-review-empty" role="status">
-            <i class="ti ti-message-off" aria-hidden="true"></i>
+
+            <i
+                class="ti ti-message-off"
+                aria-hidden="true"
+            ></i>
+
             <span>Belum ada review.</span>
+
         </div>
+
     {% endif %}
+
 </section>

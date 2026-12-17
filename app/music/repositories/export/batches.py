@@ -291,6 +291,57 @@ def replace_export_batch_items(
             if not cursor.fetchone():
                 raise ValueError(f"Batch {batch_id} tidak ditemukan.")
 
+            # ======================================================
+            # VALIDASI DUPLIKASI REPLACEMENT
+            # ======================================================
+
+            replacement_song_ids = [
+                song["id"]
+                for _, song in replacements
+            ]
+
+            replacement_order_indexes = [
+                order_index
+                for order_index, _ in replacements
+            ]
+
+            # Satu lagu tidak boleh dipakai untuk beberapa posisi replacement.
+            if len(replacement_song_ids) != len(set(replacement_song_ids)):
+                raise ValueError(
+                    "Replacement dibatalkan: terdapat ID lagu pengganti "
+                    "yang sama pada beberapa posisi."
+                )
+
+            # Satu posisi batch tidak boleh diproses lebih dari sekali.
+            if len(replacement_order_indexes) != len(set(replacement_order_indexes)):
+                raise ValueError(
+                    "Replacement dibatalkan: terdapat order_index yang sama."
+                )
+
+            # Lagu pengganti tidak boleh sudah berada di posisi lain
+            # dalam batch yang sedang diperbaiki.
+            cursor.execute(
+                """
+                SELECT song_id
+                FROM song_export_batch_items
+                WHERE batch_id = %s
+                AND song_id = ANY(%s)
+                """,
+                (batch_id, replacement_song_ids),
+            )
+
+            existing_replacement_ids = {
+                row["song_id"]
+                for row in cursor.fetchall()
+            }
+
+            if existing_replacement_ids:
+                raise ValueError(
+                    "Replacement dibatalkan: lagu pengganti sudah terdapat "
+                    f"dalam batch {batch_id}. "
+                    f"ID lagu: {sorted(existing_replacement_ids)}"
+                )
+
             cursor.execute(
                 """
                 INSERT INTO song_export_refill_runs

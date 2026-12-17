@@ -203,28 +203,21 @@ class UploadService:
             warnings.append("Ukuran file sangat kecil, mungkin thumbnail atau file corrupt.")
 
         # ==========================================================
-        # 4. GET NOMOR
-        # ==========================================================
-        if nomor is None:
-            try:
-                nomor = UploadRepository.get_next_nomor(penugasan_id)
-            except Exception as e:
-                log.warning(f"Failed to get next nomor: {e}")
-                nomor = 1
-
-        # ==========================================================
-        # 5. VALIDASI CATATAN
+        # 4. VALIDASI CATATAN
         # ==========================================================
         if catatan is not None:
             catatan = catatan.strip()
+
             if catatan and len(catatan) > 500:
-                return UploadResult.error("Catatan maksimal 500 karakter.")
+                return UploadResult.error(
+                    "Catatan maksimal 500 karakter."
+                )
 
         # ==========================================================
-        # 6. SAVE UPLOAD
+        # 5. SAVE UPLOAD ATOMIC
         # ==========================================================
         try:
-            upload_id = UploadRepository.create(
+            upload_data = UploadRepository.create_atomic(
                 penugasan_id=penugasan_id,
                 file_path=file_path,
                 original_filename=original_filename,
@@ -232,17 +225,35 @@ class UploadService:
                 file_size=file_size,
                 nomor=nomor,
                 catatan=catatan,
+                skip_status_check=skip_status_check,
+                completed_status=UploadService.STATUS_SELESAI,
             )
 
-            if not upload_id:
-                log.error(f"Failed to save upload: penugasan_id={penugasan_id}")
-                return UploadResult.error("Gagal menyimpan upload.")
+            if not upload_data:
+                return UploadResult.error(
+                    "Upload gagal. Penugasan tidak ditemukan, "
+                    "sudah selesai, atau nomor upload tidak valid "
+                    "atau sudah digunakan."
+                )
 
-            log.info(f"Upload saved: ID={upload_id}, penugasan_id={penugasan_id}")
+            upload_id = upload_data["id"]
+            nomor = upload_data["nomor"]
+
+            # Gunakan status yang dibaca ketika transaksi terkunci.
+            current_status = upload_data["status"]
+
+            log.info(
+                f"Upload saved: ID={upload_id}, "
+                f"penugasan_id={penugasan_id}, "
+                f"nomor={nomor}"
+            )
 
         except Exception as e:
-            log.error(f"Failed to save upload: {e}")
-            return UploadResult.error(f"Gagal menyimpan upload: {str(e)}")
+            log.exception(f"Failed to save upload: {e}")
+
+            return UploadResult.error(
+                f"Gagal menyimpan upload: {str(e)}"
+            )
 
         # ==========================================================
         # 7. UPDATE STATUS PENUGASAN

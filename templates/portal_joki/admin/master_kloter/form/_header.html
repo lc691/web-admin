@@ -1,7 +1,35 @@
-<div class="d-flex align-items-center gap-3">
-    <div class="kloter-form-heading-icon"><i class="ti ti-layers-subtract"></i></div>
-    <div><div class="page-pretitle">Portal Joki · Data Master</div>
-        <h2 class="page-title mb-1">{{ "Edit Kloter" if mode == "edit" else "Tambah Kloter" }}</h2>
-        <div class="text-secondary">{{ "Perbarui informasi dan pengaturan kloter." if mode == "edit" else "Tambahkan kelompok kloter baru untuk pengelolaan penugasan." }}</div>
-    </div>
+{#
+============================================================================
+MODULE      : Master Kloter
+FILE        : form/_header.html
+FUNCTION    : Menampilkan Page Header untuk halaman tambah dan edit Kloter.
+
+COMPONENT   :
+    - components/layout/_page_heading.html
+
+DYNAMIC     :
+    - mode = add  : Tambah Kloter
+    - mode = edit : Edit Kloter
+
+NOTES       :
+    - Menggunakan komponen Page Header global.
+    - Judul dan deskripsi menyesuaikan mode form.
+    - Tidak mengubah backend maupun kontrak JavaScript.
+============================================================================
+#}
+
+<div class="kloter-form-heading pj-page-header">
+
+    {% with
+        title=("Edit Kloter" if mode == "edit" else "Tambah Kloter"),
+        description=(
+            "Perbarui informasi dan pengaturan kloter."
+            if mode == "edit"
+            else "Tambahkan kelompok kloter baru untuk pengelolaan penugasan."
+        ),
+        icon="layers-subtract"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
+
 </div>

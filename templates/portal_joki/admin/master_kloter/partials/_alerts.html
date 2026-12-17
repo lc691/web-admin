@@ -1,12 +1,89 @@
+{#
+============================================================================
+MODULE      : Master Kloter
+FILE        : partials/_alerts.html
+FUNCTION    : Menampilkan notifikasi berdasarkan query parameter URL.
+
+NOTIFICATIONS:
+    1. success : Data kloter berhasil disimpan.
+    2. deleted : Data kloter berhasil dihapus.
+    3. updated : Status beberapa kloter berhasil diperbarui.
+    4. toggled : Status satu kloter berhasil diubah.
+
+NOTES       :
+    - Notifikasi menggunakan query_params dari request.
+    - Menggunakan Bootstrap/Tabler dismissible alert.
+    - Tidak mengubah parameter maupun pesan notifikasi.
+============================================================================
+#}
+
+{# ================================================================
+   SUCCESS - DATA BERHASIL DISIMPAN
+   ================================================================ #}
+
 {% if request.query_params.get('success') %}
-<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-check me-2"></i>{{ 'Data kloter berhasil disimpan.' }}<a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a></div>
+    <div class="alert alert-success alert-dismissible" role="alert">
+        <i class="ti ti-check me-2"></i>
+        Data kloter berhasil disimpan.
+
+        <a
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></a>
+    </div>
 {% endif %}
+
+
+{# ================================================================
+   DELETED - DATA BERHASIL DIHAPUS
+   ================================================================ #}
+
 {% if request.query_params.get('deleted') %}
-<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-trash me-2"></i>{{ 'Data kloter berhasil dihapus (' ~ request.query_params.get('deleted') ~ ').' }}<a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a></div>
+    <div class="alert alert-success alert-dismissible" role="alert">
+        <i class="ti ti-trash me-2"></i>
+        {{ 'Data kloter berhasil dihapus (' ~ request.query_params.get('deleted') ~ ').' }}
+
+        <a
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></a>
+    </div>
 {% endif %}
+
+
+{# ================================================================
+   UPDATED - STATUS MASSAL BERHASIL DIPERBARUI
+   ================================================================ #}
+
 {% if request.query_params.get('updated') %}
-<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-checks me-2"></i>{{ 'Status ' ~ request.query_params.get('updated') ~ ' kloter berhasil diperbarui.' }}<a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a></div>
+    <div class="alert alert-success alert-dismissible" role="alert">
+        <i class="ti ti-checks me-2"></i>
+        {{ 'Status ' ~ request.query_params.get('updated') ~ ' kloter berhasil diperbarui.' }}
+
+        <a
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></a>
+    </div>
 {% endif %}
+
+
+{# ================================================================
+   TOGGLED - STATUS KL0TER BERHASIL DIUBAH
+   ================================================================ #}
+
 {% if request.query_params.get('toggled') %}
-<div class="alert alert-success alert-dismissible" role="alert"><i class="ti ti-toggle-right me-2"></i>Status kloter berhasil diubah.<a class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></a></div>
+    <div class="alert alert-success alert-dismissible" role="alert">
+        <i class="ti ti-toggle-right me-2"></i>
+        Status kloter berhasil diubah.
+
+        <a
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></a>
+    </div>
 {% endif %}

@@ -4,6 +4,7 @@ Portal Joki - Admin Laporan Rekap Bulanan Routes
 
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
 
 from app.dependencies.auth import require_admin
 from app.portal_joki.services.reports.monthly_report_service import (
@@ -26,14 +27,16 @@ async def rekap_bulanan(
     """
     Get monthly recap.
     """
-    log.info(f"Rekap bulanan: tahun={tahun}, bulan={bulan}")
+    log.info(
+        f"Rekap bulanan: tahun={tahun}, bulan={bulan}"
+    )
 
     try:
         require_admin(request)
 
         if not 1 <= bulan <= 12:
             return JSONResponse(
-                {
+                content={
                     "success": False,
                     "error": "Bulan tidak valid. (1-12)",
                 },
@@ -46,19 +49,21 @@ async def rekap_bulanan(
         )
 
         return JSONResponse(
-            {
+            content=jsonable_encoder({
                 "success": True,
                 "data": result,
                 "tahun": tahun,
                 "bulan": bulan,
-            }
+            })
         )
 
     except Exception as e:
-        log.error(f"Failed to get monthly recap: {e}")
+        log.error(
+            f"Failed to get monthly recap: {e}"
+        )
 
         return JSONResponse(
-            {
+            content={
                 "success": False,
                 "error": str(e),
             },

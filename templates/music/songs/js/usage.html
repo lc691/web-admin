@@ -4,6 +4,82 @@
         let selectedDay = null;
         let selectedMode = 'normal';
         let usageTable = null;
+        const selectedSongIds = new Set();
+        let isBulkUpdating = false;
+
+        const SONG_STATUS_BADGES = {
+            draft: "bg-dark text-white",
+            review: "bg-secondary text-white",
+            approved: "bg-warning text-dark",
+            scheduled: "bg-info text-dark",
+            unreleased: "bg-secondary text-white",
+            released: "bg-primary text-white",
+            live: "bg-success text-white",
+            topic: "bg-info text-white",
+            take_down: "bg-danger text-white",
+            no_ads: "bg-primary text-white",
+        };
+
+        function statusLabel(status) {
+            return String(status || "")
+                .replaceAll("_", " ")
+                .replace(/\b\w/g, char => char.toUpperCase()) || "-";
+        }
+
+        function statusBadgeClass(status) {
+            return SONG_STATUS_BADGES[status] || "bg-secondary text-white";
+        }
+
+        function clearSongSelection() {
+            selectedSongIds.clear();
+            $('#usage-select-all').prop({
+                checked: false,
+                indeterminate: false,
+            });
+            updateBulkToolbar();
+            if (usageTable) {
+                usageTable.rows().nodes().to$()
+                    .find('.usage-song-select')
+                    .prop('checked', false);
+            }
+        }
+
+        function updateBulkToolbar() {
+            const count = selectedSongIds.size;
+            $('#usage-selected-count').text(`${count} dipilih`);
+            $('#usage-bulk-toolbar').toggleClass('d-none', count === 0);
+            $('#usage-bulk-apply').prop(
+                'disabled',
+                count === 0 || !$('#usage-bulk-status').val() || isBulkUpdating
+            );
+        }
+
+        function syncSelectionUI() {
+            if (!usageTable) return;
+
+            usageTable.rows().nodes().to$().each(function () {
+                const id = Number($(this).find('.usage-song-select').attr('data-song-id'));
+                $(this).find('.usage-song-select').prop(
+                    'checked',
+                    Number.isInteger(id) && selectedSongIds.has(id)
+                );
+            });
+
+            const $filteredRows = usageTable.rows({ search: 'applied' }).nodes().to$();
+            let selectedVisible = 0;
+            $filteredRows.each(function () {
+                const id = Number($(this).find('.usage-song-select').attr('data-song-id'));
+                if (selectedSongIds.has(id)) selectedVisible++;
+            });
+
+            const visibleCount = $filteredRows.length;
+            $('#usage-select-all').prop({
+                checked: visibleCount > 0 && selectedVisible === visibleCount,
+                indeterminate: selectedVisible > 0 && selectedVisible < visibleCount,
+            });
+
+            updateBulkToolbar();
+        }
 
         $('#btn-usage').on('click', function () {
 
@@ -20,12 +96,13 @@
                     ordering: true,
                     autoWidth: false,
                     responsive: true,
-                    order: [[4, "asc"]],
+                    order: [[5, "asc"]],
                     retrieve: true,
 
                     data: [],
 
                     columns: [
+                        { title: "", searchable: false },
                         { title: "#" },
                         { title: "Channel" },
                         { title: "Artist" },
@@ -36,11 +113,17 @@
 
                     columnDefs: [
                         {
-                            targets: 0,
+                            targets: [0, 1],
                             orderable: false,
+                        },
+                        {
+                            targets: 0,
+                            searchable: false,
                         },
                     ],
                 });
+
+                usageTable.on('draw.dt', syncSelectionUI);
 
             }
 
@@ -51,6 +134,8 @@
         });
 
         function loadBatches() {
+            clearSongSelection();
+            selectedDay = null;
             const mode = $('#usage-mode').val();
             selectedMode = mode;
             const $select = $('#usage-day');
@@ -81,19 +166,20 @@
 
         function loadDetail(day, mode) {
             selectedDay = day;
+            clearSongSelection();
             const $table = $('#usage-table tbody');
-            $table.html('<tr><td colspan="6" class="text-center py-4"><i class="fas fa-spinner fa-spin me-2"></i> Loading...</td></tr>');
+            $table.html('<tr><td colspan="7" class="text-center py-4"><i class="fas fa-spinner fa-spin me-2"></i> Loading...</td></tr>');
             clearSummary();
 
             SongsAPI.getUsageDetail(day, mode).then(data => {
                 if (!data) {
-                    $table.html('<tr><td colspan="6" class="text-center text-muted py-4">No data</td></tr>');
+                    $table.html('<tr><td colspan="7" class="text-center text-muted py-4">No data</td></tr>');
                     return;
                 }
                 updateSummary(data);
                 renderSongs(data.songs || []);
             }).catch(e => {
-                $table.html(`<tr><td colspan="6" class="text-center text-danger py-4">${e.message}</td></tr>`);
+                $table.html(`<tr><td colspan="7" class="text-center text-danger py-4">${escapeHtml(e.message)}</td></tr>`);
             });
         }
 
@@ -101,25 +187,13 @@
 
             usageTable.clear();
 
-            const badges = {
-                review: "bg-secondary text-white",
-                approved: "bg-warning text-dark",
-                live: "bg-success text-white",
-                take_down: "bg-danger text-white",
-                topic: "bg-info text-white",
-                draft: "bg-dark text-white",
-                no_ads: "bg-primary text-white",
-            };
-
             songs.forEach((s, i) => {
 
                 const status = s.status || "";
                 const displayType = s.display_type || "original";
 
-                const statusLabel = status
-                    ? status.replaceAll("_", " ")
-                        .replace(/\b\w/g, c => c.toUpperCase())
-                    : "-";
+                const label = statusLabel(status);
+                const badgeClass = statusBadgeClass(status);
 
                 const youtubeUrl = escapeHtml(s.youtube_url || "");
 
@@ -141,16 +215,29 @@
                         data-usage-active="${activeAttr}"
                         data-latest-refill="${s.is_latest_refill ? "true" : "false"}">
                         Replacement · Refill #${refillNumber}
-                    </span> <span class="badge ${badges[status] || "bg-secondary text-white"}">${escapeHtml(statusLabel)}</span>`;
+                    </span> <span class="badge ${badgeClass}"
+                        data-song-status-badge="true"
+                        data-song-status="${escapeHtml(status)}">${escapeHtml(label)}</span>`;
                 } else {
                     statusHtml = `<span class="badge bg-secondary text-white"
                         data-usage-type="original"
                         data-usage-active="${activeAttr}"
                         data-latest-refill="false">Original</span>
-                        <span class="badge ${badges[status] || "bg-secondary text-white"}">${escapeHtml(statusLabel)}</span>`;
+                        <span class="badge ${badgeClass}"
+                        data-song-status-badge="true"
+                        data-song-status="${escapeHtml(status)}">${escapeHtml(label)}</span>`;
                 }
 
+                const songId = Number(s.song_id);
+                const checkboxHtml = Number.isInteger(songId) && songId > 0
+                    ? `<input type="checkbox"
+                              class="form-check-input usage-song-select m-0"
+                              data-song-id="${songId}"
+                              aria-label="Pilih lagu ${escapeHtml(s.title || "")}">`
+                    : '<span class="text-muted" title="ID lagu tidak tersedia">—</span>';
+
                 usageTable.row.add([
+                    checkboxHtml,
                     i + 1,
                     `<span class="badge bg-${getColor(s.channel_name)}">${escapeHtml(s.channel_name || "-")}</span>`,
                     escapeHtml(s.artist_name || "-"),
@@ -162,6 +249,7 @@
             });
 
             usageTable.draw();
+            syncSelectionUI();
 
         }
 
@@ -229,6 +317,7 @@
 
             searchTimeout = setTimeout(() => {
 
+                if (!usageTable) return;
                 usageTable.search($(this).val()).draw();
 
                 $('#usage-total').text(
@@ -241,6 +330,115 @@
 
         });
 
+        // ==========================================================
+        // ROW SELECTION
+        // ==========================================================
+
+        $('#usage-table tbody').on('change', '.usage-song-select', function () {
+            const songId = Number($(this).attr('data-song-id'));
+            if (!Number.isInteger(songId) || songId <= 0) return;
+
+            if (this.checked) {
+                selectedSongIds.add(songId);
+            } else {
+                selectedSongIds.delete(songId);
+            }
+
+            syncSelectionUI();
+        });
+
+        $('#usage-select-all').on('change', function () {
+            if (!usageTable) return;
+
+            const shouldSelect = this.checked;
+            usageTable.rows({ search: 'applied' }).nodes().to$().each(function () {
+                const $checkbox = $(this).find('.usage-song-select');
+                const songId = Number($checkbox.attr('data-song-id'));
+                if (!Number.isInteger(songId) || songId <= 0) return;
+
+                if (shouldSelect) {
+                    selectedSongIds.add(songId);
+                } else {
+                    selectedSongIds.delete(songId);
+                }
+                $checkbox.prop('checked', shouldSelect);
+            });
+
+            syncSelectionUI();
+        });
+
+        $('#usage-bulk-status').on('change', updateBulkToolbar);
+
+        $('#usage-bulk-clear').on('click', function () {
+            clearSongSelection();
+            $('#usage-bulk-status').val('');
+        });
+
+        $('#usage-bulk-apply').on('click', async function () {
+            if (isBulkUpdating) return;
+
+            const songIds = Array.from(selectedSongIds);
+            const status = $('#usage-bulk-status').val();
+
+            if (!songIds.length) {
+                showToast('Pilih minimal satu lagu.', 'warning');
+                return;
+            }
+
+            if (!status) {
+                showToast('Pilih status tujuan terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const label = statusLabel(status);
+            if (!confirm(`Ubah status ${songIds.length} lagu terpilih menjadi "${label}"?`)) {
+                return;
+            }
+
+            const $button = $(this);
+            const originalHtml = $button.html();
+
+            isBulkUpdating = true;
+            $button.prop('disabled', true)
+                .html('<i class="fas fa-spinner fa-spin me-1"></i> Memproses...');
+            updateBulkToolbar();
+
+            try {
+                const result = await SongsAPI.bulkUpdateStatus(songIds, status);
+                const updated = Number(result?.updated ?? 0);
+
+                if (updated > 0) {
+                    usageTable.rows().nodes().to$().each(function () {
+                        const $row = $(this);
+                        const songId = Number($row.find('.usage-song-select').attr('data-song-id'));
+                        if (!selectedSongIds.has(songId)) return;
+
+                        const $badge = $row.find('[data-song-status-badge="true"]');
+                        if ($badge.length) {
+                            $badge
+                                .removeClass(Object.values(SONG_STATUS_BADGES).join(' '))
+                                .addClass(`badge ${statusBadgeClass(status)}`)
+                                .attr('data-song-status', status)
+                                .text(label);
+                        }
+                    });
+
+                    showToast(`${updated} lagu berhasil diperbarui ke status ${label}.`, 'success');
+                } else {
+                    showToast('Tidak ada lagu yang diperbarui.', 'warning');
+                }
+
+                clearSongSelection();
+                $('#usage-bulk-status').val('');
+            } catch (error) {
+                showToast(error.message || 'Gagal memperbarui status lagu.', 'error');
+            } finally {
+                isBulkUpdating = false;
+                $button.html(originalHtml);
+                updateBulkToolbar();
+            }
+        });
+
         $('#usage-delete').on('click', function () {
             if (!selectedDay) { showToast('Pilih day dulu', 'warning'); return; }
             if (!confirm(`Delete usage day ${selectedDay}?`)) return;
@@ -248,9 +446,10 @@
             $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-1"></i> Deleting...');
             SongsAPI.deleteUsageBatch(selectedDay, selectedMode).then(() => {
                 showToast(`Day ${selectedDay} deleted`, 'success');
+                clearSongSelection();
                 loadBatches();
                 clearSummary();
-                $('#usage-table tbody').html('<tr><td colspan="6" class="text-center text-muted py-4">Select a day</td></tr>');
+                $('#usage-table tbody').html('<tr><td colspan="7" class="text-center text-muted py-4">Select a day</td></tr>');
             }).catch(e => showToast(e.message, 'error')).finally(() => {
                 $btn.prop('disabled', false).html('<i class="fas fa-trash me-1"></i> Delete');
             });
@@ -263,9 +462,10 @@
             $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-1"></i> Resetting...');
             SongsAPI.resetUsage(selectedMode).then(() => {
                 showToast('Usage reset', 'success');
+                clearSongSelection();
                 loadBatches();
                 clearSummary();
-                $('#usage-table tbody').html('<tr><td colspan="6" class="text-center text-muted py-4">Reset complete</td></tr>');
+                $('#usage-table tbody').html('<tr><td colspan="7" class="text-center text-muted py-4">Reset complete</td></tr>');
             }).catch(e => showToast(e.message, 'error')).finally(() => {
                 $btn.prop('disabled', false).html('<i class="fas fa-refresh me-1"></i> Reset');
             });
@@ -283,9 +483,9 @@
             }).nodes().to$().filter(':visible').each(function () {
                 const $row = $(this);
                 const cols = $row.find('td');
-                if (cols.length !== 6) return;
+                if (cols.length !== 7) return;
 
-                const statusCell = $(cols[5]);
+                const statusCell = $(cols[6]);
                 const activeBadge = statusCell.find('[data-usage-active="true"]');
                 const latestRefillBadge = statusCell.find(
                     '[data-usage-type="replacement"][data-latest-refill="true"]'
@@ -297,8 +497,8 @@
                 // Export Replacement hanya mengambil lagu dari refill run terbaru.
                 if (onlyReplacements && latestRefillBadge.length === 0) return;
 
-                const artist = $(cols[2]).text().trim();
-                const titleCell = $(cols[3]);
+                const artist = $(cols[3]).text().trim();
+                const titleCell = $(cols[4]);
                 const title = titleCell.text().trim();
                 const youtubeUrl = titleCell.find('[data-youtube-url]').attr('data-youtube-url') || '';
                 if (!artist || !title) return;

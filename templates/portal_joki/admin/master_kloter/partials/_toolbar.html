@@ -1,17 +1,135 @@
-<div class="card kloter-panel"><div class="card-body">
-    <div class="kloter-toolbar">
-        <form method="get" action="/admin/portal-joki/kloter/" class="kloter-filter">
-            <div class="input-icon kloter-search"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input type="search" class="form-control" name="keyword" value="{{ keyword or '' }}" placeholder="Cari kode, nama, atau keterangan..." aria-label="Cari kloter"></div>
-            <input type="hidden" name="per_page" value="{{ per_page or 10 }}">
-            <button type="submit" class="btn btn-primary"><i class="ti ti-search me-1"></i> Cari</button>
-            {% if keyword %}<a href="/admin/portal-joki/kloter/" class="btn btn-outline-secondary">Reset</a>{% endif %}
-        </form>
-        <form method="post" action="/admin/portal-joki/kloter/bulk-status" id="bulkStatusForm" class="kloter-bulk-status">
-            {% include "portal_joki/admin/_csrf_field.html" %}
-            <input type="hidden" name="ids" id="bulkStatusIds">
-            <select class="form-select" name="aktif" aria-label="Pilih status massal"><option value="true">Aktifkan</option><option value="false">Nonaktifkan</option></select>
-            <button type="submit" class="btn btn-outline-primary" id="bulkStatusButton" disabled><i class="ti ti-refresh me-1"></i> Terapkan</button>
-        </form>
+{#
+============================================================================
+MODULE      : Master Kloter
+FILE        : partials/_toolbar.html
+FUNCTION    : Menampilkan pencarian dan kontrol aksi massal Kloter.
+
+FEATURES    :
+    1. Pencarian otomatis berdasarkan keyword.
+    2. Reset pencarian.
+    3. Bulk status.
+    4. Informasi pemilihan data.
+
+CONTRACTS   :
+    - GET  /admin/portal-joki/kloter/
+    - POST /admin/portal-joki/kloter/bulk-status
+    - keyword
+    - per_page
+    - bulkStatusForm
+    - bulkStatusIds
+    - bulkStatusButton
+
+NOTES       :
+    - Pencarian otomatis ditangani oleh partial _scripts.html.
+    - Tidak menggunakan tombol Cari.
+    - Tidak mengubah endpoint maupun parameter backend.
+============================================================================
+#}
+
+<div class="card kloter-panel">
+    <div class="card-body">
+
+        <div class="kloter-toolbar">
+
+            {# ========================================================
+               SEARCH FILTER
+               ======================================================== #}
+
+            <form
+                method="get"
+                action="/admin/portal-joki/kloter/"
+                class="kloter-filter"
+            >
+
+                <div class="input-icon kloter-search">
+
+                    <span class="input-icon-addon">
+                        <i class="ti ti-search"></i>
+                    </span>
+
+                    <input
+                        type="search"
+                        class="form-control"
+                        name="keyword"
+                        value="{{ keyword or '' }}"
+                        placeholder="Cari kode, nama, atau keterangan..."
+                        aria-label="Cari kloter"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <input
+                    type="hidden"
+                    name="per_page"
+                    value="{{ per_page or 10 }}"
+                >
+
+                {% if keyword %}
+                    <a
+                        href="/admin/portal-joki/kloter/"
+                        class="btn btn-outline-secondary"
+                    >
+                        <i class="ti ti-x me-1"></i>
+                        Reset
+                    </a>
+                {% endif %}
+
+            </form>
+
+
+            {# ========================================================
+               BULK STATUS
+               ======================================================== #}
+
+            <form
+                method="post"
+                action="/admin/portal-joki/kloter/bulk-status"
+                id="bulkStatusForm"
+                class="kloter-bulk-status"
+            >
+
+                {% include "portal_joki/admin/_csrf_field.html" %}
+
+                <input
+                    type="hidden"
+                    name="ids"
+                    id="bulkStatusIds"
+                >
+
+                <select
+                    class="form-select"
+                    name="aktif"
+                    aria-label="Pilih status massal"
+                >
+                    <option value="true">Aktifkan</option>
+                    <option value="false">Nonaktifkan</option>
+                </select>
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-primary"
+                    id="bulkStatusButton"
+                    disabled
+                >
+                    <i class="ti ti-refresh me-1"></i>
+                    Terapkan
+                </button>
+
+            </form>
+
+        </div>
+
+
+        {# ============================================================
+           SELECTION INFORMATION
+           ============================================================ #}
+
+        <div class="kloter-selection-hint small text-secondary">
+            <i class="ti ti-info-circle me-1"></i>
+            Pilih baris pada tabel untuk mengaktifkan, menonaktifkan,
+            atau menghapus beberapa kloter sekaligus.
+        </div>
+
     </div>
-    <div class="kloter-selection-hint small text-secondary"><i class="ti ti-info-circle me-1"></i>Pilih baris pada tabel untuk mengaktifkan, menonaktifkan, atau menghapus beberapa kloter sekaligus.</div>
-</div></div>
+</div>

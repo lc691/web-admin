@@ -1,46 +1,109 @@
+{#
+============================================================
+PORTAL JOKI ADMIN - REKAP PER JOKI
+
+Template utama halaman Rekap Per Joki.
+
+Tanggung jawab:
+- Menggunakan Global Admin Layout.
+- Menampilkan heading dan navigasi Rekap.
+- Menampilkan ringkasan statistik.
+- Menyediakan filter tanggal otomatis.
+- Menampilkan peringkat dan kontribusi setiap Joki.
+
+Komponen:
+rekap/
+├── _header.html
+├── _summary.html
+└── _date_filter.html
+
+Standar:
+- Mengikuti Master UI Catatan Harian.
+- Menggunakan Global CSS.
+- Tidak memuat CSS khusus halaman.
+- Mempertahankan kontrak data dan backend.
+============================================================
+#}
+
+
+{# ============================================================
+   1. TEMPLATE INHERITANCE
+============================================================ #}
+
 {% extends "base/portal_joki/admin/global.html" %}
+
+
+{# ============================================================
+   2. PAGE TITLE
+============================================================ #}
 
 {% block title %}Rekap Joki{% endblock %}
 
-{% block extra_styles %}
-{{ super() }}
-    {% include "portal_joki/admin/rekap/_styles.html" %}
-{% endblock %}
+
+{# ============================================================
+   3. MAIN CONTENT
+============================================================ #}
 
 {% block content %}
-<div class="rekap-page py-3">
 
-    {# Page Header #}
-    {% include "portal_joki/admin/rekap/_header.html" %}
+<div class="container-fluid py-3">
 
-    {# Summary Statistics #}
+    {# --------------------------------------------------------
+       3.1 PAGE HEADER
+    -------------------------------------------------------- #}
+
+    {% with title='Rekap Joki' %}
+        {% include "portal_joki/admin/rekap/_header.html" %}
+    {% endwith %}
+
+
+    {# --------------------------------------------------------
+       3.2 SUMMARY STATISTICS
+    -------------------------------------------------------- #}
+
     {% include "portal_joki/admin/rekap/_summary.html" %}
 
-    {# Date Filter #}
-    <div class="card rk-card mb-3">
+
+    {# --------------------------------------------------------
+       3.3 DATE FILTER
+    -------------------------------------------------------- #}
+
+    <div class="card mb-3">
+
         <div class="card-body">
-            <div class="rk-toolbar">
+
+            <div class="d-flex flex-column flex-md-row
+                        align-items-md-center justify-content-between gap-3">
 
                 <div>
-                    <h3 class="rk-section-title">
+                    <h3 class="card-title mb-1">
                         Filter Laporan Joki
                     </h3>
 
                     <p class="text-secondary small mb-0">
-                        Lihat kontribusi masing-masing joki pada tanggal tertentu.
+                        Lihat kontribusi masing-masing joki
+                        pada tanggal tertentu.
                     </p>
                 </div>
 
                 {% include "portal_joki/admin/rekap/_date_filter.html" %}
 
             </div>
+
         </div>
+
     </div>
 
-    {# Joki Ranking #}
-    <div class="card rk-card">
 
-        <div class="card-header border-0">
+    {# --------------------------------------------------------
+       3.4 JOKI RANKING TABLE
+    -------------------------------------------------------- #}
+
+    <div class="card">
+
+        {# Card Header #}
+        <div class="card-header">
+
             <div>
                 <h3 class="card-title mb-1">
                     Peringkat Joki
@@ -50,14 +113,18 @@
                     Diurutkan berdasarkan pendapatan tertinggi.
                 </div>
             </div>
+
         </div>
 
-        <div class="table-responsive pj-table-scroll">
-            <table class="table table-vcenter rk-table card-table">
+
+        {# Table #}
+        <div class="table-responsive">
+
+            <table class="table table-vcenter card-table">
 
                 <thead>
                     <tr>
-                        <th class="ps-3">#</th>
+                        <th class="w-1 ps-3">#</th>
                         <th>Nama Joki</th>
                         <th class="text-end">Harga/Judul</th>
                         <th class="text-end">Transaksi</th>
@@ -67,79 +134,104 @@
                     </tr>
                 </thead>
 
+
                 <tbody>
+
                     {% for row in data %}
+
                     <tr>
-                        <td class="ps-3">
-                            <span class="rk-rank">
-                                {{ loop.index }}
-                            </span>
+
+                        {# Nomor Peringkat #}
+                        <td class="ps-3 text-secondary">
+                            {{ loop.index }}
                         </td>
 
+
+                        {# Informasi Joki #}
                         <td>
-                            <div class="rk-name">
+                            <div class="fw-semibold">
                                 {{ row.nama|default('—') }}
                             </div>
 
-                            <div class="rk-code">
-                                {{ row.kode|default('') }}
+                            {% if row.kode %}
+                            <div class="text-secondary small">
+                                {{ row.kode }}
                             </div>
+                            {% endif %}
                         </td>
 
-                        <td class="text-end">
+
+                        {# Harga per Judul #}
+                        <td class="text-end text-nowrap">
                             Rp {{ '{:,.0f}'.format(
                                 row.harga_per_judul|default(0)|float
                             ).replace(',', '.') }}
                         </td>
 
+
+                        {# Total Transaksi #}
                         <td class="text-end">
                             {{ row.total_transaksi|default(0) }}
                         </td>
 
+
+                        {# Total Kloter #}
                         <td class="text-end">
                             {{ row.total_kloter|default(0) }}
                         </td>
 
+
+                        {# Jumlah Judul #}
                         <td class="text-end fw-semibold">
                             {{ row.jumlah_judul|default(0) }}
                         </td>
 
-                        <td class="text-end pe-3 rk-money">
+
+                        {# Total Pendapatan #}
+                        <td class="text-end pe-3 fw-semibold text-nowrap">
                             Rp {{ '{:,.0f}'.format(
                                 row.total_pendapatan|default(0)|float
                             ).replace(',', '.') }}
                         </td>
+
                     </tr>
 
                     {% else %}
+
+                    {# Empty State #}
                     <tr>
-                        <td colspan="7">
-                            <div class="rk-empty">
+                        <td colspan="7" class="text-center py-5">
 
-                                <i class="ti ti-users-minus"></i>
+                            <div class="empty">
 
-                                <div class="fw-semibold text-body">
+                                <div class="empty-icon">
+                                    <i class="ti ti-users-minus"></i>
+                                </div>
+
+                                <p class="empty-title">
                                     Belum ada data joki
-                                </div>
+                                </p>
 
-                                <div class="small">
-                                    Tidak ada aktivitas pada tanggal yang dipilih.
-                                </div>
+                                <p class="empty-subtitle text-secondary">
+                                    Tidak ada aktivitas pada tanggal
+                                    yang dipilih.
+                                </p>
 
                             </div>
+
                         </td>
                     </tr>
+
                     {% endfor %}
+
                 </tbody>
 
             </table>
+
         </div>
 
     </div>
 
 </div>
-{% endblock %}
-
-{% block extra_scripts %}
 
 {% endblock %}

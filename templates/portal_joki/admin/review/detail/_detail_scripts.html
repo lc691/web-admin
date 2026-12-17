@@ -1,0 +1,193 @@
+<script>
+(function () {
+    'use strict';
+
+    let currentReviewId = {{ review.id if review else 0 }};
+
+    const editCommentModalElement =
+        document.getElementById('editCommentModal');
+
+    const editCommentTextElement =
+        document.getElementById('editCommentText');
+
+    const confirmEditCommentButton =
+        document.getElementById('confirmEditCommentBtn');
+
+
+    /* ==========================================================
+       MODAL HELPERS
+       ========================================================== */
+
+    function showModal(element) {
+        if (!element || typeof bootstrap === 'undefined') {
+            return;
+        }
+
+        bootstrap.Modal.getOrCreateInstance(element).show();
+    }
+
+
+    function hideModal(element) {
+        if (!element || typeof bootstrap === 'undefined') {
+            return;
+        }
+
+        const modal = bootstrap.Modal.getInstance(element);
+
+        if (modal) {
+            modal.hide();
+        }
+    }
+
+
+    /* ==========================================================
+       EDIT COMMENT
+       ========================================================== */
+
+    window.editComment = function (reviewId) {
+        const id = Number.parseInt(reviewId, 10);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            Swal.fire(
+                'Error',
+                'ID review tidak valid.',
+                'error'
+            );
+            return;
+        }
+
+        currentReviewId = id;
+
+        showModal(editCommentModalElement);
+    };
+
+
+    /* ==========================================================
+       SAVE COMMENT
+       ========================================================== */
+
+    if (confirmEditCommentButton) {
+        confirmEditCommentButton.addEventListener('click', async function () {
+
+            if (!currentReviewId || !editCommentTextElement) {
+                return;
+            }
+
+            const comment = editCommentTextElement.value.trim();
+
+            if (!comment) {
+                Swal.fire(
+                    'Error',
+                    'Komentar tidak boleh kosong.',
+                    'error'
+                );
+                return;
+            }
+
+            if (comment.length < 3) {
+                Swal.fire(
+                    'Error',
+                    'Komentar minimal 3 karakter.',
+                    'error'
+                );
+                return;
+            }
+
+            const button = this;
+            const originalButton = button.innerHTML;
+
+            button.disabled = true;
+            button.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-1"></span>
+                Menyimpan...
+            `;
+
+            try {
+                const formData = new FormData();
+                formData.append('komentar', comment);
+
+                const response = await portalJokiAdminFetch(
+                    '/admin/portal-joki/review/' + currentReviewId + '/comment',
+                    {
+                        method: 'POST',
+                        body: formData
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.error || data.message || 'Gagal memperbarui komentar.'
+                    );
+                }
+
+                hideModal(editCommentModalElement);
+
+                await Swal.fire(
+                    'Sukses',
+                    data.message || 'Komentar berhasil diperbarui.',
+                    'success'
+                );
+
+                window.location.reload();
+
+            } catch (error) {
+                Swal.fire(
+                    'Error',
+                    error.message || 'Terjadi kesalahan saat memperbarui komentar.',
+                    'error'
+                );
+
+            } finally {
+                button.disabled = false;
+                button.innerHTML = originalButton;
+            }
+        });
+    }
+
+
+    /* ==========================================================
+       SUCCESS & ERROR NOTIFICATIONS
+       ========================================================== */
+
+    function showUrlNotification() {
+        const url = new URL(window.location.href);
+
+        const success = url.searchParams.get('success');
+        const error = url.searchParams.get('error');
+
+        if (!success && !error) {
+            return;
+        }
+
+        url.searchParams.delete('success');
+        url.searchParams.delete('error');
+
+        window.history.replaceState(
+            {},
+            document.title,
+            url.pathname + url.search + url.hash
+        );
+
+        if (success) {
+            Swal.fire(
+                'Sukses',
+                success,
+                'success'
+            );
+        }
+
+        if (error) {
+            Swal.fire(
+                'Error',
+                error,
+                'error'
+            );
+        }
+    }
+
+    showUrlNotification();
+
+})();
+</script>

@@ -1,11 +1,43 @@
-{% from "templates/components/_macros.html" import page_header %}
-{% call page_header(
-  'Laporan & Analitik',
-  'Pantau aktivitas, progres pekerjaan, dan performa Joki.',
-  'PORTAL JOKI / ANALITIK',
-  class_name='laporan-heading'
-) %}
-  <a class="btn btn-outline-secondary" href="{{ url_for('portal_joki_admin_laporan_export') }}?start_date={{ tahun }}-{{ '%02d'|format(bulan) }}-01&end_date={{ now.strftime('%Y-%m-%d') if now else '' }}&format=csv">
-    <i class="ti ti-download me-1"></i> Export CSV
-  </a>
-{% endcall %}
+{#
+============================================================
+PORTAL JOKI ADMIN - LAPORAN HEADER
+
+Fungsi:
+- Menampilkan judul dan deskripsi halaman.
+- Menampilkan identitas modul Analitik.
+- Menyediakan tombol Export CSV.
+
+Standar:
+- Menggunakan Global Page Heading.
+- Mengikuti Master UI Catatan Harian.
+- Menggunakan Global CSS.
+- Mempertahankan endpoint dan parameter export.
+============================================================
+#}
+
+<div class="d-flex flex-column flex-xl-row
+            align-items-xl-center justify-content-between gap-3 mb-3">
+
+    {# Global Page Heading #}
+    {% with
+        title='Laporan & Analitik',
+        description='Pantau aktivitas, progres pekerjaan, dan performa Joki.',
+        icon='ti-chart-bar'
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
+
+    {# Export CSV #}
+    <div class="d-flex align-items-center gap-2">
+
+        <a
+            class="btn btn-outline-secondary"
+            href="{{ url_for('portal_joki_admin_laporan_export') }}?start_date={{ tahun }}-{{ '%02d'|format(bulan) }}-01&end_date={{ now.strftime('%Y-%m-%d') if now else '' }}&format=csv"
+        >
+            <i class="ti ti-download me-1" aria-hidden="true"></i>
+            Export CSV
+        </a>
+
+    </div>
+
+</div>

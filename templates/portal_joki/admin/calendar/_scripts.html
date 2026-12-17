@@ -1,352 +1,932 @@
+{#
+============================================================
+PORTAL JOKI ADMIN - CALENDAR SCRIPTS
+
+Fungsi:
+- Navigasi kalender bulanan.
+- Navigasi kalender menggunakan keyboard.
+- Menampilkan detail penugasan berdasarkan tanggal.
+- Mengambil data detail melalui Fetch API.
+- Merender statistik dan tabel tugas.
+- Menampilkan pesan error.
+- Export detail tugas ke CSV.
+- Mengatur progress bar kalender.
+- Menghitung jumlah hari berdasarkan status.
+
+Ketergantungan:
+- Bootstrap Modal.
+- Endpoint: /admin/portal-joki/calendar/day
+- DOM: calendar grid, legend, dan day detail modal.
+
+Catatan:
+- Seluruh JavaScript Kalender dipusatkan di file ini.
+- Tidak memuat CSS atau style inline.
+- Nama fungsi dan kontrak DOM dipertahankan.
+============================================================
+#}
+
 <script>
-// ==========================================================
-// CALENDAR SCRIPT
-// ==========================================================
+(function () {
+    'use strict';
 
-const state = {
-    year: {{ year }},
-    month: {{ month }},
-};
 
-// ==========================================================
-// NAVIGASI BULAN
-// ==========================================================
+    /* ============================================================
+    * 1. CALENDAR STATE
+    * ============================================================ */
 
-function changeMonth(delta) {
+    const calendarElement = document.querySelector('.calendar-page');
 
-    let month = state.month + delta;
-    let year = state.year;
-
-    if (month > 12) {
-        month = 1;
-        year++;
-    } else if (month < 1) {
-        month = 12;
-        year--;
-    }
-
-    window.location.href =
-    `/admin/portal-joki/calendar?year=${year}&month=${month}`;
-}
-
-// ==========================================================
-// KEYBOARD
-// ==========================================================
-
-document.addEventListener("keydown", function (e) {
-
-    if (e.key === "ArrowLeft") {
-        changeMonth(-1);
-    }
-
-    if (e.key === "ArrowRight") {
-        changeMonth(1);
-    }
-
-});
-
-console.log("✅ Calendar initialized");
-
-</script>
-
-<!-- ==========================================================
-     JAVASCRIPT FOR DAY DETAIL
-     ========================================================== -->
-<script>
-// Store current detail data
-let currentDetailData = null;
-let currentDetailDate = null;
-
-// Show day detail
-function showDayDetail(date) {
-    const modal = new bootstrap.Modal(document.getElementById('dayDetailModal'));
-    const loading = document.getElementById('detailLoading');
-    const content = document.getElementById('detailContent');
-
-    // Show loading
-    loading.style.display = 'block';
-    content.style.display = 'none';
-
-    // Update date
-    document.getElementById('detailDate').textContent = formatDate(date);
-    currentDetailDate = date;
-
-    // Show modal
-    modal.show();
-
-    // Fetch data
-    fetch(`/admin/portal-joki/calendar/day?${new URLSearchParams({ date_str: String(date) })}`)
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                currentDetailData = data;
-                renderDayDetail(data);
-            } else {
-                showError('Gagal memuat data: ' + (data.message || 'Unknown error'));
-            }
-        })
-        .catch(error => {
-            console.error('Error loading day detail:', error);
-            showError('Terjadi kesalahan saat memuat data');
-        })
-        .finally(() => {
-            loading.style.display = 'none';
-            content.style.display = 'block';
-        });
-}
-
-// DOM helpers keep API data in text nodes rather than HTML strings.
-function createNode(tagName, className = '', text = null) {
-    const node = document.createElement(tagName);
-    if (className) node.className = className;
-    if (text !== null && text !== undefined) node.textContent = String(text);
-    return node;
-}
-
-function numberOr(value, fallback = 0) {
-    const number = Number(value);
-    return Number.isFinite(number) ? number : fallback;
-}
-
-// Render day detail
-function renderDayDetail(data) {
-    const content = document.getElementById('detailContent');
-    const tasks = Array.isArray(data.data) ? data.data : [];
-    const stats = data.stats && typeof data.stats === 'object' ? data.stats : {};
-    const date = String(data.tanggal || currentDetailDate || '');
-
-    document.getElementById('detailTotalCount').textContent =
-        numberOr(stats.total) || tasks.length;
-    document.getElementById('detailViewAllBtn').href =
-        `/admin/portal-joki/penugasan?${new URLSearchParams({ tanggal: date })}`;
-
-    content.replaceChildren();
-
-    if (tasks.length === 0) {
-        const emptyState = createNode('div', 'text-center py-5');
-        emptyState.appendChild(createNode('i', 'ti ti-calendar-off'));
-        emptyState.lastChild.style.fontSize = '3rem';
-        emptyState.lastChild.style.color = 'var(--tblr-text-muted)';
-        emptyState.appendChild(createNode('h5', 'mt-3', 'Tidak Ada Tugas'));
-        emptyState.appendChild(createNode(
-            'p',
-            'text-muted',
-            'Tidak ada penugasan pada tanggal ini.',
-        ));
-        content.appendChild(emptyState);
-        return;
-    }
-
-    const summary = createNode('div', 'row g-3 mb-4');
-    const summaryItems = [
-        ['pending', 'warning', 'Pending'],
-        ['upload', 'info', 'Upload'],
-        ['revisi', 'danger', 'Revisi'],
-        ['selesai', 'success', 'Selesai'],
-    ];
-
-    summaryItems.forEach(([key, color, label]) => {
-        const column = createNode('div', 'col-md-3 col-6');
-        const card = createNode('div', `card bg-${color}-lt`);
-        const body = createNode('div', 'card-body p-2 text-center');
-        body.appendChild(createNode('div', 'h4 mb-0', numberOr(stats[key])));
-        body.appendChild(createNode('div', 'text-muted small', label));
-        card.appendChild(body);
-        column.appendChild(card);
-        summary.appendChild(column);
-    });
-    content.appendChild(summary);
-
-    const progressValue = Math.max(0, Math.min(100, numberOr(stats.progress)));
-    const progressSection = createNode('div', 'mb-4');
-    const progressLabels = createNode('div', 'd-flex justify-content-between mb-1');
-    progressLabels.appendChild(createNode('span', 'small text-muted', 'Progress'));
-    progressLabels.appendChild(createNode('span', 'small fw-bold', `${progressValue}%`));
-    const progressTrack = createNode('div', 'progress');
-    progressTrack.style.height = '8px';
-    const progressColor = progressValue >= 80
-        ? 'success'
-        : progressValue >= 50 ? 'warning' : 'danger';
-    const progressBar = createNode('div', `progress-bar bg-${progressColor}`);
-    progressBar.style.width = `${progressValue}%`;
-    progressTrack.appendChild(progressBar);
-    progressSection.append(progressLabels, progressTrack);
-    content.appendChild(progressSection);
-
-    const tableWrapper = createNode('div', 'table-responsive');
-    const table = createNode('table', 'table table-sm table-vcenter card-table');
-    const head = createNode('thead');
-    const headerRow = createNode('tr');
-    ['No', 'Joki', 'Kloter', 'Status', 'Action'].forEach(label => {
-        headerRow.appendChild(createNode('th', '', label));
-    });
-    head.appendChild(headerRow);
-
-    const body = createNode('tbody');
-    const statusMap = {
-        0: { label: 'Pending', className: 'warning', icon: 'ti ti-clock' },
-        1: { label: 'Upload', className: 'info', icon: 'ti ti-upload' },
-        2: { label: 'Revisi', className: 'danger', icon: 'ti ti-refresh' },
-        3: { label: 'Selesai', className: 'success', icon: 'ti ti-check' },
+    const state = {
+        year: Number(calendarElement?.dataset.year),
+        month: Number(calendarElement?.dataset.month)
     };
 
-    tasks.forEach((task, index) => {
-        const row = createNode('tr');
-        row.appendChild(createNode('td', '', index + 1));
+    let currentDetailData = null;
+    let currentDetailDate = null;
 
-        const jokiCell = createNode('td');
-        const jokiLayout = createNode('div', 'd-flex align-items-center');
-        const jokiName = task.joki_nama ? String(task.joki_nama) : '-';
-        const avatar = createNode(
-            'span',
-            'avatar avatar-xs me-2',
-            jokiName === '-' ? '?' : jokiName.charAt(0).toUpperCase(),
-        );
-        avatar.style.background = getColor(task.joki_id);
-        const jokiInfo = createNode('div');
-        jokiInfo.appendChild(createNode('div', 'fw-semibold', jokiName));
-        jokiInfo.appendChild(createNode(
-            'div',
-            'small text-muted',
-            task.joki_kode ? String(task.joki_kode) : '-',
-        ));
-        jokiLayout.append(avatar, jokiInfo);
-        jokiCell.appendChild(jokiLayout);
-        row.appendChild(jokiCell);
 
-        const kloterCell = createNode('td');
-        kloterCell.appendChild(createNode(
-            'span',
-            'badge bg-secondary text-white',
-            task.kloter_nama ? String(task.kloter_nama) : '-',
-        ));
-        row.appendChild(kloterCell);
+    /* ========================================================
+    2. MONTH NAVIGATION
+    ======================================================== */
 
-        const status = statusMap[numberOr(task.status, -1)] || statusMap[0];
-        const statusCell = createNode('td');
-        const statusBadge = createNode(
-            'span',
-            `badge bg-${status.className}-lt text-${status.className}`,
-        );
-        statusBadge.appendChild(createNode('i', `${status.icon} me-1`));
-        statusBadge.appendChild(createNode('span', '', status.label));
-        statusCell.appendChild(statusBadge);
-        row.appendChild(statusCell);
+    function changeMonth(delta) {
+        const year = Number(calendarElement?.dataset.year);
+        const month = Number(calendarElement?.dataset.month);
 
-        const actionCell = createNode('td');
-        const detailLink = createNode('a', 'btn btn-sm btn-outline-primary');
-        const taskId = Number(task.id);
-        detailLink.href = Number.isSafeInteger(taskId) && taskId > 0
-            ? `/admin/portal-joki/penugasan/${taskId}`
-            : '#';
-        detailLink.title = 'Lihat Detail';
-        if (detailLink.href === '#') detailLink.setAttribute('aria-disabled', 'true');
-        detailLink.appendChild(createNode('i', 'ti ti-eye'));
-        actionCell.appendChild(detailLink);
-        row.appendChild(actionCell);
-
-        body.appendChild(row);
-    });
-
-    table.append(head, body);
-    tableWrapper.appendChild(table);
-    content.appendChild(tableWrapper);
-}
-
-// Show error without treating API messages as markup.
-function showError(message) {
-    const content = document.getElementById('detailContent');
-    const errorState = createNode('div', 'text-center py-5');
-    const icon = createNode('i', 'ti ti-alert-circle');
-    icon.style.fontSize = '3rem';
-    icon.style.color = 'var(--tblr-danger)';
-    errorState.appendChild(icon);
-    errorState.appendChild(createNode('h5', 'mt-3 text-danger', 'Error'));
-    errorState.appendChild(createNode('p', 'text-muted', message ?? ''));
-
-    const retryButton = createNode('button', 'btn btn-outline-danger btn-sm');
-    retryButton.type = 'button';
-    retryButton.appendChild(createNode('i', 'ti ti-refresh me-1'));
-    retryButton.appendChild(createNode('span', '', 'Coba Lagi'));
-    retryButton.addEventListener('click', () => showDayDetail(currentDetailDate));
-    errorState.appendChild(retryButton);
-
-    content.replaceChildren(errorState);
-}
-
-// Format date
-function formatDate(dateStr) {
-    const d = new Date(dateStr);
-    return d.toLocaleDateString('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-    });
-}
-
-// Get color for avatar
-function getColor(id) {
-    const colors = [
-        '#457b9d', '#e63946', '#2a9d8f', '#f4a261', '#e76f51',
-        '#6d597a', '#b5838d', '#4a4e69', '#1e6091', '#52b788'
-    ];
-    const numericId = Number(id);
-    const colorIndex = Number.isSafeInteger(numericId)
-        ? ((numericId % colors.length) + colors.length) % colors.length
-        : 0;
-    return colors[colorIndex];
-}
-
-// Export day detail
-function exportDayDetail() {
-    if (!currentDetailData) return;
-
-    const date = currentDetailDate;
-    const tasks = currentDetailData.data || [];
-
-    // Create CSV
-    let csv = 'No,Joki,Kloter,Status\n';
-    tasks.forEach((task, index) => {
-        const statusMap = {0: 'Pending', 1: 'Upload', 2: 'Revisi', 3: 'Selesai'};
-        csv += `${index + 1},${task.joki_nama || ''},${task.kloter_nama || ''},${statusMap[task.status] || 'Unknown'}\n`;
-    });
-
-    // Download
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `tugas_${date}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-}
-
-// Initialize on page load
-document.addEventListener('DOMContentLoaded', function() {
-    // Close modal on escape
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            const modal = bootstrap.Modal.getInstance(document.getElementById('dayDetailModal'));
-            if (modal) modal.hide();
+        if (
+            !Number.isInteger(year) ||
+            !Number.isInteger(month) ||
+            month < 1 ||
+            month > 12
+        ) {
+            console.error('Navigasi kalender gagal: tahun atau bulan tidak valid.', {
+                year,
+                month
+            });
+            return;
         }
-    });
-});
+
+        if (!Number.isInteger(delta) || delta === 0) {
+            return;
+        }
+
+        const targetDate = new Date(year, month - 1 + delta, 1);
+
+        const url = new URL(
+            '/admin/portal-joki/calendar',
+            window.location.origin
+        );
+
+        url.searchParams.set('year', targetDate.getFullYear());
+        url.searchParams.set('month', targetDate.getMonth() + 1);
+
+        window.location.href = url.toString();
+    }
+
+
+    /* ========================================================
+       3. KEYBOARD NAVIGATION
+    ======================================================== */
+
+    function initKeyboardNavigation() {
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') {
+                changeMonth(-1);
+            }
+
+            if (event.key === 'ArrowRight') {
+                changeMonth(1);
+            }
+        });
+    }
+
+
+    /* ========================================================
+       4. DAY DETAIL - OPEN MODAL
+    ======================================================== */
+
+    function showDayDetail(date) {
+        const modalElement = document.getElementById('dayDetailModal');
+        const loading = document.getElementById('detailLoading');
+        const content = document.getElementById('detailContent');
+
+        if (!modalElement || !loading || !content) {
+            return;
+        }
+
+        const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+        // Tampilkan loading.
+        loading.classList.remove('d-none');
+        loading.style.display = 'block';
+
+        content.style.display = 'none';
+
+        // Reset data detail sebelumnya.
+        currentDetailData = null;
+        currentDetailDate = date;
+
+        // Perbarui tanggal.
+        document.getElementById('detailDate').textContent =
+            formatDate(date);
+
+        // Tampilkan modal.
+        modal.show();
+
+        // Ambil data dari API.
+        fetch(
+            `/admin/portal-joki/calendar/day?${new URLSearchParams({
+                date_str: String(date)
+            })}`
+        )
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                return response.json();
+            })
+            .then(function (data) {
+                if (data.success) {
+                    currentDetailData = data;
+                    renderDayDetail(data);
+                } else {
+                    showError(
+                        'Gagal memuat data: ' +
+                        (data.message || 'Unknown error')
+                    );
+                }
+            })
+            .catch(function (error) {
+                console.error('Error loading day detail:', error);
+
+                showError(
+                    'Terjadi kesalahan saat memuat data'
+                );
+            })
+            .finally(function () {
+                loading.classList.add('d-none');
+                loading.style.display = 'none';
+
+                content.style.display = 'block';
+            });
+    }
+
+
+    /* ========================================================
+       5. DOM HELPER
+    ======================================================== */
+
+    function createNode(tagName, className = '', text = null) {
+        const node = document.createElement(tagName);
+
+        if (className) {
+            node.className = className;
+        }
+
+        if (text !== null && text !== undefined) {
+            node.textContent = String(text);
+        }
+
+        return node;
+    }
+
+
+    function numberOr(value, fallback = 0) {
+        const number = Number(value);
+
+        return Number.isFinite(number)
+            ? number
+            : fallback;
+    }
+
+
+    /* ========================================================
+       6. RENDER DAY DETAIL
+    ======================================================== */
+
+    function renderDayDetail(data) {
+        const content = document.getElementById('detailContent');
+
+        const tasks = Array.isArray(data.data)
+            ? data.data
+            : [];
+
+        const stats = data.stats && typeof data.stats === 'object'
+            ? data.stats
+            : {};
+
+        const date = String(
+            data.tanggal || currentDetailDate || ''
+        );
+
+        // Total tugas.
+        document.getElementById('detailTotalCount').textContent =
+            numberOr(stats.total) || tasks.length;
+
+        // Link daftar penugasan.
+        document.getElementById('detailViewAllBtn').href =
+            `/admin/portal-joki/penugasan?${new URLSearchParams({
+                tanggal: date
+            })}`;
+
+        // Bersihkan konten sebelumnya.
+        content.replaceChildren();
+
+
+        /* ----------------------------------------------------
+           EMPTY STATE
+        ---------------------------------------------------- */
+
+        if (tasks.length === 0) {
+            const emptyState = createNode(
+                'div',
+                'text-center py-5'
+            );
+
+            const icon = createNode(
+                'i',
+                'ti ti-calendar-off'
+            );
+
+            icon.style.fontSize = '3rem';
+            icon.style.color = 'var(--tblr-text-muted)';
+
+            emptyState.appendChild(icon);
+
+            emptyState.appendChild(
+                createNode(
+                    'h5',
+                    'mt-3',
+                    'Tidak Ada Tugas'
+                )
+            );
+
+            emptyState.appendChild(
+                createNode(
+                    'p',
+                    'text-muted',
+                    'Tidak ada penugasan pada tanggal ini.'
+                )
+            );
+
+            content.appendChild(emptyState);
+
+            return;
+        }
+
+
+        /* ----------------------------------------------------
+           STATISTICS CARDS
+        ---------------------------------------------------- */
+
+        const summary = createNode(
+            'div',
+            'row g-3 mb-4'
+        );
+
+        const summaryItems = [
+            ['pending', 'warning', 'Pending'],
+            ['upload', 'info', 'Upload'],
+            ['revisi', 'danger', 'Revisi'],
+            ['selesai', 'success', 'Selesai'],
+        ];
+
+        summaryItems.forEach(function ([key, color, label]) {
+            const column = createNode(
+                'div',
+                'col-md-3 col-6'
+            );
+
+            const card = createNode(
+                'div',
+                `card bg-${color}-lt`
+            );
+
+            const body = createNode(
+                'div',
+                'card-body p-2 text-center'
+            );
+
+            body.appendChild(
+                createNode(
+                    'div',
+                    'h4 mb-0',
+                    numberOr(stats[key])
+                )
+            );
+
+            body.appendChild(
+                createNode(
+                    'div',
+                    'text-muted small',
+                    label
+                )
+            );
+
+            card.appendChild(body);
+            column.appendChild(card);
+            summary.appendChild(column);
+        });
+
+        content.appendChild(summary);
+
+
+        /* ----------------------------------------------------
+           PROGRESS BAR
+        ---------------------------------------------------- */
+
+        const progressValue = Math.max(
+            0,
+            Math.min(100, numberOr(stats.progress))
+        );
+
+        const progressSection = createNode(
+            'div',
+            'mb-4'
+        );
+
+        const progressLabels = createNode(
+            'div',
+            'd-flex justify-content-between mb-1'
+        );
+
+        progressLabels.appendChild(
+            createNode(
+                'span',
+                'small text-muted',
+                'Progress'
+            )
+        );
+
+        progressLabels.appendChild(
+            createNode(
+                'span',
+                'small fw-bold',
+                `${progressValue}%`
+            )
+        );
+
+        const progressTrack = createNode('div', 'progress');
+
+        progressTrack.style.height = '8px';
+
+        const progressColor = progressValue >= 80
+            ? 'success'
+            : progressValue >= 50
+                ? 'warning'
+                : 'danger';
+
+        const progressBar = createNode(
+            'div',
+            `progress-bar bg-${progressColor}`
+        );
+
+        progressBar.style.width = `${progressValue}%`;
+
+        progressTrack.appendChild(progressBar);
+
+        progressSection.append(
+            progressLabels,
+            progressTrack
+        );
+
+        content.appendChild(progressSection);
+
+
+        /* ----------------------------------------------------
+           TASK TABLE
+        ---------------------------------------------------- */
+
+        const tableWrapper = createNode(
+            'div',
+            'table-responsive'
+        );
+
+        const table = createNode(
+            'table',
+            'table table-sm table-vcenter card-table'
+        );
+
+        const head = createNode('thead');
+        const headerRow = createNode('tr');
+
+        [
+            'No',
+            'Joki',
+            'Kloter',
+            'Status',
+            'Action'
+        ].forEach(function (label) {
+            headerRow.appendChild(
+                createNode('th', '', label)
+            );
+        });
+
+        head.appendChild(headerRow);
+
+        const body = createNode('tbody');
+
+        const statusMap = {
+            0: {
+                label: 'Pending',
+                className: 'warning',
+                icon: 'ti ti-clock'
+            },
+            1: {
+                label: 'Upload',
+                className: 'info',
+                icon: 'ti ti-upload'
+            },
+            2: {
+                label: 'Revisi',
+                className: 'danger',
+                icon: 'ti ti-refresh'
+            },
+            3: {
+                label: 'Selesai',
+                className: 'success',
+                icon: 'ti ti-check'
+            },
+        };
+
+
+        tasks.forEach(function (task, index) {
+            const row = createNode('tr');
+
+            row.appendChild(
+                createNode('td', '', index + 1)
+            );
+
+
+            // JOKI.
+            const jokiCell = createNode('td');
+
+            const jokiLayout = createNode(
+                'div',
+                'd-flex align-items-center'
+            );
+
+            const jokiName = task.joki_nama
+                ? String(task.joki_nama)
+                : '-';
+
+            const avatar = createNode(
+                'span',
+                'avatar avatar-xs me-2',
+                jokiName === '-'
+                    ? '?'
+                    : jokiName.charAt(0).toUpperCase()
+            );
+
+            avatar.style.background = getColor(task.joki_id);
+
+            const jokiInfo = createNode('div');
+
+            jokiInfo.appendChild(
+                createNode(
+                    'div',
+                    'fw-semibold',
+                    jokiName
+                )
+            );
+
+            jokiInfo.appendChild(
+                createNode(
+                    'div',
+                    'small text-muted',
+                    task.joki_kode
+                        ? String(task.joki_kode)
+                        : '-'
+                )
+            );
+
+            jokiLayout.append(avatar, jokiInfo);
+            jokiCell.appendChild(jokiLayout);
+            row.appendChild(jokiCell);
+
+
+            // KLOTER.
+            const kloterCell = createNode('td');
+
+            kloterCell.appendChild(
+                createNode(
+                    'span',
+                    'badge bg-secondary text-white',
+                    task.kloter_nama
+                        ? String(task.kloter_nama)
+                        : '-'
+                )
+            );
+
+            row.appendChild(kloterCell);
+
+
+            // STATUS.
+            const status = statusMap[
+                numberOr(task.status, -1)
+            ] || statusMap[0];
+
+            const statusCell = createNode('td');
+
+            const statusBadge = createNode(
+                'span',
+                `badge bg-${status.className}-lt text-${status.className}`
+            );
+
+            statusBadge.appendChild(
+                createNode(
+                    'i',
+                    `${status.icon} me-1`
+                )
+            );
+
+            statusBadge.appendChild(
+                createNode(
+                    'span',
+                    '',
+                    status.label
+                )
+            );
+
+            statusCell.appendChild(statusBadge);
+            row.appendChild(statusCell);
+
+
+            // ACTION.
+            const actionCell = createNode('td');
+
+            const detailLink = createNode(
+                'a',
+                'btn btn-sm btn-outline-primary'
+            );
+
+            const taskId = Number(task.id);
+
+            detailLink.href =
+                Number.isSafeInteger(taskId) && taskId > 0
+                    ? `/admin/portal-joki/penugasan/${taskId}`
+                    : '#';
+
+            detailLink.title = 'Lihat Detail';
+
+            if (detailLink.href === '#') {
+                detailLink.setAttribute(
+                    'aria-disabled',
+                    'true'
+                );
+            }
+
+            detailLink.appendChild(
+                createNode('i', 'ti ti-eye')
+            );
+
+            actionCell.appendChild(detailLink);
+            row.appendChild(actionCell);
+
+            body.appendChild(row);
+        });
+
+
+        table.append(head, body);
+        tableWrapper.appendChild(table);
+        content.appendChild(tableWrapper);
+    }
+
+
+    /* ========================================================
+       7. ERROR STATE
+    ======================================================== */
+
+    function showError(message) {
+        const content = document.getElementById('detailContent');
+
+        const errorState = createNode(
+            'div',
+            'text-center py-5'
+        );
+
+        const icon = createNode(
+            'i',
+            'ti ti-alert-circle'
+        );
+
+        icon.style.fontSize = '3rem';
+        icon.style.color = 'var(--tblr-danger)';
+
+        errorState.appendChild(icon);
+
+        errorState.appendChild(
+            createNode(
+                'h5',
+                'mt-3 text-danger',
+                'Error'
+            )
+        );
+
+        errorState.appendChild(
+            createNode(
+                'p',
+                'text-muted',
+                message ?? ''
+            )
+        );
+
+        const retryButton = createNode(
+            'button',
+            'btn btn-outline-danger btn-sm'
+        );
+
+        retryButton.type = 'button';
+
+        retryButton.appendChild(
+            createNode(
+                'i',
+                'ti ti-refresh me-1'
+            )
+        );
+
+        retryButton.appendChild(
+            createNode(
+                'span',
+                '',
+                'Coba Lagi'
+            )
+        );
+
+        retryButton.addEventListener('click', function () {
+            if (currentDetailDate) {
+                showDayDetail(currentDetailDate);
+            }
+        });
+
+        errorState.appendChild(retryButton);
+
+        content.replaceChildren(errorState);
+    }
+
+
+    /* ========================================================
+       8. DATE FORMATTER
+    ======================================================== */
+
+    function formatDate(dateStr) {
+        const date = new Date(dateStr);
+
+        return date.toLocaleDateString('id-ID', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    }
+
+
+    /* ========================================================
+       9. AVATAR COLOR
+    ======================================================== */
+
+    function getColor(id) {
+        const colors = [
+            '#457b9d',
+            '#e63946',
+            '#2a9d8f',
+            '#f4a261',
+            '#e76f51',
+            '#6d597a',
+            '#b5838d',
+            '#4a4e69',
+            '#1e6091',
+            '#52b788'
+        ];
+
+        const numericId = Number(id);
+
+        const colorIndex = Number.isSafeInteger(numericId)
+            ? ((numericId % colors.length) + colors.length) % colors.length
+            : 0;
+
+        return colors[colorIndex];
+    }
+
+
+    /* ========================================================
+       10. EXPORT DAY DETAIL
+    ======================================================== */
+
+    function exportDayDetail() {
+        if (!currentDetailData) {
+            return;
+        }
+
+        const date = currentDetailDate;
+        const tasks = currentDetailData.data || [];
+
+        const statusMap = {
+            0: 'Pending',
+            1: 'Upload',
+            2: 'Revisi',
+            3: 'Selesai'
+        };
+
+        // Membuat CSV.
+        let csv = 'No,Joki,Kloter,Status\n';
+
+        tasks.forEach(function (task, index) {
+            csv += [
+                index + 1,
+                task.joki_nama || '',
+                task.kloter_nama || '',
+                statusMap[task.status] || 'Unknown'
+            ].join(',') + '\n';
+        });
+
+        // Mengunduh CSV.
+        const blob = new Blob(
+            [csv],
+            { type: 'text/csv;charset=utf-8;' }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+
+        link.href = url;
+        link.download = `tugas_${date}.csv`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+    }
+
+
+    /* ========================================================
+       11. CALENDAR PROGRESS BAR
+    ======================================================== */
+
+    function initCalendarProgress() {
+        const progressBars = document.querySelectorAll(
+            '.calendar-grid .progress-bar[data-progress]'
+        );
+
+        progressBars.forEach(function (element) {
+            let progress = Number(element.dataset.progress);
+
+            if (!Number.isFinite(progress)) {
+                progress = 0;
+            }
+
+            progress = Math.min(
+                100,
+                Math.max(0, progress)
+            );
+
+            element.style.width = `${progress}%`;
+        });
+    }
+
+
+    /* ========================================================
+       12. CALENDAR LEGEND COUNTS
+    ======================================================== */
+
+    function updateLegendCounts() {
+        const counts = {
+            pending: 0,
+            upload: 0,
+            revisi: 0,
+            selesai: 0,
+            holiday: 0,
+            'has-task': 0
+        };
+
+
+        // Menghitung hari berdasarkan status.
+        document.querySelectorAll(
+            '.calendar-grid .day-cell:not(.empty)'
+        ).forEach(function (cell) {
+            const total = parseInt(
+                cell.dataset.total || 0,
+                10
+            );
+
+            const pending = parseInt(
+                cell.dataset.pending || 0,
+                10
+            );
+
+            const upload = parseInt(
+                cell.dataset.upload || 0,
+                10
+            );
+
+            const revisi = parseInt(
+                cell.dataset.revisi || 0,
+                10
+            );
+
+            const selesai = parseInt(
+                cell.dataset.selesai || 0,
+                10
+            );
+
+            const isHoliday = cell.dataset.holiday === 'true';
+            const hasTask = total > 0;
+
+            if (pending > 0) counts.pending++;
+            if (upload > 0) counts.upload++;
+            if (revisi > 0) counts.revisi++;
+            if (selesai > 0) counts.selesai++;
+
+            if (isHoliday) counts.holiday++;
+            if (hasTask) counts['has-task']++;
+        });
+
+
+        // Memperbarui angka legenda.
+        const legendCounters = {
+            'count-pending': counts.pending,
+            'count-upload': counts.upload,
+            'count-revisi': counts.revisi,
+            'count-selesai': counts.selesai,
+            'count-holiday': counts.holiday,
+            'count-has-task': counts['has-task']
+        };
+
+        Object.entries(legendCounters).forEach(function ([id, value]) {
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = value;
+            }
+        });
+    }
+
+
+    /* ========================================================
+       13. MODAL KEYBOARD HANDLING
+    ======================================================== */
+
+    function initModalKeyboard() {
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') {
+                return;
+            }
+
+            const modalElement = document.getElementById('dayDetailModal');
+
+            if (!modalElement || !window.bootstrap) {
+                return;
+            }
+
+            const modal = bootstrap.Modal.getInstance(modalElement);
+
+            if (modal) {
+                modal.hide();
+            }
+        });
+    }
+
+
+    /* ========================================================
+       14. EVENT INITIALIZATION
+    ======================================================== */
+
+    function initCalendar() {
+        initKeyboardNavigation();
+        initModalKeyboard();
+
+        initCalendarProgress();
+        updateLegendCounts();
+
+        console.log('Calendar initialized');
+    }
+
+
+    /* ========================================================
+       15. PUBLIC FUNCTIONS
+       Dipertahankan untuk atribut onclick pada HTML.
+    ======================================================== */
+
+    window.changeMonth = changeMonth;
+    window.showDayDetail = showDayDetail;
+    window.exportDayDetail = exportDayDetail;
+
+
+    /* ========================================================
+       16. INITIALIZATION
+    ======================================================== */
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            initCalendar,
+            { once: true }
+        );
+    } else {
+        initCalendar();
+    }
+
+})();
 </script>
-
-
-<style>
-
-@keyframes spin {
-
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-
-}
-
-</style>

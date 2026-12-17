@@ -1,8 +1,46 @@
-{# Shared page heading. Optional classes preserve module-specific visual hooks. #}
-<div class="app-page-heading catatan-heading-copy {{ wrapper_class|default('') }}">
-    <div class="app-page-heading__icon catatan-title-icon {{ icon_class|default('') }}"><i class="ti {{ icon|default('ti-layout-dashboard') }}"></i></div>
-    <div class="app-page-heading__content {{ content_class|default('') }}">
-        <h1>{{ title }}</h1>
-        {% if description %}<p>{{ description }}</p>{% endif %}
+{# ============================================================
+   SHARED COMPONENT: PAGE HEADING
+   Fungsi:
+   - Menampilkan heading standar seluruh modul Portal Joki.
+   - Menyeragamkan struktur judul, ikon, eyebrow, dan deskripsi.
+   - Mendukung class tambahan untuk kebutuhan khusus modul.
+
+   Komponen:
+   - pj-page-header__main
+   - pj-page-header__icon
+   - pj-page-header__content
+   - pj-page-header__eyebrow
+   - pj-page-header__title
+   - pj-page-header__description
+
+   Catatan:
+   - Wrapper pj-page-header disediakan oleh halaman pemanggil.
+   - CSS utama berada di global-theme.css.
+   - CSS khusus modul tetap berada di stylesheet modul.
+   ============================================================ #}
+
+<div class="pj-page-header__main {{ wrapper_class|default('') }}">
+    {% if icon %}
+    <div class="pj-page-header__icon {{ icon_class|default('') }}">
+        <i class="ti {{ icon }}"></i>
+    </div>
+    {% endif %}
+
+    <div class="pj-page-header__content {{ content_class|default('') }}">
+        {% if eyebrow %}
+        <div class="pj-page-header__eyebrow">
+            {{ eyebrow }}
+        </div>
+        {% endif %}
+
+        <h1 class="pj-page-header__title {{ title_class|default('') }}">
+            {{ title }}
+        </h1>
+
+        {% if description %}
+        <p class="pj-page-header__description {{ description_class|default('') }}">
+            {{ description }}
+        </p>
+        {% endif %}
     </div>
 </div>

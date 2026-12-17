@@ -1,0 +1,277 @@
+{#
+============================================================================
+MODULE      : Daftar Review
+FILE        : _review_list.html
+FUNCTION    : Menampilkan riwayat hasil review penugasan.
+
+COMPONENTS:
+    - Card Header
+    - Review Item
+    - Reviewer Information
+    - Review Status
+    - Review Cycle
+    - Review Comment
+    - Assignment Information
+    - Review Detail Action
+    - Empty State
+
+IDENTITAS:
+    - review.id
+    - review.penugasan_id
+    - review.nomor
+
+NOTES:
+    - Khusus riwayat review yang sudah diproses.
+    - Tidak menyediakan aksi Approve, Revisi, atau Tolak.
+    - Identitas siklus menggunakan nomor upload.
+    - Mempertahankan endpoint detail review dan penugasan.
+    - Pagination dikelola melalui _pagination.html.
+    - Tidak menggunakan CSS khusus modul.
+============================================================================
+#}
+
+
+{# ==========================================================================
+   CARD CONTAINER
+   ========================================================================== #}
+
+<div class="card">
+
+    {# ======================================================================
+       CARD HEADER
+       ====================================================================== #}
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+            <i class="ti ti-message-check me-2"></i>
+            Riwayat Review
+
+            <span class="badge bg-primary text-white ms-2">
+                {{ total }}
+            </span>
+        </h3>
+
+        <div class="card-actions">
+            <span class="text-secondary small">
+                Menampilkan {{ reviews|length }} dari {{ total }}
+            </span>
+        </div>
+
+    </div>
+
+
+    {# ======================================================================
+       CARD BODY
+       ====================================================================== #}
+
+    <div class="card-body">
+
+        {% if reviews %}
+
+            <div class="list-group list-group-flush">
+
+                {% for review in reviews %}
+
+                    {# ======================================================
+                       REVIEW ITEM
+                       ====================================================== #}
+
+                    <div class="list-group-item px-0 py-3">
+
+                        {# --------------------------------------------------
+                           REVIEW HEADER
+                           -------------------------------------------------- #}
+
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-3">
+
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+
+                                {# JOKI INFORMATION #}
+
+                                <div class="fw-semibold">
+
+                                    <i class="ti ti-user-circle me-1 text-secondary"></i>
+
+                                    {{ review.joki_nama|default(review.nama)|default('Joki') }}
+
+                                    <span class="text-secondary small fw-normal">
+                                        ({{ review.joki_kode|default(review.kode)|default('') }})
+                                    </span>
+
+                                </div>
+
+
+                                {# REVIEW STATUS #}
+
+                                <span class="badge bg-{{ get_status_color(review.status|default(0)) }}">
+                                    {{ get_status_label(review.status|default(0)) }}
+                                </span>
+
+
+                                {# UPLOAD CYCLE #}
+
+                                <span class="badge bg-blue-lt text-blue">
+                                    <i class="ti ti-repeat me-1"></i>
+                                    Siklus #{{ review.nomor|default('-') }}
+                                </span>
+
+                            </div>
+
+
+                            {# REVIEW METADATA #}
+
+                            <div class="d-flex flex-wrap align-items-center gap-2 text-secondary small">
+
+                                <span>
+                                    <i class="ti ti-clock me-1"></i>
+                                    {{ review.reviewed_at|default(review.created_at)|default('') }}
+                                </span>
+
+                                <span class="badge bg-secondary-lt">
+                                    Review #{{ review.id }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        {# --------------------------------------------------
+                           REVIEW COMMENT
+                           -------------------------------------------------- #}
+
+                        {% if review.komentar %}
+
+                            <div class="alert alert-secondary mb-3" role="note">
+
+                                <div class="d-flex align-items-start gap-2">
+
+                                    <i class="ti ti-message-circle fs-3"></i>
+
+                                    <div class="flex-fill">
+
+                                        <div class="fw-semibold small mb-1">
+                                            Komentar Review
+                                        </div>
+
+                                        <div class="text-break">
+                                            {{ review.komentar }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="text-secondary small mb-3">
+                                <i class="ti ti-message-off me-1"></i>
+                                Tidak ada komentar review.
+                            </div>
+
+                        {% endif %}
+
+
+                        {# --------------------------------------------------
+                           ASSIGNMENT INFORMATION
+                           -------------------------------------------------- #}
+
+                        <div class="d-flex flex-wrap align-items-center gap-3 text-secondary small mb-3">
+
+                            <span>
+                                <i class="ti ti-calendar me-1"></i>
+                                {{ review.tanggal|default('-') }}
+                            </span>
+
+                            <span>
+                                <i class="ti ti-users me-1"></i>
+                                {{ review.kloter_nama|default(review.kloter)|default('-') }}
+                            </span>
+
+                            <span>
+                                <i class="ti ti-music me-1"></i>
+                                Target: {{ review.target_judul|default(0) }}
+                            </span>
+
+                            <span>
+                                <i class="ti ti-file me-1"></i>
+                                Absen {{ review.absen_awal|default('-') }}-{{ review.absen_akhir|default('-') }}
+                            </span>
+
+                        </div>
+
+
+                        {# --------------------------------------------------
+                           REVIEW DETAIL ACTION
+                           -------------------------------------------------- #}
+
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+
+                            {# ASSIGNMENT DETAIL #}
+
+                            <a
+                                href="{{ url_for(
+                                    'portal_joki_admin_penugasan_detail',
+                                    penugasan_id=review.penugasan_id
+                                ) }}"
+                                class="btn btn-sm btn-outline-secondary"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <i class="ti ti-external-link me-1"></i>
+                                Lihat Penugasan
+                            </a>
+
+
+                            {# REVIEW DETAIL #}
+
+                            <a
+                                href="{{ url_for(
+                                    'portal_joki_admin_review_detail',
+                                    review_id=review.id
+                                ) }}"
+                                class="btn btn-sm btn-outline-primary"
+                            >
+                                <i class="ti ti-eye me-1"></i>
+                                Detail Review
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+            {# ==============================================================
+               EMPTY STATE
+               ============================================================== #}
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    <i class="ti ti-message-circle-off"></i>
+                </div>
+
+                <p class="empty-title">
+                    Tidak Ada Review
+                </p>
+
+                <p class="empty-subtitle text-secondary">
+                    Belum ada review yang sesuai dengan status yang dipilih.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>

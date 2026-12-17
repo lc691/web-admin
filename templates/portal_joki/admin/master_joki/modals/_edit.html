@@ -1,0 +1,207 @@
+{#
+============================================================================
+MODULE      : Master Joki
+FILE        : _modal_edit.html
+FUNCTION    : Modal untuk mengubah data akun joki.
+COMPONENT   : Global Modal Component
+============================================================================
+
+INTEGRATION :
+- Modal ID  : modalEditJoki
+- Form ID   : formEditJoki
+- Backend   : POST /admin/portal-joki/joki
+
+PRESERVED :
+- Seluruh ID dan name field.
+- CSRF protection.
+- Form action dan method.
+- JavaScript contract.
+============================================================================
+#}
+
+{% from "components/modal/_modal.html" import modal_shell %}
+
+{# CSRF #}
+{% set csrf_html %}
+    {% include "portal_joki/admin/_csrf_field.html" %}
+{% endset %}
+
+{# MODAL BODY #}
+{% set modal_body %}
+
+<div class="row g-3">
+
+    <!-- Nama Joki -->
+    <div class="col-md-6">
+
+        <label class="form-label">
+            Nama Joki
+        </label>
+
+        <input
+            type="text"
+            name="nama"
+            id="editNama"
+            class="form-control"
+            required
+        >
+
+    </div>
+
+    <!-- Kode Login -->
+    <div class="col-md-6">
+
+        <label class="form-label">
+            Kode Login
+        </label>
+
+        <input
+            type="text"
+            name="kode"
+            id="editKode"
+            class="form-control"
+            maxlength="20"
+            required
+        >
+
+        <div class="form-hint">
+            Kode login dapat diubah. Gunakan kode yang belum dipakai akun lain.
+        </div>
+
+    </div>
+
+    <!-- Nomor HP -->
+    <div class="col-md-6">
+
+        <label class="form-label">
+            Nomor HP
+        </label>
+
+        <input
+            type="text"
+            name="no_hp"
+            id="editHp"
+            class="form-control"
+        >
+
+    </div>
+
+    <!-- Harga Per Judul -->
+    <div class="col-md-6">
+
+        <label class="form-label">
+            Harga Per Judul
+        </label>
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+                Rp
+            </span>
+
+            <input
+                type="number"
+                name="harga_per_judul"
+                id="editHarga"
+                class="form-control"
+                min="0"
+                step="1"
+                required
+            >
+
+        </div>
+
+    </div>
+
+    <!-- Maksimal Absen -->
+    <div class="col-md-6">
+
+        <label class="form-label">
+            Maksimal Absen
+        </label>
+
+        <input
+            type="number"
+            name="max_absen"
+            id="editMaxAbsen"
+            class="form-control"
+            min="1"
+            required
+        >
+
+    </div>
+
+    <!-- Status Akun -->
+    <div class="col-md-6">
+
+        <label class="form-label">
+            Status Akun
+        </label>
+
+        <select
+            name="aktif"
+            id="editAktif"
+            class="form-select"
+        >
+            <option value="true">Aktif</option>
+            <option value="false">Nonaktif</option>
+        </select>
+
+    </div>
+
+    <!-- Keterangan -->
+    <div class="col-12">
+
+        <label class="form-label">
+            Keterangan
+        </label>
+
+        <textarea
+            name="keterangan"
+            id="editKeterangan"
+            class="form-control"
+            rows="3"
+        ></textarea>
+
+    </div>
+
+</div>
+
+{% endset %}
+
+{# MODAL FOOTER #}
+{% set modal_footer %}
+
+<button
+    type="button"
+    class="btn btn-outline-secondary"
+    data-bs-dismiss="modal"
+>
+    Batal
+</button>
+
+<button
+    type="submit"
+    class="btn btn-primary"
+>
+    <i class="ti ti-device-floppy me-1"></i>
+    Simpan Perubahan
+</button>
+
+{% endset %}
+
+{# GLOBAL MODAL #}
+{{ modal_shell(
+    id="modalEditJoki",
+    title="Edit Data Joki",
+    icon="ti ti-edit",
+    body=modal_body,
+    footer=modal_footer,
+    size="lg",
+    centered=true,
+    scrollable=false,
+    form_id="formEditJoki",
+    form_action="/admin/portal-joki/joki",
+    form_method="post",
+    csrf_html=csrf_html
+) }}

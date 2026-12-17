@@ -1,241 +1,95 @@
+{#
+============================================================================
+MODULE      : Review
+FILE        : detail.html
+FUNCTION    : Layout utama dan orchestrator seluruh komponen Detail Review.
+
+LAYOUT:
+- Global Admin Layout
+- Detail Page Header
+- Error State dan Detail Content
+- Reject Modal
+- Edit Comment Modal
+
+DEPENDENCIES:
+- _detail_header.html
+- _detail_content.html
+- _detail_edit_modal.html
+- _detail_styles.html
+- _detail_scripts.html
+- ../_csrf_ajax.html
+
+NOTES:
+- Menggunakan Global Admin Layout.
+- Seluruh komponen HTML dipisahkan berdasarkan tanggung jawab.
+- CSS dan JavaScript dikelola melalui partial khusus.
+- Mempertahankan variabel, endpoint, dan kontrak JavaScript.
+============================================================================
+#}
+
 {% extends "base/portal_joki/admin/global.html" %}
 
-{% block title %}Detail Review{% endblock %}
+
+{# ==========================================================================
+   PAGE TITLE
+   ========================================================================== #}
+
+{% block title %}
+    Detail Review
+{% endblock %}
+
+
+{# ==========================================================================
+   MODULE STYLES
+   ========================================================================== #}
 
 {% block extra_styles %}
-{{ super() }}
-    {% include "portal_joki/admin/review/_detail_styles.html" %}
+    {{ super() }}
 
+    {% include "portal_joki/admin/review/detail/_detail_styles.html" %}
 {% endblock %}
+
+
+{# ==========================================================================
+   PAGE CONTENT
+   ========================================================================== #}
 
 {% block content %}
-<div class="review-page">
-{% from "templates/components/_macros.html" import page_header %}
-{% call page_header("Detail Review", '', 'PORTAL JOKI', class_name='d-print-none') %}
-  <div class="btn-list">
-                <a href="{{ url_for('portal_joki_admin_review') }}" class="btn btn-outline-secondary btn-sm">
-                    <i class="ti ti-arrow-left me-1"></i> Kembali
-                </a>
-                {% if penugasan %}
-                <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=penugasan.id) }}"
-                   class="btn btn-primary btn-sm" target="_blank">
-                    <i class="ti ti-eye me-1"></i> Lihat Penugasan
-                </a>
-                {% endif %}
-  </div>
-{% endcall %}
 
-<!-- ==========================================================
-     ERROR STATE
-     ========================================================== -->
-{% if error %}
-<div class="alert alert-danger">
-    <i class="ti ti-alert-circle me-2"></i>
-    {{ error }}
-</div>
-{% endif %}
+<div class="review-detail-page">
 
-<!-- ==========================================================
-     DETAIL CONTAINER
-     ========================================================== -->
-{% if review %}
-<div class="detail-container">
+    {# ----------------------------------------------------------------------
+       PAGE HEADER
+       ---------------------------------------------------------------------- #}
 
-    <!-- Status & Actions -->
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-        <div>
-            <span class="status-badge bg-{{ review.status_color|default('secondary') }}">
-                {{ review.status_label|default('Unknown') }}
-            </span>
-            <span class="text-muted ms-2">#{{ review.id }}</span>
-        </div>
-        <div class="action-buttons">
-            {% if review.status == 2 or review.status == 3 %}
-            <button class="btn btn-success" onclick="approveReview({{ review.id }})">
-                <i class="ti ti-check me-1"></i> Approve
-            </button>
-            {% endif %}
+    {% include "portal_joki/admin/review/detail/_detail_header.html" %}
 
-            {% if review.status == 1 %}
-            <button class="btn btn-warning" onclick="rejectReview({{ review.id }})">
-                <i class="ti ti-rotate me-1"></i> Revisi
-            </button>
-            {% endif %}
 
-            <button class="btn btn-outline-secondary" onclick="editComment({{ review.id }})">
-                <i class="ti ti-edit me-1"></i> Edit Komentar
-            </button>
-        </div>
-    </div>
+    {# ----------------------------------------------------------------------
+       REVIEW CONTENT
+       ---------------------------------------------------------------------- #}
 
-    <!-- ==========================================================
-         REVIEW INFO
-         ========================================================== -->
-    <div class="detail-section">
-        <div class="section-title">Informasi Review</div>
+    {% include "portal_joki/admin/review/detail/_detail_content.html" %}
 
-        <div class="detail-item">
-            <span class="label">ID Review</span>
-            <span class="value">#{{ review.id }}</span>
-        </div>
-        <div class="detail-item">
-            <span class="label">Status</span>
-            <span class="value">
-                <span class="badge bg-{{ review.status_color|default('secondary') }}">
-                    {{ review.status_label|default('Unknown') }}
-                </span>
-            </span>
-        </div>
-        <div class="detail-item">
-            <span class="label">Reviewer</span>
-            <span class="value">{{ review.reviewed_by|default('Admin') }}</span>
-        </div>
-        <div class="detail-item">
-            <span class="label">Waktu Review</span>
-            <span class="value">{{ review.reviewed_at|default('-') }}</span>
-        </div>
-        <div class="detail-item">
-            <span class="label">Penugasan ID</span>
-            <span class="value">
-                <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=review.penugasan_id) }}" target="_blank">
-                    #{{ review.penugasan_id }}
-                </a>
-            </span>
-        </div>
-    </div>
 
-    <!-- ==========================================================
-         KOMENTAR
-     ========================================================== -->
-    <div class="detail-section">
-        <div class="section-title">Komentar</div>
-        {% if review.komentar %}
-        <div class="review-comment-box">
-            <div class="comment-text">{{ review.komentar }}</div>
-            <div class="comment-meta">
-                {% if review.reviewed_by %}Oleh: {{ review.reviewed_by }}{% endif %}
-                {% if review.reviewed_at %} • {{ review.reviewed_at }}{% endif %}
-            </div>
-        </div>
-        {% else %}
-        <div class="empty-state">
-            <i class="ti ti-message-circle-off"></i>
-            <p>Tidak ada komentar.</p>
-        </div>
-        {% endif %}
-    </div>
+    {# ----------------------------------------------------------------------
+       MODALS
+       ---------------------------------------------------------------------- #}
 
-    <!-- ==========================================================
-         RELATED PENUGASAN
-     ========================================================== -->
-    {% if penugasan %}
-    <div class="detail-section">
-        <div class="section-title">Detail Penugasan Terkait</div>
-        <div class="related-penugasan">
-            <div class="penugasan-item">
-                <div>
-                    <span class="text-muted">Tanggal:</span>
-                    <span class="fw-bold">{{ penugasan.tanggal }}</span>
-                </div>
-                <div>
-                    <span class="text-muted">Joki:</span>
-                    <span class="fw-bold">{{ penugasan.joki_nama|default('-') }}</span>
-                    <span class="text-muted">({{ penugasan.joki_kode|default('-') }})</span>
-                </div>
-                <div>
-                    <span class="text-muted">Kloter:</span>
-                    <span class="fw-bold">{{ penugasan.kloter_nama|default('-') }}</span>
-                </div>
-                <div>
-                    <span class="text-muted">Target:</span>
-                    <span class="fw-bold">{{ penugasan.target_judul|default(0) }}</span>
-                </div>
-                <div>
-                    <span class="text-muted">Status:</span>
-                    <span class="badge bg-{{
-                        'warning' if penugasan.status == 0 else
-                        'info' if penugasan.status == 1 else
-                        'danger' if penugasan.status == 2 else
-                        'success' if penugasan.status == 3 else 'secondary'
-                    }}">
-                        {{
-                            'Pending' if penugasan.status == 0 else
-                            'Upload' if penugasan.status == 1 else
-                            'Revisi' if penugasan.status == 2 else
-                            'Selesai' if penugasan.status == 3 else 'Unknown'
-                        }}
-                    </span>
-                </div>
-            </div>
-        </div>
-    </div>
-    {% endif %}
+    {% include "portal_joki/admin/review/detail/_detail_edit_modal.html" %}
 
 </div>
-{% endif %}
 
-<!-- ==========================================================
-     REJECT MODAL
-     ========================================================== -->
-<div class="modal fade" id="rejectModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-warning">
-                    <i class="ti ti-alert-triangle me-2"></i>
-                    Kirim Revisi
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <p>Masukkan komentar revisi untuk penugasan ini.</p>
-                <textarea class="form-control" id="rejectComment" rows="4"
-                          placeholder="Masukkan komentar revisi..." required></textarea>
-                <div class="text-muted small mt-1">Komentar revisi wajib diisi.</div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-warning" id="confirmRejectBtn">
-                    <i class="ti ti-rotate me-1"></i> Kirim Revisi
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ==========================================================
-     EDIT COMMENT MODAL
-     ========================================================== -->
-<div class="modal fade" id="editCommentModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">
-                    <i class="ti ti-edit me-2"></i>
-                    Edit Komentar
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <textarea class="form-control" id="editCommentText" rows="4"
-                          placeholder="Masukkan komentar baru...">{{ review.komentar if review and review.komentar else '' }}</textarea>
-                <div class="text-muted small mt-1">Komentar minimal 3 karakter.</div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary" id="confirmEditCommentBtn">
-                    <i class="ti ti-save me-1"></i> Simpan
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-</div>
 {% endblock %}
 
-{% block scripts %}
 
-{% include "portal_joki/admin/_csrf_ajax.html" %}
-{% include "portal_joki/admin/review/_detail_scripts.html" %}
+{# ==========================================================================
+   MODULE SCRIPTS
+   ========================================================================== #}
+
+{% block scripts %}
+    {{ super() }}
+
+    {% include "portal_joki/admin/_csrf_ajax.html" %}
+    {% include "portal_joki/admin/review/detail/_detail_scripts.html" %}
 {% endblock %}

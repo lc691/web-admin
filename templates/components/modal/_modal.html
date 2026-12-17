@@ -1,0 +1,130 @@
+{#
+============================================================================
+COMPONENT : Global Modal
+MODULE    : Portal Joki
+PURPOSE   : Struktur modal global yang konsisten untuk seluruh modul.
+============================================================================
+
+CATATAN:
+- body, footer, csrf_html, dan header_meta merupakan HTML tepercaya
+  yang berasal dari template internal.
+- Jangan memasukkan HTML mentah dari input pengguna.
+- Form opsional dapat membungkus header, body, dan footer.
+#}
+
+{% macro modal_shell(
+    id,
+    title,
+    body,
+    footer='',
+    icon='',
+    description='',
+    size='',
+    centered=true,
+    scrollable=true,
+    static_backdrop=false,
+    header_actions='',
+    header_meta='',
+    form_id='',
+    form_action='',
+    form_method='post',
+    csrf_html=''
+) -%}
+
+<div
+    class="modal fade pj-modal"
+    id="{{ id }}"
+    tabindex="-1"
+    aria-labelledby="{{ id }}Label"
+    aria-hidden="true"
+    {% if static_backdrop %}data-bs-backdrop="static"{% endif %}
+>
+    <div class="
+        modal-dialog
+        {% if centered %}modal-dialog-centered{% endif %}
+        {% if scrollable %}modal-dialog-scrollable{% endif %}
+        {% if size %}modal-{{ size }}{% endif %}
+    ">
+        <div class="modal-content">
+
+            {% if form_action or form_id %}
+            <form
+                {% if form_id %}id="{{ form_id }}"{% endif %}
+                {% if form_action %}action="{{ form_action }}"{% endif %}
+                method="{{ form_method }}"
+            >
+                {{ csrf_html|safe }}
+            {% endif %}
+
+                <!-- HEADER -->
+                <div class="modal-header pj-modal__header">
+
+                    <div class="pj-modal__heading">
+
+                        <div class="pj-modal__title-row">
+
+                            {% if icon %}
+                            <span class="pj-modal__icon" aria-hidden="true">
+                                <i class="{{ icon }}"></i>
+                            </span>
+                            {% endif %}
+
+                            <h5
+                                class="modal-title pj-modal__title"
+                                id="{{ id }}Label"
+                            >
+                                {{ title }}
+                            </h5>
+
+                        </div>
+
+                        {% if description %}
+                        <p class="pj-modal__description">
+                            {{ description }}
+                        </p>
+                        {% endif %}
+
+                        {% if header_meta %}
+                        <div class="pj-modal__meta">
+                            {{ header_meta|safe }}
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                    {% if header_actions %}
+                    <div class="pj-modal__header-actions">
+                        {{ header_actions|safe }}
+                    </div>
+                    {% endif %}
+
+                    <button
+                        type="button"
+                        class="btn-close pj-modal__close"
+                        data-bs-dismiss="modal"
+                        aria-label="Tutup"
+                    ></button>
+
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body pj-modal__body">
+                    {{ body|safe }}
+                </div>
+
+                <!-- FOOTER -->
+                {% if footer %}
+                <div class="modal-footer pj-modal__footer">
+                    {{ footer|safe }}
+                </div>
+                {% endif %}
+
+            {% if form_action or form_id %}
+            </form>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{%- endmacro %}

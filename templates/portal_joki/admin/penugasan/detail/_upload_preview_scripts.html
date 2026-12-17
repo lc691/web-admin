@@ -1,51 +1,203 @@
 <script>
 (function () {
     'use strict';
+
     var modal = document.getElementById('pjUploadPreviewModal');
     if (!modal) return;
 
     var image = document.getElementById('pjUploadPreviewImage');
     var name = document.getElementById('pjUploadPreviewName');
     var openNew = document.getElementById('pjPreviewOpenNew');
-    var zoom = 1;
+    var stage = document.getElementById('pjUploadPreviewStage');
+
     var zoomIn = document.getElementById('pjPreviewZoomIn');
     var zoomOut = document.getElementById('pjPreviewZoomOut');
     var zoomReset = document.getElementById('pjPreviewZoomReset');
 
-    if (!image || !name || !openNew) return;
+    if (!image || !name || !openNew || !stage) return;
 
-    function applyZoom() {
-        image.style.transform = 'scale(' + zoom + ')';
+    var zoom = 1;
+    var MIN_ZOOM = 0.5;
+    var MAX_ZOOM = 4;
+    var ZOOM_STEP = 0.25;
+
+    var posX = 0;
+    var posY = 0;
+
+    var isDragging = false;
+    var startX = 0;
+    var startY = 0;
+
+    image.draggable = false;
+
+    /**
+     * Terapkan zoom dan posisi gambar.
+     */
+    function applyTransform() {
+        image.style.transform =
+            'translate(' + posX + 'px, ' + posY + 'px) scale(' + zoom + ')';
     }
 
+    /**
+     * Atur cursor berdasarkan kondisi zoom.
+     */
+    function updateCursor() {
+        if (isDragging) {
+            image.style.cursor = 'grabbing';
+        } else if (zoom > 1) {
+            image.style.cursor = 'grab';
+        } else {
+            image.style.cursor = 'default';
+        }
+    }
+
+    /**
+     * Reset posisi dan zoom.
+     */
+    function resetZoom() {
+        zoom = 1;
+        posX = 0;
+        posY = 0;
+
+        applyTransform();
+        updateCursor();
+    }
+
+    /**
+     * Mengubah zoom.
+     */
+    function changeZoom(value) {
+        var previousZoom = zoom;
+
+        zoom = Math.max(
+            MIN_ZOOM,
+            Math.min(value, MAX_ZOOM)
+        );
+
+        if (zoom <= 1) {
+            posX = 0;
+            posY = 0;
+        } else if (previousZoom <= 1 && zoom > 1) {
+            posX = 0;
+            posY = 0;
+        }
+
+        applyTransform();
+        updateCursor();
+    }
+
+    /**
+     * Membuka preview upload.
+     */
     modal.addEventListener('show.bs.modal', function (event) {
         var trigger = event.relatedTarget;
         if (!trigger) return;
+
         var url = trigger.getAttribute('data-pj-preview-url');
         var filename = trigger.getAttribute('data-pj-preview-name') || 'File upload';
+
         image.src = url;
         image.alt = filename;
+
         name.textContent = filename;
         openNew.href = url;
-        zoom = 1;
-        applyZoom();
+
+        resetZoom();
     });
 
-    if (zoomIn) zoomIn.addEventListener('click', function () {
-        zoom = Math.min(zoom + 0.25, 4);
-        applyZoom();
+    /**
+     * Tombol Zoom In.
+     */
+    if (zoomIn) {
+        zoomIn.addEventListener('click', function () {
+            changeZoom(zoom + ZOOM_STEP);
+        });
+    }
+
+    /**
+     * Tombol Zoom Out.
+     */
+    if (zoomOut) {
+        zoomOut.addEventListener('click', function () {
+            changeZoom(zoom - ZOOM_STEP);
+        });
+    }
+
+    /**
+     * Tombol Reset Zoom.
+     */
+    if (zoomReset) {
+        zoomReset.addEventListener('click', resetZoom);
+    }
+
+    /**
+     * Zoom menggunakan scroll mouse.
+     */
+    stage.addEventListener('wheel', function (event) {
+        if (!image.src || !image.complete) return;
+
+        event.preventDefault();
+
+        if (event.deltaY < 0) {
+            changeZoom(zoom + ZOOM_STEP);
+        } else if (event.deltaY > 0) {
+            changeZoom(zoom - ZOOM_STEP);
+        }
+    }, { passive: false });
+
+    /**
+     * Mulai drag gambar.
+     */
+    image.addEventListener('pointerdown', function (event) {
+        if (zoom <= 1 || !image.src) return;
+
+        event.preventDefault();
+
+        isDragging = true;
+
+        startX = event.clientX - posX;
+        startY = event.clientY - posY;
+
+        image.setPointerCapture(event.pointerId);
+
+        updateCursor();
     });
-    if (zoomOut) zoomOut.addEventListener('click', function () {
-        zoom = Math.max(zoom - 0.25, 0.5);
-        applyZoom();
+
+    /**
+     * Geser gambar mengikuti pergerakan pointer.
+     */
+    image.addEventListener('pointermove', function (event) {
+        if (!isDragging) return;
+
+        posX = event.clientX - startX;
+        posY = event.clientY - startY;
+
+        applyTransform();
     });
-    if (zoomReset) zoomReset.addEventListener('click', function () {
-        zoom = 1;
-        applyZoom();
-    });
+
+    /**
+     * Hentikan drag.
+     */
+    function stopDragging() {
+        if (!isDragging) return;
+
+        isDragging = false;
+        updateCursor();
+    }
+
+    image.addEventListener('pointerup', stopDragging);
+    image.addEventListener('pointercancel', stopDragging);
+    image.addEventListener('lostpointercapture', stopDragging);
+
+    /**
+     * Bersihkan preview ketika modal ditutup.
+     */
     modal.addEventListener('hidden.bs.modal', function () {
         image.removeAttribute('src');
-        zoom = 1;
+        resetZoom();
     });
+
+    updateCursor();
+
 })();
 </script>

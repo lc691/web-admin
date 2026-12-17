@@ -1,10 +1,36 @@
-{% from "templates/components/_macros.html" import page_header %}
-{% call page_header(
-  'Master Kloter',
-  'Kelola kelompok kloter untuk pengaturan dan pembagian penugasan.',
-  'PORTAL JOKI · DATA MASTER',
-  icon='ti ti-layers-subtract',
-  class_name='kloter-heading'
-) %}
-  <a href="/admin/portal-joki/kloter/add" class="btn btn-primary"><i class="ti ti-plus me-1"></i> Tambah Kloter</a>
-{% endcall %}
+{#
+============================================================================
+MODULE      : Master Kloter
+FILE        : partials/_header.html
+FUNCTION    : Menampilkan Page Header dan tombol aksi tambah Kloter.
+COMPONENT   : components/layout/_page_heading.html
+============================================================================
+#}
+
+<div class="kloter-heading pj-page-header">
+    <div class="kloter-header-content">
+
+        {# Global Page Heading #}
+        <div class="kloter-header-title">
+            {% with
+                title="Master Kloter",
+                description="Kelola kelompok kloter untuk pengaturan dan pembagian penugasan.",
+                icon="ti-layers-subtract"
+            %}
+                {% include "components/layout/_page_heading.html" %}
+            {% endwith %}
+        </div>
+
+        {# Primary Action #}
+        <div class="kloter-header-actions">
+            <a
+                href="/admin/portal-joki/kloter/add"
+                class="btn btn-primary kloter-primary-btn"
+            >
+                <i class="ti ti-plus me-1"></i>
+                Tambah Kloter
+            </a>
+        </div>
+
+    </div>
+</div>

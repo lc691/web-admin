@@ -1,8 +1,43 @@
-{# Shared card section heading. Keeps legacy classes for visual compatibility. #}
+{# ============================================================
+   SHARED COMPONENT: CARD SECTION HEADING
+
+   Fungsi:
+   - Menampilkan heading pada bagian dalam card.
+   - Menyeragamkan ikon, judul, dan deskripsi section.
+   - Mendukung class tambahan untuk kebutuhan khusus modul.
+
+   Variabel:
+   - title         : Judul section.
+   - description   : Deskripsi opsional.
+   - icon          : Nama ikon Tabler.
+   - wrapper_class : Class tambahan wrapper.
+   - icon_class    : Class tambahan ikon.
+   - content_class : Class tambahan konten.
+   - muted         : Mengaktifkan tampilan ikon muted.
+
+   Kompatibilitas:
+   - Mempertahankan class legacy agar CSS modul lama
+     tetap berfungsi selama proses standardisasi.
+
+   CSS:
+   - Styling global berada di global-theme.css.
+   - Styling khusus modul tetap berada di stylesheet modul.
+   ============================================================ #}
+
 <div class="app-section-heading section-heading {{ wrapper_class|default('') }}">
-    <span class="app-section-heading__icon section-icon{% if muted|default(false) %} is-muted section-icon-muted{% endif %} {{ icon_class|default('') }}"><i class="ti {{ icon|default('ti-layout-grid') }}"></i></span>
+
+    <span class="app-section-heading__icon section-icon{% if muted|default(false) %} is-muted section-icon-muted{% endif %} {{ icon_class|default('') }}">
+        <i class="ti {{ icon|default('ti-layout-grid') }}"></i>
+    </span>
+
     <div class="app-section-heading__copy {{ content_class|default('') }}">
+
         <h2>{{ title }}</h2>
-        {% if description %}<p>{{ description }}</p>{% endif %}
+
+        {% if description %}
+            <p>{{ description }}</p>
+        {% endif %}
+
     </div>
+
 </div>

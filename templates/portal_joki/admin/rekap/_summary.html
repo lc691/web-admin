@@ -1,6 +1,128 @@
+{# ============================================================
+   REKAP PORTAL JOKI - SUMMARY STATISTICS
+
+   Standar:
+   - Mengikuti visual statistik Catatan Harian.
+   - Menggunakan Global CSS dan utility class Tabler.
+   - Mendukung Light Mode dan Dark Mode.
+   - Tidak menggunakan CSS khusus halaman.
+   - Mempertahankan sumber data dan fallback sebelumnya.
+   ============================================================ #}
+
 <div class="row g-3 mb-4">
-  <div class="col-6 col-xl-3"><div class="card rk-card"><div class="rk-stat"><div class="rk-icon"><i class="ti ti-receipt"></i></div><div><div class="rk-stat-label">Total Transaksi</div><div class="rk-stat-value">{{ summary.total_transaksi|default(summary.transaksi|default(0))|int }}</div></div></div></div></div>
-  <div class="col-6 col-xl-3"><div class="card rk-card"><div class="rk-stat"><div class="rk-icon" style="background:rgba(15,160,110,.10);color:#0f9f6e"><i class="ti ti-music"></i></div><div><div class="rk-stat-label">Total Judul</div><div class="rk-stat-value">{{ (summary.total_judul|default(summary.judul|default(0)))|int }}</div></div></div></div></div>
-  <div class="col-6 col-xl-3"><div class="card rk-card"><div class="rk-stat"><div class="rk-icon" style="background:rgba(245,159,0,.12);color:#d98b00"><i class="ti ti-user-check"></i></div><div><div class="rk-stat-label">Joki Aktif</div><div class="rk-stat-value">{{ summary.total_joki|default('—') }}</div></div></div></div></div>
-  <div class="col-6 col-xl-3"><div class="card rk-card"><div class="rk-stat"><div class="rk-icon" style="background:rgba(214,57,57,.09);color:#d63939"><i class="ti ti-wallet"></i></div><div><div class="rk-stat-label">Total Pendapatan</div><div class="rk-stat-value">Rp {{ '{:,.0f}'.format((summary.total_pendapatan|default(summary.pendapatan|default(0))|float)).replace(',', '.') }}</div></div></div></div></div>
+
+    {# 1. TOTAL TRANSAKSI #}
+    <div class="col-6 col-xl-3">
+        <div class="card h-100 border-start border-primary border-2">
+            <div class="card-body d-flex align-items-center justify-content-between gap-2">
+
+                <div class="min-w-0">
+                    <div class="text-secondary small fw-semibold text-uppercase mb-1">
+                        Total Transaksi
+                    </div>
+
+                    <div class="h2 mb-1">
+                        {{ summary.total_transaksi|default(summary.transaksi|default(0))|int }}
+                    </div>
+
+                    <div class="text-secondary small">
+                        Jumlah seluruh transaksi pada periode terpilih.
+                    </div>
+                </div>
+
+                <span class="avatar avatar-lg rounded bg-primary-lt text-primary flex-shrink-0">
+                    <i class="ti ti-receipt fs-2"></i>
+                </span>
+
+            </div>
+        </div>
+    </div>
+
+
+    {# 2. TOTAL JUDUL #}
+    <div class="col-6 col-xl-3">
+        <div class="card h-100 border-start border-success border-2">
+            <div class="card-body d-flex align-items-center justify-content-between gap-2">
+
+                <div class="min-w-0">
+                    <div class="text-secondary small fw-semibold text-uppercase mb-1">
+                        Total Judul
+                    </div>
+
+                    <div class="h2 mb-1">
+                        {{ (summary.total_judul|default(summary.judul|default(0)))|int }}
+                    </div>
+
+                    <div class="text-secondary small">
+                        Akumulasi judul yang dikerjakan.
+                    </div>
+                </div>
+
+                <span class="avatar avatar-lg rounded bg-success-lt text-success flex-shrink-0">
+                    <i class="ti ti-music fs-2"></i>
+                </span>
+
+            </div>
+        </div>
+    </div>
+
+
+    {# 3. JOKI AKTIF #}
+    <div class="col-6 col-xl-3">
+        <div class="card h-100 border-start border-warning border-2">
+            <div class="card-body d-flex align-items-center justify-content-between gap-2">
+
+                <div class="min-w-0">
+                    <div class="text-secondary small fw-semibold text-uppercase mb-1">
+                        Joki Aktif
+                    </div>
+
+                    <div class="h2 mb-1">
+                        {{ summary.total_joki|default('—') }}
+                    </div>
+
+                    <div class="text-secondary small">
+                        Jumlah joki dalam rekap.
+                    </div>
+                </div>
+
+                <span class="avatar avatar-lg rounded bg-warning-lt text-warning flex-shrink-0">
+                    <i class="ti ti-user-check fs-2"></i>
+                </span>
+
+            </div>
+        </div>
+    </div>
+
+
+    {# 4. TOTAL PENDAPATAN #}
+    <div class="col-6 col-xl-3">
+        <div class="card h-100 border-start border-info border-2">
+            <div class="card-body d-flex align-items-center justify-content-between gap-2">
+
+                <div class="min-w-0">
+                    <div class="text-secondary small fw-semibold text-uppercase mb-1">
+                        Total Pendapatan
+                    </div>
+
+                    <div
+                        class="h2 mb-1 text-truncate"
+                        title="Rp {{ '{:,.0f}'.format((summary.total_pendapatan|default(summary.pendapatan|default(0))|float)).replace(',', '.') }}"
+                    >
+                        Rp {{ '{:,.0f}'.format((summary.total_pendapatan|default(summary.pendapatan|default(0))|float)).replace(',', '.') }}
+                    </div>
+
+                    <div class="text-secondary small">
+                        Akumulasi pendapatan pada periode terpilih.
+                    </div>
+                </div>
+
+                <span class="avatar avatar-lg rounded bg-info-lt text-info flex-shrink-0">
+                    <i class="ti ti-wallet fs-2"></i>
+                </span>
+
+            </div>
+        </div>
+    </div>
+
 </div>

@@ -1,5 +1,26 @@
+{#
+============================================================================
+MODULE      : Penugasan
+FILE        : partials/_table.html
+FUNCTION    : Menampilkan daftar penugasan dalam bentuk tabel.
+COMPONENT   : Responsive Table, Status Badge, Action Button, Empty State.
+
+FEATURES:
+- Menampilkan informasi tanggal, joki, kloter, rentang absen, dan target.
+- Menampilkan status dan deadline penugasan.
+- Menyediakan aksi detail dan edit penugasan.
+- Menampilkan Empty State apabila belum ada data.
+
+NOTES:
+- Mempertahankan struktur data dan pemanggilan route yang sudah ada.
+- Tidak mengubah backend, endpoint, maupun kontrak JavaScript.
+============================================================================
+#}
+
 <div class="table-responsive pj-table-scroll">
     <table class="table table-vcenter table-hover assignment-table mb-0">
+
+        {# Table Header #}
         <thead>
             <tr>
                 <th class="text-nowrap">Tanggal</th>
@@ -12,38 +33,130 @@
                 <th class="text-center">Aksi</th>
             </tr>
         </thead>
+
+        {# Table Body #}
         <tbody>
-        {% for item in penugasan|default([]) %}
-            {% set item_id = item.id|default(item.penugasan_id|default(0)) %}
-            {% set status_value = item.status|default(0)|int %}
+            {% for item in penugasan|default([]) %}
+                {% set item_id = item.id|default(item.penugasan_id|default(0)) %}
+                {% set status_value = item.status|default(0)|int %}
+                {% set status_color = get_status_color(status_value) %}
+                {% set status_label = get_status_label(status_value) %}
+
+                <tr>
+                    {# Tanggal Penugasan #}
+                    <td class="text-nowrap">
+                        <span class="fw-semibold">
+                            {{ item.tanggal.strftime('%d/%m/%Y')
+                                if item.tanggal and item.tanggal.strftime is defined
+                                else item.tanggal|default('-') }}
+                        </span>
+                    </td>
+
+                    {# Informasi Joki #}
+                    <td>
+                        <span class="fw-semibold">
+                            {{ item.nama_joki|default(item.joki_nama|default(item.username|default('-'))) }}
+                        </span>
+
+                        {% if item.joki_id is defined %}
+                            <div class="text-secondary small">
+                                ID: {{ item.joki_id }}
+                            </div>
+                        {% endif %}
+                    </td>
+
+                    {# Informasi Kloter #}
+                    <td>
+                        <span class="badge bg-azure-lt">
+                            {{ item.nama_kloter|default(item.kloter_nama|default(item.kode_kloter|default('-'))) }}
+                        </span>
+                    </td>
+
+                    {# Rentang Absen #}
+                    <td class="text-center text-nowrap">
+                        {{ item.absen_awal|default('-') }}
+                        –
+                        {{ item.absen_akhir|default('-') }}
+                    </td>
+
+                    {# Target Judul #}
+                    <td class="text-center">
+                        <span class="badge bg-primary-lt text-primary">
+                            {{ item.target_judul|default(0) }} judul
+                        </span>
+                    </td>
+
+                    {# Status Penugasan #}
+                    <td>
+                        <span class="badge bg-{{ status_color }}-lt text-{{ status_color }}">
+                            {{ status_label }}
+                        </span>
+                    </td>
+
+                    {# Deadline #}
+                    <td class="text-nowrap">
+                        {{ item.deadline.strftime('%d/%m/%Y')
+                            if item.deadline and item.deadline.strftime is defined
+                            else item.deadline|default('-') }}
+                    </td>
+
+                    {# Action Buttons #}
+                    <td>
+                        <div class="d-flex justify-content-center gap-1 flex-nowrap">
+                            <a
+                                href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=item_id) }}"
+                                class="btn btn-icon btn-sm btn-outline-primary"
+                                title="Detail"
+                                aria-label="Detail"
+                            >
+                                <i class="ti ti-eye"></i>
+                            </a>
+
+                            <a
+                                href="{{ url_for('portal_joki_admin_penugasan_edit', penugasan_id=item_id) }}"
+                                class="btn btn-icon btn-sm btn-outline-secondary"
+                                title="Edit"
+                                aria-label="Edit"
+                            >
+                                <i class="ti ti-edit"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+            {% else %}
+
+            {# Empty State #}
+
             <tr>
-                <td class="text-nowrap"><span class="fw-semibold">{{ item.tanggal.strftime('%d/%m/%Y') if item.tanggal and item.tanggal.strftime is defined else item.tanggal|default('-') }}</span></td>
-                <td>
-                    <span class="fw-semibold">{{ item.nama_joki|default(item.joki_nama|default(item.username|default('-'))) }}</span>
-                    {% if item.joki_id is defined %}<div class="text-secondary small">ID: {{ item.joki_id }}</div>{% endif %}
-                </td>
-                <td><span class="badge bg-azure-lt">{{ item.nama_kloter|default(item.kloter_nama|default(item.kode_kloter|default('-'))) }}</span></td>
-                <td class="text-center text-nowrap">{{ item.absen_awal|default('-') }} – {{ item.absen_akhir|default('-') }}</td>
-                <td class="text-center"><span class="badge bg-primary-lt text-primary">{{ item.target_judul|default(0) }} judul</span></td>
-                <td><span class="badge bg-{{ get_status_color(status_value) }}-lt text-{{ get_status_color(status_value) }}">{{ get_status_label(status_value) }}</span></td>
-                <td class="text-nowrap">{{ item.deadline.strftime('%d/%m/%Y') if item.deadline and item.deadline.strftime is defined else item.deadline|default('-') }}</td>
-                <td>
-                    <div class="d-flex justify-content-center gap-1 flex-nowrap">
-                        <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=item_id) }}" class="btn btn-icon btn-sm btn-outline-primary" title="Detail" aria-label="Detail"><i class="ti ti-eye"></i></a>
-                        <a href="{{ url_for('portal_joki_admin_penugasan_edit', penugasan_id=item_id) }}" class="btn btn-icon btn-sm btn-outline-secondary" title="Edit" aria-label="Edit"><i class="ti ti-edit"></i></a>
-                    </div>
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="8">
-                <div class="assignment-empty-state">
-                    <span class="empty-icon"><i class="ti ti-clipboard-off"></i></span>
-                    <h3>Belum ada penugasan</h3>
-                    <p>Belum ada data yang sesuai dengan filter. Tambahkan penugasan baru atau ubah filter.</p>
-                    <a href="{{ url_for('portal_joki_admin_penugasan_create') }}" class="btn btn-primary btn-sm"><i class="ti ti-plus me-1"></i>Tambah Penugasan</a>
+                <td colspan="8" class="assignment-empty-cell">
+                    <div class="assignment-empty-state">
+                        <div class="assignment-empty-icon">
+                            <i class="ti ti-clipboard-off"></i>
+                        </div>
+
+                    <h3>Belum Ada Penugasan</h3>
+
+                    <p>
+                        Belum ada data penugasan yang sesuai dengan filter.
+                        Silakan tambahkan penugasan baru atau sesuaikan filter pencarian.
+                    </p>
+
+                    <a
+                        href="{{ url_for('portal_joki_admin_penugasan_create') }}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        <i class="ti ti-plus me-1"></i>
+                        Tambah Penugasan
+                    </a>
                 </div>
-            </td></tr>
-        {% endfor %}
+            </td>
+
+            </tr>
+
+
+            {% endfor %}
         </tbody>
+
     </table>
 </div>

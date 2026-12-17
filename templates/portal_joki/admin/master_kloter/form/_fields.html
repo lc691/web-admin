@@ -1,33 +1,164 @@
+{#
+============================================================================
+MODULE      : Master Kloter
+FILE        : form/_fields.html
+FUNCTION    : Menampilkan seluruh field input tambah dan edit Kloter.
+
+FIELDS      :
+    1. Kode Kloter
+    2. Nama Kloter
+    3. Keterangan
+    4. Urutan
+    5. Status
+
+CONTRACTS   :
+    - id/name: kode, nama, keterangan, urutan, aktif.
+    - item: Data Kloter untuk mode edit.
+
+NOTES       :
+    - Field kode dan nama wajib diisi.
+    - Kode maksimal 50 karakter.
+    - Nama maksimal 150 karakter.
+    - Urutan minimal 0.
+    - Nilai default urutan adalah 0.
+    - Status default adalah Aktif.
+============================================================================
+#}
+
 <div class="row g-3">
+
+    {# ================================================================
+       KODE KLOTER
+       ================================================================ #}
+
     <div class="col-md-4">
-        <label for="kode" class="form-label">Kode Kloter <span class="required">*</span></label>
-        <input type="text" class="form-control" id="kode" name="kode"
-               value="{{ item.kode if item else '' }}" maxlength="50" required
-               placeholder="Contoh: KLT-001">
-        <div class="form-hint">Kode harus unik dan mudah dikenali.</div>
+
+        <label for="kode" class="form-label">
+            Kode Kloter
+            <span class="required">*</span>
+        </label>
+
+        <input
+            type="text"
+            class="form-control"
+            id="kode"
+            name="kode"
+            value="{{ item.kode if item else '' }}"
+            maxlength="50"
+            placeholder="Contoh: KLT-001"
+            required
+        >
+
+        <div class="form-hint">
+            Kode harus unik dan mudah dikenali.
+        </div>
+
     </div>
+
+
+    {# ================================================================
+       NAMA KLOTER
+       ================================================================ #}
+
     <div class="col-md-8">
-        <label for="nama" class="form-label">Nama Kloter <span class="required">*</span></label>
-        <input type="text" class="form-control" id="nama" name="nama"
-               value="{{ item.nama if item else '' }}" maxlength="150" required
-               placeholder="Masukkan nama kloter">
+
+        <label for="nama" class="form-label">
+            Nama Kloter
+            <span class="required">*</span>
+        </label>
+
+        <input
+            type="text"
+            class="form-control"
+            id="nama"
+            name="nama"
+            value="{{ item.nama if item else '' }}"
+            maxlength="150"
+            placeholder="Masukkan nama kloter"
+            required
+        >
+
     </div>
+
+
+    {# ================================================================
+       KETERANGAN
+       ================================================================ #}
+
     <div class="col-12">
-        <label for="keterangan" class="form-label">Keterangan</label>
-        <textarea class="form-control" id="keterangan" name="keterangan" rows="3"
-                  placeholder="Keterangan tambahan (opsional)">{{ item.keterangan if item and item.keterangan else '' }}</textarea>
+
+        <label for="keterangan" class="form-label">
+            Keterangan
+        </label>
+
+        <textarea
+            class="form-control"
+            id="keterangan"
+            name="keterangan"
+            rows="3"
+            placeholder="Keterangan tambahan (opsional)"
+        >{{ item.keterangan if item and item.keterangan else '' }}</textarea>
+
     </div>
+
+
+    {# ================================================================
+       URUTAN
+       ================================================================ #}
+
     <div class="col-md-6">
-        <label for="urutan" class="form-label">Urutan</label>
-        <input type="number" class="form-control" id="urutan" name="urutan"
-               value="{{ item.urutan if item and item.urutan is not none else 0 }}" min="0" step="1">
-        <div class="form-hint">Digunakan untuk mengatur urutan tampilan.</div>
+
+        <label for="urutan" class="form-label">
+            Urutan
+        </label>
+
+        <input
+            type="number"
+            class="form-control"
+            id="urutan"
+            name="urutan"
+            value="{{ item.urutan if item and item.urutan is not none else 0 }}"
+            min="0"
+            step="1"
+        >
+
+        <div class="form-hint">
+            Digunakan untuk mengatur urutan tampilan.
+        </div>
+
     </div>
+
+
+    {# ================================================================
+       STATUS
+       ================================================================ #}
+
     <div class="col-md-6">
-        <label for="aktif" class="form-label">Status</label>
-        <select class="form-select" id="aktif" name="aktif">
-            <option value="true" {% if not item or item.aktif %}selected{% endif %}>Aktif</option>
-            <option value="false" {% if item and not item.aktif %}selected{% endif %}>Nonaktif</option>
+
+        <label for="aktif" class="form-label">
+            Status
+        </label>
+
+        <select
+            class="form-select"
+            id="aktif"
+            name="aktif"
+        >
+            <option
+                value="true"
+                {% if not item or item.aktif %}selected{% endif %}
+            >
+                Aktif
+            </option>
+
+            <option
+                value="false"
+                {% if item and not item.aktif %}selected{% endif %}
+            >
+                Nonaktif
+            </option>
         </select>
+
     </div>
+
 </div>

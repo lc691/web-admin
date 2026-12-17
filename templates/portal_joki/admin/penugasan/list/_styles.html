@@ -1,6 +1,11 @@
 <style>
 
-/* Page heading — match approved Catatan Harian Master UI proportions. */
+/* ============================================================
+   PENUGASAN - PAGE HEADER
+   Mengikuti struktur komponen global Page Heading.
+   Proporsi visual mengikuti Master UI Catatan Harian.
+   ============================================================ */
+
 .assignment-heading {
   display: flex;
   justify-content: space-between;
@@ -10,14 +15,14 @@
   margin-bottom: 1.35rem;
 }
 
-.assignment-heading .catatan-heading-copy {
+.assignment-heading .pj-page-header__main {
   display: flex;
   align-items: center;
   gap: .85rem;
   min-width: 0;
 }
 
-.assignment-heading .catatan-title-icon {
+.assignment-heading .pj-page-header__icon {
   width: 42px;
   height: 42px;
   flex: 0 0 42px;
@@ -29,35 +34,44 @@
   font-size: 1.35rem;
 }
 
-.assignment-heading h1 {
+.assignment-heading .pj-page-header__title {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -.025em;
   margin: 0 0 .2rem;
 }
 
-.assignment-heading p {
+.assignment-heading .pj-page-header__description {
   margin: 0;
   color: var(--assignment-muted);
   font-size: .82rem;
 }
 
-/* Penugasan List — page heading geometry is owned by the shared Master UI component. */
+
+/* ============================================================
+   PENUGASAN - PAGE LAYOUT
+   ============================================================ */
+
 .assignment-page {
   --assignment-border: var(--tblr-border-color, #e6e8eb);
   --assignment-muted: var(--tblr-secondary, #667085);
   color: var(--tblr-body-color, #263445);
   display: flex;
   flex-direction: column;
-  gap: 0
+  gap: 0;
 }
 
 .assignment-heading-actions {
   display: flex;
   align-items: center;
   gap: .5rem;
-  flex: 0 0 auto
+  flex: 0 0 auto;
 }
+
+
+/* ============================================================
+   STATISTIC CARDS
+   ============================================================ */
 
 .assignment-stat-card,
 .assignment-card {
@@ -65,7 +79,7 @@
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(24, 36, 51, .035);
   overflow: hidden;
-  background: var(--tblr-card-bg, var(--tblr-bg-surface, #fff))
+  background: var(--tblr-card-bg, var(--tblr-bg-surface, #fff));
 }
 
 .assignment-stat-card .card-body {
@@ -73,7 +87,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.1rem;
-  min-height: 88px
+  min-height: 88px;
 }
 
 .assignment-page .stat-label {
@@ -83,7 +97,7 @@
   font-weight: 700;
   letter-spacing: .045em;
   color: var(--assignment-muted);
-  margin-bottom: .35rem
+  margin-bottom: .35rem;
 }
 
 .assignment-page .stat-value {
@@ -91,25 +105,25 @@
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -.035em;
-  color: var(--tblr-body-color, #263445)
+  color: var(--tblr-body-color, #263445);
 }
 
 .assignment-page .stat-value small {
   font-size: .85rem;
   color: var(--assignment-muted);
   font-weight: 500;
-  letter-spacing: 0
+  letter-spacing: 0;
 }
 
 .assignment-page .stat-status {
-  font-size: 1.08rem
+  font-size: 1.08rem;
 }
 
 .assignment-page .stat-hint {
   display: block;
   font-size: .7rem;
   color: var(--assignment-muted);
-  margin-top: .25rem
+  margin-top: .25rem;
 }
 
 .assignment-page .stat-icon {
@@ -119,44 +133,49 @@
   place-items: center;
   border-radius: 11px;
   font-size: 1.45rem;
-  flex: 0 0 auto
+  flex: 0 0 auto;
 }
 
 .assignment-page .stat-blue .stat-label,
 .assignment-page .stat-blue .stat-icon {
-  color: #206bc4
+  color: #206bc4;
 }
 
 .assignment-page .stat-blue .stat-icon {
-  background: rgba(32, 107, 196, .10)
+  background: rgba(32, 107, 196, .10);
 }
 
 .assignment-page .stat-green .stat-label,
 .assignment-page .stat-green .stat-icon {
-  color: #2fb344
+  color: #2fb344;
 }
 
 .assignment-page .stat-green .stat-icon {
-  background: rgba(47, 179, 68, .10)
+  background: rgba(47, 179, 68, .10);
 }
 
 .assignment-page .stat-amber .stat-label,
 .assignment-page .stat-amber .stat-icon {
-  color: #f59f00
+  color: #f59f00;
 }
 
 .assignment-page .stat-amber .stat-icon {
-  background: rgba(245, 159, 0, .12)
+  background: rgba(245, 159, 0, .12);
 }
 
 .assignment-page .stat-cyan .stat-label,
 .assignment-page .stat-cyan .stat-icon {
-  color: #4299e1
+  color: #4299e1;
 }
 
 .assignment-page .stat-cyan .stat-icon {
-  background: rgba(66, 153, 225, .12)
+  background: rgba(66, 153, 225, .12);
 }
+
+
+/* ============================================================
+   ASSIGNMENT CARD
+   ============================================================ */
 
 .assignment-card-header {
   min-height: 65px;
@@ -166,44 +185,20 @@
   justify-content: space-between;
   align-items: center;
   gap: .75rem;
-  flex-wrap: wrap
+  flex-wrap: wrap;
 }
 
-.assignment-page .section-heading {
-  display: flex;
-  align-items: center;
-  gap: .7rem
-}
 
-.assignment-page .section-icon {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  border-radius: 9px;
-  background: rgba(32, 107, 196, .10);
-  color: #206bc4;
-  display: grid;
-  place-items: center;
-  font-size: 1.1rem
-}
-
-.assignment-page .section-heading h2 {
-  font-size: .9rem;
-  font-weight: 700;
-  margin: 0
-}
-
-.assignment-page .section-heading p {
-  font-size: .72rem;
-  color: var(--assignment-muted);
-  margin: .15rem 0 0
-}
-
-.assignment-card-header>.btn {
+.assignment-card-header > .btn {
   min-height: 36px;
   border-radius: 8px;
-  font-weight: 600
+  font-weight: 600;
 }
+
+
+/* ============================================================
+   FILTER BAR
+   ============================================================ */
 
 .pj-filter-bar {
   display: grid;
@@ -212,14 +207,14 @@
   align-items: end;
   padding: .9rem 1rem;
   border-bottom: 1px solid var(--assignment-border);
-  background: var(--tblr-card-bg, var(--tblr-bg-surface, #fff))
+  background: var(--tblr-card-bg, var(--tblr-bg-surface, #fff));
 }
 
 .pj-filter-bar .form-label {
   font-size: .72rem;
   font-weight: 600;
   color: var(--assignment-muted);
-  margin-bottom: .35rem
+  margin-bottom: .35rem;
 }
 
 .pj-filter-bar .form-control,
@@ -229,23 +224,28 @@
   font-size: .78rem;
   background-color: var(--tblr-bg-forms, var(--tblr-card-bg, #fff));
   border-color: var(--assignment-border);
-  color: var(--tblr-body-color)
+  color: var(--tblr-body-color);
 }
 
 .pj-filter-actions {
   display: flex;
-  gap: .4rem
+  gap: .4rem;
 }
 
 .pj-filter-actions .btn {
   min-height: 38px;
-  border-radius: 8px
+  border-radius: 8px;
 }
+
+
+/* ============================================================
+   ASSIGNMENT TABLE
+   ============================================================ */
 
 .assignment-table {
   font-size: .77rem;
   white-space: nowrap;
-  margin-bottom: 0
+  margin-bottom: 0;
 }
 
 .assignment-table thead th {
@@ -256,153 +256,261 @@
   font-weight: 700;
   background: var(--tblr-bg-surface-secondary, #f7f8fa);
   padding: .8rem .7rem;
-  border-bottom: 1px solid var(--assignment-border)
+  border-bottom: 1px solid var(--assignment-border);
 }
 
 .assignment-table tbody td {
   padding: .72rem .7rem;
   vertical-align: middle;
-  border-bottom-color: var(--assignment-border)
+  border-bottom-color: var(--assignment-border);
 }
 
 .assignment-table tbody tr:last-child td {
-  border-bottom: 0
+  border-bottom: 0;
 }
 
 .assignment-table .btn {
-  border-radius: 7px
+  border-radius: 7px;
+}
+
+
+/* ============================================================
+   8. EMPTY STATE
+   ============================================================ */
+
+.master-joki-page .joki-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 215px;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.master-joki-page .joki-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 420px;
+}
+
+.master-joki-page .joki-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 1rem;
+    border-radius: 16px;
+    background: var(--tblr-primary-lt);
+    color: var(--tblr-primary);
+    font-size: 1.8rem;
+}
+
+.master-joki-page .joki-empty-title {
+    margin: 0 0 0.35rem;
+    color: var(--tblr-body-color);
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.master-joki-page .joki-empty-description {
+    margin: 0 0 1rem;
+    color: var(--tblr-muted);
+    font-size: 0.8rem;
+}
+
+.master-joki-page .joki-empty .btn {
+    min-height: 36px;
+    border-radius: 8px;
+}
+
+/* ================================================================
+   EMPTY STATE
+   ================================================================ */
+
+.assignment-empty-cell {
+    padding: 0 !important;
 }
 
 .assignment-empty-state {
-  text-align: center;
-  padding: 3rem 1rem 3.2rem;
-  white-space: normal;
-  max-width: 440px;
-  margin: auto
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
 }
 
-.assignment-empty-state .empty-icon {
-  display: grid;
-  place-items: center;
-  margin: 0 auto .8rem;
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  background: var(--tblr-bg-surface-secondary, #f2f4f6);
-  color: #8a94a3;
-  font-size: 2rem
+.assignment-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 1rem;
+    border-radius: 16px;
+    background: var(--app-primary-soft, rgba(32, 107, 196, 0.10));
+    color: var(--app-primary, #206bc4);
+    font-size: 1.75rem;
 }
 
 .assignment-empty-state h3 {
-  font-size: .9rem;
-  font-weight: 700;
-  margin: 0 0 .35rem
+    margin: 0 0 0.5rem;
+    color: var(--app-text, var(--tblr-body-color));
+    font-size: 1rem;
+    font-weight: 600;
 }
 
 .assignment-empty-state p {
-  font-size: .76rem;
-  color: var(--assignment-muted);
-  margin: 0 0 .9rem;
-  line-height: 1.6
+    max-width: 440px;
+    margin: 0 0 1.25rem;
+    color: var(--app-text-muted, var(--tblr-secondary-color));
+    font-size: 0.875rem;
+    line-height: 1.6;
 }
 
-.assignment-card>.card-footer {
+.assignment-empty-state .btn {
+    flex-shrink: 0;
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+    .assignment-empty-state {
+        min-height: 230px;
+        padding: 2rem 1rem;
+    }
+
+    .assignment-empty-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 1.5rem;
+    }
+
+    .assignment-empty-state p {
+        font-size: 0.8125rem;
+    }
+}
+
+/* ============================================================
+   CARD FOOTER & PAGINATION
+   ============================================================ */
+
+.assignment-card > .card-footer {
   padding: .85rem 1rem;
   background: var(--tblr-card-cap-bg, transparent);
-  border-top: 1px solid var(--assignment-border)
+  border-top: 1px solid var(--assignment-border);
 }
 
 .pj-pagination-list {
-  gap: 3px
+  gap: 3px;
 }
 
 .pj-pagination-list .page-link {
   border-radius: 7px;
   min-width: 32px;
-  text-align: center
+  text-align: center;
 }
 
 .assignment-page .alert {
   border-radius: 10px;
-  margin-bottom: 1rem
+  margin-bottom: 1rem;
 }
 
-@media(max-width:1199.98px) {
+
+/* ============================================================
+   RESPONSIVE - TABLET
+   ============================================================ */
+
+@media (max-width: 1199.98px) {
   .pj-filter-bar {
-    grid-template-columns: repeat(3, minmax(0, 1fr))
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .pj-filter-search {
-    grid-column: span 2
+    grid-column: span 2;
   }
 }
 
-@media(max-width:767.98px) {
+
+/* ============================================================
+   RESPONSIVE - MOBILE
+   ============================================================ */
+
+@media (max-width: 767.98px) {
   .assignment-heading-actions {
     width: 100%;
-    justify-content: flex-start
+    justify-content: flex-start;
   }
 
   .assignment-stat-card .card-body {
     padding: .8rem;
-    min-height: 78px
+    min-height: 78px;
   }
 
   .assignment-page .stat-value {
-    font-size: 1.1rem
+    font-size: 1.1rem;
   }
 
   .assignment-page .stat-status {
-    font-size: .95rem
+    font-size: .95rem;
   }
 
   .assignment-page .stat-icon {
     width: 34px;
     height: 34px;
-    font-size: 1.2rem
+    font-size: 1.2rem;
   }
 
   .pj-filter-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: .8rem
+    padding: .8rem;
   }
 
   .pj-filter-search {
-    grid-column: 1/-1
+    grid-column: 1 / -1;
   }
 
   .pj-filter-actions {
-    grid-column: 1/-1
+    grid-column: 1 / -1;
   }
 
   .pj-filter-actions .btn-primary {
-    flex: 1
+    flex: 1;
   }
 
   .assignment-card-header {
-    align-items: flex-start
+    align-items: flex-start;
   }
 
-  .assignment-card-header>.btn {
-    width: 100%
+  .assignment-card-header > .btn {
+    width: 100%;
   }
 }
 
-@media(max-width:575.98px) {
+@media (max-width: 575.98px) {
   .pj-filter-bar {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .pj-filter-search {
-    grid-column: auto
+    grid-column: auto;
   }
 
   .assignment-empty-state {
-    padding: 2.25rem .75rem
+    padding: 2.25rem .75rem;
   }
 }
 
-/* Shared Master UI alignment: consistent surfaces, spacing and focus states. */
+
+/* ============================================================
+   MASTER UI ALIGNMENT
+   Konsistensi surface, spacing, dan focus state.
+   ============================================================ */
+
 .assignment-page .assignment-stat-card,
 .assignment-page .assignment-card {
   border-radius: .65rem;
@@ -432,7 +540,7 @@
   background: var(--tblr-bg-surface-secondary);
 }
 
-.assignment-page .assignment-card>.card-footer {
+.assignment-page .assignment-card > .card-footer {
   background: var(--tblr-bg-surface, var(--tblr-card-bg, #fff));
 }
 

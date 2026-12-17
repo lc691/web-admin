@@ -1,0 +1,36 @@
+{#
+============================================================================
+MODULE      : Master Joki
+FILE        : _header.html
+FUNCTION    : Menampilkan Page Header dan tombol aksi utama.
+COMPONENT   : components/layout/_page_heading.html
+============================================================================
+#}
+
+<div class="master-joki-heading pj-page-header">
+    <div class="master-joki-header-content">
+
+        <div class="master-joki-header-title">
+            {% with
+                title="Master Joki",
+                description="Kelola akun, informasi, tarif per judul, dan akses joki.",
+                icon="ti-users"
+            %}
+                {% include "components/layout/_page_heading.html" %}
+            {% endwith %}
+        </div>
+
+        <div class="master-joki-header-actions">
+            <button
+                type="button"
+                class="btn btn-primary joki-primary-btn"
+                data-bs-toggle="modal"
+                data-bs-target="#modalCreateJoki"
+            >
+                <i class="ti ti-plus me-1"></i>
+                Tambah Joki
+            </button>
+        </div>
+
+    </div>
+</div>

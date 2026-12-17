@@ -1,17 +1,98 @@
+{# PORTAL JOKI ADMIN - STATISTIK DAN ANALISIS TREN #}
+{% set s = statistik|default({}) %}
+
 <div class="row g-3">
-  <div class="col-12 col-xl-6"><div class="card laporan-card"><div class="card-header"><h3 class="card-title">Ringkasan Status</h3></div><div class="card-body">
-    {% set s = statistik|default({}) %}
-    {% for label,key,color in [('Pending','pending','warning'),('Upload','upload','info'),('Revisi','revisi','danger'),('Selesai','selesai','success')] %}
-      <div class="d-flex justify-content-between align-items-center py-2 border-bottom"><span>{{ label }}</span><span class="badge bg-{{ color }}-lt">{{ s.get(key,0) if s is mapping else 0 }}</span></div>
-    {% endfor %}
-  </div></div></div>
-  <div class="col-12 col-xl-6"><div class="card laporan-card"><div class="card-header"><h3 class="card-title">Filter Joki</h3></div><div class="card-body">
-    <label class="form-label" for="laporan-joki-filter">Pilih Joki untuk analisis tren</label>
-    <select class="form-select" id="laporan-joki-filter"><option value="">Semua Joki</option>
-      {% for joki in joki_list|default([]) %}<option value="{{ joki.id }}">{{ joki.nama|default(joki.username|default('Joki')) }}</option>{% endfor %}
-    </select>
-    <label class="form-label mt-3" for="laporan-trend-months">Rentang tren</label>
-    <select class="form-select" id="laporan-trend-months"><option value="6">6 bulan</option><option value="12">12 bulan</option><option value="24">24 bulan</option></select>
-    <div class="small text-secondary mt-2" id="laporan-trend-feedback">Pilih parameter untuk memuat data tren.</div>
-  </div></div></div>
+    <div class="col-12 col-xl-5">
+        <div class="card h-100">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="ti ti-chart-donut me-2 text-primary" aria-hidden="true"></i>
+                    Ringkasan Status
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <div class="text-secondary small">Total Penugasan</div>
+                        <div class="h2 mb-0">{{ s.get('total', 0) if s is mapping else 0 }}</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-secondary small">Total Target Judul</div>
+                        <div class="h2 mb-0">{{ s.get('total_target', 0) if s is mapping else 0 }}</div>
+                    </div>
+                </div>
+
+                {% for label, key, color in [
+                    ('Pending', 'pending', 'warning'),
+                    ('Upload', 'upload', 'info'),
+                    ('Revisi', 'revisi', 'danger'),
+                    ('Selesai', 'selesai', 'success')
+                ] %}
+                    <div class="d-flex justify-content-between align-items-center py-3 {% if not loop.last %}border-bottom{% endif %}">
+                        <span class="fw-medium">{{ label }}</span>
+                        <span class="badge bg-{{ color }}-lt">
+                            {{ s.get(key, 0) if s is mapping else 0 }}
+                        </span>
+                    </div>
+                {% endfor %}
+
+                <div class="pt-3 mt-2 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-secondary small">Tingkat penyelesaian</span>
+                        <span class="fw-semibold">{{ s.get('completion_rate', 0) if s is mapping else 0 }}%</span>
+                    </div>
+                    <div class="progress" role="progressbar"
+                         aria-label="Tingkat penyelesaian"
+                         aria-valuenow="{{ s.get('completion_rate', 0) if s is mapping else 0 }}"
+                         aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar bg-success"
+                             style="width: {{ s.get('completion_rate', 0) if s is mapping else 0 }}%"></div>
+                    </div>
+                </div>
+                <div class="text-secondary small mt-3">Statistik akumulasi seluruh periode.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-7">
+        <div class="card h-100">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">
+                        <i class="ti ti-chart-line me-2 text-primary" aria-hidden="true"></i>
+                        Analisis Tren Penugasan
+                    </h3>
+                    <div class="text-secondary small">Perbandingan jumlah penugasan dan tingkat penyelesaian per bulan.</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="laporan-joki-filter">Joki</label>
+                        <select class="form-select" id="laporan-joki-filter">
+                            <option value="">Semua Joki</option>
+                            {% for joki in joki_list|default([]) %}
+                                <option value="{{ joki.id }}">{{ joki.nama|default(joki.username|default('Joki')) }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="laporan-trend-months">Rentang tren</label>
+                        <select class="form-select" id="laporan-trend-months">
+                            <option value="6">6 bulan</option>
+                            <option value="12">12 bulan</option>
+                            <option value="24">24 bulan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="position-relative" style="height: 320px;">
+                    <canvas id="laporan-trend-chart" role="img" aria-label="Grafik tren jumlah penugasan dan tingkat penyelesaian"></canvas>
+                </div>
+                <div class="small text-secondary mt-3" id="laporan-trend-feedback" role="status" aria-live="polite">
+                    Menyiapkan data tren...
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

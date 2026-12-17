@@ -1,25 +1,117 @@
-<form method="get" action="{{ url_for('portal_joki_admin_laporan') }}" class="laporan-filter card card-body mb-3">
-  <div class="row g-3 align-items-end">
-    <div class="col-6 col-md-3">
-      <label class="form-label">Tahun</label>
-      <input class="form-control" type="number" name="tahun" min="2000" max="2100" value="{{ tahun }}">
+{#
+============================================================
+PORTAL JOKI ADMIN - LAPORAN FILTER
+
+Fungsi:
+- Filter berdasarkan tahun.
+- Filter berdasarkan bulan.
+- Filter berdasarkan tanggal harian.
+- Submit otomatis ketika nilai filter berubah.
+- Mempertahankan parameter view.
+
+Standar:
+- Menggunakan Global CSS.
+- Mengikuti pola filter Rekap Harian.
+============================================================
+#}
+
+<form
+    method="get"
+    action="{{ url_for('portal_joki_admin_laporan') }}"
+    class="card mb-3"
+>
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+
+            {# Tahun #}
+            <div class="col-6 col-md-3">
+                <label for="laporanTahun" class="form-label">
+                    Tahun
+                </label>
+
+                <input
+                    id="laporanTahun"
+                    class="form-control"
+                    type="number"
+                    name="tahun"
+                    min="2000"
+                    max="2100"
+                    value="{{ tahun }}"
+                    onchange="this.form.requestSubmit()"
+                >
+            </div>
+
+            {# Bulan #}
+            <div class="col-6 col-md-3">
+                <label for="laporanBulan" class="form-label">
+                    Bulan
+                </label>
+
+                <select
+                    id="laporanBulan"
+                    class="form-select"
+                    name="bulan"
+                    onchange="this.form.requestSubmit()"
+                >
+                    {% for n, nama in [
+                        (1, 'Januari'),
+                        (2, 'Februari'),
+                        (3, 'Maret'),
+                        (4, 'April'),
+                        (5, 'Mei'),
+                        (6, 'Juni'),
+                        (7, 'Juli'),
+                        (8, 'Agustus'),
+                        (9, 'September'),
+                        (10, 'Oktober'),
+                        (11, 'November'),
+                        (12, 'Desember')
+                    ] %}
+                        <option
+                            value="{{ n }}"
+                            {% if bulan == n %}selected{% endif %}
+                        >
+                            {{ nama }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {# Tanggal Harian #}
+            <div class="col-12 col-md-3">
+                <label for="laporanTanggal" class="form-label">
+                    Tanggal harian
+                </label>
+
+                <input
+                    id="laporanTanggal"
+                    class="form-control"
+                    type="date"
+                    name="tanggal"
+                    value="{{ tanggal or '' }}"
+                    onchange="this.form.requestSubmit()"
+                >
+            </div>
+
+            {# Reset Filter #}
+            <div class="col-12 col-md-3">
+                <input
+                    type="hidden"
+                    name="view"
+                    value="{{ view|default('bulanan') }}"
+                >
+
+                <a
+                    class="btn btn-outline-secondary w-100"
+                    href="{{ url_for('portal_joki_admin_laporan') }}"
+                    title="Reset semua filter"
+                    aria-label="Reset semua filter"
+                >
+                    <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+                    Reset Filter
+                </a>
+            </div>
+
+        </div>
     </div>
-    <div class="col-6 col-md-3">
-      <label class="form-label">Bulan</label>
-      <select class="form-select" name="bulan">
-        {% for n, nama in [(1,'Januari'),(2,'Februari'),(3,'Maret'),(4,'April'),(5,'Mei'),(6,'Juni'),(7,'Juli'),(8,'Agustus'),(9,'September'),(10,'Oktober'),(11,'November'),(12,'Desember')] %}
-        <option value="{{ n }}" {% if bulan == n %}selected{% endif %}>{{ nama }}</option>
-        {% endfor %}
-      </select>
-    </div>
-    <div class="col-12 col-md-3">
-      <label class="form-label">Tanggal harian</label>
-      <input class="form-control" type="date" name="tanggal" value="{{ tanggal|default('') }}">
-    </div>
-    <div class="col-12 col-md-3 d-flex gap-2">
-      <input type="hidden" name="view" value="{{ view|default('bulanan') }}">
-      <button class="btn btn-primary flex-fill" type="submit"><i class="ti ti-filter me-1"></i> Terapkan</button>
-      <a class="btn btn-outline-secondary" href="{{ url_for('portal_joki_admin_laporan') }}" title="Reset"><i class="ti ti-refresh"></i></a>
-    </div>
-  </div>
 </form>

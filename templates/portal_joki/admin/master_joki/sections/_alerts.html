@@ -1,0 +1,31 @@
+{#
+============================================================================
+MODULE      : Master Joki
+FILE        : _alerts.html
+FUNCTION    : Menampilkan pesan error backend dan area notifikasi JavaScript.
+============================================================================
+#}
+
+<div class="master-joki-alerts">
+
+    {% if error %}
+    <div class="alert alert-danger alert-dismissible" role="alert">
+        <i class="ti ti-alert-circle me-2"></i>
+        {{ error }}
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></button>
+    </div>
+    {% endif %}
+
+    <div
+        id="notificationArea"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+</div>

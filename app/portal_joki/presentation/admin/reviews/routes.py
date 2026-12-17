@@ -1,5 +1,3 @@
-"""HTML page routes for Admin Review."""
-
 from datetime import datetime
 from typing import Optional
 
@@ -7,18 +5,31 @@ from fastapi import APIRouter, Request, Query
 
 from app.core.templates import templates
 from app.dependencies.auth import require_admin
-from app.portal_joki.repositories.reviews.review_repository import ReviewRepository
-from app.portal_joki.repositories.assignments.assignment_repository import PenugasanRepository
-from app.utils.logger import log
+
+from app.portal_joki.repositories.reviews.review_repository import (
+    ReviewRepository,
+)
+from app.portal_joki.repositories.assignments.assignment_repository import (
+    PenugasanRepository,
+)
+from app.portal_joki.repositories.uploads.upload_repository import (
+    UploadRepository,
+)
 
 from app.portal_joki.presentation.admin.reviews.helpers import (
     get_review_status_label,
     get_review_status_color,
-    enrich_review_status,
 )
+
+from app.utils.logger import log
+
 
 router = APIRouter()
 
+
+# ============================================================================
+# REVIEW LIST
+# ============================================================================
 
 @router.get(
     "/",
@@ -27,47 +38,114 @@ router = APIRouter()
 async def review_list(
     request: Request,
     status: Optional[int] = Query(None, description="Filter by status"),
-    penugasan_id: Optional[int] = Query(None, description="Filter by penugasan"),
+    penugasan_id: Optional[int] = Query(
+        None,
+        description="Filter by penugasan",
+    ),
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
 ):
     """
     Admin review list page.
+
+    Sumber data:
+    - Default      : Upload yang belum direview.
+    - penugasan_id : Upload belum direview pada penugasan tertentu.
+    - status       : Riwayat review berdasarkan status.
+
+    Identitas siklus upload:
+    (penugasan_id, nomor).
+
+    Pemisahan halaman:
+    - Antrean upload : _pending_list.html
+    - Riwayat review : _review_list.html
     """
-    log.info(f"Admin review list: page={page}, status={status}, penugasan_id={penugasan_id}")
+
+    log.info(
+        "Admin review list: "
+        f"page={page}, status={status}, penugasan_id={penugasan_id}"
+    )
 
     try:
         admin = require_admin(request)
 
         offset = (page - 1) * limit
 
-        # Get reviews
-        if penugasan_id:
-            data = ReviewRepository.get_history(penugasan_id, limit)
-            total = len(data)
+        # --------------------------------------------------------------------
+        # DATA SOURCE
+        # Prioritas filter: penugasan_id > status > antrean default.
+        # --------------------------------------------------------------------
+
+        if penugasan_id is not None:
+            # Antrean upload berdasarkan penugasan.
+            is_pending_queue = True
+
+            data = ReviewRepository.get_pending_uploads(
+                limit=limit,
+                offset=offset,
+                penugasan_id=penugasan_id,
+            )
+
+            total = ReviewRepository.count_pending_uploads(
+                penugasan_id=penugasan_id,
+            )
+
         elif status is not None:
+            # Riwayat review berdasarkan status.
+            is_pending_queue = False
+
             data = ReviewRepository.get_by_status(
                 status=status,
                 limit=limit,
                 offset=offset,
             )
-            total = ReviewRepository.count(status=status)
+
+            total = ReviewRepository.count(
+                status=status,
+            )
+
         else:
-            # Get all reviews - use get_all if available, or get by status with all statuses
-            data = ReviewRepository.get_by_status(
-                status=1,  # Default to approved
+            # Seluruh upload yang belum direview.
+            is_pending_queue = True
+
+            data = ReviewRepository.get_pending_uploads(
                 limit=limit,
                 offset=offset,
             )
-            total = ReviewRepository.count()
 
-        # Add status labels
-        for item in data:
-            item["status_label"] = get_review_status_label(item.get("status", 0))
-            item["status_color"] = get_review_status_color(item.get("status", 0))
+            total = ReviewRepository.count_pending_uploads()
 
-        # Calculate pagination
-        total_pages = (total + limit - 1) // limit if total > 0 else 1
+        # --------------------------------------------------------------------
+        # STATUS LABEL
+        # --------------------------------------------------------------------
+
+        if is_pending_queue:
+            for item in data:
+                item["status_label"] = "Menunggu Review"
+                item["status_color"] = "secondary"
+
+        else:
+            for item in data:
+                item["status_label"] = get_review_status_label(
+                    item.get("status", 0)
+                )
+
+                item["status_color"] = get_review_status_color(
+                    item.get("status", 0)
+                )
+
+        # --------------------------------------------------------------------
+        # PAGINATION
+        # --------------------------------------------------------------------
+
+        total_pages = max(
+            1,
+            (total + limit - 1) // limit,
+        )
+
+        # --------------------------------------------------------------------
+        # TEMPLATE RESPONSE
+        # --------------------------------------------------------------------
 
         return templates.TemplateResponse(
             "portal_joki/admin/review/index.html",
@@ -75,36 +153,64 @@ async def review_list(
                 "request": request,
                 "title": "Daftar Review",
                 "admin": admin,
+
+                # Data
                 "reviews": data,
                 "total": total,
+
+                # Pagination
                 "page": page,
                 "limit": limit,
                 "total_pages": total_pages,
+
+                # Filter
                 "status": status,
                 "penugasan_id": penugasan_id,
+
+                # Penentu template antrean / riwayat
+                "is_pending_queue": is_pending_queue,
+
+                # Helpers
                 "get_status_label": get_review_status_label,
                 "get_status_color": get_review_status_color,
+
                 "generated_at": datetime.now(),
             },
         )
 
     except Exception as e:
-        log.error(f"Failed to load review list: {e}")
+        log.exception(
+            f"Failed to load review list: {e}"
+        )
+
         return templates.TemplateResponse(
             "portal_joki/admin/review/index.html",
             {
                 "request": request,
                 "title": "Daftar Review",
                 "error": str(e),
+
                 "reviews": [],
                 "total": 0,
+
                 "page": 1,
                 "limit": 20,
                 "total_pages": 1,
+
+                "status": status,
+                "penugasan_id": penugasan_id,
+
+                # Default aman ketika terjadi error
+                "is_pending_queue": False,
+
                 "generated_at": datetime.now(),
             },
         )
 
+
+# ============================================================================
+# REVIEW DETAIL
+# ============================================================================
 
 @router.get(
     "/{review_id}",
@@ -116,12 +222,26 @@ async def review_detail(
 ):
     """
     Admin review detail page.
+
+    Detail upload diambil berdasarkan:
+    (penugasan_id, nomor).
+
+    Riwayat review tetap dapat dibuka meskipun
+    file upload sudah tidak tersedia.
     """
-    log.info(f"Admin review detail: ID={review_id}")
+
+    log.info(
+        f"Admin review detail: ID={review_id}"
+    )
 
     admin = None
+
     try:
         admin = require_admin(request)
+
+        # --------------------------------------------------------------------
+        # REVIEW DATA
+        # --------------------------------------------------------------------
 
         review = ReviewRepository.get(review_id)
 
@@ -136,11 +256,39 @@ async def review_detail(
                 },
             )
 
-        # Get penugasan detail
-        penugasan = PenugasanRepository.get(review.get("penugasan_id"))
+        # --------------------------------------------------------------------
+        # ASSIGNMENT DATA
+        # --------------------------------------------------------------------
 
-        review["status_label"] = get_review_status_label(review.get("status", 0))
-        review["status_color"] = get_review_status_color(review.get("status", 0))
+        penugasan = PenugasanRepository.get(
+            review.get("penugasan_id")
+        )
+
+        # --------------------------------------------------------------------
+        # UPLOAD DATA
+        # Ambil upload sesuai siklus review, bukan upload terbaru.
+        # --------------------------------------------------------------------
+
+        upload = UploadRepository.get_by_cycle(
+            penugasan_id=review["penugasan_id"],
+            nomor=review["nomor"],
+        )
+
+        # --------------------------------------------------------------------
+        # REVIEW STATUS
+        # --------------------------------------------------------------------
+
+        review["status_label"] = get_review_status_label(
+            review.get("status", 0)
+        )
+
+        review["status_color"] = get_review_status_color(
+            review.get("status", 0)
+        )
+
+        # --------------------------------------------------------------------
+        # TEMPLATE RESPONSE
+        # --------------------------------------------------------------------
 
         return templates.TemplateResponse(
             "portal_joki/admin/review/detail.html",
@@ -148,14 +296,20 @@ async def review_detail(
                 "request": request,
                 "title": "Detail Review",
                 "admin": admin,
+
                 "review": review,
                 "penugasan": penugasan,
+                "upload": upload,
+
                 "generated_at": datetime.now(),
             },
         )
 
     except Exception as e:
-        log.error(f"Failed to load review detail: {e}")
+        log.exception(
+            f"Failed to load review detail: {e}"
+        )
+
         return templates.TemplateResponse(
             "portal_joki/admin/review/detail.html",
             {

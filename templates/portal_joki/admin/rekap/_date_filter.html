@@ -1,4 +1,58 @@
-<form method="get" class="rk-toolbar">
-  <div class="rk-filter"><label for="rekapTanggal" class="form-label small fw-semibold">Pilih tanggal</label><input id="rekapTanggal" type="date" name="tanggal" value="{{ tanggal }}" class="form-control"></div>
-  <div class="d-flex gap-2"><button class="btn btn-primary" type="submit"><i class="ti ti-filter me-1"></i>Terapkan</button><a class="btn btn-outline-secondary" href="{{ request.url.path }}"><i class="ti ti-refresh me-1"></i>Hari ini</a></div>
+{#
+============================================================
+REKAP PORTAL JOKI - DATE FILTER
+
+Fungsi:
+- Memfilter rekap berdasarkan tanggal.
+- Memuat data otomatis saat tanggal berubah.
+- Menyediakan navigasi kembali ke tanggal hari ini.
+
+Standar:
+- Menggunakan Global CSS.
+- Tidak menggunakan CSS khusus Rekap.
+- Mempertahankan metode GET dan parameter tanggal.
+============================================================
+#}
+
+<form
+    id="rekapDateFilter"
+    method="get"
+    action="{{ request.url.path }}"
+    class="d-flex flex-column flex-sm-row align-items-sm-end gap-2"
+>
+
+    {# Pilih Tanggal #}
+    <div>
+        <label
+            for="rekapTanggal"
+            class="form-label small fw-semibold"
+        >
+            Pilih tanggal
+        </label>
+
+        <input
+            id="rekapTanggal"
+            type="date"
+            name="tanggal"
+            value="{{ tanggal }}"
+            class="form-control"
+            aria-label="Pilih tanggal rekap"
+            onchange="this.form.requestSubmit()"
+        >
+    </div>
+
+
+    {# Kembali ke Hari Ini #}
+    <a
+        class="btn btn-outline-secondary"
+        href="{{ request.url.path }}"
+        title="Kembali ke tanggal hari ini"
+    >
+        <i
+            class="ti ti-calendar-refresh me-1"
+            aria-hidden="true"
+        ></i>
+        Hari ini
+    </a>
+
 </form>

@@ -1,26 +1,110 @@
+{#
+============================================================================
+MODULE      : Master Joki
+FILE        : index.html
+FUNCTION    : Halaman utama pengelolaan data dan akun Joki.
+LAYOUT      : base/portal_joki/admin/global.html
+
+COMPONENTS  :
+    - _header.html
+    - _alerts.html
+    - _filter.html
+    - _table.html
+    - _create.html
+    - _edit.html
+    - _reset_password.html
+    - _deactivate.html
+    - _styles.html
+    - _scripts.html
+
+NOTES       :
+    - Menggunakan Global Admin Layout.
+    - Mengikuti standar visual Catatan Harian Admin.
+    - CSS dan JavaScript dimuat melalui partial khusus modul.
+    - Tidak mengubah backend, endpoint, maupun kontrak JavaScript.
+============================================================================
+#}
+
 {% extends "base/portal_joki/admin/global.html" %}
 
-{% block title %}Master Joki{% endblock %}
+
+{# ========================================================================
+   PAGE TITLE
+   ======================================================================== #}
+
+{% block title %}
+    Master Joki
+{% endblock %}
+
+
+{# ========================================================================
+   MODULE STYLES
+   ======================================================================== #}
 
 {% block extra_styles %}
-{{ super() }}
-{% include "portal_joki/admin/master_joki/_styles.html" %}
+    {{ super() }}
+
+    {% include "portal_joki/admin/master_joki/assets/_styles.html" %}
 {% endblock %}
+
+
+{# ========================================================================
+   PAGE CONTENT
+   ======================================================================== #}
 
 {% block content %}
+
 <div class="master-joki-page">
-{% include "portal_joki/admin/master_joki/_header.html" %}
-{% include "portal_joki/admin/master_joki/_filter.html" %}
-{% include "portal_joki/admin/master_joki/_table.html" %}
-{% include "portal_joki/admin/master_joki/_modal_create.html" %}
-{% include "portal_joki/admin/master_joki/_modal_edit.html" %}
-{% include "portal_joki/admin/master_joki/_modal_reset_password.html" %}
-{% include "portal_joki/admin/master_joki/_modal_deactivate.html" %}
+
+    {# Page Header dan tombol aksi utama #}
+    {% include "portal_joki/admin/master_joki/sections/_header.html" %}
+
+
+    {# Pesan error backend dan notifikasi JavaScript #}
+    {% include "portal_joki/admin/master_joki/sections/_alerts.html" %}
+
+
+    {# Form pencarian dan filter data Joki #}
+    {% include "portal_joki/admin/master_joki/sections/_filter.html" %}
+
+
+    {# Tabel data Joki dan pagination #}
+    {% include "portal_joki/admin/master_joki/sections/_table.html" %}
+
+    {# ==================================================
+       MODALS
+       ================================================== #}
+    {# Modal tambah Joki #}
+    {% include "portal_joki/admin/master_joki/modals/_create.html" %}
+
+
+    {# Modal edit Joki #}
+    {% include "portal_joki/admin/master_joki/modals/_edit.html" %}
+
+
+    {# Modal reset password Joki #}
+    {% include "portal_joki/admin/master_joki/modals/_reset_password.html" %}
+
+
+    {# Modal nonaktifkan Joki #}
+    {% include "portal_joki/admin/master_joki/modals/_deactivate.html" %}
+
 </div>
+
 {% endblock %}
 
-{% block scripts %}
 
-{% include "portal_joki/admin/_csrf_ajax.html" %}
-{% include "portal_joki/admin/master_joki/_scripts.html" %}
+{# ========================================================================
+   MODULE SCRIPTS
+   ======================================================================== #}
+
+{% block scripts %}
+    {{ super() }}
+
+    {# CSRF AJAX configuration #}
+    {% include "portal_joki/admin/_csrf_ajax.html" %}
+
+    {# Master Joki interactions #}
+    {% include "portal_joki/admin/master_joki/assets/_scripts.html" %}
+
 {% endblock %}

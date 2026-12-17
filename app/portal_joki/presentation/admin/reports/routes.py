@@ -112,8 +112,22 @@ async def laporan_page(
         )
 
         if bulanan_result.success:
-            bulanan = bulanan_result.data
             bulanan_stats = bulanan_result.stats
+
+            # Ambil detail penugasan bulanan.
+            bulanan_detail = BulananService.execute_detail(
+                tahun=tahun,
+                bulan=bulan,
+            )
+
+            # Ratakan data berdasarkan tanggal agar sesuai
+            # dengan struktur yang digunakan _monthly.html.
+            bulanan = [
+                row
+                for rows in bulanan_detail.get("days", {}).values()
+                for row in rows
+            ]
+
         else:
             bulanan = []
             bulanan_stats = {}

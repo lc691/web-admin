@@ -122,11 +122,11 @@ async def review_pending(
     try:
         require_admin(request)
 
-        data = ReviewRepository.get_pending_reviews(limit)
+        data = ReviewRepository.get_pending_uploads(limit)
 
         for item in data:
-            item["status_label"] = get_review_status_label(item.get("status", 0))
-            item["status_color"] = get_review_status_color(item.get("status", 0))
+            item["status_label"] = "Menunggu Review"
+            item["status_color"] = "secondary"
 
         return JSONResponse({
             "success": True,

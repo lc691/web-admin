@@ -1,21 +1,125 @@
+{#
+============================================================
+PORTAL JOKI ADMIN - STATUS CARD
+
+Fungsi:
+- Menampilkan kontrol pembaruan status penugasan.
+- Memungkinkan admin mengubah status pekerjaan secara manual.
+- Menampilkan feedback hasil pembaruan status.
+
+Status:
+- 0 = Pending
+- 1 = Upload
+- 2 = Revisi
+- 3 = Selesai
+
+Ketergantungan:
+- Variabel pid.
+- Variabel status_value.
+- Endpoint portal_joki_admin_penugasan_status.
+- JavaScript penanganan penugasanStatusForm.
+
+Catatan:
+- Perubahan status tidak mengubah riwayat Upload maupun Review.
+- Pertahankan ID HTML karena digunakan oleh JavaScript.
+============================================================
+#}
+
+
 <div class="card pj-detail-card mb-3">
-  <div class="card-header">
-    <div class="d-flex align-items-center gap-2">
-      <span class="avatar avatar-sm bg-primary-lt text-primary"><i class="ti ti-refresh"></i></span>
-      <h3 class="card-title mb-0">Perbarui Status</h3>
+
+    {# ========================================================
+       CARD HEADER
+    ======================================================== #}
+
+    <div class="card-header">
+
+        <div class="d-flex align-items-center gap-2">
+
+            <span class="avatar avatar-sm bg-primary-lt text-primary">
+                <i class="ti ti-refresh"></i>
+            </span>
+
+            <h3 class="card-title mb-0">
+                Perbarui Status
+            </h3>
+
+        </div>
+
     </div>
-  </div>
-  <div class="card-body">
-    <form id="penugasanStatusForm" data-url="{{ url_for('portal_joki_admin_penugasan_status', penugasan_id=pid) }}">
-      <label class="form-label" for="statusPenugasan">Status pekerjaan</label>
-      <div class="form-hint mb-2">Admin dapat mengubah status pekerjaan secara manual. Perubahan ini tidak mengubah riwayat Upload maupun Review.</div>
-      <select class="form-select mb-3" id="statusPenugasan" name="status">
-        {% for value, label in [(0, 'Pending'), (1, 'Upload'), (2, 'Revisi'), (3, 'Selesai')] %}
-        <option value="{{ value }}" {% if status_value == value %}selected{% endif %}>{{ label }}</option>
-        {% endfor %}
-      </select>
-      <button type="submit" class="btn btn-primary w-100" id="updateStatusBtn"><i class="ti ti-refresh me-1"></i>Perbarui Status</button>
-      <div id="statusFeedback" class="small mt-3" aria-live="polite"></div>
-    </form>
-  </div>
+
+
+    {# ========================================================
+       CARD BODY
+    ======================================================== #}
+
+    <div class="card-body">
+
+        <form
+            id="penugasanStatusForm"
+            data-url="{{ url_for('portal_joki_admin_penugasan_status', penugasan_id=pid) }}"
+        >
+
+            {# STATUS LABEL #}
+            <label
+                class="form-label"
+                for="statusPenugasan"
+            >
+                Status Penugasan
+            </label>
+
+
+            {# STATUS DESCRIPTION #}
+            <div class="form-hint mb-2">
+                Admin dapat mengubah status pekerjaan secara manual.
+                Perubahan ini tidak mengubah riwayat Upload maupun Review.
+            </div>
+
+
+            {# STATUS SELECT #}
+            <select
+                class="form-select mb-3"
+                id="statusPenugasan"
+                name="status"
+            >
+                {% for value, label in [
+                    (0, 'Pending'),
+                    (1, 'Upload'),
+                    (2, 'Revisi'),
+                    (3, 'Selesai')
+                ] %}
+                    <option
+                        value="{{ value }}"
+                        {% if status_value == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+
+            {# SUBMIT BUTTON #}
+            <button
+                type="submit"
+                class="btn btn-primary w-100"
+                id="updateStatusBtn"
+            >
+                <i class="ti ti-refresh me-1"></i>
+                Perbarui Status
+            </button>
+
+
+            {# STATUS FEEDBACK
+               Digunakan JavaScript untuk menampilkan hasil proses.
+            #}
+            <div
+                id="statusFeedback"
+                class="small mt-3"
+                aria-live="polite"
+            ></div>
+
+        </form>
+
+    </div>
+
 </div>

@@ -1,13 +1,59 @@
-{% from "templates/components/_macros.html" import page_header %}
-{% call page_header(
-  title|default('Rekap'),
-  'Pantau aktivitas, jumlah judul, dan pendapatan secara terstruktur.',
-  'PORTAL JOKI · LAPORAN',
-  class_name='rk-heading',
-  title_class='rk-title',
-  description_class='rk-subtitle'
-) %}
-  <a href="{{ url_for('portal_joki_admin_rekap') }}" class="btn btn-outline-secondary"><i class="ti ti-calendar-event me-1"></i>Harian</a>
-  <a href="{{ url_for('portal_joki_admin_rekap_joki') }}" class="btn btn-outline-secondary"><i class="ti ti-users me-1"></i>Per Joki</a>
-  <a href="{{ url_for('portal_joki_admin_rekap_kloter') }}" class="btn btn-outline-secondary"><i class="ti ti-layers me-1"></i>Per Kloter</a>
-{% endcall %}
+{# ============================================================
+   REKAP PORTAL JOKI - PAGE HEADER
+
+   Fungsi:
+   - Menampilkan judul, ikon, dan deskripsi halaman.
+   - Menyediakan navigasi antarhalaman Rekap.
+
+   Standar:
+   - Mengikuti Master UI Catatan Harian.
+   - Menggunakan Global Page Heading.
+   - Menggunakan Global CSS.
+   - Mempertahankan endpoint navigasi.
+   ============================================================ #}
+
+<div class="d-flex flex-column flex-xl-row
+            align-items-xl-center justify-content-between gap-3 mb-3">
+
+    {# Global Page Heading #}
+    {% with
+        title=title|default('Rekap'),
+        description='Pantau aktivitas, jumlah judul, dan pendapatan secara terstruktur.',
+        icon='ti-chart-bar'
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
+
+    {# Navigasi Rekap #}
+    <nav
+        class="d-flex flex-wrap align-items-center gap-2"
+        aria-label="Navigasi Rekap"
+    >
+
+        <a
+            href="{{ url_for('portal_joki_admin_rekap') }}"
+            class="btn btn-outline-secondary"
+        >
+            <i class="ti ti-calendar-event me-1" aria-hidden="true"></i>
+            Harian
+        </a>
+
+        <a
+            href="{{ url_for('portal_joki_admin_rekap_joki') }}"
+            class="btn btn-outline-secondary"
+        >
+            <i class="ti ti-users me-1" aria-hidden="true"></i>
+            Per Joki
+        </a>
+
+        <a
+            href="{{ url_for('portal_joki_admin_rekap_kloter') }}"
+            class="btn btn-outline-secondary"
+        >
+            <i class="ti ti-layers me-1" aria-hidden="true"></i>
+            Per Kloter
+        </a>
+
+    </nav>
+
+</div>

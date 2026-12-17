@@ -1,0 +1,420 @@
+{#
+============================================================================
+MODULE      : Master Joki
+FILE        : _styles.html
+FUNCTION    : Menyediakan seluruh styling khusus halaman Master Joki.
+SCOPE       : Master Joki Admin
+
+STYLE GROUPS :
+1. Page Header
+2. Card dan Section
+3. Filter
+4. Data Table
+5. Avatar dan Status
+6. Action Buttons
+7. Empty State
+8. Modal dan Form
+9. Responsive Layout
+
+NOTES :
+- Seluruh selector dibatasi dalam scope .master-joki-page.
+- Mengikuti token warna Tabler dan sistem tema global.
+- Tidak mengubah struktur HTML, ID, endpoint, maupun JavaScript.
+============================================================================
+#}
+
+<style>
+
+/* ============================================================
+   1. PAGE LAYOUT
+   ============================================================ */
+
+.master-joki-page {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.master-joki-page .master-joki-heading {
+    padding: 0.15rem 0;
+    margin-bottom: 0;
+}
+
+.master-joki-page .joki-heading-icon,
+.master-joki-page .joki-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 14px;
+    background: var(--tblr-primary-lt);
+    color: var(--tblr-primary);
+}
+
+.master-joki-page .joki-heading-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+}
+
+.master-joki-page .joki-section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 1.1rem;
+}
+
+.master-joki-page .joki-primary-btn {
+    min-height: 40px;
+    padding-inline: 1rem;
+    border-radius: 9px;
+    box-shadow: 0 3px 10px rgba(var(--tblr-primary-rgb), 0.16);
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+
+.master-joki-page .master-joki-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.master-joki-page .master-joki-header-title {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.master-joki-page .master-joki-header-actions {
+    flex: 0 0 auto;
+}
+
+.master-joki-page .joki-primary-btn {
+    min-height: 40px;
+    padding-inline: 1rem;
+    border-radius: 9px;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(var(--tblr-primary-rgb), 0.16);
+}
+
+@media (max-width: 767.98px) {
+    .master-joki-page .master-joki-header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .master-joki-page .master-joki-header-actions,
+    .master-joki-page .joki-primary-btn {
+        width: 100%;
+    }
+}
+
+
+/* ============================================================
+   2. CARD
+   ============================================================ */
+
+.master-joki-page .master-joki-card {
+    overflow: hidden;
+    background: var(--tblr-bg-surface);
+    border: 1px solid var(--tblr-border-color);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(20, 36, 60, 0.035);
+}
+
+.master-joki-page .master-joki-card .card-body {
+    padding: 1.15rem 1.25rem;
+}
+
+.master-joki-page .master-joki-card .card-header {
+    padding: 1rem 1.25rem;
+    background: transparent;
+    border-bottom: 1px solid var(--tblr-border-color);
+}
+
+
+/* ============================================================
+   3. FILTER
+   ============================================================ */
+
+.master-joki-page .joki-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.master-joki-page .joki-search-field {
+    position: relative;
+    flex: 1 1 300px;
+    min-width: 220px;
+}
+
+.master-joki-page .joki-search-field > i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: var(--tblr-muted);
+    pointer-events: none;
+}
+
+.master-joki-page .joki-search-field .form-control {
+    padding-left: 2.25rem;
+}
+
+.master-joki-page .joki-status-filter {
+    width: auto;
+    min-width: 155px;
+}
+
+.master-joki-page .joki-filter-form .form-control,
+.master-joki-page .joki-filter-form .form-select,
+.master-joki-page .joki-filter-form .btn {
+    min-height: 39px;
+    border-radius: 8px;
+}
+
+
+/* ============================================================
+   4. DATA TABLE
+   ============================================================ */
+
+.master-joki-page .joki-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.master-joki-page .joki-data-table {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.master-joki-page .joki-data-table thead th {
+    padding: 0.85rem 1rem;
+    background: var(--tblr-bg-surface-secondary);
+    color: var(--tblr-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.master-joki-page .joki-data-table tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+}
+
+
+/* ============================================================
+   5. JOKI IDENTITY
+   ============================================================ */
+
+.master-joki-page .joki-avatar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--tblr-primary-lt);
+    color: var(--tblr-primary);
+    font-weight: 700;
+}
+
+.master-joki-page .joki-name {
+    color: var(--tblr-body-color);
+    font-weight: 650;
+}
+
+.master-joki-page .joki-code {
+    margin-top: 2px;
+    color: var(--tblr-muted);
+    font-size: 0.75rem;
+}
+
+
+/* ============================================================
+   6. ACCOUNT STATUS
+   ============================================================ */
+
+.master-joki-page .joki-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.master-joki-page .joki-status.active {
+    background: rgba(47, 179, 68, 0.12);
+    color: var(--tblr-success);
+}
+
+.master-joki-page .joki-status.inactive {
+    background: rgba(214, 57, 57, 0.11);
+    color: var(--tblr-danger);
+}
+
+
+/* ============================================================
+   7. ACTION BUTTONS
+   ============================================================ */
+
+.master-joki-page .joki-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.master-joki-page .joki-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px;
+}
+
+.master-joki-page .joki-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+
+/* ============================================================
+   8. EMPTY STATE
+   ============================================================ */
+
+.master-joki-page .joki-empty {
+    padding: 3.5rem 1rem;
+    color: var(--tblr-muted);
+    text-align: center;
+}
+
+.master-joki-page .joki-empty .icon {
+    margin-bottom: 0.75rem;
+    color: var(--tblr-secondary);
+    font-size: 2.6rem;
+}
+
+
+/* ============================================================
+   9. TABLE FOOTER
+   ============================================================ */
+
+.master-joki-page .joki-table-card .card-footer {
+    padding: 0.85rem 1.15rem;
+    background: transparent;
+    border-top: 1px solid var(--tblr-border-color);
+}
+
+
+/* ============================================================
+   10. MODAL AND FORM
+   ============================================================ */
+
+.master-joki-page .modal .form-label {
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.master-joki-page .modal .required {
+    color: var(--tblr-danger);
+}
+
+.master-joki-page .modal .form-hint {
+    color: var(--tblr-muted);
+    font-size: 0.75rem;
+}
+
+.master-joki-page .modal .modal-content {
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 16px 50px rgba(20, 36, 60, 0.18);
+}
+
+.master-joki-page .modal .modal-header,
+.master-joki-page .modal .modal-footer {
+    padding: 1rem 1.25rem;
+}
+
+.master-joki-page .modal .modal-body {
+    padding: 1.25rem;
+}
+
+.master-joki-page .modal .form-control,
+.master-joki-page .modal .form-select,
+.master-joki-page .modal .input-group-text {
+    border-radius: 8px;
+}
+
+.master-joki-page .modal .input-group > .form-control {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+
+/* ============================================================
+   11. RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 767.98px) {
+
+    .master-joki-page .master-joki-heading > .d-flex {
+        align-items: flex-start !important;
+    }
+
+    .master-joki-page .joki-primary-btn {
+        width: 100%;
+    }
+
+    .master-joki-page .master-joki-card .card-body {
+        padding: 1rem;
+    }
+
+    .master-joki-page .joki-filter-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .master-joki-page .joki-search-field {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .master-joki-page .joki-status-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .master-joki-page .joki-filter-form .btn {
+        width: 100%;
+    }
+
+    .master-joki-page .joki-table-header {
+        align-items: flex-start;
+    }
+
+    .master-joki-page .joki-data-table thead th,
+    .master-joki-page .joki-data-table tbody td {
+        padding: 0.75rem 0.8rem;
+    }
+
+    .master-joki-page .joki-actions {
+        min-width: 112px;
+    }
+}
+</style>

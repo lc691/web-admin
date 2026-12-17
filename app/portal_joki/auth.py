@@ -9,9 +9,16 @@ Authentication Routes
 
 from datetime import datetime
 from typing import Literal, cast
+from pydantic import BaseModel
 
 from fastapi import APIRouter, Form, HTTPException, Request, Response, status
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
+
+class AndroidLoginRequest(BaseModel):
+    username: str
+    password: str
+    csrf_token: str
+    remember: bool = False
 
 from app.core.auth import (
     create_session,
@@ -565,7 +572,216 @@ async def logout(
 
     return resp
 
+# ==========================================================
+# ANDROID AUTHENTICATION API
+# ==========================================================
 
+@router.get("/api/auth/csrf")
+async def android_get_csrf(
+    response: Response,
+):
+    """
+    Generate CSRF token for Android login.
+
+    Menggunakan mekanisme pre-auth CSRF yang sama
+    dengan login website.
+    """
+
+    try:
+        csrf_token, signed_csrf_cookie = create_preauth_csrf_token()
+
+    except PreauthNonceStoreError:
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "success": False,
+                "message": "Authentication service temporarily unavailable.",
+            },
+        )
+
+    set_preauth_csrf_cookie(
+        response,
+        signed_csrf_cookie,
+    )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return {
+        "success": True,
+        "csrf_token": csrf_token,
+    }
+
+
+@router.post("/api/auth/login")
+async def android_login(
+    request: Request,
+    payload: AndroidLoginRequest,
+):
+    """
+    Android JSON Login API.
+
+    Mendukung:
+        - Admin
+        - Joki
+
+    Menggunakan autentikasi dan session website.
+    """
+
+    username = payload.username.strip()
+    password = payload.password
+
+    if not username or not password:
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            content={
+                "success": False,
+                "message": "Username dan password wajib diisi.",
+            },
+        )
+
+    # ======================================================
+    # CSRF VALIDATION
+    # ======================================================
+
+    try:
+        require_preauth_csrf_token(
+            request.cookies.get(PRE_SESSION_CSRF_COOKIE_NAME),
+            payload.csrf_token,
+        )
+
+    except PreauthNonceStoreError:
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "success": False,
+                "message": "Authentication service temporarily unavailable.",
+            },
+        )
+
+    except HTTPException:
+        return JSONResponse(
+            status_code=status.HTTP_403_FORBIDDEN,
+            content={
+                "success": False,
+                "message": "CSRF validation failed. Please request a new token.",
+            },
+        )
+
+    # ======================================================
+    # CLIENT INFORMATION
+    # ======================================================
+
+    client_ip = (
+        request.client.host
+        if request.client
+        else "unknown"
+    )
+
+    log.info(
+        f"[ANDROID AUTH] Login attempt: "
+        f"{username} | IP={client_ip}"
+    )
+
+    # ======================================================
+    # 1. ADMIN AUTHENTICATION
+    # ======================================================
+
+    if authenticate_admin(username, password):
+
+        session_data = {
+            "user_id": 1,
+            "username": username,
+            "role": "admin",
+            "login_time": datetime.now().isoformat(),
+            "ip_address": client_ip,
+        }
+
+        user_data = {
+            "id": 1,
+            "username": username,
+            "role": "admin",
+        }
+
+    else:
+
+        # ==================================================
+        # 2. JOKI AUTHENTICATION
+        # ==================================================
+
+        joki = authenticate_joki(
+            username,
+            password,
+            ip_address=client_ip,
+        )
+
+        if not joki:
+            log.warning(
+                f"[ANDROID AUTH] Login failed: "
+                f"{username} | IP={client_ip}"
+            )
+
+            return JSONResponse(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                content={
+                    "success": False,
+                    "message": "Username atau password salah.",
+                },
+            )
+
+        joki_id = joki.get("id")
+        joki_kode = joki.get("kode")
+        joki_nama = joki.get("nama")
+
+        session_data = {
+            "id": joki_id,
+            "user_id": joki_id,
+            "joki_id": joki_id,
+            "username": joki_kode,
+            "kode": joki_kode,
+            "nama": joki_nama,
+            "role": "joki",
+            "login_time": datetime.now().isoformat(),
+            "ip_address": client_ip,
+        }
+
+        user_data = {
+            "id": joki_id,
+            "joki_id": joki_id,
+            "username": joki_kode,
+            "nama": joki_nama,
+            "role": "joki",
+        }
+
+    # ======================================================
+    # CREATE SESSION
+    # ======================================================
+
+    token = create_session(session_data)
+
+    response = JSONResponse(
+        content={
+            "success": True,
+            "message": "Login berhasil.",
+            "user": user_data,
+        }
+    )
+
+    set_auth_cookie(
+        response,
+        token,
+        payload.remember,
+    )
+
+    clear_preauth_csrf_cookie(response)
+
+    response.headers["Cache-Control"] = "no-store"
+
+    log.info(
+        f"[ANDROID AUTH] Login success: "
+        f"{username} | IP={client_ip}"
+    )
+
+    return response
 # ==========================================================
 # CURRENT USER
 # ==========================================================

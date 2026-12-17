@@ -1,1 +1,178 @@
-<div class="modal modal-blur fade" id="holidayModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><div><div class="text-secondary small">PENGELOLAAN KALENDER</div><h5 class="modal-title mt-1" id="holidayModalTitle"><i class="ti ti-calendar-plus me-2"></i>Tambah Hari Libur</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div><form id="holidayForm" onsubmit="saveHoliday(event)"><div class="modal-body"><input type="hidden" id="holidayId" name="holiday_id"><div class="mb-3"><label for="tanggal" class="form-label required">Tanggal</label><input type="date" class="form-control" id="tanggal" name="tanggal" required></div><div class="mb-3"><label for="nama" class="form-label required">Nama Hari Libur</label><input type="text" class="form-control" id="nama" name="nama" maxlength="150" placeholder="Contoh: Hari Kemerdekaan" required></div><div><label for="keterangan" class="form-label">Keterangan <span class="text-secondary fw-normal">(opsional)</span></label><textarea class="form-control" id="keterangan" name="keterangan" rows="3" maxlength="500" placeholder="Tambahkan informasi jika diperlukan"></textarea></div></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-primary" id="saveBtn"><i class="ti ti-device-floppy me-1"></i>Simpan Hari Libur</button></div></form></div></div></div>
+{#
+============================================================================
+MODULE      : Hari Libur
+FILE        : _holiday_modal.html
+FUNCTION    : Menampilkan modal tambah dan edit data hari libur.
+
+COMPONENTS:
+- Modal Header
+- Holiday Form
+- Date Input
+- Holiday Name Input
+- Description Input
+- Modal Footer Actions
+
+JAVASCRIPT CONTRACTS:
+- holidayModal
+- holidayModalTitle
+- holidayForm
+- holidayId
+- tanggal
+- nama
+- keterangan
+- saveBtn
+- saveHoliday(event)
+
+NOTES:
+- Satu modal digunakan untuk proses tambah dan edit.
+- Mempertahankan seluruh ID, name, class, dan fungsi JavaScript.
+- Tidak mengubah validasi maupun struktur data form.
+============================================================================
+#}
+
+<div
+    class="modal modal-blur fade"
+    id="holidayModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            {# ============================================================
+               MODAL HEADER
+               ============================================================ #}
+            <div class="modal-header">
+
+                <div>
+                    <div class="text-secondary small">
+                        PENGELOLAAN KALENDER
+                    </div>
+
+                    <h5 class="modal-title mt-1" id="holidayModalTitle">
+                        <i class="ti ti-calendar-plus me-2"></i>
+                        Tambah Hari Libur
+                    </h5>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup"
+                ></button>
+
+            </div>
+
+
+            {# ============================================================
+               HOLIDAY FORM
+               ============================================================ #}
+            <form
+                id="holidayForm"
+                onsubmit="saveHoliday(event)"
+            >
+                <div class="modal-body">
+
+                    {# Holiday ID #}
+                    <input
+                        type="hidden"
+                        id="holidayId"
+                        name="holiday_id"
+                    >
+
+
+                    {# Holiday Date #}
+                    <div class="mb-3">
+                        <label
+                            for="tanggal"
+                            class="form-label required"
+                        >
+                            Tanggal
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="tanggal"
+                            name="tanggal"
+                            required
+                        >
+                    </div>
+
+
+                    {# Holiday Name #}
+                    <div class="mb-3">
+                        <label
+                            for="nama"
+                            class="form-label required"
+                        >
+                            Nama Hari Libur
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="nama"
+                            name="nama"
+                            maxlength="150"
+                            placeholder="Contoh: Hari Kemerdekaan"
+                            required
+                        >
+                    </div>
+
+
+                    {# Holiday Description #}
+                    <div>
+                        <label
+                            for="keterangan"
+                            class="form-label"
+                        >
+                            Keterangan
+                            <span class="text-secondary fw-normal">
+                                (opsional)
+                            </span>
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="keterangan"
+                            name="keterangan"
+                            rows="3"
+                            maxlength="500"
+                            placeholder="Tambahkan informasi jika diperlukan"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+
+                {# ========================================================
+                   MODAL FOOTER
+                   ======================================================== #}
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        Batal
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="saveBtn"
+                    >
+                        <i class="ti ti-device-floppy me-1"></i>
+                        Simpan Hari Libur
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

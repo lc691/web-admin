@@ -192,6 +192,10 @@ class Settings(BaseSettings):
 
     PUBLIC_EXACT: Tuple[str, ...] = (
         "/songs/youtube-generator",
+
+        # Android Authentication API
+        "/api/auth/csrf",
+        "/api/auth/login",
     )
 
     @field_validator('PUBLIC_PATHS', 'PUBLIC_PATH_PREFIXES', 'PUBLIC_STARTSWITH', 'PUBLIC_EXACT', mode='before')

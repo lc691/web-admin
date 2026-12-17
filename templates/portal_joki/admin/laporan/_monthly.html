@@ -1,19 +1,85 @@
-<div class="card laporan-card">
-  <div class="card-header"><div><h3 class="card-title">Laporan {{ month_name }} {{ tahun }}</h3><div class="text-secondary small">Ringkasan aktivitas berdasarkan periode bulanan.</div></div></div>
-  <div class="table-responsive pj-table-scroll">
-    <table class="table table-vcenter card-table laporan-table">
-      <thead><tr><th>Tanggal</th><th>Joki</th><th>Kloter</th><th>Target Judul</th><th>Status</th></tr></thead>
-      <tbody>
-      {% for row in bulanan|default([]) %}
-        <tr>
-          <td>{{ row.get('tanggal', '-') }}</td><td>{{ row.get('joki_nama', '-') }}</td>
-          <td>{{ row.get('kloter_nama', '-') }}</td><td>{{ row.get('target_judul', 0) }}</td>
-          <td><span class="badge bg-{{ get_status_color(row.get('status', -1)) }}-lt">{{ get_status_label(row.get('status', -1)) }}</span></td>
-        </tr>
-      {% else %}
-        <tr><td colspan="5"><div class="laporan-empty"><i class="ti ti-database-off fs-1 d-block mb-2"></i>Belum ada data pada periode ini.</div></td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
+{#
+============================================================
+PORTAL JOKI ADMIN - LAPORAN BULANAN
+
+Fungsi:
+- Menampilkan laporan aktivitas bulanan.
+- Menampilkan tanggal, Joki, Kloter, target judul, dan status.
+
+Standar:
+- Menggunakan Global CSS.
+- Mengikuti komponen Card dan Table Tabler.
+- Mempertahankan struktur data dan fungsi status.
+============================================================
+#}
+
+<div class="card">
+
+    {# Card Header #}
+    <div class="card-header">
+        <div>
+            <h3 class="card-title">
+                Laporan {{ month_name }} {{ tahun }}
+            </h3>
+
+            <div class="text-secondary small">
+                Ringkasan aktivitas berdasarkan periode bulanan.
+            </div>
+        </div>
+    </div>
+
+    {# Table #}
+    <div class="table-responsive pj-table-scroll">
+        <table class="table table-vcenter card-table">
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Joki</th>
+                    <th>Kloter</th>
+                    <th>Target Judul</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in bulanan|default([]) %}
+                    <tr>
+                        <td>
+                            {{ row.get('tanggal', '-') }}
+                        </td>
+
+                        <td>
+                            {{ row.get('joki_nama', '-') }}
+                        </td>
+
+                        <td>
+                            {{ row.get('kloter_nama', '-') }}
+                        </td>
+
+                        <td>
+                            {{ row.get('target_judul', 0) }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-{{ get_status_color(row.get('status', -1)) }}-lt">
+                                {{ get_status_label(row.get('status', -1)) }}
+                            </span>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <div class="text-secondary">
+                                <i class="ti ti-database-off fs-1 d-block mb-2" aria-hidden="true"></i>
+                                <div class="fw-medium">
+                                    Belum ada data pada periode ini.
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
 </div>

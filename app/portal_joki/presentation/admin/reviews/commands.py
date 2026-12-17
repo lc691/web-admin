@@ -1,163 +1,58 @@
-"""Mutation routes for Admin Review."""
+"""Mutation routes untuk review berdasarkan siklus upload."""
 
 from typing import Optional
-
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import JSONResponse
-
 from app.core.csrf import require_csrf_token
 from app.dependencies.auth import require_admin
-from app.portal_joki.services.reviews.approve_service import ApproveService
-from app.portal_joki.services.reviews.revision_service import RevisiService
+from app.portal_joki.repositories.reviews.review_transaction_repository import create_review_and_update_status
 from app.portal_joki.services.reviews.comment_service import CommentService
 from app.portal_joki.repositories.assignments.assignment_repository import PenugasanRepository
-from app.portal_joki.repositories.reviews.review_repository import ReviewRepository
 from app.portal_joki.services.notifications.notifications_service import NotificationService
 from app.utils.logger import log
 
 router = APIRouter()
 
-
-@router.post(
-    "/{review_id}/approve",
-    name="portal_joki_admin_review_approve",
-)
-async def review_approve(
-    request: Request,
-    review_id: int,
-    komentar: Optional[str] = Form(None),
-):
-    """
-    Approve review.
-    """
-    log.info(f"Approve review: ID={review_id}")
+def _cycle_action(request: Request, penugasan_id: int, nomor: int, status: int,
+                  assignment_status: int, komentar: Optional[str] = None):
     admin = require_admin(request)
     require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
-
+    if status in (2, 3) and not (komentar and komentar.strip()):
+        return JSONResponse({"success": False, "error": "Komentar wajib diisi."}, status_code=400)
     try:
-        # Get review to get penugasan_id
-        review = ReviewRepository.get(review_id)
-
-        if not review:
-            return JSONResponse({
-                "success": False,
-                "error": "Review tidak ditemukan.",
-            }, status_code=404)
-
-        penugasan_id = review.get("penugasan_id")
-
-        if not penugasan_id:
-            return JSONResponse({
-                "success": False,
-                "error": "Penugasan tidak ditemukan.",
-            }, status_code=404)
-
-        # Approve via service
-        result = ApproveService.execute(
-            penugasan_id=penugasan_id,
-            komentar=komentar or review.get("komentar"),
+        review_id, error = create_review_and_update_status(
+            penugasan_id=penugasan_id, nomor=nomor, review_status=status,
+            assignment_status=assignment_status, komentar=(komentar.strip() if komentar else None),
             reviewed_by=admin.get("username", "admin"),
-            skip_upload_check=True,
         )
-
-        if result.success:
+        if error:
+            return JSONResponse({"success": False, "error": error}, status_code=400)
+        if status == 1:
             try:
-                assignment = PenugasanRepository.get(int(penugasan_id))
-                joki_id = assignment.get("joki_id") if assignment else None
-                if joki_id:
+                assignment = PenugasanRepository.get(penugasan_id)
+                if assignment and assignment.get("joki_id"):
                     NotificationService.notify_approval(
-                        assignment_id=int(penugasan_id),
-                        review_id=int(result.review_id or review_id),
-                        joki_id=int(joki_id),
+                        assignment_id=penugasan_id, review_id=review_id,
+                        joki_id=int(assignment["joki_id"]),
                     )
             except Exception:
-                log.exception("Gagal menyiapkan notifikasi persetujuan tugas")
-            return JSONResponse({
-                "success": True,
-                "message": result.message,
-                "review_id": result.review_id,
-            })
+                log.exception("Gagal mengirim notifikasi approval")
+        return JSONResponse({"success": True, "message": {1: "Upload berhasil disetujui.", 2: "Revisi berhasil dikirim.", 3: "Upload berhasil ditolak."}[status], "review_id": review_id})
+    except Exception as exc:
+        log.exception("Gagal memproses review siklus")
+        return JSONResponse({"success": False, "error": str(exc)}, status_code=500)
 
-        return JSONResponse({
-            "success": False,
-            "error": result.message,
-        }, status_code=400)
+@router.post("/cycles/{penugasan_id}/{nomor}/approve", name="portal_joki_admin_review_cycle_approve")
+async def cycle_approve(request: Request, penugasan_id: int, nomor: int, komentar: Optional[str] = Form(None)):
+    return _cycle_action(request, penugasan_id, nomor, 1, 3, komentar)
 
-    except Exception as e:
-        log.error(f"Failed to approve review: {e}")
-        return JSONResponse({
-            "success": False,
-            "error": str(e),
-        }, status_code=500)
+@router.post("/cycles/{penugasan_id}/{nomor}/revision", name="portal_joki_admin_review_cycle_revision")
+async def cycle_revision(request: Request, penugasan_id: int, nomor: int, komentar: str = Form(...)):
+    return _cycle_action(request, penugasan_id, nomor, 2, 2, komentar)
 
-
-@router.post(
-    "/{review_id}/reject",
-    name="portal_joki_admin_review_reject",
-)
-async def review_reject(
-    request: Request,
-    review_id: int,
-    komentar: str = Form(...),
-):
-    """
-    Reject review (send revision).
-    """
-    log.info(f"Reject review: ID={review_id}")
-    admin = require_admin(request)
-    require_csrf_token(request, request.headers.get("X-CSRF-Token", ""))
-
-    try:
-        if not komentar or not komentar.strip():
-            return JSONResponse({
-                "success": False,
-                "error": "Komentar revisi wajib diisi.",
-            }, status_code=400)
-
-        # Get review to get penugasan_id
-        review = ReviewRepository.get(review_id)
-
-        if not review:
-            return JSONResponse({
-                "success": False,
-                "error": "Review tidak ditemukan.",
-            }, status_code=404)
-
-        penugasan_id = review.get("penugasan_id")
-
-        if not penugasan_id:
-            return JSONResponse({
-                "success": False,
-                "error": "Penugasan tidak ditemukan.",
-            }, status_code=404)
-
-        # Send revision via service
-        result = RevisiService.execute(
-            penugasan_id=penugasan_id,
-            komentar=komentar,
-            reviewed_by=admin.get("username", "admin"),
-            skip_upload_check=True,
-        )
-
-        if result.success:
-            return JSONResponse({
-                "success": True,
-                "message": result.message,
-                "review_id": result.review_id,
-            })
-
-        return JSONResponse({
-            "success": False,
-            "error": result.message,
-        }, status_code=400)
-
-    except Exception as e:
-        log.error(f"Failed to reject review: {e}")
-        return JSONResponse({
-            "success": False,
-            "error": str(e),
-        }, status_code=500)
-
+@router.post("/cycles/{penugasan_id}/{nomor}/reject", name="portal_joki_admin_review_cycle_reject")
+async def cycle_reject(request: Request, penugasan_id: int, nomor: int, komentar: str = Form(...)):
+    return _cycle_action(request, penugasan_id, nomor, 3, 3, komentar)
 
 @router.post(
     "/{review_id}/comment",

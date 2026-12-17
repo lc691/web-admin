@@ -1,34 +1,179 @@
+{#
+============================================================
+PORTAL JOKI ADMIN - LAPORAN
+
+Template utama halaman Laporan.
+
+Tanggung jawab:
+- Menggunakan Global Admin Layout.
+- Menampilkan heading halaman.
+- Menampilkan notifikasi error.
+- Menyediakan filter laporan.
+- Menampilkan ringkasan laporan.
+- Menyediakan navigasi tampilan laporan.
+- Menampilkan laporan bulanan, harian, dan statistik.
+
+Komponen:
+laporan/
+├── _header.html
+├── _filters.html
+├── _summary.html
+├── _navigation.html
+├── _monthly.html
+├── _daily.html
+├── _statistics.html
+└── _scripts.html
+
+Standar:
+- Mengikuti Master UI Catatan Harian.
+- Menggunakan Global CSS.
+- Tidak memuat CSS khusus halaman.
+- Mempertahankan kontrak backend dan JavaScript.
+============================================================
+#}
+
+
+{# ============================================================
+   1. TEMPLATE INHERITANCE
+============================================================ #}
+
 {% extends "base/portal_joki/admin/global.html" %}
-{% block title %}{{ title|default('Laporan') }}{% endblock %}
-{% block extra_styles %}
-{{ super() }}
-{% include "portal_joki/admin/laporan/_styles.html" %}
+
+
+{# ============================================================
+   2. PAGE TITLE
+============================================================ #}
+
+{% block title %}
+    {{ title|default('Laporan') }}
 {% endblock %}
+
+
+{# ============================================================
+   3. MAIN CONTENT
+============================================================ #}
+
 {% block content %}
-<div class="container-xl laporan-page">
-  {% include "portal_joki/admin/laporan/_header.html" %}
-  {% if error %}
-    <div class="alert alert-danger alert-dismissible" role="alert">
-      <div class="d-flex"><div><i class="ti ti-alert-circle me-2"></i></div><div>{{ error }}</div></div>
+
+<div class="container-fluid py-3">
+
+    {# --------------------------------------------------------
+       3.1 PAGE HEADER
+    -------------------------------------------------------- #}
+
+    {% include "portal_joki/admin/laporan/_header.html" %}
+
+
+    {# --------------------------------------------------------
+       3.2 ERROR NOTIFICATION
+    -------------------------------------------------------- #}
+
+    {% if error %}
+
+    <div
+        class="alert alert-danger alert-dismissible"
+        role="alert"
+    >
+
+        <div class="d-flex align-items-center">
+
+            <div class="me-2">
+                <i class="ti ti-alert-circle fs-2" aria-hidden="true"></i>
+            </div>
+
+            <div>
+                {{ error }}
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></button>
+
     </div>
-  {% endif %}
-  {% include "portal_joki/admin/laporan/_filters.html" %}
-  {% include "portal_joki/admin/laporan/_summary.html" %}
-  {% include "portal_joki/admin/laporan/_navigation.html" %}
-  <div class="tab-content pt-3">
-    <div class="tab-pane {% if view|default('bulanan') == 'bulanan' %}active show{% endif %}" id="view-bulanan">
-      {% include "portal_joki/admin/laporan/_monthly.html" %}
+
+    {% endif %}
+
+
+    {# --------------------------------------------------------
+       3.3 REPORT FILTERS
+    -------------------------------------------------------- #}
+
+    {% include "portal_joki/admin/laporan/_filters.html" %}
+
+
+    {# --------------------------------------------------------
+       3.4 SUMMARY STATISTICS
+    -------------------------------------------------------- #}
+
+    {% include "portal_joki/admin/laporan/_summary.html" %}
+
+
+    {# --------------------------------------------------------
+       3.5 REPORT NAVIGATION
+    -------------------------------------------------------- #}
+
+    {% include "portal_joki/admin/laporan/_navigation.html" %}
+
+
+    {# --------------------------------------------------------
+       3.6 REPORT CONTENT
+    -------------------------------------------------------- #}
+
+    <div class="tab-content pt-3">
+
+        {# Laporan Bulanan #}
+        <div
+            class="tab-pane {% if view|default('bulanan') == 'bulanan' %}active show{% endif %}"
+            id="view-bulanan"
+        >
+
+            {% include "portal_joki/admin/laporan/_monthly.html" %}
+
+        </div>
+
+
+        {# Laporan Harian #}
+        <div
+            class="tab-pane {% if view == 'harian' %}active show{% endif %}"
+            id="view-harian"
+        >
+
+            {% include "portal_joki/admin/laporan/_daily.html" %}
+
+        </div>
+
+
+        {# Statistik #}
+        <div
+            class="tab-pane {% if view == 'statistik' %}active show{% endif %}"
+            id="view-statistik"
+        >
+
+            {% include "portal_joki/admin/laporan/_statistics.html" %}
+
+        </div>
+
     </div>
-    <div class="tab-pane {% if view == 'harian' %}active show{% endif %}" id="view-harian">
-      {% include "portal_joki/admin/laporan/_daily.html" %}
-    </div>
-    <div class="tab-pane {% if view == 'statistik' %}active show{% endif %}" id="view-statistik">
-      {% include "portal_joki/admin/laporan/_statistics.html" %}
-    </div>
-  </div>
+
 </div>
+
 {% endblock %}
+
+
+{# ============================================================
+   4. JAVASCRIPT
+   JavaScript khusus modul Laporan.
+============================================================ #}
+
 {% block extra_scripts %}
 
-{% include "portal_joki/admin/laporan/_scripts.html" %}
+    {{ super() }}
+
+    {% include "portal_joki/admin/laporan/_scripts.html" %}
+
 {% endblock %}

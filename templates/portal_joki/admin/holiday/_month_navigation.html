@@ -1,1 +1,80 @@
-<div class="holiday-monthbar"><div class="d-flex align-items-center gap-2"><span class="holiday-month-icon"><i class="ti ti-calendar-month"></i></span><div><div class="fw-bold">{{ month_name }} {{ year }}</div><div class="text-secondary small">Periode data hari libur</div></div><span class="badge bg-primary-lt text-primary ms-1">{{ holidays|length }} data</span></div><div class="btn-list"><a href="{{ url_for('portal_joki_admin_holiday') }}?year={{ year if month > 1 else year - 1 }}&month={{ month - 1 if month > 1 else 12 }}" class="btn btn-icon btn-outline-secondary" aria-label="Bulan sebelumnya"><i class="ti ti-chevron-left"></i></a><a href="{{ url_for('portal_joki_admin_holiday') }}" class="btn btn-outline-secondary"><i class="ti ti-calendar-today me-1"></i>Bulan ini</a><a href="{{ url_for('portal_joki_admin_holiday') }}?year={{ year if month < 12 else year + 1 }}&month={{ month + 1 if month < 12 else 1 }}" class="btn btn-icon btn-outline-secondary" aria-label="Bulan berikutnya"><i class="ti ti-chevron-right"></i></a></div></div>
+{#
+============================================================================
+MODULE      : Hari Libur
+FILE        : _month_navigation.html
+FUNCTION    : Menampilkan informasi periode dan navigasi bulan.
+
+COMPONENTS:
+- Informasi bulan dan tahun aktif.
+- Jumlah data hari libur.
+- Navigasi bulan sebelumnya.
+- Tombol kembali ke bulan ini.
+- Navigasi bulan berikutnya.
+
+NOTES:
+- Mempertahankan route portal_joki_admin_holiday.
+- Perpindahan bulan dan tahun menggunakan parameter year dan month.
+============================================================================
+#}
+
+<div class="holiday-monthbar">
+
+    {# Month Information #}
+    <div class="holiday-month-info">
+
+        <div class="holiday-month-icon">
+            <i class="ti ti-calendar-month"></i>
+        </div>
+
+        <div class="holiday-month-details">
+            <div class="fw-bold">
+                {{ month_name }} {{ year }}
+            </div>
+
+            <div class="text-secondary small">
+                Periode data hari libur
+            </div>
+        </div>
+
+        <span class="badge bg-primary-lt text-primary">
+            {{ holidays|length }} data
+        </span>
+
+    </div>
+
+
+    {# Month Navigation Actions #}
+    <div class="holiday-month-actions">
+
+        {# Previous Month #}
+        <a
+            href="{{ url_for('portal_joki_admin_holiday') }}?year={{ year if month > 1 else year - 1 }}&month={{ month - 1 if month > 1 else 12 }}"
+            class="btn btn-icon btn-outline-secondary"
+            aria-label="Bulan sebelumnya"
+            title="Bulan sebelumnya"
+        >
+            <i class="ti ti-chevron-left"></i>
+        </a>
+
+        {# Current Month #}
+        <a
+            href="{{ url_for('portal_joki_admin_holiday') }}"
+            class="btn btn-outline-secondary"
+        >
+            <i class="ti ti-calendar-today me-1"></i>
+            Bulan ini
+        </a>
+
+        {# Next Month #}
+        <a
+            href="{{ url_for('portal_joki_admin_holiday') }}?year={{ year if month < 12 else year + 1 }}&month={{ month + 1 if month < 12 else 1 }}"
+            class="btn btn-icon btn-outline-secondary"
+            aria-label="Bulan berikutnya"
+            title="Bulan berikutnya"
+        >
+            <i class="ti ti-chevron-right"></i>
+        </a>
+
+    </div>
+
+</div>

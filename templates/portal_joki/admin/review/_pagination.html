@@ -1,0 +1,288 @@
+{#
+============================================================================
+MODULE      : Daftar Review
+FILE        : _pagination.html
+FUNCTION    : Navigasi pagination antrean upload dan riwayat review.
+
+PARAMETERS:
+    - page
+    - limit
+    - total
+    - total_pages
+    - status
+    - penugasan_id
+
+NOTES:
+    - Mempertahankan seluruh parameter GET.
+    - Menggunakan komponen Pagination Tabler.
+    - Nomor halaman ditampilkan secara dinamis.
+    - Pagination hanya tampil jika total_pages > 1.
+    - Tidak menggunakan CSS khusus modul.
+============================================================================
+#}
+
+{% if total_pages and total_pages > 1 %}
+
+    {# ==================================================================
+       PAGINATION URL
+       ================================================================== #}
+
+    {% set pagination_base = "?limit=" ~ limit %}
+
+    {% if status is not none %}
+        {% set pagination_base = pagination_base ~ "&status=" ~ status %}
+    {% endif %}
+
+    {% if penugasan_id is not none %}
+        {% set pagination_base = pagination_base ~ "&penugasan_id=" ~ penugasan_id %}
+    {% endif %}
+
+
+    {# ==================================================================
+       PAGE RANGE
+       Menampilkan maksimal rentang halaman di sekitar halaman aktif.
+       ================================================================== #}
+
+    {% set start_page = [1, page - 2] | max %}
+    {% set end_page = [total_pages, page + 2] | min %}
+
+
+    {# ==================================================================
+       PAGINATION FOOTER
+       ================================================================== #}
+
+    <div class="card-footer d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+
+        {# PAGINATION INFORMATION #}
+
+        <div class="text-secondary small">
+
+            Menampilkan halaman
+
+            <span class="fw-semibold">
+                {{ page }}
+            </span>
+
+            dari
+
+            <span class="fw-semibold">
+                {{ total_pages }}
+            </span>
+
+            <span class="ms-1">
+                ({{ total }} total)
+            </span>
+
+        </div>
+
+
+        {# PAGINATION NAVIGATION #}
+
+        <nav aria-label="Navigasi halaman review">
+
+            <ul class="pagination mb-0">
+
+                {# ======================================================
+                   FIRST PAGE
+                   ====================================================== #}
+
+                <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+
+                    {% if page > 1 %}
+
+                        <a
+                            href="{{ pagination_base }}&page=1"
+                            class="page-link"
+                            aria-label="Halaman pertama"
+                        >
+                            <i class="ti ti-chevrons-left"></i>
+                        </a>
+
+                    {% else %}
+
+                        <span class="page-link" aria-disabled="true">
+                            <i class="ti ti-chevrons-left"></i>
+                        </span>
+
+                    {% endif %}
+
+                </li>
+
+
+                {# ======================================================
+                   PREVIOUS PAGE
+                   ====================================================== #}
+
+                <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+
+                    {% if page > 1 %}
+
+                        <a
+                            href="{{ pagination_base }}&page={{ page - 1 }}"
+                            class="page-link"
+                            aria-label="Halaman sebelumnya"
+                        >
+                            <i class="ti ti-chevron-left"></i>
+                        </a>
+
+                    {% else %}
+
+                        <span class="page-link" aria-disabled="true">
+                            <i class="ti ti-chevron-left"></i>
+                        </span>
+
+                    {% endif %}
+
+                </li>
+
+
+                {# ======================================================
+                   FIRST PAGE SHORTCUT
+                   ====================================================== #}
+
+                {% if start_page > 1 %}
+
+                    <li class="page-item">
+
+                        <a
+                            href="{{ pagination_base }}&page=1"
+                            class="page-link"
+                        >
+                            1
+                        </a>
+
+                    </li>
+
+                    {% if start_page > 2 %}
+
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+
+                    {% endif %}
+
+                {% endif %}
+
+
+                {# ======================================================
+                   PAGE NUMBERS
+                   ====================================================== #}
+
+                {% for p in range(start_page, end_page + 1) %}
+
+                    <li class="page-item {% if p == page %}active{% endif %}">
+
+                        {% if p == page %}
+
+                            <span
+                                class="page-link"
+                                aria-current="page"
+                            >
+                                {{ p }}
+                            </span>
+
+                        {% else %}
+
+                            <a
+                                href="{{ pagination_base }}&page={{ p }}"
+                                class="page-link"
+                                aria-label="Halaman {{ p }}"
+                            >
+                                {{ p }}
+                            </a>
+
+                        {% endif %}
+
+                    </li>
+
+                {% endfor %}
+
+
+                {# ======================================================
+                   LAST PAGE SHORTCUT
+                   ====================================================== #}
+
+                {% if end_page < total_pages %}
+
+                    {% if end_page < total_pages - 1 %}
+
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+
+                    {% endif %}
+
+                    <li class="page-item">
+
+                        <a
+                            href="{{ pagination_base }}&page={{ total_pages }}"
+                            class="page-link"
+                        >
+                            {{ total_pages }}
+                        </a>
+
+                    </li>
+
+                {% endif %}
+
+
+                {# ======================================================
+                   NEXT PAGE
+                   ====================================================== #}
+
+                <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+
+                    {% if page < total_pages %}
+
+                        <a
+                            href="{{ pagination_base }}&page={{ page + 1 }}"
+                            class="page-link"
+                            aria-label="Halaman berikutnya"
+                        >
+                            <i class="ti ti-chevron-right"></i>
+                        </a>
+
+                    {% else %}
+
+                        <span class="page-link" aria-disabled="true">
+                            <i class="ti ti-chevron-right"></i>
+                        </span>
+
+                    {% endif %}
+
+                </li>
+
+
+                {# ======================================================
+                   LAST PAGE
+                   ====================================================== #}
+
+                <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+
+                    {% if page < total_pages %}
+
+                        <a
+                            href="{{ pagination_base }}&page={{ total_pages }}"
+                            class="page-link"
+                            aria-label="Halaman terakhir"
+                        >
+                            <i class="ti ti-chevrons-right"></i>
+                        </a>
+
+                    {% else %}
+
+                        <span class="page-link" aria-disabled="true">
+                            <i class="ti ti-chevrons-right"></i>
+                        </span>
+
+                    {% endif %}
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+{% endif %}

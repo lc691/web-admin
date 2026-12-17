@@ -1,20 +1,48 @@
+{#
+============================================================================
+MODULE      : Daftar Review
+FILE        : _styles.html
+FUNCTION    : Mengatur seluruh styling khusus halaman Daftar Review.
+
+STYLE COMPONENTS:
+- Filter Section
+- Review Card
+- Review Header
+- Review Body
+- Review Actions
+- Empty State
+- Status Badge
+- Pagination
+
+NOTES:
+- Menggunakan CSS variables dari tema Tabler.
+- Mendukung Light Mode dan Dark Mode.
+- Tidak mengubah struktur HTML maupun JavaScript.
+- Seluruh styling khusus modul Review dipusatkan di file ini.
+============================================================================
+#}
+
 <style>
-        .filter-section {
-        background: var(--tblr-bg-surface-hover);
-        border-radius: var(--tblr-border-radius);
+    /* ======================================================================
+       FILTER SECTION
+       ====================================================================== */
+
+    .filter-section {
         padding: 1rem;
         margin-bottom: 1.5rem;
+        background: var(--tblr-bg-surface-hover);
         border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
     }
 
     .filter-section .form-control,
     .filter-section .form-select {
-        border-radius: var(--tblr-border-radius);
-        border: 1px solid var(--tblr-border-color);
         padding: 6px 12px;
         font-size: 14px;
-        background: var(--tblr-bg-surface);
         color: var(--tblr-body-color);
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
     }
 
     .filter-section .form-control:focus,
@@ -24,19 +52,31 @@
         box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     }
 
+
+    /* ======================================================================
+       REVIEW CARD
+       ====================================================================== */
+
     .review-card {
-        background: var(--tblr-bg-surface);
-        border-radius: var(--tblr-border-radius);
-        border: 1px solid var(--tblr-border-color);
         padding: 1rem;
         margin-bottom: 0.75rem;
-        transition: all 0.2s ease;
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
     }
 
     .review-card:hover {
         border-color: var(--tblr-primary);
         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
     }
+
+
+    /* ======================================================================
+       REVIEW HEADER
+       ====================================================================== */
 
     .review-card .review-header {
         display: flex;
@@ -50,13 +90,13 @@
     .review-card .review-header .review-info {
         display: flex;
         align-items: center;
-        gap: 12px;
         flex-wrap: wrap;
+        gap: 12px;
     }
 
     .review-card .review-header .review-info .reviewer {
-        font-weight: 600;
         font-size: 14px;
+        font-weight: 600;
     }
 
     .review-card .review-header .review-info .review-meta {
@@ -64,26 +104,31 @@
         color: var(--tblr-muted);
     }
 
+
+    /* ======================================================================
+       REVIEW BODY
+       ====================================================================== */
+
     .review-card .review-body {
         padding-left: 0;
     }
 
     .review-card .review-body .review-comment {
-        font-size: 14px;
-        margin: 4px 0;
         padding: 8px 12px;
+        margin: 4px 0;
+        font-size: 14px;
         background: var(--tblr-bg-surface-hover);
-        border-radius: var(--tblr-border-radius);
         border-left: 3px solid var(--tblr-primary);
+        border-radius: var(--tblr-border-radius);
     }
 
     .review-card .review-body .task-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 4px;
         font-size: 13px;
         color: var(--tblr-muted);
-        display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-top: 4px;
     }
 
     .review-card .review-body .task-info .task-link {
@@ -95,10 +140,15 @@
         text-decoration: underline;
     }
 
+
+    /* ======================================================================
+       REVIEW ACTIONS
+       ====================================================================== */
+
     .review-card .review-actions {
         display: flex;
-        gap: 6px;
         flex-wrap: wrap;
+        gap: 6px;
         margin-top: 8px;
     }
 
@@ -107,51 +157,69 @@
         font-size: 12px;
     }
 
+
+    /* ======================================================================
+       EMPTY STATE
+       ====================================================================== */
+
     .empty-state {
-        text-align: center;
         padding: 3rem 1.5rem;
         color: var(--tblr-muted);
+        text-align: center;
     }
 
     .empty-state i {
-        font-size: 48px;
         display: block;
         margin-bottom: 12px;
+        font-size: 48px;
         opacity: 0.3;
     }
 
+
+    /* ======================================================================
+       STATUS BADGE
+       ====================================================================== */
+
     .status-badge {
-        font-size: 12px;
         padding: 3px 12px;
+        font-size: 12px;
         border-radius: 20px;
     }
 
+
+    /* ======================================================================
+       PAGINATION
+       ====================================================================== */
+
     .pagination-custom {
         display: flex;
-        gap: 4px;
         align-items: center;
         flex-wrap: wrap;
+        gap: 4px;
     }
 
     .pagination-custom .page-link {
         padding: 6px 12px;
-        border-radius: var(--tblr-border-radius);
-        border: 1px solid var(--tblr-border-color);
-        background: var(--tblr-bg-surface);
         color: var(--tblr-body-color);
         text-decoration: none;
-        transition: all 0.2s ease;
+        background: var(--tblr-bg-surface);
+        border: 1px solid var(--tblr-border-color);
+        border-radius: var(--tblr-border-radius);
+        transition:
+            color 0.2s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease;
     }
 
     .pagination-custom .page-link:hover {
+        color: #fff;
         background: var(--tblr-primary);
-        color: white;
         border-color: var(--tblr-primary);
     }
 
     .pagination-custom .page-link.active {
+        color: #fff;
         background: var(--tblr-primary);
-        color: white;
         border-color: var(--tblr-primary);
     }
 
@@ -160,5 +228,4 @@
         cursor: not-allowed;
         pointer-events: none;
     }
-
 </style>
