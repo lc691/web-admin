@@ -33,7 +33,6 @@ NOTES:
 
 .holiday-page {
     --holiday-radius: 14px;
-    --holiday-control-radius: 9px;
 }
 
 
@@ -135,12 +134,6 @@ NOTES:
     font-weight: 700;
 }
 
-.holiday-toolbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-}
-
 .holiday-toolbar-actions .input-icon {
     width: min(290px, 45vw);
 }
@@ -199,22 +192,6 @@ NOTES:
     margin: 0;
 }
 
-.holiday-table th {
-    padding: 0.85rem 1rem;
-    background: var(--tblr-bg-surface-secondary);
-    color: var(--tblr-secondary);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.045em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.holiday-table td {
-    padding: 0.9rem 1rem;
-    vertical-align: middle;
-}
-
 .holiday-check-col {
     width: 44px;
 }
@@ -249,45 +226,6 @@ NOTES:
    8. EMPTY STATES
    ========================================================================== */
 
-.holiday-empty {
-    padding: 3.5rem 1.5rem;
-    text-align: center;
-}
-
-.holiday-empty-icon {
-    display: grid;
-    width: 64px;
-    height: 64px;
-    place-items: center;
-    margin: 0 auto 1rem;
-    border-radius: 18px;
-    background: var(--tblr-bg-surface-secondary);
-    color: var(--tblr-secondary);
-    font-size: 2rem;
-}
-
-.holiday-empty h3 {
-    font-size: 1.1rem;
-    font-weight: 700;
-}
-
-.holiday-empty p {
-    max-width: 430px;
-    margin: 0 auto 1.25rem;
-    color: var(--tblr-secondary);
-}
-
-.holiday-no-search {
-    padding: 2rem;
-    text-align: center;
-}
-
-.holiday-no-search i {
-    color: var(--tblr-secondary);
-    font-size: 1.8rem;
-}
-
-
 /* ==========================================================================
    9. DELETE CONFIRMATION
    ========================================================================== */
@@ -307,30 +245,6 @@ NOTES:
 /* ==========================================================================
    10. MODAL & FORM
    ========================================================================== */
-
-.holiday-page .modal-content {
-    overflow: hidden;
-    border-radius: var(--holiday-radius);
-}
-
-.holiday-page .modal-header,
-.holiday-page .modal-footer {
-    padding: 1rem 1.25rem;
-}
-
-.holiday-page .modal-body {
-    padding: 1.25rem;
-}
-
-.holiday-page .form-control,
-.holiday-page .btn {
-    border-radius: var(--holiday-control-radius);
-}
-
-.holiday-page .form-control:focus {
-    box-shadow: 0 0 0 0.2rem rgba(var(--tblr-primary-rgb), 0.12);
-}
-
 
 /* ==========================================================================
    11. RESPONSIVE LAYOUT
@@ -391,11 +305,8 @@ NOTES:
     }
 
     .holiday-table th,
-    .holiday-table td {
-        padding: 0.7rem 0.65rem;
-    }
 
-    .holiday-date {
+.holiday-date {
         white-space: normal;
     }
 

@@ -11,6 +11,7 @@ from app.portal_joki.presentation.admin.recaps import router as rekap_router
 from app.portal_joki.presentation.admin.reviews import router as review_router
 from app.portal_joki.presentation.admin.reports import router as laporan_router
 from app.portal_joki.presentation.admin.notifications.routes import router as notifications_router
+from app.portal_joki.presentation.admin.settings import router as admin_settings_router
 
 
 router = APIRouter()
@@ -42,3 +43,6 @@ router.include_router(laporan_router)
 
 # Notifikasi Portal Joki Admin
 router.include_router(notifications_router)
+
+# Manajemen pengguna dan riwayat aktivitas Admin
+router.include_router(admin_settings_router)

@@ -1,58 +1,19 @@
-{#
-============================================================================
-MODULE      : Review
-FILE        : _detail_header.html
-FUNCTION    : Menampilkan page header halaman Detail Review.
+{% from "components/_macros.html" import page_header %}
 
-COMPONENTS:
-- Global Page Heading
-- Tombol Kembali
-- Tombol Lihat Penugasan
-
-NOTES:
-- Menggunakan komponen global _page_heading.html.
-- Tombol Lihat Penugasan hanya ditampilkan jika data penugasan tersedia.
-- Mempertahankan endpoint dan parameter yang digunakan sebelumnya.
-============================================================================
-#}
-
-<div class="review-detail-heading pj-page-header d-print-none">
-
-    {% with
-        title="Detail Review",
-        description="Informasi lengkap hasil pemeriksaan dan tindak lanjut review penugasan.",
-        icon="ti-message-check"
-    %}
-        {% include "components/layout/_page_heading.html" %}
-    {% endwith %}
-
-    <div class="review-detail-header-actions">
-
-        {# Kembali ke Daftar Review #}
-        <a
-            href="{{ url_for('portal_joki_admin_review') }}"
-            class="btn btn-outline-secondary btn-sm"
-        >
-            <i class="ti ti-arrow-left me-1" aria-hidden="true"></i>
-            Kembali
+{% call page_header(
+    "Detail Review",
+    "Informasi lengkap hasil pemeriksaan dan tindak lanjut review penugasan.",
+    icon="ti ti-message-check",
+    class_name="d-print-none"
+) %}
+    <div class="btn-list">
+        <a href="{{ url_for('portal_joki_admin_review') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="ti ti-arrow-left me-1" aria-hidden="true"></i> Kembali
         </a>
-
-        {# Lihat Penugasan Terkait #}
         {% if penugasan %}
-            <a
-                href="{{ url_for(
-                    'portal_joki_admin_penugasan_detail',
-                    penugasan_id=penugasan.id
-                ) }}"
-                class="btn btn-primary btn-sm"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <i class="ti ti-eye me-1" aria-hidden="true"></i>
-                Lihat Penugasan
-            </a>
+        <a href="{{ url_for('portal_joki_admin_penugasan_detail', penugasan_id=penugasan.id) }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+            <i class="ti ti-eye me-1" aria-hidden="true"></i> Lihat Penugasan
+        </a>
         {% endif %}
-
     </div>
-
-</div>
+{% endcall %}

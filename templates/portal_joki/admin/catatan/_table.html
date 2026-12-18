@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {# ============================================================
    CATATAN HARIAN - RIWAYAT CATATAN
 
@@ -65,7 +67,7 @@
     <div class="table-responsive pj-table-scroll">
 
 
-        <table class="table table-vcenter table-hover catatan-table pj-table--comfortable mb-0">
+        <table class="table table-vcenter table-hover catatan-table pj-table--compact mb-0">
 
 
             {# =================================================
@@ -273,31 +275,12 @@
 
                         <td colspan="8">
 
-                            <div class="catatan-empty-state pj-empty-state">
-
-
-                                {# Ikon ilustrasi kondisi kosong. #}
-                                <span class="empty-icon pj-empty-state__icon">
-
-                                    <i
-                                        class="ti ti-folder-open"
-                                        aria-hidden="true"
-                                    ></i>
-
-                                </span>
-
-
-                                {# Judul empty state. #}
-                                <h3>Belum ada catatan</h3>
-
-
-                                {# Penjelasan dan arahan kepada pengguna. #}
-                                <p>
-                                    Belum ada transaksi untuk tanggal ini.
-                                    Tambahkan catatan melalui form di samping.
-                                </p>
-
-                            </div>
+                            {{ pj_empty_state(
+                                "Belum ada catatan",
+                                "Belum ada transaksi untuk tanggal ini. Tambahkan catatan melalui form di samping.",
+                                "ti ti-folder-open",
+                                "pj-empty-state--table"
+                            ) }}
 
                         </td>
 

@@ -94,13 +94,7 @@
             }
 
             const button = this;
-            const originalButton = button.innerHTML;
-
-            button.disabled = true;
-            button.innerHTML = `
-                <span class="spinner-border spinner-border-sm me-1"></span>
-                Menyimpan...
-            `;
+            window.PortalJokiLoading.startButtonLoading(button, 'Menyimpan...');
 
             try {
                 const formData = new FormData();
@@ -140,8 +134,7 @@
                 );
 
             } finally {
-                button.disabled = false;
-                button.innerHTML = originalButton;
+                window.PortalJokiLoading.stopButtonLoading(button);
             }
         });
     }

@@ -1,4 +1,5 @@
 {% extends "base/portal_joki/joki/base.html" %}
+{% from "components/_macros.html" import pj_empty_state %}
 
 {% block title %}Dashboard{% endblock %}
 {% block extra_styles %}
@@ -8,7 +9,8 @@
 
 <div class="pj-dashboard">
 
-    {% include "portal_joki/joki/partials/dashboard/_summary.html" %}
+    {% include "portal_joki/joki/partials/dashboard/_header.html" %}
+    {% include "portal_joki/joki/partials/dashboard/_statistics.html" %}
 
     <!-- MAIN GRID -->
     <div class="pj-grid pj-grid-main mt-3">
@@ -41,7 +43,7 @@
                 } %}
 
                 <div class="table-responsive">
-                    <table class="table pj-table">
+                    <table class="table pj-table pj-table--comfortable">
 
                         <thead>
                             <tr>
@@ -79,11 +81,11 @@
 
                                     <td>
                                         {% if status %}
-                                            <span class="badge bg-{{ status[0] }}">
+                                            <span class="pj-status-pill pj-status-pill--{{ status[0] }}">
                                                 {{ status[1] }}
                                             </span>
                                         {% else %}
-                                            <span class="badge bg-secondary">
+                                            <span class="pj-status-pill pj-status-pill--secondary">
                                                 Lainnya
                                             </span>
                                         {% endif %}
@@ -106,11 +108,11 @@
 
             {% else %}
 
-                <div class="pj-empty">
-                    <i class="ti ti-calendar-off" aria-hidden="true"></i>
-                    <b>Belum ada penugasan hari ini</b>
-                    <span>Penugasan baru akan muncul di halaman ini.</span>
-                </div>
+                {{ pj_empty_state(
+                    "Belum ada penugasan hari ini",
+                    "Penugasan baru akan muncul di halaman ini.",
+                    "ti ti-calendar-off"
+                ) }}
 
             {% endif %}
 
@@ -185,7 +187,7 @@
         {% if recent_uploads %}
 
             <div class="table-responsive">
-                <table class="table pj-table">
+                <table class="table pj-table pj-table--comfortable">
 
                     <thead>
                         <tr>
@@ -233,11 +235,12 @@
 
         {% else %}
 
-            <div class="pj-empty compact">
-                <i class="ti ti-cloud-upload" aria-hidden="true"></i>
-                <b>Belum ada riwayat upload</b>
-                <span>Hasil pekerjaan yang sudah dikirim akan muncul di sini.</span>
-            </div>
+            {{ pj_empty_state(
+                "Belum ada riwayat upload",
+                "Hasil pekerjaan yang sudah dikirim akan muncul di sini.",
+                "ti ti-cloud-upload",
+                "pj-empty-state--compact"
+            ) }}
 
         {% endif %}
 

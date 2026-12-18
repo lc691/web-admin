@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================
 PORTAL JOKI ADMIN - REKAP PER KLOTER
@@ -113,7 +115,7 @@ Standar:
         {# Table #}
         <div class="table-responsive">
 
-            <table class="table table-vcenter card-table">
+            <table class="table table-vcenter card-table pj-table--comfortable">
 
                 <thead>
                     <tr>
@@ -186,22 +188,11 @@ Standar:
                     <tr>
                         <td colspan="6" class="text-center py-5">
 
-                            <div class="empty">
-
-                                <div class="empty-icon">
-                                    <i class="ti ti-layers-subtract"></i>
-                                </div>
-
-                                <p class="empty-title">
-                                    Belum ada data kloter
-                                </p>
-
-                                <p class="empty-subtitle text-secondary">
-                                    Tidak ditemukan aktivitas kloter
-                                    pada tanggal yang dipilih.
-                                </p>
-
-                            </div>
+                            {{ pj_empty_state(
+                                    "Belum ada data kloter",
+                                    "Tidak ditemukan aktivitas kloter pada tanggal yang dipilih.",
+                                    "ti ti-layers-subtract"
+                                ) }}
 
                         </td>
                     </tr>

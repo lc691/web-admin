@@ -195,6 +195,20 @@ class NotificationService:
         )
 
     @staticmethod
+    def admin_recipient_id(admin: Dict[str, Any]) -> int:
+        """Map a login identity to a notification ID without ID collisions."""
+        raw_id = admin.get("user_id") or admin.get("id")
+        try:
+            admin_id = int(raw_id)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Identitas Admin tidak valid.") from exc
+        if admin_id < 1:
+            raise ValueError("Identitas Admin tidak valid.")
+        if admin.get("auth_source") == "portal_joki_admin_users":
+            return -admin_id
+        return admin_id
+
+    @staticmethod
     def inbox(
         recipient_type: str,
         recipient_id: int,
@@ -227,7 +241,9 @@ class NotificationService:
             recipient_id = int(recipient_id)
         except (TypeError, ValueError):
             return False
-        if notification_id < 1 or recipient_id < 1:
+        if notification_id < 1 or recipient_id == 0:
+            return False
+        if recipient_type == "joki" and recipient_id < 1:
             return False
         return NotificationRepository.mark_read(
             notification_id,

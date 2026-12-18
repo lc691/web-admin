@@ -143,11 +143,13 @@ class UploadFeatureServiceTests(unittest.TestCase):
                     data=b"GIF89aimage",
                     original_filename="../../hasil.jpg",
                     catatan="",
+                    joki_id=9,
                     joki_name="Joki",
                 )
             stored_path = Path(execute.call_args.kwargs["file_path"])
             self.assertTrue(stored_path.is_file())
             self.assertEqual(result.upload_id, 44)
+            self.assertEqual(execute.call_args.kwargs["expected_joki_id"], 9)
             self.assertTrue(any("notifikasi" in warning.lower() for warning in result.warnings))
 
     def test_notification_delivery_false_is_reported_after_upload_commit(self):
@@ -173,6 +175,7 @@ class UploadFeatureServiceTests(unittest.TestCase):
                     data=b"GIF89aimage",
                     original_filename="hasil.jpg",
                     catatan="",
+                    joki_id=9,
                     joki_name="Joki",
                 )
             stored_path = Path(execute.call_args.kwargs["file_path"])

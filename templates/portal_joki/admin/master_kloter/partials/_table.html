@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================================
 MODULE      : Master Kloter
@@ -87,7 +89,7 @@ NOTES       :
 
     <div class="table-responsive pj-table-scroll">
 
-        <table class="table table-vcenter table-hover card-table mb-0">
+        <table class="table table-vcenter table-hover card-table mb-0 pj-table--comfortable">
 
             {# Table Head #}
             <thead>
@@ -167,12 +169,12 @@ NOTES       :
                     {# Account Status #}
                     <td>
                         {% if item.aktif %}
-                            <span class="kloter-status active">
+                            <span class="kloter-status active pj-status-pill pj-status-pill--success">
                                 <i class="ti ti-check"></i>
                                 Aktif
                             </span>
                         {% else %}
-                            <span class="kloter-status inactive">
+                            <span class="kloter-status inactive pj-status-pill pj-status-pill--danger">
                                 <i class="ti ti-x"></i>
                                 Nonaktif
                             </span>
@@ -248,43 +250,25 @@ NOTES       :
                 <tr>
                     <td colspan="8" class="p-0">
 
-                        <div class="kloter-empty">
-
-                            <div class="kloter-empty-content">
-
-                                <div class="kloter-empty-icon">
-                                    <i class="ti ti-database-off"></i>
-                                </div>
-
-                                <h3 class="kloter-empty-title">
-                                    Data Kloter Belum Tersedia
-                                </h3>
-
-                                <p class="kloter-empty-description">
-                                    {% if keyword %}
-                                        Tidak ditemukan hasil untuk
-                                        "{{ keyword }}".
-                                    {% else %}
-                                        Silakan tambahkan data Kloter
-                                        terlebih dahulu.
-                                    {% endif %}
-                                </p>
-
-                                {% if not keyword %}
-                                    <a
-                                        href="/admin/portal-joki/kloter/add"
-                                        class="btn btn-primary btn-sm"
-                                    >
-                                        <i class="ti ti-plus me-1"></i>
-                                        Tambah Kloter
-                                    </a>
-                                {% endif %}
-
-                            </div>
-
-                        </div>
-
-                    </td>
+                        {% if keyword %}
+                        {{ pj_empty_state(
+                            "Data Kloter Tidak Ditemukan",
+                            "Tidak ditemukan hasil untuk \"" ~ keyword ~ "\".",
+                            "ti ti-database-off",
+                            "pj-empty-state--table"
+                        ) }}
+                    {% else %}
+                        {% call pj_empty_state(
+                            "Data Kloter Belum Tersedia",
+                            "Silakan tambahkan data Kloter terlebih dahulu.",
+                            "ti ti-database-off",
+                            "pj-empty-state--table"
+                        ) %}
+                            <a href="/admin/portal-joki/kloter/add" class="btn btn-primary btn-sm">
+                                <i class="ti ti-plus me-1" aria-hidden="true"></i> Tambah Kloter
+                            </a>
+                        {% endcall %}
+                    {% endif %}</td>
                 </tr>
 
                 {% endfor %}

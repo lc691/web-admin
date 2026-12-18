@@ -36,6 +36,7 @@ from app.portal_joki.auth import (
     api_error,
     api_success,
     authenticate_admin,
+    authenticate_admin_account,
     authenticate_joki,
     build_user_response,
     clear_auth_cookie,
@@ -47,6 +48,7 @@ from app.portal_joki.auth import (
     set_preauth_csrf_cookie,
 )
 
+from app.portal_joki.modules.admin_activity.service import AdminActivityService
 from app.utils.logger import log
 
 
@@ -165,18 +167,20 @@ async def android_login(
     # ADMIN AUTHENTICATION
     # --------------------------------------------------------
 
-    if authenticate_admin(username, password):
+    admin_account = authenticate_admin_account(username, password)
+    if admin_account:
         session_data = {
-            "user_id": 1,
-            "username": username,
+            "user_id": admin_account["user_id"],
+            "username": admin_account["username"],
+            "full_name": admin_account.get("full_name"),
             "role": "admin",
+            "auth_source": admin_account["auth_source"],
             "login_time": datetime.now().isoformat(),
             "ip_address": client_ip,
         }
-
         user_data = {
-            "id": 1,
-            "username": username,
+            "id": admin_account["user_id"],
+            "username": admin_account["username"],
             "role": "admin",
         }
 
@@ -275,6 +279,15 @@ async def android_login(
             status_code=500,
         )
 
+    if admin_account:
+        AdminActivityService.record(
+            admin_id=(int(admin_account["user_id"]) if admin_account["auth_source"] == "portal_joki_admin_users" else None),
+            username=admin_account["username"], action="LOGIN", module="AUTH",
+            entity="AdminUser",
+            entity_id=(str(admin_account["user_id"]) if admin_account["auth_source"] == "portal_joki_admin_users" else None),
+            ip_address=client_ip, user_agent=request.headers.get("user-agent"),
+            description="Admin Android login successful",
+        )
     response = api_success(
         message="Login berhasil.",
         user=user_data,

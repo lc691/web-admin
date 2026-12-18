@@ -45,15 +45,11 @@
     {# Font utama Portal Joki Admin #}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
 
     {# Komponen UI reusable Portal Joki #}
     <link
         rel="stylesheet"
-        href="/assets/css/core/portal-joki-components.css"
+        href="/assets/css/core/portal-joki-components.css?v=20261218-feedback-theme-2"
     >
 
     {# Sistem notifikasi global #}
@@ -71,6 +67,9 @@
 
 {% block module_scripts %}
     {{ super() }}
+
+    <script src="/assets/js/modules/portal_joki/common/button-loading.js?v=20261218-loading-1"></script>
+    <script src="/assets/js/modules/portal_joki/common/form-validation.js?v=20261218-feedback-theme-2"></script>
 
     {# Pengelolaan CSRF untuk request Portal Joki #}
     <script src="/assets/js/core/portal_joki_admin_csrf.js"></script>

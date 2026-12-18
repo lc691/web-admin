@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================================
 MODULE      : Master Joki
@@ -55,7 +57,7 @@ FEATURES    :
         ===================================================== -->
     <div class="table-responsive pj-table-scroll">
 
-        <table class="table table-vcenter card-table table-hover joki-data-table">
+        <table class="table table-vcenter card-table table-hover joki-data-table pj-table--comfortable">
 
             <!-- Table Header -->
             <thead>
@@ -144,14 +146,14 @@ FEATURES    :
 
                         {% if joki.aktif %}
 
-                            <span class="joki-status active">
+                            <span class="joki-status active pj-status-pill pj-status-pill--success">
                                 <i class="ti ti-circle-check"></i>
                                 Aktif
                             </span>
 
                         {% else %}
 
-                            <span class="joki-status inactive">
+                            <span class="joki-status inactive pj-status-pill pj-status-pill--danger">
                                 <i class="ti ti-circle-x"></i>
                                 Nonaktif
                             </span>
@@ -168,7 +170,7 @@ FEATURES    :
                             <!-- Edit Joki -->
                             <button
                                 type="button"
-                                class="btn btn-sm btn-outline-primary"
+                                class="btn btn-sm btn-icon btn-outline-primary"
                                 title="Edit Joki"
                                 data-bs-toggle="modal"
                                 data-bs-target="#modalEditJoki"
@@ -188,7 +190,7 @@ FEATURES    :
                             <!-- Reset Password -->
                             <button
                                 type="button"
-                                class="btn btn-sm btn-outline-warning"
+                                class="btn btn-sm btn-icon btn-outline-warning"
                                 title="Reset Password"
                                 data-bs-toggle="modal"
                                 data-bs-target="#modalResetPassword"
@@ -206,7 +208,7 @@ FEATURES    :
                                 <!-- Nonaktifkan -->
                                 <button
                                     type="button"
-                                    class="btn btn-sm btn-outline-danger"
+                                    class="btn btn-sm btn-icon btn-outline-danger"
                                     title="Nonaktifkan"
                                     data-bs-toggle="modal"
                                     data-bs-target="#modalDeactivateJoki"
@@ -228,7 +230,7 @@ FEATURES    :
 
                                     <button
                                         type="submit"
-                                        class="btn btn-sm btn-outline-success"
+                                        class="btn btn-sm btn-icon btn-outline-success"
                                         title="Aktifkan Kembali"
                                     >
                                         <i class="ti ti-user-check"></i>
@@ -250,55 +252,29 @@ FEATURES    :
                     ================================================= -->
                 <tr>
                     <td colspan="8" class="p-0">
-                        <div class="joki-empty">
-
-                            <div class="joki-empty-content">
-
-                                <div class="joki-empty-icon">
-                                    <i class="ti ti-users"></i>
-                                </div>
-
-                                {% if q or (status and status != 'all') %}
-                                    <h3 class="joki-empty-title">
-                                        Data Joki Tidak Ditemukan
-                                    </h3>
-
-                                    <p class="joki-empty-description">
-                                        Tidak ada joki yang sesuai dengan pencarian atau filter yang dipilih.
-                                    </p>
-
-                                    <a
-                                        href="/admin/portal-joki/joki"
-                                        class="btn btn-outline-primary"
-                                    >
-                                        <i class="ti ti-refresh me-1"></i>
-                                        Reset Filter
-                                    </a>
-
-                                {% else %}
-                                    <h3 class="joki-empty-title">
-                                        Belum Ada Data Joki
-                                    </h3>
-
-                                    <p class="joki-empty-description">
-                                        Silakan tambahkan akun joki terlebih dahulu.
-                                    </p>
-
-                                    <button
-                                        type="button"
-                                        class="btn btn-primary joki-primary-btn"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#modalCreateJoki"
-                                    >
-                                        <i class="ti ti-plus me-1"></i>
-                                        Tambah Joki
-                                    </button>
-                                {% endif %}
-
-                            </div>
-
-                        </div>
-                    </td>
+                        {% if q or (status and status != 'all') %}
+                        {% call pj_empty_state(
+                            "Data Joki Tidak Ditemukan",
+                            "Tidak ada joki yang sesuai dengan pencarian atau filter yang dipilih.",
+                            "ti ti-users",
+                            "pj-empty-state--table"
+                        ) %}
+                            <a href="/admin/portal-joki/joki" class="btn btn-outline-primary">
+                                <i class="ti ti-refresh me-1" aria-hidden="true"></i> Reset Filter
+                            </a>
+                        {% endcall %}
+                    {% else %}
+                        {% call pj_empty_state(
+                            "Belum Ada Data Joki",
+                            "Silakan tambahkan akun joki terlebih dahulu.",
+                            "ti ti-users",
+                            "pj-empty-state--table"
+                        ) %}
+                            <button type="button" class="btn btn-primary joki-primary-btn" data-bs-toggle="modal" data-bs-target="#modalCreateJoki">
+                                <i class="ti ti-plus me-1" aria-hidden="true"></i> Tambah Joki
+                            </button>
+                        {% endcall %}
+                    {% endif %}</td>
                 </tr>
 
                 {% endfor %}

@@ -1,10 +1,10 @@
-{% from "partials/components/admin_stat_card.html" import admin_stat_card %}
+{% from "components/_macros.html" import pj_stat_card %}
 
-<div class="row g-3 mb-4">
-    {{ admin_stat_card("Total Tugas", stats.total_tasks, "list-check", "blue") }}
-    {{ admin_stat_card("Selesai", stats.completed, "check", "green") }}
-    {{ admin_stat_card("Pending", stats.pending, "clock", "amber") }}
-    {{ admin_stat_card("Revisi", stats.revision, "rotate", "red") }}
-    {{ admin_stat_card("Joki Aktif", stats.total_joki, "users", "purple") }}
-    {{ admin_stat_card("Completion Rate", stats.completion_rate, "percentage", "cyan", "%") }}
+<div class="pj-stat-grid pj-stat-grid--three-col mb-4" aria-label="Ringkasan statistik Portal Joki">
+    {{ pj_stat_card("Total Tugas", stats.total_tasks, icon="list-check", description="Jumlah seluruh penugasan", tone="blue") }}
+    {{ pj_stat_card("Selesai", stats.completed, icon="check", description="Penugasan yang sudah selesai", tone="green") }}
+    {{ pj_stat_card("Pending", stats.pending, icon="clock", description="Penugasan yang masih menunggu dikerjakan", tone="amber") }}
+    {{ pj_stat_card("Revisi", stats.revision, icon="rotate", description="Penugasan yang perlu diperbaiki", tone="red") }}
+    {{ pj_stat_card("Joki Aktif", stats.total_joki, icon="users", description="Joki aktif yang menerima tugas", tone="purple") }}
+    {{ pj_stat_card("Completion Rate", stats.completion_rate, icon="percentage", description="Persentase tugas yang sudah selesai", tone="cyan", suffix="%") }}
 </div>

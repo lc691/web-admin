@@ -81,9 +81,6 @@
 }
 
 .master-kloter-page .kloter-primary-btn {
-    min-height: 40px;
-    padding-inline: 1rem;
-    border-radius: 9px;
     white-space: nowrap;
 }
 
@@ -159,14 +156,6 @@
     flex-wrap: wrap;
 }
 
-.master-kloter-page .kloter-filter,
-.master-kloter-page .kloter-bulk-status {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    flex-wrap: wrap;
-}
-
 .master-kloter-page .kloter-search {
     flex: 1;
     min-width: min(360px, 100%);
@@ -196,20 +185,6 @@
     border-bottom: 1px solid var(--tblr-border-color);
 }
 
-.master-kloter-page .kloter-table-card .table thead th {
-    background: var(--tblr-bg-surface-secondary);
-    color: var(--tblr-secondary);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.045em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.master-kloter-page .kloter-table-card .table tbody td {
-    vertical-align: middle;
-}
-
 .master-kloter-page .kloter-code {
     display: inline-flex;
     align-items: center;
@@ -226,27 +201,6 @@
 /* ==========================================================================
    7. STATUS BADGES
    ========================================================================== */
-
-.master-kloter-page .kloter-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.32rem 0.65rem;
-    border-radius: 2rem;
-    font-size: 0.75rem;
-    font-weight: 650;
-    white-space: nowrap;
-}
-
-.master-kloter-page .kloter-status.active {
-    background: var(--tblr-success-lt);
-    color: var(--tblr-success);
-}
-
-.master-kloter-page .kloter-status.inactive {
-    background: var(--tblr-danger-lt);
-    color: var(--tblr-danger);
-}
 
 
 /* ==========================================================================
@@ -266,61 +220,18 @@
    9. EMPTY STATE
    ========================================================================== */
 
-.master-kloter-page .kloter-empty {
-    padding: 3.25rem 1rem;
-    color: var(--tblr-muted);
-    text-align: center;
-}
-
-.master-kloter-page .kloter-empty .icon {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: var(--tblr-secondary);
-    opacity: 0.65;
-}
-
-
 /* ==========================================================================
   10. PAGINATION
    ========================================================================== */
-
-.master-kloter-page .kloter-pagination {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding: 0.25rem 0;
-}
-
-.master-kloter-page .kloter-pagination .pagination {
-    margin: 0;
-}
 
 
 /* ==========================================================================
   11. FORM COMPONENTS
    ========================================================================== */
 
-.master-kloter-page .kloter-form-card .card-header,
-.master-kloter-page .kloter-form-card .card-footer {
-    background: transparent;
-}
-
-.master-kloter-page .kloter-form-card .form-label {
-    font-weight: 600;
-}
-
 .master-kloter-page .kloter-form-card .required {
     color: var(--tblr-danger);
 }
-
-.master-kloter-page .kloter-form-card .form-hint {
-    margin-top: 0.35rem;
-    color: var(--tblr-secondary);
-    font-size: 0.78rem;
-}
-
 
 /* ==========================================================================
   12. RESPONSIVE - TABLET & MOBILE

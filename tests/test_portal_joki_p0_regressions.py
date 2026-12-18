@@ -8,6 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+from fastapi import HTTPException
 from jinja2 import ChainableUndefined, Environment, FileSystemLoader, TemplateNotFound
 
 from app.portal_joki.presentation.joki.assignments import create as create_route
@@ -18,69 +19,28 @@ logging.disable(logging.CRITICAL)
 
 
 class JokiAssignmentCreateContractTests(unittest.TestCase):
-    def _call_route(self, execute_mock, **overrides):
-        payload = {
-            "request": object(),
-            "tanggal": "2026-12-06",
-            "joki_id": 7,
-            "kloter_id": 2,
-            "absen_awal": 1,
-            "absen_akhir": 4,
-            "target_judul": 100,
-            "instruksi": "Instruksi pengujian yang valid",
-            "deadline": "2026-12-08",
-            "csrf_token": "test-token",
-            "user": {"id": 7, "kode": "J-7"},
-        }
-        payload.update(overrides)
-        service_patch = (
-            patch.object(create_route.CreateService, "execute", execute_mock)
-            if execute_mock is not None
-            else nullcontext()
+    def test_joki_role_cannot_create_assignment_through_legacy_handler(self):
+        request = SimpleNamespace(
+            state=SimpleNamespace(user={"role": "joki", "id": 7, "kode": "J-7"})
         )
-        with patch.object(create_route, "require_csrf_token"), service_patch:
-            return asyncio.run(create_route.create_penugasan(**payload))
-
-    def test_valid_form_dates_are_passed_to_service_as_date_objects(self):
-        execute_mock = Mock(
-            return_value=SimpleNamespace(success=True, message="Berhasil")
-        )
-
-        response = self._call_route(execute_mock)
-
-        self.assertEqual(response.status_code, 200)
-        kwargs = execute_mock.call_args.kwargs
-        self.assertIsInstance(kwargs["tanggal"], date)
-        self.assertIsInstance(kwargs["deadline"], date)
-        self.assertEqual(kwargs["tanggal"].isoformat(), "2026-12-06")
-        self.assertEqual(kwargs["deadline"].isoformat(), "2026-12-08")
-
-    def test_empty_deadline_completes_real_service_after_repository_commit(self):
-        with patch(
-            "app.portal_joki.services.assignments.create_service.PenugasanRepository.create",
-            return_value=777,
-        ) as repository_create:
-            response = self._call_route(None, deadline=None)
-
-        self.assertEqual(response.status_code, 200)
-        self.assertTrue(json.loads(response.body)["success"])
-        repository_create.assert_called_once()
-
-    def test_invalid_dates_return_400_before_calling_service(self):
-        for field, value in (
-            ("tanggal", "06/12/2026"),
-            ("deadline", "bukan-tanggal"),
+        with (
+            patch.object(
+                create_route,
+                "require_admin",
+                side_effect=HTTPException(status_code=403),
+            ),
+            patch.object(create_route.AssignmentService, "create") as create,
         ):
-            with self.subTest(field=field):
-                execute_mock = Mock(
-                    return_value=SimpleNamespace(success=True, message="Berhasil")
-                )
-                response = self._call_route(execute_mock, **{field: value})
+            with self.assertRaises(HTTPException) as raised:
+                asyncio.run(create_route.create_penugasan(
+                    request=request, tanggal="2026-12-06", joki_id=7,
+                    kloter_id=2, absen_awal=1, absen_akhir=4,
+                    target_judul=100, instruksi="Instruksi pengujian yang valid",
+                    deadline="2026-12-08", csrf_token="test-token",
+                ))
 
-                self.assertEqual(response.status_code, 400)
-                body = json.loads(response.body)
-                self.assertFalse(body["success"])
-                execute_mock.assert_not_called()
+        self.assertEqual(raised.exception.status_code, 403)
+        create.assert_not_called()
 
 
 class YearlyReportContractTests(unittest.TestCase):

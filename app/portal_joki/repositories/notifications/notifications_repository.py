@@ -21,16 +21,24 @@ class NotificationRepository:
         with get_dict_cursor_no_commit() as (cursor, _):
             cursor.execute(
                 """
-                SELECT user_id
-                FROM admins
-                ORDER BY user_id
+                SELECT recipient_id
+                FROM (
+                    SELECT user_id::BIGINT AS recipient_id
+                    FROM admins
+                    WHERE user_id IS NOT NULL
+                    UNION
+                    SELECT -id AS recipient_id
+                    FROM portal_joki_admin_users
+                    WHERE is_active = TRUE
+                ) AS admin_recipients
+                ORDER BY recipient_id
                 """
             )
 
             return [
-                int(row["user_id"])
+                int(row["recipient_id"])
                 for row in cursor.fetchall()
-                if row.get("user_id") is not None
+                if row.get("recipient_id") is not None
             ]
 
     @staticmethod

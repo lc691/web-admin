@@ -1,26 +1,10 @@
-<div class="row g-3 mb-4 assignment-stats">
-    <div class="col-6 col-xl-3">
-        <div class="card assignment-stat-card stat-blue"><div class="card-body">
-            <div><span class="stat-label">Total Penugasan</span><div class="stat-value">{{ total|default(0) }}</div><span class="stat-hint">Sesuai filter aktif</span></div>
-            <span class="stat-icon"><i class="ti ti-clipboard-list"></i></span>
-        </div></div>
-    </div>
-    <div class="col-6 col-xl-3">
-        <div class="card assignment-stat-card stat-green"><div class="card-body">
-            <div><span class="stat-label">Halaman</span><div class="stat-value">{{ page|default(1) }}<small> / {{ total_pages|default(1) }}</small></div><span class="stat-hint">Navigasi data</span></div>
-            <span class="stat-icon"><i class="ti ti-files"></i></span>
-        </div></div>
-    </div>
-    <div class="col-6 col-xl-3">
-        <div class="card assignment-stat-card stat-amber"><div class="card-body">
-            <div><span class="stat-label">Batas per Halaman</span><div class="stat-value">{{ limit|default(20) }}</div><span class="stat-hint">Data ditampilkan</span></div>
-            <span class="stat-icon"><i class="ti ti-list-numbers"></i></span>
-        </div></div>
-    </div>
-    <div class="col-6 col-xl-3">
-        <div class="card assignment-stat-card stat-cyan"><div class="card-body">
-            <div><span class="stat-label">Status</span><div class="stat-value stat-status">Monitoring</div><span class="stat-hint">Progres pekerjaan</span></div>
-            <span class="stat-icon"><i class="ti ti-chart-donut"></i></span>
-        </div></div>
-    </div>
+{% from "components/_macros.html" import pj_stat_card %}
+
+{% set page_label = (page|default(1)|string) ~ " / " ~ (total_pages|default(1)|string) %}
+
+<div class="pj-stat-grid mb-4" aria-label="Ringkasan penugasan">
+    {{ pj_stat_card("Total Penugasan", total|default(0), "Sesuai filter aktif", "clipboard-list", "blue") }}
+    {{ pj_stat_card("Halaman", page_label, "Navigasi data", "files", "green") }}
+    {{ pj_stat_card("Batas per Halaman", limit|default(20), "Data ditampilkan", "list-numbers", "amber") }}
+    {{ pj_stat_card("Status", "Monitoring", "Progres pekerjaan", "chart-donut", "cyan") }}
 </div>

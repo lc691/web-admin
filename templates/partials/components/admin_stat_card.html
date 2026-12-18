@@ -1,15 +1,13 @@
 {% macro admin_stat_card(label, value, icon, tone, suffix='') -%}
 <div class="col-6 col-sm-4 col-xl-2">
-    <div class="admin-stat-card">
-        <div class="d-flex align-items-center gap-3">
-            <div class="admin-stat-icon {{ tone }}">
-                <i class="ti ti-{{ icon }}"></i>
-            </div>
-            <div>
-                <div class="admin-stat-value">{{ value|default(0) }}{{ suffix }}</div>
-                <div class="admin-stat-label">{{ label }}</div>
-            </div>
+    <div class="pj-stat-card pj-stat-card--{{ tone }}">
+        <div class="pj-stat-card__content">
+            <div class="pj-stat-card__value">{{ value|default(0) }}{{ suffix }}</div>
+            <div class="pj-stat-card__label">{{ label }}</div>
         </div>
+        <span class="pj-stat-card__icon" aria-hidden="true">
+            <i class="ti ti-{{ icon }}"></i>
+        </span>
     </div>
 </div>
 {%- endmacro %}

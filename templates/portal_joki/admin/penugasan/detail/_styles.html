@@ -563,8 +563,7 @@ Heading dan jumlah review ditampilkan sejajar.
 
 .pj-instruction,
 .pj-instruction-panel__content,
-.pj-upload-split,
-.pj-empty {
+.pj-upload-split {
     background: var(--tblr-bg-surface-secondary);
     border-color: var(--tblr-border-color);
     color: var(--tblr-body-color);
@@ -659,35 +658,6 @@ Heading dan jumlah review ditampilkan sejajar.
 
 .pj-detail-alert {
     margin: 0 0 .25rem;
-    border-radius: .65rem;
-}
-
-.pj-detail-card .form-control,
-.pj-detail-card .form-select {
-    border-color: var(--tblr-border-color);
-    color: var(--tblr-body-color);
-    background-color: var(--tblr-bg-forms, var(--tblr-card-bg, #fff));
-    border-radius: .5rem;
-}
-
-.pj-detail-card .form-control:focus,
-.pj-detail-card .form-select:focus {
-    border-color: rgba(32, 107, 196, .55);
-    box-shadow: 0 0 0 .2rem rgba(32, 107, 196, .10);
-}
-
-.pj-detail-empty {
-    text-align: center;
-}
-
-.pj-detail-empty h3 {
-    color: var(--tblr-body-color);
-    font-size: 1rem;
-    font-weight: 700;
-}
-
-.pj-detail-empty .card-body {
-    padding: 2.5rem 1.25rem;
 }
 
 @media (max-width: 575.98px) {
@@ -720,62 +690,6 @@ Heading dan jumlah review ditampilkan sejajar.
     .pj-related-grid {
         row-gap: 0.75rem;
     }
-}
-
-/* =========================================================
-EMPTY STATE — RELATED INFORMATION
-Override global .pj-empty-state sizing for this inline layout.
-Global theme uses body.portal-joki .pj-empty-state (max-width: 420px).
-========================================================= */
-body.portal-joki .pj-sec .pj-empty-state--inline,
-body.portal-joki .pj-sec .pj-review-empty {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    align-self: stretch;
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    min-height: 110px;
-    gap: .75rem;
-    margin: 0;
-    padding: 1rem;
-    color: var(--app-text-muted);
-    background: var(--app-surface-soft);
-    border: 1px solid var(--app-border);
-    border-radius: var(--app-card-radius, 10px);
-    text-align: center;
-    font-size: .8125rem;
-    line-height: 1.5;
-}
-
-body.portal-joki .pj-sec .pj-empty-state--inline .pj-empty-state__icon {
-    display: inline-flex;
-    flex: 0 0 36px;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    margin: 0;
-    color: var(--app-text-muted);
-    font-size: 1.15rem;
-}
-
-body.portal-joki .pj-sec .pj-empty-state--inline h3,
-body.portal-joki .pj-sec .pj-review-empty span {
-    margin: 0;
-    color: var(--app-text-muted);
-    font-size: .8125rem;
-    font-weight: 500;
-    line-height: 1.5;
-}
-
-body.portal-joki .pj-sec .pj-review-empty i {
-    flex: 0 0 auto;
-    color: var(--app-text-muted);
-    font-size: 1.15rem;
-    opacity: .85;
 }
 
 /* ============================================================

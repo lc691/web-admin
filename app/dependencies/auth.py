@@ -1,5 +1,7 @@
 from fastapi import Depends, HTTPException, Request, status
 from app.portal_joki.repositories.auth.auth_repository import AuthRepository
+from app.portal_joki.repositories.admin_users.admin_user_repository import AdminUserRepository
+from app.utils.logger import log
 
 
 # ==========================================================
@@ -52,6 +54,22 @@ def require_admin(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Akses hanya untuk Admin.",
         )
+
+    if user.get("auth_source") == "portal_joki_admin_users":
+        try:
+            admin_user_id = int(user.get("user_id"))
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Identitas akun Admin tidak valid.")
+        try:
+            active = AdminUserRepository.is_active(admin_user_id)
+        except Exception as exc:
+            log.exception("Failed to validate Portal Joki admin account")
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Akun Admin belum dapat divalidasi.",
+            ) from exc
+        if not active:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Akun Admin sudah dinonaktifkan.")
 
     return user
 

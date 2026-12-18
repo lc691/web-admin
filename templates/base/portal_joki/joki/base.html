@@ -28,7 +28,7 @@
     {# Komponen UI reusable bersama Admin dan Joki #}
     <link
         rel="stylesheet"
-        href="/assets/css/core/portal-joki-components.css"
+        href="/assets/css/core/portal-joki-components.css?v=20261218-feedback-theme-2"
     >
 
     <link
@@ -59,6 +59,8 @@
 {% block module_scripts %}
     {{ super() }}
 
+    <script src="/assets/js/modules/portal_joki/common/button-loading.js?v=20261218-loading-1"></script>
+    <script src="/assets/js/modules/portal_joki/common/form-validation.js?v=20261218-feedback-theme-2"></script>
     <script src="/assets/js/modules/portal_joki/joki/sidebar.js"></script>
 
     <script src="/assets/js/modules/portal_joki/common/notifications.js"></script>

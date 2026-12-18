@@ -111,10 +111,11 @@
     }
 
     function setLoading(loading) {
-        refreshButton.disabled = loading;
-        refreshButton.innerHTML = loading
-            ? '<span class="spinner-border spinner-border-sm me-1" role="status"></span>Memuat...'
-            : '<i class="ti ti-refresh me-1"></i>Muat ulang';
+        if (loading) {
+            window.PortalJokiLoading.startButtonLoading(refreshButton, 'Memuat...');
+        } else {
+            window.PortalJokiLoading.stopButtonLoading(refreshButton);
+        }
     }
 
     async function load() {

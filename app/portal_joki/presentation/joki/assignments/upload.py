@@ -61,6 +61,7 @@ async def _process_upload(
                 data=data,
                 original_filename=file.filename,
                 catatan=catatan,
+                joki_id=joki_id,
                 joki_name=str(user.get("nama") or "Joki"),
             )
         except UploadValidationError as exc:

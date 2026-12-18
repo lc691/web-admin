@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================================
 MODULE      : Review
@@ -65,7 +67,7 @@ NOTES:
 
         <div class="review-detail-status d-flex align-items-center flex-wrap gap-2">
 
-            <span class="status-badge bg-{{ review.status_color|default('secondary') }}">
+            <span class="status-badge pj-status-pill pj-status-pill--{{ review.status_color|default('secondary') }}">
                 {{ review.status_label|default('Unknown') }}
             </span>
 
@@ -129,7 +131,7 @@ NOTES:
         <div class="detail-item">
             <span class="label">Status Review</span>
             <span class="value">
-                <span class="badge bg-{{ review.status_color|default('secondary') }}">
+                <span class="pj-status-pill pj-status-pill--{{ review.status_color|default('secondary') }}">
                     {{ review.status_label|default('Unknown') }}
                 </span>
             </span>
@@ -207,10 +209,10 @@ NOTES:
 
         {% else %}
 
-            <div class="empty-state">
-                <i class="ti ti-message-circle-off"></i>
-                <p>Tidak ada komentar review.</p>
-            </div>
+            {{ pj_empty_state(
+                "Tidak ada komentar review",
+                icon="ti ti-message-circle-off"
+            ) }}
 
         {% endif %}
 
@@ -447,7 +449,7 @@ NOTES:
 
                     <span class="value">
 
-                        <span class="badge bg-{{
+                        <span class="pj-status-pill pj-status-pill--{{
                             'warning' if penugasan.status == 0 else
                             'info' if penugasan.status == 1 else
                             'danger' if penugasan.status == 2 else

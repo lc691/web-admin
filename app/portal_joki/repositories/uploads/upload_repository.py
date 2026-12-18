@@ -33,6 +33,7 @@ class UploadRepository:
         catatan: Optional[str] = None,
         skip_status_check: bool = False,
         completed_status: int = 3,
+        expected_joki_id: Optional[int] = None,
     ) -> Optional[Dict[str, Any]]:
         """
         Membuat upload secara atomik.
@@ -58,7 +59,7 @@ class UploadRepository:
                 # 1. Lock dan ambil status penugasan.
                 cur.execute(
                     """
-                    SELECT id, status
+                    SELECT id, status, joki_id
                     FROM portal_joki_penugasan
                     WHERE id = %s
                     FOR UPDATE
@@ -73,6 +74,16 @@ class UploadRepository:
                         f"Penugasan tidak ditemukan: ID={penugasan_id}"
                     )
                     return None
+
+                if (
+                    expected_joki_id is not None
+                    and int(assignment.get("joki_id") or 0) != int(expected_joki_id)
+                ):
+                    log.warning(
+                        "Upload ditolak karena Joki bukan pemilik penugasan: "
+                        f"penugasan_id={penugasan_id}, joki_id={expected_joki_id}"
+                    )
+                    return {"owner_mismatch": True}
 
                 current_status = assignment["status"]
 

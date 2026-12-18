@@ -1,13 +1,13 @@
-"""Assignment creation endpoints retained from the supplied source."""
+"""Legacy assignment creation alias, restricted to Admin and not router-registered."""
 
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, Form, Request
+from fastapi import APIRouter, Form, Request
 from fastapi.responses import JSONResponse
 
 from app.core.csrf import require_csrf_token
-from app.dependencies.auth import get_current_joki
-from app.portal_joki.services.assignments.create_service import CreateService
+from app.dependencies.auth import require_admin
+from app.portal_joki.modules.assignments.service import AssignmentService
 
 
 router = APIRouter()
@@ -25,20 +25,10 @@ async def create_penugasan(
     instruksi: str = Form(...),
     deadline: str | None = Form(None),
     csrf_token: str = Form(""),
-    user=Depends(get_current_joki),
 ):
-    # Validasi CSRF sebelum menjalankan proses bisnis.
+    # Hanya Admin yang boleh membuat penugasan.
+    admin = require_admin(request)
     require_csrf_token(request, csrf_token)
-
-    # Pastikan Joki hanya dapat membuat penugasan untuk akunnya sendiri.
-    if int(user["id"]) != int(joki_id):
-        return JSONResponse(
-            status_code=403,
-            content={
-                "success": False,
-                "message": "Tidak boleh membuat penugasan untuk akun Joki lain.",
-            },
-        )
 
     try:
         tanggal_date = datetime.strptime(tanggal, "%Y-%m-%d").date()
@@ -56,7 +46,7 @@ async def create_penugasan(
             },
         )
 
-    result = CreateService.execute(
+    result = AssignmentService.create(
         tanggal=tanggal_date,
         joki_id=joki_id,
         kloter_id=kloter_id,
@@ -65,7 +55,7 @@ async def create_penugasan(
         target_judul=target_judul,
         instruksi=instruksi,
         deadline=deadline_date,
-        created_by=user["kode"],
+        created_by=admin.get("username", "admin"),
     )
 
     if not result.success:

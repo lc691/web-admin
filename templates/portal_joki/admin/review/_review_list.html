@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================================
 MODULE      : Daftar Review
@@ -104,7 +106,7 @@ NOTES:
 
                                 {# REVIEW STATUS #}
 
-                                <span class="badge bg-{{ get_status_color(review.status|default(0)) }}">
+                                <span class="pj-status-pill pj-status-pill--{{ get_status_color(review.status|default(0)) }}">
                                     {{ get_status_label(review.status|default(0)) }}
                                 </span>
 
@@ -254,21 +256,11 @@ NOTES:
                EMPTY STATE
                ============================================================== #}
 
-            <div class="empty">
-
-                <div class="empty-icon">
-                    <i class="ti ti-message-circle-off"></i>
-                </div>
-
-                <p class="empty-title">
-                    Tidak Ada Review
-                </p>
-
-                <p class="empty-subtitle text-secondary">
-                    Belum ada review yang sesuai dengan status yang dipilih.
-                </p>
-
-            </div>
+            {{ pj_empty_state(
+                "Tidak Ada Review",
+                "Belum ada review yang sesuai dengan status yang dipilih.",
+                "ti ti-message-circle-off"
+            ) }}
 
         {% endif %}
 

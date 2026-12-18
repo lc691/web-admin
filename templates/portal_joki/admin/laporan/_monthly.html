@@ -30,7 +30,7 @@ Standar:
 
     {# Table #}
     <div class="table-responsive pj-table-scroll">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table pj-table--comfortable">
             <thead>
                 <tr>
                     <th>Tanggal</th>
@@ -61,7 +61,7 @@ Standar:
                         </td>
 
                         <td>
-                            <span class="badge bg-{{ get_status_color(row.get('status', -1)) }}-lt">
+                            <span class="pj-status-pill pj-status-pill--{{ get_status_color(row.get('status', -1)) }}">
                                 {{ get_status_label(row.get('status', -1)) }}
                             </span>
                         </td>

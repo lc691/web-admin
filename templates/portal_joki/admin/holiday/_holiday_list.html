@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================================
 MODULE      : Hari Libur
@@ -36,7 +38,7 @@ NOTES:
        HOLIDAY TABLE
        ============================================================ #}
     <div class="table-responsive pj-table-scroll">
-        <table class="table table-vcenter card-table holiday-table">
+        <table class="table table-vcenter card-table holiday-table pj-table--compact">
 
             {# Table Header #}
             <thead>
@@ -154,17 +156,14 @@ NOTES:
        Ditampilkan oleh JavaScript ketika pencarian tidak menemukan
        baris yang cocok.
        ============================================================ #}
-    <div id="holidayNoSearch" class="holiday-no-search d-none">
-
-        <i class="ti ti-search"></i>
-
-        <div class="fw-semibold">
-            Tidak ada hasil
-        </div>
-
-        <div class="text-secondary small">
-            Coba kata kunci pencarian yang lain.
-        </div>
+    <div id="holidayNoSearch" class="d-none">
+        {{ pj_empty_state(
+            "Tidak ada hasil",
+            "Coba kata kunci pencarian yang lain.",
+            "ti ti-search",
+            "pj-empty-state--inline"
+        ) }}
+    </div>
 
     </div>
 
@@ -174,28 +173,14 @@ NOTES:
        INITIAL EMPTY STATE
        Ditampilkan ketika belum ada data hari libur pada periode ini.
        ============================================================ #}
-    <div class="holiday-empty">
-
-        <span class="holiday-empty-icon">
-            <i class="ti ti-calendar-off"></i>
-        </span>
-
-        <h3>Belum ada hari libur</h3>
-
-        <p>
-            Belum ada data hari libur untuk {{ month_name }} {{ year }}.
-            Tambahkan tanggal libur agar tercatat pada kalender.
-        </p>
-
-        <button
-            type="button"
-            class="btn btn-primary"
-            onclick="openAddModal()"
-        >
-            <i class="ti ti-plus me-1"></i>
-            Tambah Hari Libur
+    {% call pj_empty_state(
+        "Belum ada hari libur",
+        "Belum ada data hari libur untuk " ~ month_name ~ " " ~ year ~ ". Tambahkan tanggal libur agar tercatat pada kalender.",
+        "ti ti-calendar-off"
+    ) %}
+        <button type="button" class="btn btn-primary" onclick="openAddModal()">
+            <i class="ti ti-plus me-1" aria-hidden="true"></i> Tambah Hari Libur
         </button>
-
-    </div>
+    {% endcall %}
 
 {% endif %}

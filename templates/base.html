@@ -62,7 +62,7 @@
     >
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet"
     >
 
@@ -105,7 +105,7 @@
          core/layout.css
     ========================================================== -->
 
-    <link rel="stylesheet" href="/assets/css/core/base.css">
+    <link rel="stylesheet" href="/assets/css/core/base.css?v=20261218-feedback-theme-2">
     <link rel="stylesheet" href="/assets/css/core/components.css">
     <link rel="stylesheet" href="/assets/css/core/modal.css">
     <link rel="stylesheet" href="/assets/css/core/layout.css">
@@ -128,7 +128,7 @@
 
     <!-- Navbar Theme -->
     <link rel="stylesheet" href="/assets/css/themes/tabler/navbar.css">
-    <link rel="stylesheet" href="/assets/css/themes/shared/tokens.css">
+    <link rel="stylesheet" href="/assets/css/themes/shared/tokens.css?v=20261218-feedback-theme-2">
 
 
 
@@ -161,7 +161,7 @@
     {% block extra_styles %}{% endblock %}
 
 
-    <link rel="stylesheet" href="/assets/css/themes/shared/global-theme.css">
+    <link rel="stylesheet" href="/assets/css/themes/shared/global-theme.css?v=20261218-feedback-theme-2">
 
     <!-- =========================================================
          09. CUSTOM HEAD
@@ -332,6 +332,16 @@
 
     <!-- SweetAlert2 -->
     <script src="/assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
+    <script>
+        if (document.body.classList.contains("portal-joki") && window.Swal) {
+            window.Swal = window.Swal.mixin({
+                background: "var(--app-surface)",
+                color: "var(--app-text)",
+                confirmButtonColor: "var(--app-primary)",
+                cancelButtonColor: "var(--app-surface-soft)"
+            });
+        }
+    </script>
 
 
     <!-- =========================================================

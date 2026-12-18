@@ -1,0 +1,8 @@
+{% from "components/_macros.html" import pj_stat_card %}
+
+<div class="pj-stat-grid mb-4" aria-label="Ringkasan statistik penugasan">
+    {{ pj_stat_card("Total Penugasan", summary.total or 0, icon="clipboard-list", description="Jumlah seluruh penugasan Anda", tone="blue") }}
+    {{ pj_stat_card("Pending", summary.pending or 0, icon="clock", description="Penugasan yang masih menunggu dikerjakan", tone="amber") }}
+    {{ pj_stat_card("Revisi", summary.revisi or 0, icon="refresh", description="Penugasan yang perlu diperbaiki", tone="red") }}
+    {{ pj_stat_card("Selesai", summary.selesai or 0, icon="circle-check", description="Penugasan yang sudah selesai", tone="green") }}
+</div>

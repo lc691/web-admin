@@ -11,20 +11,18 @@
 
     if (!button || !feedback || !statusSelect) return;
 
-    var originalButton = button.innerHTML;
-
     function setFeedback(message, type) {
         feedback.className = 'small mt-3 text-' + type;
         feedback.textContent = message;
     }
 
     function setLoading(loading) {
-        button.disabled = loading;
+        if (loading) {
+            window.PortalJokiLoading.startButtonLoading(button, 'Memperbarui...');
+        } else {
+            window.PortalJokiLoading.stopButtonLoading(button);
+        }
         statusSelect.disabled = loading;
-
-        button.innerHTML = loading
-            ? '<span class="spinner-border spinner-border-sm me-2"></span>Memperbarui...'
-            : originalButton;
     }
 
     form.addEventListener('submit', async function (event) {

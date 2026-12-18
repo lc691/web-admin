@@ -18,11 +18,11 @@ router = APIRouter(
     tags=["Portal Joki Penugasan"],
 )
 
+# Route statis /data harus didaftarkan sebelum /{penugasan_id}.
+router.include_router(data_router)
+
 # Daftar dan detail penugasan.
 router.include_router(pages_router)
-
-# Data penugasan.
-router.include_router(data_router)
 
 # Upload hasil pekerjaan.
 router.include_router(upload_router)

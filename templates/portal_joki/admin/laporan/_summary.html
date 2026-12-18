@@ -1,22 +1,21 @@
-{% from "components/_macros.html" import stat_card %}
+{% from "components/_macros.html" import pj_stat_card %}
 
 {% set s = statistik|default({}, true) %}
+{% set cards = [
+    ("Total Penugasan", "total", "clipboard-list", "blue", "Jumlah penugasan dalam laporan."),
+    ("Total Target Judul", "total_target", "music", "cyan", "Akumulasi target judul yang dikerjakan."),
+    ("Menunggu", "pending", "clock", "amber", "Penugasan yang masih menunggu proses."),
+    ("Selesai", "selesai", "circle-check", "green", "Penugasan yang sudah selesai.")
+] %}
 
-<div class="row row-cards mb-3 laporan-summary">
-    {% for label, key, icon, tone in [
-        ('Total Penugasan', 'total', 'ti ti-clipboard-list', 'primary'),
-        ('Total Target Judul', 'total_target', 'ti ti-music', 'info'),
-        ('Menunggu', 'pending', 'ti ti-clock', 'warning'),
-        ('Selesai', 'selesai', 'ti ti-circle-check', 'success')
-    ] %}
-        <div class="col-6 col-lg-3">
-            {{ stat_card(
-                label,
-                s.get(key, 0) if s is mapping else 0,
-                '',
-                icon,
-                tone
-            ) }}
-        </div>
+<div class="pj-stat-grid mb-3" aria-label="Ringkasan laporan">
+    {% for label, key, icon, tone, description in cards %}
+        {{ pj_stat_card(
+            label,
+            s.get(key, 0) if s is mapping else 0,
+            description,
+            icon,
+            tone
+        ) }}
     {% endfor %}
 </div>

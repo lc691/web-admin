@@ -30,7 +30,7 @@
                 ] %}
                     <div class="d-flex justify-content-between align-items-center py-3 {% if not loop.last %}border-bottom{% endif %}">
                         <span class="fw-medium">{{ label }}</span>
-                        <span class="badge bg-{{ color }}-lt">
+                        <span class="pj-status-pill pj-status-pill--{{ color }}">
                             {{ s.get(key, 0) if s is mapping else 0 }}
                         </span>
                     </div>

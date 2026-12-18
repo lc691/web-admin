@@ -34,7 +34,7 @@
                         <div class="task-status">
                             {% set status_map = {0: 'Pending', 1: 'Upload', 2: 'Revisi', 3: 'Selesai'} %}
                             {% set color_map = {0: 'warning', 1: 'info', 2: 'danger', 3: 'success'} %}
-                            <span class="badge bg-{{ color_map[task.status|default(0)] }}">
+                            <span class="pj-status-pill pj-status-pill--{{ color_map[task.status|default(0)] }}">
                                 {{ status_map[task.status|default(0)] }}
                             </span>
                         </div>

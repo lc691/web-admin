@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================
 PORTAL JOKI ADMIN - DETAIL EMPTY STATE
@@ -12,30 +14,16 @@ Kondisi:
 ============================================================
 #}
 
-<div class="card pj-detail-card pj-detail-empty">
-
-    <div class="card-body py-5 text-center">
-
-        {# EMPTY STATE ICON #}
-        <span class="avatar avatar-xl bg-danger-lt text-danger mb-3">
-            <i class="ti ti-alert-circle"></i>
-        </span>
-
-        {# EMPTY STATE MESSAGE #}
-        <h3>Data penugasan tidak tersedia</h3>
-
-        <p class="text-secondary">
-            Penugasan tidak ditemukan atau gagal dimuat.
-        </p>
-
-        {# BACK TO ASSIGNMENT LIST #}
-        <a
-            href="{{ url_for('portal_joki_admin_penugasan') }}"
-            class="btn btn-primary"
-        >
-            Kembali ke daftar
-        </a>
-
+<div class="card pj-detail-card">
+    <div class="card-body py-5">
+        {% call pj_empty_state(
+            "Data penugasan tidak tersedia",
+            "Penugasan tidak ditemukan atau gagal dimuat.",
+            "ti ti-alert-circle"
+        ) %}
+            <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-primary">
+                Kembali ke daftar
+            </a>
+        {% endcall %}
     </div>
-
 </div>

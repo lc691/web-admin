@@ -82,15 +82,15 @@ NOTES:
             if (!currentCycle) return;
             var komentar = rejectCommentElement.value.trim();
             if (!komentar) { Swal.fire('Error', 'Komentar wajib diisi.', 'error'); return; }
-            var button = this; var old = button.innerHTML; button.disabled = true;
-            button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Mengirim...';
+            var button = this;
+            window.PortalJokiLoading.startButtonLoading(button, 'Mengirim...');
             sendCycleAction(currentCycle.penugasanId, currentCycle.nomor, currentCycle.action, komentar)
                 .then(function (data) {
                     if (data.success) { bootstrap.Modal.getInstance(rejectModalElement).hide();
                         Swal.fire('Sukses', data.message, 'success').then(function () { location.reload(); });
                     } else Swal.fire('Error', data.error || 'Gagal memproses review', 'error');
                 }).catch(function (error) { Swal.fire('Error', 'Gagal memproses review: ' + error.message, 'error'); })
-                .finally(function () { button.disabled = false; button.innerHTML = old; currentCycle = null; });
+                .finally(function () { window.PortalJokiLoading.stopButtonLoading(button); currentCycle = null; });
         });
     }
 

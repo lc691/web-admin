@@ -64,6 +64,7 @@ class UploadFeatureService:
         data: bytes,
         original_filename: Optional[str],
         catatan: str,
+        joki_id: int,
         joki_name: str = "Joki",
     ):
         if not data:
@@ -93,6 +94,7 @@ class UploadFeatureService:
                 mime_type=mime_type,
                 file_size=len(data),
                 catatan=catatan,
+                expected_joki_id=joki_id,
             )
         except Exception:
             UploadFeatureService._remove_partial_file(destination)

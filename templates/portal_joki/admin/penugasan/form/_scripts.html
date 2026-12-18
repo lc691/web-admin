@@ -71,8 +71,7 @@
                 return;
             }
             if (button) {
-                button.disabled = true;
-                button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
+                window.PortalJokiLoading.startButtonLoading(button, 'Menyimpan...');
             }
         });
     }

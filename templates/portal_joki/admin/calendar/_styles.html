@@ -269,11 +269,6 @@
     margin-left: auto;
 }
 
-.calendar-page .legend-actions .btn {
-    padding: 0.15rem 0.5rem;
-    font-size: 0.75rem;
-}
-
 /* ============================================================
    5. CALENDAR GRID & DAY HEADER
    ============================================================ */
@@ -637,18 +632,6 @@
    Modal berada di luar .calendar-page.
    ============================================================ */
 
-#dayDetailModal .modal-content {
-    overflow: hidden;
-    border: 1px solid var(--tblr-border-color);
-    border-radius: 16px;
-    box-shadow: 0 18px 55px rgba(24, 36, 51, 0.16);
-}
-
-#dayDetailModal .modal-header,
-#dayDetailModal .modal-footer {
-    border-color: var(--tblr-border-color);
-}
-
 #dayDetailModal .modal-body {
     max-height: 70vh;
     overflow-y: auto;
@@ -661,15 +644,6 @@
 
 #dayDetailModal .modal-body .card:hover {
     transform: translateY(-2px);
-}
-
-#dayDetailModal .table thead th {
-    color: var(--tblr-secondary);
-    background: var(--tblr-bg-surface-secondary);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.055em;
-    white-space: nowrap;
 }
 
 /* Header: title, date, total badge, and close control. */
@@ -692,25 +666,21 @@
 /* Assignment table. */
 #dayDetailModal .table-responsive { border: 1px solid var(--tblr-border-color); border-radius: 10px; }
 #dayDetailModal .table { min-width: 510px; margin-bottom: 0; vertical-align: middle; }
-#dayDetailModal .table thead th { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--tblr-border-color); }
-#dayDetailModal .table tbody td { padding: 0.55rem 0.8rem; color: var(--tblr-body-color); font-size: 0.82rem; }
+
 #dayDetailModal .table tbody tr:last-child td { border-bottom: 0; }
 #dayDetailModal .table tbody tr:hover { background: var(--tblr-bg-surface-secondary); }
 #dayDetailModal .table td .avatar { flex: 0 0 auto; }
 
 /* Footer actions. */
-#dayDetailModal .modal-footer { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.85rem 1.25rem 1rem; }
-#dayDetailModal .modal-footer .btn { min-height: 36px; font-size: 0.82rem; font-weight: 600; }
+#dayDetailModal .modal-footer { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 #dayDetailModal .modal-footer #detailViewAllBtn { margin-right: auto; }
 #dayDetailModal .calendar-detail-modal__spinner { display: inline-block; }
 
 @media (max-width: 575.98px) {
     #dayDetailModal .modal-dialog { margin: 0.5rem; }
-    #dayDetailModal .modal-header { padding: 1rem 1rem 0; }
     #dayDetailModal .calendar-detail-modal__header-top { align-items: flex-start; flex-direction: column; gap: 0.65rem; }
     #dayDetailModal .calendar-detail-modal__header-actions { width: 100%; justify-content: space-between; }
-    #dayDetailModal .modal-body { padding: 1rem; max-height: 65vh; }
-    #dayDetailModal .modal-footer { padding: 0.75rem 1rem; }
+    #dayDetailModal .modal-body { max-height: 65vh; }
     #dayDetailModal .modal-footer .btn { flex: 1 1 auto; }
 }
 
@@ -981,11 +951,6 @@
     .calendar-page .legend-count {
         min-width: 1.2rem;
         font-size: 0.6rem;
-    }
-
-    .calendar-page .legend-actions .btn {
-        padding: 0.1rem 0.35rem;
-        font-size: 0.65rem;
     }
 
     .calendar-page .day-cell.is-today {

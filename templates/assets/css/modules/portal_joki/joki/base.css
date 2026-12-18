@@ -66,10 +66,6 @@
   font-size: 11px
 }
 
-.pj-empty b {
-  color: var(--tblr-body-color)
-}
-
 .pj-login-wrap {
   min-height: 75vh;
   display: grid;
@@ -284,23 +280,6 @@
 
 .pj-table td {
   vertical-align: middle
-}
-
-.pj-empty {
-  text-align: center;
-  padding: 2rem 1rem;
-  color: var(--tblr-muted);
-  display: grid;
-  justify-items: center;
-  gap: 5px
-}
-
-.pj-empty i {
-  font-size: 28px
-}
-
-.pj-empty.compact {
-  padding: 1.2rem
 }
 
 @media(max-width:1000px) {

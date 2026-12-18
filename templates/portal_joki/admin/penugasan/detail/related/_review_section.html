@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================
 MODULE  : Portal Joki — Penugasan Detail
@@ -81,19 +83,19 @@ NOTES:
 
                 {% if review_status == 3 %}
 
-                    <span class="badge bg-success">
+                    <span class="pj-status-pill pj-status-pill--success">
                         Disetujui
                     </span>
 
                 {% elif review_status == 2 %}
 
-                    <span class="badge bg-warning text-dark">
+                    <span class="pj-status-pill pj-status-pill--warning">
                         Revisi
                     </span>
 
                 {% else %}
 
-                    <span class="badge bg-secondary">
+                    <span class="pj-status-pill pj-status-pill--secondary">
                         Status {{ review_status if review_status is not none else '-' }}
                     </span>
 
@@ -129,16 +131,11 @@ NOTES:
         {# ====================================================
            EMPTY STATE
            ==================================================== #}
-        <div class="pj-review-empty" role="status">
-
-            <i
-                class="ti ti-message-off"
-                aria-hidden="true"
-            ></i>
-
-            <span>Belum ada review.</span>
-
-        </div>
+        {{ pj_empty_state(
+            "Belum ada review.",
+            icon="ti ti-message-off",
+            class_name="pj-empty-state--inline"
+        ) }}
 
     {% endif %}
 

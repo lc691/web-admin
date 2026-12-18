@@ -1,0 +1,87 @@
+{% extends "base/portal_joki/admin/global.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block extra_styles %}
+    {{ super() }}
+    <style>
+        .activity-page { color: var(--app-text); }
+        .activity-page .page-heading { margin-bottom: 1rem; }
+        .activity-page .page-heading h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+        .activity-page .page-heading p { color: var(--app-text-muted); margin: .35rem 0 0; font-size: .85rem; }
+        .activity-page .card { border: 1px solid var(--app-border); border-radius: var(--app-card-radius, 12px); }
+        .activity-page .card-header { background: var(--app-surface-soft); border-bottom: 1px solid var(--app-border); }
+
+.activity-description { min-width: 250px; max-width: 480px; white-space: normal; }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="activity-page">
+    <header class="page-heading">
+        <div class="text-uppercase small text-primary fw-bold">Portal Joki / Pengaturan</div>
+        <h1>{{ title }}</h1>
+        <p>Aktivitas perubahan admin yang tercatat di sistem.</p>
+    </header>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="get" action="/admin/portal-joki/pengaturan/aktivitas" class="row g-2 align-items-end">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="activitySearch">Cari aktivitas</label>
+                    <input class="form-control" id="activitySearch" name="q" value="{{ q }}" placeholder="Pengguna, aksi, atau keterangan">
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="activityModule">Modul</label>
+                    <select class="form-select" id="activityModule" name="module">
+                        <option value="">Semua modul</option>
+                        {% for item in modules %}
+                        <option value="{{ item }}" {% if selected_module == item %}selected{% endif %}>{{ item }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 col-md-2 d-flex gap-2">
+                    <button class="btn btn-primary flex-fill" type="submit">Filter</button>
+                    <a class="btn btn-outline-secondary" href="/admin/portal-joki/pengaturan/aktivitas">Reset</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h2 class="card-title mb-0">Riwayat</h2>
+            <span class="text-secondary small">{{ total }} catatan</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-vcenter card-table pj-table--comfortable">
+                <thead>
+                    <tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Modul</th><th>Objek</th><th>Rincian</th><th>IP</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in activities %}
+                    <tr>
+                        <td class="text-secondary text-nowrap small">{{ item.created_at.strftime('%d-%m-%Y %H:%M:%S') if item.created_at else '-' }}</td>
+                        <td><strong>{{ item.username }}</strong></td>
+                        <td><span class="badge bg-blue-lt text-blue">{{ item.action }}</span></td>
+                        <td><span class="badge bg-secondary-lt text-secondary">{{ item.module }}</span></td>
+                        <td class="small">{{ item.entity }}{% if item.entity_id %}<div class="text-secondary">#{{ item.entity_id }}</div>{% endif %}</td>
+                        <td class="activity-description small">{{ item.description or '-' }}</td>
+                        <td class="text-secondary small">{{ item.ip_address or '-' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="7" class="text-center text-secondary py-4">Belum ada aktivitas yang cocok.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="text-secondary small">Halaman {{ page }} dari {{ total_pages }}</span>
+            <div class="btn-list">
+                {% if previous_url %}<a class="btn btn-sm btn-outline-secondary" href="{{ previous_url }}">Sebelumnya</a>{% endif %}
+                {% if next_url %}<a class="btn btn-sm btn-outline-primary" href="{{ next_url }}">Berikutnya</a>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

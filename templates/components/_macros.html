@@ -1,11 +1,13 @@
 {# Shared Admin UI macros. Keep markup primitives here; feature logic remains in modules. #}
 {% macro page_header(title, description='', eyebrow='', icon='', class_name='', title_class='', description_class='') -%}
 <header class="pj-page-header {{ class_name }}">
-  <div class="pj-page-header__content">
-    {% if eyebrow %}<div class="pj-page-eyebrow">{{ eyebrow }}</div>{% endif %}
+  <div class="pj-page-header__main">
     {% if icon %}<span class="pj-page-header__icon" aria-hidden="true"><i class="{{ icon }}"></i></span>{% endif %}
-    <h1 class="pj-page-title page-title {{ title_class }}">{{ title }}</h1>
-    {% if description %}<p class="pj-page-description page-description {{ description_class }}">{{ description }}</p>{% endif %}
+    <div class="pj-page-header__content">
+      {% if eyebrow %}<div class="pj-page-header__eyebrow">{{ eyebrow }}</div>{% endif %}
+      <h1 class="pj-page-header__title {{ title_class }}">{{ title }}</h1>
+      {% if description %}<p class="pj-page-header__description {{ description_class }}">{{ description }}</p>{% endif %}
+    </div>
   </div>
   {% if caller is defined %}<div class="pj-page-header__actions">{{ caller() }}</div>{% endif %}
 </header>
@@ -22,6 +24,17 @@
 </div>
 {%- endmacro %}
 
+{% macro pj_stat_card(label, value, description='', icon='', tone='blue', suffix='', value_class='', value_title='') -%}
+<article class="pj-stat-card pj-stat-card--{{ tone }}">
+  <div class="pj-stat-card__content">
+    <div class="pj-stat-card__label">{{ label }}</div>
+    <div class="pj-stat-card__value {{ value_class }}"{% if value_title %} title="{{ value_title }}"{% endif %}>{{ value|default(0, true) }}{{ suffix }}</div>
+    {% if description %}<div class="pj-stat-card__description">{{ description }}</div>{% endif %}
+  </div>
+  <span class="pj-stat-card__icon" aria-hidden="true"><i class="ti ti-{{ icon }}"></i></span>
+</article>
+{%- endmacro %}
+
 {% macro section_card(title='', description='') -%}
 <section class="pj-section-card">
   {% if title or description %}
@@ -33,12 +46,17 @@
 </section>
 {%- endmacro %}
 
-{% macro empty_state(message, icon='ti ti-inbox', description='') -%}
-<div class="pj-empty-state" role="status">
-  <i class="{{ icon }}" aria-hidden="true"></i>
-  <div class="fw-semibold">{{ message }}</div>
-  {% if description %}<div class="small">{{ description }}</div>{% endif %}
+{% macro pj_empty_state(title, description='', icon='ti ti-inbox', class_name='', role='status') -%}
+<div class="pj-empty-state {{ class_name }}" role="{{ role }}">
+  <span class="pj-empty-state__icon"><i class="{{ icon }}" aria-hidden="true"></i></span>
+  <h3 class="pj-empty-state__title">{{ title }}</h3>
+  {% if description %}<p class="pj-empty-state__description">{{ description }}</p>{% endif %}
+  {% if caller is defined %}<div class="pj-empty-state__actions">{{ caller() }}</div>{% endif %}
 </div>
+{%- endmacro %}
+
+{% macro empty_state(message, icon='ti ti-inbox', description='') -%}
+{{ pj_empty_state(message, description, icon) }}
 {%- endmacro %}
 
 {% macro status_badge(label, tone='secondary') -%}

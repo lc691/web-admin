@@ -16,6 +16,8 @@
    - Module: penugasan/detail/_styles.html
    ============================================================ #}
 
+{% from "components/_macros.html" import pj_stat_card %}
+
 <section
     class="pj-sec"
     aria-label="Statistik Progress"
@@ -69,33 +71,22 @@
            Menyiapkan data untuk ditampilkan secara berulang.
            ==================================================== #}
         {% set statistics = [
-            {'label': 'Target', 'value': progress_target},
-            {'label': 'Upload', 'value': progress_upload},
-            {'label': 'Review', 'value': progress_review},
-            {'label': 'Disetujui', 'value': progress_approved},
-            {'label': 'Revisi', 'value': progress_revision},
-            {'label': 'Ditolak', 'value': progress_rejected}
+            {'label': 'Target', 'value': progress_target, 'icon': 'list-check', 'tone': 'blue'},
+            {'label': 'Upload', 'value': progress_upload, 'icon': 'cloud-upload', 'tone': 'cyan'},
+            {'label': 'Review', 'value': progress_review, 'icon': 'message-check', 'tone': 'purple'},
+            {'label': 'Disetujui', 'value': progress_approved, 'icon': 'check', 'tone': 'green'},
+            {'label': 'Revisi', 'value': progress_revision, 'icon': 'refresh', 'tone': 'amber'},
+            {'label': 'Ditolak', 'value': progress_rejected, 'icon': 'x', 'tone': 'red'}
         ] %}
 
 
         {# ====================================================
            STATISTICS GRID
            ==================================================== #}
-        <div class="row row-cards">
-
+        <div class="pj-stat-grid pj-stat-grid--three-col" aria-label="Statistik progress penugasan">
             {% for item in statistics %}
-
-                <div class="col-12 col-sm-6 col-lg-4">
-
-                    <div class="pj-stat-card">
-                        <span>{{ item.label }}</span>
-                        <strong>{{ item.value|default(0) }}</strong>
-                    </div>
-
-                </div>
-
+                {{ pj_stat_card(item.label, item.value|default(0), icon=item.icon, tone=item.tone) }}
             {% endfor %}
-
         </div>
 
     {% else %}

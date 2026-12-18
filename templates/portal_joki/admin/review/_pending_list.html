@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================================
 MODULE      : Daftar Review
@@ -63,7 +65,7 @@ NOTES:
                 </div>
             </div>
 
-            <span class="badge bg-warning-lt text-warning">
+            <span class="pj-status-pill pj-status-pill--warning">
                 {{ total }} Menunggu Review
             </span>
 
@@ -81,7 +83,7 @@ NOTES:
 
             <div class="table-responsive">
 
-                <table class="table table-vcenter card-table">
+                <table class="table table-vcenter card-table pj-table--comfortable">
 
                     <thead>
                         <tr>
@@ -257,7 +259,7 @@ NOTES:
 
                                 <td>
 
-                                    <span class="badge bg-warning-lt text-warning">
+                                    <span class="pj-status-pill pj-status-pill--warning">
                                         <i class="ti ti-clock me-1"></i>
                                         Menunggu Review
                                     </span>
@@ -340,21 +342,11 @@ NOTES:
                EMPTY STATE
                ========================================================== #}
 
-            <div class="empty py-5">
-
-                <div class="empty-icon">
-                    <i class="ti ti-clipboard-check"></i>
-                </div>
-
-                <p class="empty-title">
-                    Tidak Ada Antrean Review
-                </p>
-
-                <p class="empty-subtitle text-secondary">
-                    Semua upload sudah diproses atau belum ada upload baru.
-                </p>
-
-            </div>
+            {{ pj_empty_state(
+                "Tidak Ada Antrean Review",
+                "Semua upload sudah diproses atau belum ada upload baru.",
+                "ti ti-clipboard-check"
+            ) }}
 
         {% endif %}
 

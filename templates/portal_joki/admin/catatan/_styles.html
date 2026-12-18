@@ -4,28 +4,8 @@
   color: var(--tblr-body-color, #263445)
 }
 
-.catatan-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.35rem
-}
-
-.catatan-date-filter {
-  display: flex;
-  gap: .45rem;
-  align-items: center
-}
-
 .catatan-date-filter input {
-  width: 165px;
-  min-height: 38px
-}
-
-.catatan-date-filter .btn {
-  min-height: 38px
+  width: 165px
 }
 
 .catatan-card {
@@ -33,38 +13,6 @@
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(24, 36, 51, .035);
   overflow: hidden
-}
-
-.catatan-form-card .card-body {
-  padding: 1.1rem
-}
-
-.catatan-form-card .form-label {
-  font-size: .78rem;
-  font-weight: 600;
-  margin-bottom: .4rem
-}
-
-.catatan-form-card .form-control,
-.catatan-form-card .form-select {
-  min-height: 40px;
-  border-radius: 8px;
-  font-size: .84rem
-}
-
-.catatan-form-card textarea.form-control {
-  min-height: auto
-}
-
-.catatan-form-card .input-group-text {
-  background: var(--tblr-bg-surface-secondary, #f2f4f6);
-  font-size: .82rem
-}
-
-.catatan-form-card .form-hint {
-  font-size: .7rem;
-  color: var(--catatan-muted);
-  margin-top: .35rem
 }
 
 .catatan-total-box {
@@ -87,73 +35,13 @@
   color: #2b9b40
 }
 
-.catatan-form-card .card-footer {
-  padding: .9rem 1.1rem;
-  background: transparent
-}
-
-.catatan-form-card .card-footer .btn {
-  min-height: 42px;
-  border-radius: 8px;
-  font-weight: 600
-}
-
-.catatan-table {
-  font-size: .77rem;
-  white-space: nowrap
-}
-
-.catatan-table thead th {
-  font-size: .66rem;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: var(--catatan-muted);
-  font-weight: 700;
-  background: var(--tblr-bg-surface-secondary, #f7f8fa);
-  padding: .8rem .7rem;
-  border-bottom: 1px solid var(--catatan-border)
-}
-
-.catatan-table tbody td {
-  padding: .75rem .7rem;
-  vertical-align: middle
-}
-
-.catatan-table tfoot td {
-  padding: .85rem .7rem;
-  background: var(--tblr-bg-surface-secondary, #f7f8fa);
-  border-top: 1px solid var(--catatan-border)
-}
-
-.catatan-table .btn {
-  border-radius: 7px
-}
-
 .catatan-keterangan {
   max-width: 125px;
   overflow: hidden;
   text-overflow: ellipsis
 }
 
-.catatan-pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: .9rem .15rem
-}
-
-.catatan-pagination .page-link {
-  border-radius: 7px;
-  margin-left: 3px
-}
-
 @media(max-width:767.98px) {
-  .catatan-heading {
-    align-items: flex-start
-  }
-
   .catatan-date-filter {
     width: 100%
   }
@@ -163,24 +51,6 @@
     width: auto
   }
 
-  .catatan-stats .col-6 {
-    padding-left: calc(var(--tblr-gutter-x, .75rem)*.5);
-    padding-right: calc(var(--tblr-gutter-x, .75rem)*.5)
-  }
-
-  .catatan-form-card .card-body {
-    padding: .9rem
-  }
-}
-
-/* Keterangan pendukung statistik Catatan Harian */
-.catatan-stats .pj-stat-card__hint {
-    display: block;
-    margin-top: .3rem;
-    color: var(--app-text-muted);
-    font-size: .7rem;
-    font-weight: 400;
-    line-height: 1.4;
 }
 
 </style>

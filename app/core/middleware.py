@@ -14,11 +14,13 @@ from typing import Optional
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
+from starlette.concurrency import run_in_threadpool
 from itsdangerous import BadSignature
 
 from app.core.auth import read_session
 from app.core.config import settings
 from app.core.policy_loader import get_policy
+from app.portal_joki.modules.admin_activity.service import AdminActivityService
 from app.utils.logger import log
 
 
@@ -141,6 +143,30 @@ async def auth_middleware(request: Request, call_next):
     # --------------------------------------------------------
 
     response = await call_next(request)
+
+    user = getattr(request.state, "user", None)
+    if (
+        user
+        and user.get("role") == "admin"
+        and request.method.upper() in {"POST", "PUT", "PATCH", "DELETE"}
+        and path.startswith("/admin/portal-joki/")
+        and response.status_code < 400
+    ):
+        route = request.scope.get("route")
+        try:
+            await run_in_threadpool(
+                AdminActivityService.record_admin_request,
+                user=dict(user),
+                method=request.method,
+                path=path,
+                route_name=getattr(route, "name", None),
+                route_path=getattr(route, "path", None),
+                status_code=response.status_code,
+                ip_address=request.client.host if request.client else None,
+                user_agent=request.headers.get("user-agent"),
+            )
+        except Exception:
+            log.exception("Failed to record Portal Joki admin request activity")
 
     # --------------------------------------------------------
     # 6. REQUEST LOGGING

@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================
 PORTAL JOKI ADMIN - REKAP PER JOKI
@@ -120,7 +122,7 @@ Standar:
         {# Table #}
         <div class="table-responsive">
 
-            <table class="table table-vcenter card-table">
+            <table class="table table-vcenter card-table pj-table--comfortable">
 
                 <thead>
                     <tr>
@@ -202,22 +204,11 @@ Standar:
                     <tr>
                         <td colspan="7" class="text-center py-5">
 
-                            <div class="empty">
-
-                                <div class="empty-icon">
-                                    <i class="ti ti-users-minus"></i>
-                                </div>
-
-                                <p class="empty-title">
-                                    Belum ada data joki
-                                </p>
-
-                                <p class="empty-subtitle text-secondary">
-                                    Tidak ada aktivitas pada tanggal
-                                    yang dipilih.
-                                </p>
-
-                            </div>
+                            {{ pj_empty_state(
+                                    "Belum ada data joki",
+                                    "Tidak ada aktivitas pada tanggal yang dipilih.",
+                                    "ti ti-users-minus"
+                                ) }}
 
                         </td>
                     </tr>

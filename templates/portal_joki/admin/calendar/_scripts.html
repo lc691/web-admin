@@ -241,31 +241,23 @@ Catatan:
         if (tasks.length === 0) {
             const emptyState = createNode(
                 'div',
-                'text-center py-5'
+                'pj-empty-state'
             );
+            emptyState.setAttribute('role', 'status');
 
-            const icon = createNode(
-                'i',
-                'ti ti-calendar-off'
-            );
-
-            icon.style.fontSize = '3rem';
-            icon.style.color = 'var(--tblr-text-muted)';
-
-            emptyState.appendChild(icon);
-
-            emptyState.appendChild(
+            emptyState.append(
+                createNode(
+                    'i',
+                    'ti ti-calendar-off pj-empty-state__icon'
+                ),
                 createNode(
                     'h5',
-                    'mt-3',
+                    'pj-empty-state__title',
                     'Tidak Ada Tugas'
-                )
-            );
-
-            emptyState.appendChild(
+                ),
                 createNode(
                     'p',
-                    'text-muted',
+                    'pj-empty-state__description',
                     'Tidak ada penugasan pada tanggal ini.'
                 )
             );
@@ -405,7 +397,7 @@ Catatan:
 
         const table = createNode(
             'table',
-            'table table-sm table-vcenter card-table'
+            'table table-sm table-vcenter card-table pj-table--compact'
         );
 
         const head = createNode('thead');
@@ -531,7 +523,7 @@ Catatan:
 
             const statusBadge = createNode(
                 'span',
-                `badge bg-${status.className}-lt text-${status.className}`
+                `pj-status-pill pj-status-pill--${status.className}`
             );
 
             statusBadge.appendChild(

@@ -13,10 +13,10 @@ router = APIRouter(tags=["Portal Joki Admin Notifications"])
 
 
 def _admin_id(admin: dict) -> int:
-    user_id = admin.get("user_id") or admin.get("id")
-    if user_id is None:
-        raise HTTPException(status_code=401, detail="Identitas admin tidak valid.")
-    return int(user_id)
+    try:
+        return NotificationService.admin_recipient_id(admin)
+    except ValueError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
 
 
 @router.get("/notifications", name="portal_joki_admin_notifications_list")

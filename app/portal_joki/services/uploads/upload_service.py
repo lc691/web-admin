@@ -120,6 +120,7 @@ class UploadService:
         catatan: Optional[str] = None,
         auto_update_status: bool = True,
         skip_status_check: bool = False,
+        expected_joki_id: Optional[int] = None,
     ) -> UploadResult:
         """
         Upload file untuk penugasan.
@@ -227,7 +228,11 @@ class UploadService:
                 catatan=catatan,
                 skip_status_check=skip_status_check,
                 completed_status=UploadService.STATUS_SELESAI,
+                expected_joki_id=expected_joki_id,
             )
+
+            if upload_data and upload_data.get("owner_mismatch"):
+                return UploadResult.error("Penugasan tidak ditemukan.")
 
             if not upload_data:
                 return UploadResult.error(

@@ -139,36 +139,6 @@
     }
 
 
-    /**
-     * Mengaktifkan status loading pada tombol.
-     */
-    function setButtonLoading(button, loadingText) {
-        if (!button) return;
-
-        button.disabled = true;
-        button.dataset.originalContent = button.innerHTML;
-
-        button.innerHTML =
-            '<span class="spinner-border spinner-border-sm me-2"></span>' +
-            loadingText;
-    }
-
-
-    /**
-     * Mengembalikan tampilan tombol setelah proses selesai.
-     */
-    function resetButton(button) {
-        if (!button) return;
-
-        button.disabled = false;
-
-        if (button.dataset.originalContent) {
-            button.innerHTML = button.dataset.originalContent;
-            delete button.dataset.originalContent;
-        }
-    }
-
-
     /* ==========================================================================
        4. TAMBAH HARI LIBUR
        ========================================================================== */
@@ -262,7 +232,7 @@
 
         if (button.disabled) return;
 
-        setButtonLoading(button, 'Menyimpan...');
+        window.PortalJokiLoading.startButtonLoading(button, 'Menyimpan...');
 
         request(
             id ? endpoints.update : endpoints.create,
@@ -289,7 +259,7 @@
                 notify('error', 'Gagal menyimpan', error.message);
             })
             .finally(function () {
-                resetButton(button);
+                window.PortalJokiLoading.stopButtonLoading(button);
             });
     };
 
@@ -398,7 +368,7 @@
     function performDelete(url, formData, button) {
         if (!button || button.disabled) return;
 
-        setButtonLoading(button, 'Memproses...');
+        window.PortalJokiLoading.startButtonLoading(button, 'Memproses...');
 
         request(url, {
             method: 'POST',
@@ -422,7 +392,7 @@
                 notify('error', 'Gagal menghapus', error.message);
             })
             .finally(function () {
-                resetButton(button);
+                window.PortalJokiLoading.stopButtonLoading(button);
             });
     }
 
@@ -481,7 +451,8 @@
                 showCancelButton: true,
                 confirmButtonText: 'Ya, hapus',
                 cancelButtonText: 'Batal',
-                confirmButtonColor: '#d63939'
+                confirmButtonColor: 'var(--app-danger)',
+                customClass: { confirmButton: 'pj-swal-danger' }
             }).then(function (result) {
                 return result.isConfirmed;
             })
@@ -500,7 +471,7 @@
 
             if (!button || button.disabled) return;
 
-            setButtonLoading(button, 'Menghapus...');
+            window.PortalJokiLoading.startButtonLoading(button, 'Menghapus...');
 
             request(endpoints.bulk, {
                 method: 'POST',
@@ -522,7 +493,7 @@
                     notify('error', 'Gagal menghapus', error.message);
                 })
                 .finally(function () {
-                    resetButton(button);
+                    window.PortalJokiLoading.stopButtonLoading(button);
                 });
         });
     };

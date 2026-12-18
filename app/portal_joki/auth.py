@@ -56,6 +56,8 @@ from app.core.preauth_nonce import PreauthNonceStoreError
 from app.core.templates import templates
 
 from app.portal_joki.services.auth.login_service import LoginService
+from app.portal_joki.modules.admin_users.service import AdminUserService
+from app.portal_joki.modules.admin_activity.service import AdminActivityService
 
 from app.utils.logger import log
 
@@ -203,22 +205,34 @@ def build_user_response(user: dict) -> dict:
 # AUTHENTICATION
 # ============================================================
 
+def authenticate_admin_account(
+    username: str,
+    password: str,
+) -> dict | None:
+    """Authenticate the configured primary admin or a database admin."""
+    if not username or not password:
+        return None
+
+    if (
+        username == settings.ADMIN_USERNAME
+        and verify_password(password, settings.ADMIN_PASSWORD_HASH)
+    ):
+        return {
+            "user_id": 1,
+            "username": settings.ADMIN_USERNAME,
+            "full_name": "Admin Utama",
+            "auth_source": "environment",
+        }
+
+    return AdminUserService.authenticate(username, password)
+
+
 def authenticate_admin(
     username: str,
     password: str,
 ) -> bool:
-    """Memvalidasi credential Admin."""
-
-    if not username or not password:
-        return False
-
-    return (
-        username == settings.ADMIN_USERNAME
-        and verify_password(
-            password,
-            settings.ADMIN_PASSWORD_HASH,
-        )
-    )
+    """Backward-compatible boolean admin authentication helper."""
+    return authenticate_admin_account(username, password) is not None
 
 
 def authenticate_joki(
@@ -494,11 +508,14 @@ async def login(
     # ADMIN LOGIN
     # --------------------------------------------------------
 
-    if authenticate_admin(username, password):
+    admin_account = authenticate_admin_account(username, password)
+    if admin_account:
         session_data = {
-            "user_id": 1,
-            "username": username,
+            "user_id": admin_account["user_id"],
+            "username": admin_account["username"],
+            "full_name": admin_account.get("full_name"),
             "role": "admin",
+            "auth_source": admin_account["auth_source"],
             "login_time": datetime.now().isoformat(),
             "ip_address": client_ip,
         }
@@ -517,6 +534,15 @@ async def login(
             response,
             token,
             remember,
+        )
+
+        AdminActivityService.record(
+            admin_id=(int(admin_account["user_id"]) if admin_account["auth_source"] == "portal_joki_admin_users" else None),
+            username=admin_account["username"], action="LOGIN", module="AUTH",
+            entity="AdminUser",
+            entity_id=(str(admin_account["user_id"]) if admin_account["auth_source"] == "portal_joki_admin_users" else None),
+            ip_address=client_ip, user_agent=request.headers.get("user-agent"),
+            description="Admin web login successful",
         )
 
         clear_preauth_csrf_cookie(response)

@@ -212,6 +212,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!form || !assignment) return;
 
+        const clearAssignmentError = () => {
+            assignment.classList.remove("is-invalid");
+            assignment.removeAttribute("aria-invalid");
+            assignment.removeAttribute("aria-describedby");
+        };
+
+        const markAssignmentError = () => {
+            assignment.classList.add("is-invalid");
+            assignment.setAttribute("aria-invalid", "true");
+            assignment.setAttribute("aria-describedby", "penugasan_id_feedback");
+        };
+
+        assignment.addEventListener("invalid", markAssignmentError);
+        assignment.addEventListener("change", function () {
+            if (assignment.value) clearAssignmentError();
+        });
+
         form.addEventListener("submit", function (event) {
 
             let isValid = true;
@@ -222,12 +239,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 field.classList.remove("is-invalid");
 
             });
+            clearAssignmentError();
 
 
             // Validasi pilihan penugasan.
             if (!assignment.value) {
 
-                assignment.classList.add("is-invalid");
+                markAssignmentError();
 
                 isValid = false;
 
@@ -313,7 +331,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     cancelButtonText: "Batal",
 
-                    confirmButtonColor: "#d63939"
+                    confirmButtonColor: "var(--app-danger)",
+                    customClass: { confirmButton: "pj-swal-danger" }
 
                 }).then(result => {
 

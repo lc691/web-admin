@@ -1,3 +1,5 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
 {#
 ============================================================================
 MODULE      : Penugasan
@@ -18,7 +20,7 @@ NOTES:
 #}
 
 <div class="table-responsive pj-table-scroll">
-    <table class="table table-vcenter table-hover assignment-table mb-0">
+    <table class="table table-vcenter table-hover assignment-table mb-0 pj-table--compact">
 
         {# Table Header #}
         <thead>
@@ -88,7 +90,7 @@ NOTES:
 
                     {# Status Penugasan #}
                     <td>
-                        <span class="badge bg-{{ status_color }}-lt text-{{ status_color }}">
+                        <span class="pj-status-pill pj-status-pill--{{ status_color }}">
                             {{ status_label }}
                         </span>
                     </td>
@@ -130,27 +132,17 @@ NOTES:
 
             <tr>
                 <td colspan="8" class="assignment-empty-cell">
-                    <div class="assignment-empty-state">
-                        <div class="assignment-empty-icon">
-                            <i class="ti ti-clipboard-off"></i>
-                        </div>
-
-                    <h3>Belum Ada Penugasan</h3>
-
-                    <p>
-                        Belum ada data penugasan yang sesuai dengan filter.
-                        Silakan tambahkan penugasan baru atau sesuaikan filter pencarian.
-                    </p>
-
-                    <a
-                        href="{{ url_for('portal_joki_admin_penugasan_create') }}"
-                        class="btn btn-primary btn-sm"
-                    >
-                        <i class="ti ti-plus me-1"></i>
-                        Tambah Penugasan
-                    </a>
-                </div>
-            </td>
+                    {% call pj_empty_state(
+                        "Belum Ada Penugasan",
+                        "Belum ada data penugasan yang sesuai dengan filter. Silakan tambahkan penugasan baru atau sesuaikan filter pencarian.",
+                        "ti ti-clipboard-off",
+                        "pj-empty-state--table"
+                    ) %}
+                        <a href="{{ url_for('portal_joki_admin_penugasan_create') }}" class="btn btn-primary btn-sm">
+                            <i class="ti ti-plus me-1" aria-hidden="true"></i> Tambah Penugasan
+                        </a>
+                    {% endcall %}
+                </td>
 
             </tr>
 

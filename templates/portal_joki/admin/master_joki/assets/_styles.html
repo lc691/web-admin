@@ -65,13 +65,6 @@ NOTES :
     font-size: 1.1rem;
 }
 
-.master-joki-page .joki-primary-btn {
-    min-height: 40px;
-    padding-inline: 1rem;
-    border-radius: 9px;
-    box-shadow: 0 3px 10px rgba(var(--tblr-primary-rgb), 0.16);
-}
-
 /* ============================================================
    PAGE HEADER
    ============================================================ */
@@ -94,9 +87,6 @@ NOTES :
 }
 
 .master-joki-page .joki-primary-btn {
-    min-height: 40px;
-    padding-inline: 1rem;
-    border-radius: 9px;
     white-space: nowrap;
     box-shadow: 0 3px 10px rgba(var(--tblr-primary-rgb), 0.16);
 }
@@ -141,13 +131,6 @@ NOTES :
    3. FILTER
    ============================================================ */
 
-.master-joki-page .joki-filter-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-}
-
 .master-joki-page .joki-search-field {
     position: relative;
     flex: 1 1 300px;
@@ -172,14 +155,6 @@ NOTES :
     min-width: 155px;
 }
 
-.master-joki-page .joki-filter-form .form-control,
-.master-joki-page .joki-filter-form .form-select,
-.master-joki-page .joki-filter-form .btn {
-    min-height: 39px;
-    border-radius: 8px;
-}
-
-
 /* ============================================================
    4. DATA TABLE
    ============================================================ */
@@ -195,22 +170,6 @@ NOTES :
     margin: 0;
     white-space: nowrap;
 }
-
-.master-joki-page .joki-data-table thead th {
-    padding: 0.85rem 1rem;
-    background: var(--tblr-bg-surface-secondary);
-    color: var(--tblr-muted);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.045em;
-    text-transform: uppercase;
-}
-
-.master-joki-page .joki-data-table tbody td {
-    padding: 0.85rem 1rem;
-    vertical-align: middle;
-}
-
 
 /* ============================================================
    5. JOKI IDENTITY
@@ -245,26 +204,6 @@ NOTES :
    6. ACCOUNT STATUS
    ============================================================ */
 
-.master-joki-page .joki-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 650;
-}
-
-.master-joki-page .joki-status.active {
-    background: rgba(47, 179, 68, 0.12);
-    color: var(--tblr-success);
-}
-
-.master-joki-page .joki-status.inactive {
-    background: rgba(214, 57, 57, 0.11);
-    color: var(--tblr-danger);
-}
-
 
 /* ============================================================
    7. ACTION BUTTONS
@@ -278,16 +217,6 @@ NOTES :
     white-space: nowrap;
 }
 
-.master-joki-page .joki-actions .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border-radius: 8px;
-}
-
 .master-joki-page .joki-actions form {
     display: inline-flex;
     margin: 0;
@@ -297,19 +226,6 @@ NOTES :
 /* ============================================================
    8. EMPTY STATE
    ============================================================ */
-
-.master-joki-page .joki-empty {
-    padding: 3.5rem 1rem;
-    color: var(--tblr-muted);
-    text-align: center;
-}
-
-.master-joki-page .joki-empty .icon {
-    margin-bottom: 0.75rem;
-    color: var(--tblr-secondary);
-    font-size: 2.6rem;
-}
-
 
 /* ============================================================
    9. TABLE FOOTER
@@ -326,39 +242,8 @@ NOTES :
    10. MODAL AND FORM
    ============================================================ */
 
-.master-joki-page .modal .form-label {
-    margin-bottom: 0.4rem;
-    font-weight: 600;
-}
-
 .master-joki-page .modal .required {
     color: var(--tblr-danger);
-}
-
-.master-joki-page .modal .form-hint {
-    color: var(--tblr-muted);
-    font-size: 0.75rem;
-}
-
-.master-joki-page .modal .modal-content {
-    border: 0;
-    border-radius: 14px;
-    box-shadow: 0 16px 50px rgba(20, 36, 60, 0.18);
-}
-
-.master-joki-page .modal .modal-header,
-.master-joki-page .modal .modal-footer {
-    padding: 1rem 1.25rem;
-}
-
-.master-joki-page .modal .modal-body {
-    padding: 1.25rem;
-}
-
-.master-joki-page .modal .form-control,
-.master-joki-page .modal .form-select,
-.master-joki-page .modal .input-group-text {
-    border-radius: 8px;
 }
 
 .master-joki-page .modal .input-group > .form-control {
@@ -408,12 +293,7 @@ NOTES :
         align-items: flex-start;
     }
 
-    .master-joki-page .joki-data-table thead th,
-    .master-joki-page .joki-data-table tbody td {
-        padding: 0.75rem 0.8rem;
-    }
-
-    .master-joki-page .joki-actions {
+.master-joki-page .joki-actions {
         min-width: 112px;
     }
 }

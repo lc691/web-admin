@@ -30,7 +30,7 @@
                         <div class="task-status">
                             {% set review_status_map = {1: 'Approved', 2: 'Revisi', 3: 'Rejected'} %}
                             {% set review_color_map = {1: 'success', 2: 'warning', 3: 'danger'} %}
-                            <span class="badge bg-{{ review_color_map[review.status|default(1)] }}">
+                            <span class="pj-status-pill pj-status-pill--{{ review_color_map[review.status|default(1)] }}">
                                 {{ review_status_map[review.status|default(1)] }}
                             </span>
                         </div>

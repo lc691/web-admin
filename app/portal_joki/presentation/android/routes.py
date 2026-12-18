@@ -9,6 +9,9 @@ from app.portal_joki.presentation.android.admin_routes import router as android_
 from app.portal_joki.presentation.authentication.android.routes import (
     router as android_auth_router,
 )
+from app.portal_joki.presentation.joki.dashboard.routes import (
+    android_router as joki_dashboard_api_router,
+)
 from app.portal_joki.presentation.joki.assignments.queries import (
     android_router as joki_assignment_api_router,
 )
@@ -30,6 +33,10 @@ router.include_router(android_admin_router)
 router.include_router(
     admin_assignment_api_router,
     prefix="/api/portal-joki/admin/penugasan",
+)
+router.include_router(
+    joki_dashboard_api_router,
+    prefix="/api/portal-joki/dashboard",
 )
 router.include_router(
     joki_assignment_api_router,
