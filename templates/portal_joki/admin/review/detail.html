@@ -2,27 +2,24 @@
 ============================================================================
 MODULE      : Review
 FILE        : detail.html
-FUNCTION    : Layout utama dan orchestrator seluruh komponen Detail Review.
+FUNCTION    : Entry point dan orchestrator halaman Detail Review.
 
 LAYOUT:
 - Global Admin Layout
-- Detail Page Header
-- Error State dan Detail Content
-- Reject Modal
-- Edit Comment Modal
 
-DEPENDENCIES:
-- _detail_header.html
-- _detail_content.html
-- _detail_edit_modal.html
-- _detail_styles.html
-- _detail_scripts.html
-- ../_csrf_ajax.html
+COMPONENTS:
+- sections/_page_header.html
+- sections/_content.html
+- modals/_edit_comment.html
+
+ASSETS:
+- assets/_styles.html
+- assets/_scripts.html
+- Global CSRF AJAX
 
 NOTES:
 - Menggunakan Global Admin Layout.
-- Seluruh komponen HTML dipisahkan berdasarkan tanggung jawab.
-- CSS dan JavaScript dikelola melalui partial khusus.
+- Komponen HTML, CSS, dan JavaScript dipisahkan.
 - Mempertahankan variabel, endpoint, dan kontrak JavaScript.
 ============================================================================
 #}
@@ -32,7 +29,7 @@ NOTES:
 
 {# ==========================================================================
    PAGE TITLE
-   ========================================================================== #}
+========================================================================== #}
 
 {% block title %}
     Detail Review
@@ -41,42 +38,33 @@ NOTES:
 
 {# ==========================================================================
    MODULE STYLES
-   ========================================================================== #}
+========================================================================== #}
 
 {% block extra_styles %}
     {{ super() }}
 
-    {% include "portal_joki/admin/review/detail/_detail_styles.html" %}
+    {% include "portal_joki/admin/review/detail/assets/_styles.html" %}
 {% endblock %}
 
 
 {# ==========================================================================
    PAGE CONTENT
-   ========================================================================== #}
+========================================================================== #}
 
 {% block content %}
 
 <div class="review-detail-page">
 
-    {# ----------------------------------------------------------------------
-       PAGE HEADER
-       ---------------------------------------------------------------------- #}
-
-    {% include "portal_joki/admin/review/detail/_detail_header.html" %}
+    {# PAGE HEADER #}
+    {% include "portal_joki/admin/review/detail/sections/_page_header.html" %}
 
 
-    {# ----------------------------------------------------------------------
-       REVIEW CONTENT
-       ---------------------------------------------------------------------- #}
-
-    {% include "portal_joki/admin/review/detail/_detail_content.html" %}
+    {# REVIEW CONTENT #}
+    {% include "portal_joki/admin/review/detail/sections/_content.html" %}
 
 
-    {# ----------------------------------------------------------------------
-       MODALS
-       ---------------------------------------------------------------------- #}
-
-    {% include "portal_joki/admin/review/detail/_detail_edit_modal.html" %}
+    {# EDIT COMMENT MODAL #}
+    {% include "portal_joki/admin/review/detail/modals/_edit_comment.html" %}
 
 </div>
 
@@ -85,11 +73,14 @@ NOTES:
 
 {# ==========================================================================
    MODULE SCRIPTS
-   ========================================================================== #}
+========================================================================== #}
 
 {% block scripts %}
     {{ super() }}
 
+    {# GLOBAL CSRF AJAX CONFIGURATION #}
     {% include "portal_joki/admin/_csrf_ajax.html" %}
-    {% include "portal_joki/admin/review/detail/_detail_scripts.html" %}
+
+    {# DETAIL REVIEW JAVASCRIPT #}
+    {% include "portal_joki/admin/review/detail/assets/_scripts.html" %}
 {% endblock %}

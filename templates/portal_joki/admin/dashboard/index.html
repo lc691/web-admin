@@ -1,31 +1,62 @@
+{#
+============================================================================
+MODULE      : Dashboard Admin
+FILE        : index.html
+FUNCTION    : Halaman utama ringkasan aktivitas dan performa Portal Joki.
+
+LAYOUT      : base/portal_joki/admin/global.html
+
+COMPONENTS  :
+    Sections:
+        - _header.html
+        - _statistics.html
+        - _quick_actions.html
+        - _progress.html
+        - _today.html
+        - _calendar.html
+        - _uploads.html
+        - _top_joki.html
+        - _latest_review.html
+
+    Assets:
+        - _styles.html
+        - _scripts.html
+
+NOTES       :
+    - Menggunakan Global Admin Layout.
+    - Mengikuti standar struktur Master Joki.
+    - CSS dan JavaScript dipisahkan ke assets.
+    - Mempertahankan seluruh data dan fungsi Dashboard.
+    - Tidak mengubah backend maupun business logic.
+============================================================================
+#}
+
 {% extends "base/portal_joki/admin/global.html" %}
 
 
+{# ========================================================================
+   PAGE TITLE
+   ======================================================================== #}
 
-{% block title %}Dashboard Portal Joki{% endblock %}
-
-
-
-
-{# ============================================================
-   03. MODULE STYLES
-   CSS khusus Dashboard Portal Joki.
-============================================================ #}
-
-{% block extra_styles %}
-
-<link
-    rel="stylesheet"
-    href="/assets/css/modules/portal_joki/admin/dashboard.css?v=20261218-poppins"
->
-
+{% block title %}
+    Dashboard Portal Joki
 {% endblock %}
 
 
-{# ============================================================
-   04. MAIN CONTENT
-   Seluruh komponen Dashboard menggunakan partial.
-============================================================ #}
+{# ========================================================================
+   MODULE STYLES
+   ======================================================================== #}
+
+{% block extra_styles %}
+    {{ super() }}
+
+    {% include "portal_joki/admin/dashboard/assets/_styles.html" %}
+{% endblock %}
+
+
+{# ========================================================================
+   PAGE CONTENT
+   ======================================================================== #}
 
 {% block content %}
 
@@ -34,42 +65,44 @@
     data-auto-refresh="{{ 'true' if refresh else 'false' }}"
 >
 
-    {# Dashboard Header #}
-    {% include "portal_joki/admin/dashboard/_header.html" %}
-
-    {# Statistics #}
-    {% include "portal_joki/admin/dashboard/_statistics.html" %}
-
-    {# Quick Actions #}
-    {% include "portal_joki/admin/dashboard/_quick_actions.html" %}
+    {# Header dan informasi pembaruan Dashboard #}
+    {% include "portal_joki/admin/dashboard/sections/_header.html" %}
 
 
-    {# Progress dan Aktivitas Hari Ini #}
+    {# Ringkasan statistik Portal Joki #}
+    {% include "portal_joki/admin/dashboard/sections/_statistics.html" %}
+
+
+    {# Pintasan akses cepat #}
+    {% include "portal_joki/admin/dashboard/sections/_quick_actions.html" %}
+
+
+    {# Progress pekerjaan dan aktivitas hari ini #}
     <div class="row g-3 g-xl-4 mb-4">
 
-        {% include "portal_joki/admin/dashboard/_progress.html" %}
+        {% include "portal_joki/admin/dashboard/sections/_progress.html" %}
 
-        {% include "portal_joki/admin/dashboard/_today.html" %}
+        {% include "portal_joki/admin/dashboard/sections/_today.html" %}
 
     </div>
 
 
-    {# Kalender dan Upload Terbaru #}
+    {# Kalender aktivitas dan upload terbaru #}
     <div class="row g-3 g-xl-4 mb-4">
 
-        {% include "portal_joki/admin/dashboard/_calendar.html" %}
+        {% include "portal_joki/admin/dashboard/sections/_calendar.html" %}
 
-        {% include "portal_joki/admin/dashboard/_uploads.html" %}
+        {% include "portal_joki/admin/dashboard/sections/_uploads.html" %}
 
     </div>
 
 
-    {# Ranking Joki dan Review Terbaru #}
+    {# Ranking Joki dan review terbaru #}
     <div class="row g-3 g-xl-4">
 
-        {% include "portal_joki/admin/dashboard/_top_joki.html" %}
+        {% include "portal_joki/admin/dashboard/sections/_top_joki.html" %}
 
-        {% include "portal_joki/admin/dashboard/_latest_review.html" %}
+        {% include "portal_joki/admin/dashboard/sections/_latest_review.html" %}
 
     </div>
 
@@ -78,23 +111,14 @@
 {% endblock %}
 
 
-{# ============================================================
-   05. MODULE JAVASCRIPT
-   JavaScript khusus modul Portal Joki.
-============================================================ #}
-
-{% block module_scripts %}
-    {{ super() }}
-{% endblock %}
-
-
-{# ============================================================
-   06. PAGE JAVASCRIPT
-   JavaScript khusus Dashboard.
-============================================================ #}
+{# ========================================================================
+   MODULE SCRIPTS
+   ======================================================================== #}
 
 {% block scripts %}
+    {{ super() }}
 
-<script src="/assets/js/modules/portal_joki/admin/dashboard.js"></script>
+    {# Dashboard interactions #}
+    {% include "portal_joki/admin/dashboard/assets/_scripts.html" %}
 
 {% endblock %}

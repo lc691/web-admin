@@ -37,7 +37,7 @@ async def users_page(request: Request):
     admin = require_admin(request)
     users = AdminUserService.list_all()
     return templates.TemplateResponse(
-        "portal_joki/admin/settings/users.html",
+        "portal_joki/admin/settings/users/index.html",
         {
             "request": request,
             "title": "Manajemen Pengguna",

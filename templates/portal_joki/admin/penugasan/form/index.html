@@ -1,45 +1,116 @@
 {#
-PORTAL JOKI ADMIN — FORM PENUGASAN
-Template orkestrator. Markup dibagi ke partial berdasarkan tanggung jawab.
+============================================================================
+MODULE      : Portal Joki Admin - Penugasan
+FILE        : form/index.html
+FUNCTION    : Halaman tambah dan edit penugasan.
+
+LAYOUT      : base/portal_joki/admin/global.html
+
+STRUCTURE   :
+    assets/
+        _styles.html
+        _scripts.html
+
+    sections/
+        _page_header.html
+        _alerts.html
+        _form_header.html
+        _form_card.html
+        _form_fields.html
+        _form_actions.html
+
+CONTRACTS   :
+    - mode
+    - title
+    - penugasan
+    - penugasanForm
+
+NOTES       :
+    - Mendukung mode tambah dan edit.
+    - Endpoint create dan update tetap dipertahankan.
+    - CSRF protection tetap digunakan.
+    - Struktur form dikelola melalui partial.
+    - CSS dan JavaScript dimuat secara modular.
+============================================================================
 #}
+
 {% extends "base/portal_joki/admin/global.html" %}
+
+
+{# ==========================================================================
+   PAGE TITLE
+   ========================================================================== #}
 
 {% block title %}
     {{ title|default('Form Penugasan') }}
 {% endblock %}
 
+
+{# ==========================================================================
+   MODULE STYLES
+   ========================================================================== #}
+
 {% block extra_styles %}
     {{ super() }}
-    {% include "portal_joki/admin/penugasan/form/_styles.html" %}
+
+    {% include "portal_joki/admin/penugasan/form/assets/_styles.html" %}
 {% endblock %}
+
+
+{# ==========================================================================
+   PAGE CONTENT
+   ========================================================================== #}
 
 {% block content %}
-    {% set is_edit = mode|default('create') == 'edit' %}
-    {% set p = penugasan|default({}) %}
 
-    <div class="assignment-form-page">
-        {% include "portal_joki/admin/penugasan/form/_header.html" %}
-        {% include "portal_joki/admin/penugasan/form/_alerts.html" %}
+{% set is_edit = mode|default('create') == 'edit' %}
+{% set p = penugasan|default({}) %}
 
-        <form
-            method="post"
-            action="{{
-                url_for(
-                    'portal_joki_admin_penugasan_update_post',
-                    penugasan_id=p.id|default(p.penugasan_id|default(0))
-                ) if is_edit
-                else url_for('portal_joki_admin_penugasan_create_post')
-            }}"
-            id="penugasanForm"
-            data-is-edit="{{ 'true' if is_edit else 'false' }}"
-        >
-            {% include "portal_joki/admin/_csrf_field.html" %}
-            {% include "portal_joki/admin/penugasan/form/_form_card.html" %}
-        </form>
-    </div>
+
+<div class="assignment-form-page">
+
+    {# Page Header #}
+    {% include "portal_joki/admin/penugasan/form/sections/_page_header.html" %}
+
+
+    {# Alert Notifications #}
+    {% include "portal_joki/admin/penugasan/form/sections/_alerts.html" %}
+
+
+    {# Assignment Form #}
+    <form
+        method="post"
+        action="{{
+            url_for(
+                'portal_joki_admin_penugasan_update_post',
+                penugasan_id=p.id|default(p.penugasan_id|default(0))
+            ) if is_edit
+            else url_for('portal_joki_admin_penugasan_create_post')
+        }}"
+        id="penugasanForm"
+        data-is-edit="{{ 'true' if is_edit else 'false' }}"
+    >
+
+        {# CSRF Protection #}
+        {% include "portal_joki/admin/_csrf_field.html" %}
+
+
+        {# Form Card #}
+        {% include "portal_joki/admin/penugasan/form/sections/_form_card.html" %}
+
+    </form>
+
+</div>
+
 {% endblock %}
+
+
+{# ==========================================================================
+   MODULE SCRIPTS
+   ========================================================================== #}
 
 {% block extra_scripts %}
     {{ super() }}
-    {% include "portal_joki/admin/penugasan/form/_scripts.html" %}
+
+    {% include "portal_joki/admin/penugasan/form/assets/_scripts.html" %}
 {% endblock %}

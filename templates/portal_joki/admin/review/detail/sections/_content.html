@@ -1,0 +1,53 @@
+{# ============================================================
+   REVIEW DETAIL - CONTENT
+
+   Tugas:
+   - Mengatur tampilan error.
+   - Mengatur konten detail review.
+   - Memanggil partial berdasarkan tanggung jawab masing-masing.
+
+   Variabel:
+   - error
+   - review
+   - upload
+   - penugasan
+   ============================================================ #}
+
+
+{# =========================
+   ERROR STATE
+   ========================= #}
+{% if error %}
+    {% include "portal_joki/admin/review/detail/sections/_error_state.html" %}
+{% endif %}
+
+
+{# =========================
+   REVIEW DETAIL
+   ========================= #}
+{% if review %}
+<div class="detail-container">
+
+    {# Toolbar Review #}
+    {% include "portal_joki/admin/review/detail/sections/_review_toolbar.html" %}
+
+
+    {# Informasi Review #}
+    {% include "portal_joki/admin/review/detail/sections/_review_information.html" %}
+
+
+    {# Komentar Review #}
+    {% include "portal_joki/admin/review/detail/sections/_review_comment.html" %}
+
+
+    {# Detail Upload #}
+    {% include "portal_joki/admin/review/detail/sections/_upload_details.html" %}
+
+
+    {# Informasi Penugasan Terkait #}
+    {% if penugasan %}
+        {% include "portal_joki/admin/review/detail/sections/_related_assignment.html" %}
+    {% endif %}
+
+</div>
+{% endif %}

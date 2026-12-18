@@ -4,13 +4,17 @@ MODULE      : Master Kloter
 FILE        : form.html
 FUNCTION    : Halaman tambah dan edit data Kloter.
 
-COMPONENTS  :
-    1. Global Admin Layout
-    2. Page Header
-    3. Form Card
-    4. Form Fields
-    5. Form Actions
-    6. CSRF Protection
+LAYOUT      : base/portal_joki/admin/global.html
+
+STRUCTURE   :
+    form/
+        assets/
+            _styles.html
+            _scripts.html
+
+        sections/
+            _page_header.html
+            _fields.html
 
 CONTRACTS   :
     - mode
@@ -22,8 +26,8 @@ CONTRACTS   :
 NOTES       :
     - Mendukung mode tambah dan edit.
     - Endpoint POST tetap dipertahankan.
-    - Struktur field dikelola melalui partial _fields.html.
-    - CSS dan JavaScript dikelola melalui partial masing-masing.
+    - Struktur field dikelola melalui partial.
+    - CSS dan JavaScript dimuat secara modular.
 ============================================================================
 #}
 
@@ -45,7 +49,8 @@ NOTES       :
 
 {% block extra_styles %}
     {{ super() }}
-    {% include "portal_joki/admin/master_kloter/form/_styles.html" %}
+
+    {% include "portal_joki/admin/master_kloter/form/assets/_styles.html" %}
 {% endblock %}
 
 
@@ -59,7 +64,7 @@ NOTES       :
 
     {# Page Header #}
     <div class="page-header d-print-none mb-3">
-        {% include "portal_joki/admin/master_kloter/form/_header.html" %}
+        {% include "portal_joki/admin/master_kloter/form/sections/_page_header.html" %}
     </div>
 
 
@@ -92,7 +97,7 @@ NOTES       :
                     {% include "portal_joki/admin/_csrf_field.html" %}
 
                     <div class="card-body">
-                        {% include "portal_joki/admin/master_kloter/form/_fields.html" %}
+                        {% include "portal_joki/admin/master_kloter/form/sections/_fields.html" %}
                     </div>
 
 
@@ -137,5 +142,6 @@ NOTES       :
 
 {% block scripts %}
     {{ super() }}
-    {% include "portal_joki/admin/master_kloter/form/_scripts.html" %}
+
+    {% include "portal_joki/admin/master_kloter/form/assets/_scripts.html" %}
 {% endblock %}

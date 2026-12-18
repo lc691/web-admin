@@ -1,0 +1,78 @@
+{# ============================================================
+   REVIEW DETAIL - REVIEW INFORMATION
+
+   Menampilkan:
+   - ID Review
+   - Siklus Upload
+   - Status Review
+   - Reviewer
+   - Waktu Review
+   - ID Penugasan terkait
+   ============================================================ #}
+
+<section class="detail-section">
+
+    <div class="section-title">
+        <i class="ti ti-message-check me-2"></i>
+        Informasi Review
+    </div>
+
+    <div class="detail-item">
+        <span class="label">ID Review</span>
+        <span class="value">
+            #{{ review.id }}
+        </span>
+    </div>
+
+    <div class="detail-item">
+        <span class="label">Siklus Upload</span>
+        <span class="value">
+            <span class="badge bg-blue-lt text-blue">
+                Siklus #{{ review.nomor }}
+            </span>
+        </span>
+    </div>
+
+    <div class="detail-item">
+        <span class="label">Status Review</span>
+        <span class="value">
+            <span class="pj-status-pill pj-status-pill--{{ review.status_color|default('secondary') }}">
+                {{ review.status_label|default('Unknown') }}
+            </span>
+        </span>
+    </div>
+
+    <div class="detail-item">
+        <span class="label">Reviewer</span>
+        <span class="value">
+            {{ review.reviewed_by|default('Admin') }}
+        </span>
+    </div>
+
+    <div class="detail-item">
+        <span class="label">Waktu Review</span>
+        <span class="value">
+            {{ review.reviewed_at|default('-') }}
+        </span>
+    </div>
+
+    <div class="detail-item">
+        <span class="label">Penugasan ID</span>
+        <span class="value">
+
+            <a
+                href="{{ url_for(
+                    'portal_joki_admin_penugasan_detail',
+                    penugasan_id=review.penugasan_id
+                ) }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                #{{ review.penugasan_id }}
+                <i class="ti ti-external-link ms-1"></i>
+            </a>
+
+        </span>
+    </div>
+
+</section>

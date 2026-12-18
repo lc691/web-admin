@@ -1,0 +1,97 @@
+{# ============================================================
+   SETTINGS ACTIVITY - FILTER
+
+   Fitur:
+   - Pencarian berdasarkan pengguna, aksi, atau keterangan.
+   - Filter berdasarkan modul.
+   - Reset filter.
+
+   Menggunakan GET agar parameter filter tetap
+   dapat dibagikan melalui URL.
+   ============================================================ #}
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <form
+            method="get"
+            action="/admin/portal-joki/pengaturan/aktivitas"
+            class="row g-2 align-items-end"
+        >
+
+            {# SEARCH #}
+            <div class="col-12 col-md-6">
+
+                <label class="form-label" for="activitySearch">
+                    Cari aktivitas
+                </label>
+
+                <input
+                    class="form-control"
+                    id="activitySearch"
+                    name="q"
+                    value="{{ q }}"
+                    placeholder="Pengguna, aksi, atau keterangan"
+                >
+
+            </div>
+
+
+            {# MODULE FILTER #}
+            <div class="col-12 col-md-4">
+
+                <label class="form-label" for="activityModule">
+                    Modul
+                </label>
+
+                <select
+                    class="form-select"
+                    id="activityModule"
+                    name="module"
+                >
+
+                    <option value="">
+                        Semua modul
+                    </option>
+
+                    {% for item in modules %}
+
+                        <option
+                            value="{{ item }}"
+                            {% if selected_module == item %}selected{% endif %}
+                        >
+                            {{ item }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            {# ACTION BUTTONS #}
+            <div class="col-12 col-md-2 d-flex gap-2">
+
+                <button
+                    class="btn btn-primary flex-fill"
+                    type="submit"
+                >
+                    Filter
+                </button>
+
+                <a
+                    class="btn btn-outline-secondary"
+                    href="/admin/portal-joki/pengaturan/aktivitas"
+                >
+                    Reset
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

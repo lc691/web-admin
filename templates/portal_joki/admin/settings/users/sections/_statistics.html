@@ -1,0 +1,89 @@
+{# ============================================================
+   SETTINGS USERS - STATISTICS
+
+   Menampilkan statistik akun Admin:
+   - Total akun Admin termasuk Admin Utama
+   - Total akun aktif termasuk Admin Utama
+   - Total akun nonaktif
+   ============================================================ #}
+
+<div class="row g-3 mb-4">
+
+    {# TOTAL ADMIN #}
+    <div class="col-6 col-lg-3">
+
+        <div class="pj-stat-card pj-stat-card--blue">
+
+            <div class="pj-stat-card__content">
+
+                <div class="pj-stat-card__label">
+                    Akun Admin
+                </div>
+
+                <div class="pj-stat-card__value">
+                    {{ users|length + 1 }}
+                </div>
+
+            </div>
+
+            <span class="pj-stat-card__icon">
+                <i class="ti ti-users"></i>
+            </span>
+
+        </div>
+
+    </div>
+
+
+    {# ACTIVE ADMIN #}
+    <div class="col-6 col-lg-3">
+
+        <div class="pj-stat-card pj-stat-card--green">
+
+            <div class="pj-stat-card__content">
+
+                <div class="pj-stat-card__label">
+                    Aktif
+                </div>
+
+                <div class="pj-stat-card__value">
+                    {{ active_count + 1 }}
+                </div>
+
+            </div>
+
+            <span class="pj-stat-card__icon">
+                <i class="ti ti-user-check"></i>
+            </span>
+
+        </div>
+
+    </div>
+
+
+    {# INACTIVE ADMIN #}
+    <div class="col-6 col-lg-3">
+
+        <div class="pj-stat-card pj-stat-card--amber">
+
+            <div class="pj-stat-card__content">
+
+                <div class="pj-stat-card__label">
+                    Nonaktif
+                </div>
+
+                <div class="pj-stat-card__value">
+                    {{ inactive_count }}
+                </div>
+
+            </div>
+
+            <span class="pj-stat-card__icon">
+                <i class="ti ti-user-off"></i>
+            </span>
+
+        </div>
+
+    </div>
+
+</div>

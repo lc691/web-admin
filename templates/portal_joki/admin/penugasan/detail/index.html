@@ -1,68 +1,66 @@
 {#
-============================================================
-PORTAL JOKI ADMIN - DETAIL PENUGASAN
+============================================================================
+MODULE      : Portal Joki Admin - Penugasan
+FILE        : detail/index.html
+FUNCTION    : Halaman detail penugasan Joki.
 
-Template utama halaman Detail Penugasan.
+LAYOUT      : base/portal_joki/admin/global.html
 
-Tanggung jawab:
-- Menggunakan Global Admin Layout.
-- Memuat CSS khusus halaman detail.
-- Menampilkan informasi dan status penugasan.
-- Menampilkan komponen tindakan dan informasi terkait.
-- Menangani kondisi data tersedia atau kosong.
-- Memuat JavaScript khusus halaman detail.
+STRUCTURE   :
+    assets/
+        _styles.html
+        _scripts.html
+        _instruction_scripts.html
+        _upload_preview_scripts.html
 
-Struktur komponen:
-penugasan/detail/
-├── _header.html
-├── _alerts.html
-├── _job_card.html
-├── _status_card.html
-├── _danger_card.html
-├── _related_card.html
-├── _empty_state.html
-├── _styles.html
-├── _scripts.html
-├── _instruction_scripts.html
-└── _upload_preview_scripts.html
+    sections/
+        _page_header.html
+        _alerts.html
+        _job_card.html
+        _status_card.html
+        _danger_card.html
+        _related_card.html
+        _empty_state.html
 
-Aset bersama:
-- Global Wrapper Portal Joki Admin.
-- Komponen instruction panel.
-- Konfigurasi CSRF AJAX.
-============================================================
+    related/
+        _progress_section.html
+        _review_section.html
+        _upload_section.html
+
+    modals/
+        _upload_preview.html
+
+NOTES       :
+    - Menggunakan Global Admin Layout.
+    - Mengikuti standar struktur modul lainnya.
+    - Mempertahankan kondisi data tersedia atau kosong.
+    - Urutan pemuatan JavaScript tetap dipertahankan.
+    - Mempertahankan kontrak backend dan JavaScript.
+============================================================================
 #}
 
-
-{# ============================================================
-   1. TEMPLATE INHERITANCE
-   Menggunakan Global Wrapper Admin Portal Joki.
-============================================================ #}
 
 {% extends "base/portal_joki/admin/global.html" %}
 
 
-{# ============================================================
-   2. PAGE TITLE
-   Mengatur judul halaman browser.
-============================================================ #}
+{# ==========================================================================
+   PAGE TITLE
+   ========================================================================== #}
 
 {% block title %}
     {{ title|default('Detail Penugasan') }}
 {% endblock %}
 
 
-{# ============================================================
-   3. EXTRA STYLES
-   Memuat stylesheet khusus halaman Detail Penugasan.
-   Font dan komponen UI global diwarisi dari Global Wrapper.
-============================================================ #}
+{# ==========================================================================
+   MODULE STYLES
+   ========================================================================== #}
 
 {% block extra_styles %}
     {{ super() }}
 
     {# CSS khusus halaman Detail Penugasan. #}
-    {% include "portal_joki/admin/penugasan/detail/_styles.html" %}
+    {% include "portal_joki/admin/penugasan/detail/assets/_styles.html" %}
 
     {# CSS komponen panel instruksi. #}
     <link
@@ -73,129 +71,92 @@ Aset bersama:
 {% endblock %}
 
 
-{# ============================================================
-   4. MAIN CONTENT
-   Menyusun seluruh komponen halaman Detail Penugasan.
-============================================================ #}
+{# ==========================================================================
+   PAGE CONTENT
+   ========================================================================== #}
 
 {% block content %}
 
-    {# Menyediakan objek penugasan untuk seluruh komponen detail. #}
-    {% set p = penugasan|default(none) %}
+{# Menyediakan objek penugasan untuk seluruh komponen detail. #}
+{% set p = penugasan|default(none) %}
 
 
-    <div class="pj-detail-page">
+<div class="pj-detail-page">
+
+    {# Page Header #}
+    {% include "portal_joki/admin/penugasan/detail/sections/_page_header.html" %}
 
 
-        {# ----------------------------------------------------
-           4.1 PAGE HEADER
-           Menampilkan judul halaman dan navigasi.
-        ---------------------------------------------------- #}
-
-        {% include "portal_joki/admin/penugasan/detail/_header.html" %}
+    {# Alert Notifications #}
+    {% include "portal_joki/admin/penugasan/detail/sections/_alerts.html" %}
 
 
-        {# ----------------------------------------------------
-           4.2 ALERT NOTIFICATIONS
-           Menampilkan pesan keberhasilan, kesalahan,
-           atau informasi terkait penugasan.
-        ---------------------------------------------------- #}
+    {# Assignment Detail #}
+    {% if p %}
 
-        {% include "portal_joki/admin/penugasan/detail/_alerts.html" %}
-
-
-        {# ----------------------------------------------------
-           4.3 ASSIGNMENT DETAIL
-           Menampilkan detail jika data penugasan tersedia.
-        ---------------------------------------------------- #}
-
-        {% if p %}
-
-            {# ID dan status penugasan untuk komponen detail. #}
-            {% set pid = p.id|default(p.penugasan_id) %}
-            {% set status_value = p.status|default(0)|int %}
+        {# ID dan status penugasan untuk komponen detail. #}
+        {% set pid = p.id|default(p.penugasan_id) %}
+        {% set status_value = p.status|default(0)|int %}
 
 
-            {# Layout utama detail penugasan. #}
-            <div class="row row-cards">
+        {# Main Detail Layout #}
+        <div class="row row-cards">
 
+            {# Left Column: Informasi Utama dan Instruksi #}
+            <div class="col-lg-8">
 
-                {# ------------------------------------------------
-                   4.3.1 LEFT COLUMN
-                   Informasi utama dan instruksi pekerjaan.
-                ------------------------------------------------ #}
-
-                <div class="col-lg-8">
-
-                    {% include "portal_joki/admin/penugasan/detail/_job_card.html" %}
-
-                </div>
-
-
-                {# ------------------------------------------------
-                   4.3.2 RIGHT COLUMN
-                   Status penugasan dan tindakan berisiko.
-                ------------------------------------------------ #}
-
-                <div class="col-lg-4">
-
-                    {# Informasi dan pengelolaan status penugasan. #}
-                    {% include "portal_joki/admin/penugasan/detail/_status_card.html" %}
-
-                    {# Tindakan berisiko terhadap data penugasan. #}
-                    {% include "portal_joki/admin/penugasan/detail/_danger_card.html" %}
-
-                </div>
+                {% include "portal_joki/admin/penugasan/detail/sections/_job_card.html" %}
 
             </div>
 
 
-            {# ------------------------------------------------
-               4.3.3 RELATED INFORMATION
-               Menampilkan informasi tambahan yang terkait.
-            ------------------------------------------------ #}
+            {# Right Column: Status dan Tindakan #}
+            <div class="col-lg-4">
 
-            {% include "portal_joki/admin/penugasan/detail/_related_card.html" %}
+                {% include "portal_joki/admin/penugasan/detail/sections/_status_card.html" %}
+
+                {% include "portal_joki/admin/penugasan/detail/sections/_danger_card.html" %}
+
+            </div>
+
+        </div>
 
 
-        {% else %}
+        {# Related Information #}
+        {% include "portal_joki/admin/penugasan/detail/sections/_related_card.html" %}
 
-            {# ------------------------------------------------
-               4.4 EMPTY STATE
-               Ditampilkan ketika data penugasan tidak tersedia.
-            ------------------------------------------------ #}
 
-            {% include "portal_joki/admin/penugasan/detail/_empty_state.html" %}
+    {% else %}
 
-        {% endif %}
+        {# Empty State #}
+        {% include "portal_joki/admin/penugasan/detail/sections/_empty_state.html" %}
 
-    </div>
+    {% endif %}
+
+</div>
 
 {% endblock %}
 
 
-{# ============================================================
-   5. EXTRA SCRIPTS
-   Memuat JavaScript khusus halaman Detail Penugasan.
-
-   Urutan pemuatan dipertahankan karena setiap partial
-   mungkin memiliki ketergantungan terhadap script sebelumnya.
-============================================================ #}
+{# ==========================================================================
+   MODULE SCRIPTS
+   Urutan pemuatan tetap dipertahankan.
+   ========================================================================== #}
 
 {% block extra_scripts %}
 
     {{ super() }}
 
-    {# Konfigurasi CSRF untuk request AJAX halaman detail. #}
+    {# Konfigurasi CSRF untuk request AJAX. #}
     {% include "portal_joki/admin/_csrf_ajax.html" %}
 
     {# Interaksi utama halaman Detail Penugasan. #}
-    {% include "portal_joki/admin/penugasan/detail/_scripts.html" %}
+    {% include "portal_joki/admin/penugasan/detail/assets/_scripts.html" %}
 
     {# Interaksi panel instruksi. #}
-    {% include "portal_joki/admin/penugasan/detail/_instruction_scripts.html" %}
+    {% include "portal_joki/admin/penugasan/detail/assets/_instruction_scripts.html" %}
 
     {# Preview file sebelum proses upload. #}
-    {% include "portal_joki/admin/penugasan/detail/_upload_preview_scripts.html" %}
+    {% include "portal_joki/admin/penugasan/detail/assets/_upload_preview_scripts.html" %}
 
 {% endblock %}

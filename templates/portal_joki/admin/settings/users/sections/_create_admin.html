@@ -1,0 +1,113 @@
+{# ============================================================
+   SETTINGS USERS - CREATE ADMIN
+
+   Form untuk menambahkan akun Admin baru.
+
+   Ketentuan:
+   - Nama wajib diisi, maksimal 120 karakter.
+   - Username wajib diisi, minimal 3 dan maksimal 80 karakter.
+   - Password awal wajib diisi, minimal 12 karakter.
+   - CSRF tetap menggunakan partial global.
+   ============================================================ #}
+
+<div class="card mb-4">
+
+    <div class="card-header">
+        <h2 class="card-title mb-0">
+            Tambah Admin
+        </h2>
+    </div>
+
+    <div class="card-body">
+
+        <form
+            method="post"
+            action="/admin/portal-joki/pengaturan/pengguna/create"
+        >
+
+            {% include "portal_joki/admin/_csrf_field.html" %}
+
+            <div class="row g-3 align-items-end">
+
+                {# NAMA #}
+                <div class="col-12 col-md-4">
+
+                    <label class="form-label" for="adminFullName">
+                        Nama
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="adminFullName"
+                        name="full_name"
+                        maxlength="120"
+                        required
+                    >
+
+                </div>
+
+
+                {# USERNAME #}
+                <div class="col-12 col-md-3">
+
+                    <label class="form-label" for="adminUsername">
+                        Username
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="adminUsername"
+                        name="username"
+                        minlength="3"
+                        maxlength="80"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                {# PASSWORD #}
+                <div class="col-12 col-md-3">
+
+                    <label class="form-label" for="adminPassword">
+                        Password awal
+                    </label>
+
+                    <input
+                        class="form-control"
+                        id="adminPassword"
+                        name="password"
+                        type="password"
+                        minlength="12"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <div class="form-hint">
+                        Minimal 12 karakter.
+                    </div>
+
+                </div>
+
+
+                {# SUBMIT #}
+                <div class="col-12 col-md-2">
+
+                    <button
+                        class="btn btn-primary w-100"
+                        type="submit"
+                    >
+                        <i class="ti ti-user-plus me-1"></i>
+                        Tambah Admin
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

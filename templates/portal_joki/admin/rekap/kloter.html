@@ -1,211 +1,53 @@
-{% from "components/_macros.html" import pj_empty_state %}
-
-{#
-============================================================
-PORTAL JOKI ADMIN - REKAP PER KLOTER
-
-Template utama halaman Rekap Per Kloter.
-
-Tanggung jawab:
-- Menggunakan Global Admin Layout.
-- Menampilkan heading dan navigasi Rekap.
-- Menampilkan ringkasan statistik.
-- Menyediakan filter tanggal otomatis.
-- Menampilkan performa setiap kloter.
-
-Standar:
-- Mengikuti Master UI Catatan Harian.
-- Menggunakan Global CSS.
-- Tidak memuat CSS khusus halaman.
-- Mempertahankan kontrak data dan backend.
-============================================================
-#}
-
-
-{# ============================================================
-   1. TEMPLATE INHERITANCE
-============================================================ #}
-
 {% extends "base/portal_joki/admin/global.html" %}
 
-
 {# ============================================================
-   2. PAGE TITLE
+   PORTAL JOKI ADMIN - REKAP PER KLOTER
+
+   Template utama halaman Rekap Per Kloter.
+
+   Komponen:
+   - Header dan navigasi Rekap.
+   - Ringkasan statistik.
+   - Filter tanggal.
+   - Tabel performa Kloter.
+
+   Backend dan kontrak data tetap dipertahankan.
 ============================================================ #}
 
-{% block title %}Rekap Kloter{% endblock %}
+
+{# ============================================================
+   PAGE TITLE
+============================================================ #}
+
+{% block title %}
+    Rekap Kloter
+{% endblock %}
 
 
 {# ============================================================
-   3. MAIN CONTENT
+   MAIN CONTENT
 ============================================================ #}
 
 {% block content %}
 
 <div class="container-fluid py-3">
 
-    {# --------------------------------------------------------
-       3.1 PAGE HEADER
-    -------------------------------------------------------- #}
-
+    {# PAGE HEADER #}
     {% with title='Rekap Kloter' %}
-        {% include "portal_joki/admin/rekap/_header.html" %}
+        {% include "portal_joki/admin/rekap/sections/_header.html" %}
     {% endwith %}
 
 
-    {# --------------------------------------------------------
-       3.2 SUMMARY STATISTICS
-    -------------------------------------------------------- #}
-
-    {% include "portal_joki/admin/rekap/_summary.html" %}
+    {# SUMMARY STATISTICS #}
+    {% include "portal_joki/admin/rekap/sections/_summary.html" %}
 
 
-    {# --------------------------------------------------------
-       3.3 DATE FILTER
-    -------------------------------------------------------- #}
-
-    <div class="card mb-3">
-
-        <div class="card-body">
-
-            <div class="d-flex flex-column flex-md-row
-                        align-items-md-center justify-content-between gap-3">
-
-                <div>
-                    <h3 class="card-title mb-1">
-                        Filter Laporan Kloter
-                    </h3>
-
-                    <p class="text-secondary small mb-0">
-                        Lihat total judul dan pendapatan setiap kloter.
-                    </p>
-                </div>
-
-                {% include "portal_joki/admin/rekap/_date_filter.html" %}
-
-            </div>
-
-        </div>
-
-    </div>
+    {# DATE FILTER #}
+    {% include "portal_joki/admin/rekap/sections/_kloter_date_filter_card.html" %}
 
 
-    {# --------------------------------------------------------
-       3.4 KLOTER PERFORMANCE TABLE
-    -------------------------------------------------------- #}
-
-    <div class="card">
-
-        {# Card Header #}
-        <div class="card-header">
-
-            <div>
-                <h3 class="card-title mb-1">
-                    Performa Kloter
-                </h3>
-
-                <div class="text-secondary small">
-                    Ringkasan berdasarkan tanggal {{ tanggal }}.
-                </div>
-            </div>
-
-        </div>
-
-
-        {# Table #}
-        <div class="table-responsive">
-
-            <table class="table table-vcenter card-table pj-table--comfortable">
-
-                <thead>
-                    <tr>
-                        <th class="w-1 ps-3">Urutan</th>
-                        <th>Kloter</th>
-                        <th class="text-end">Joki</th>
-                        <th class="text-end">Transaksi</th>
-                        <th class="text-end">Jumlah Judul</th>
-                        <th class="text-end pe-3">Pendapatan</th>
-                    </tr>
-                </thead>
-
-
-                <tbody>
-
-                    {% for row in data %}
-
-                    <tr>
-
-                        {# Nomor Urutan #}
-                        <td class="ps-3 text-secondary">
-                            {{ loop.index }}
-                        </td>
-
-
-                        {# Informasi Kloter #}
-                        <td>
-                            <div class="fw-semibold">
-                                {{ row.nama|default('—') }}
-                            </div>
-
-                            {% if row.kode %}
-                            <div class="text-secondary small">
-                                {{ row.kode }}
-                            </div>
-                            {% endif %}
-                        </td>
-
-
-                        {# Total Joki #}
-                        <td class="text-end">
-                            {{ row.total_joki|default(0) }}
-                        </td>
-
-
-                        {# Total Transaksi #}
-                        <td class="text-end">
-                            {{ row.total_transaksi|default(0) }}
-                        </td>
-
-
-                        {# Jumlah Judul #}
-                        <td class="text-end fw-semibold">
-                            {{ row.jumlah_judul|default(0) }}
-                        </td>
-
-
-                        {# Total Pendapatan #}
-                        <td class="text-end pe-3 fw-semibold text-nowrap">
-                            Rp {{ '{:,.0f}'.format(
-                                row.total_pendapatan|default(0)|float
-                            ).replace(',', '.') }}
-                        </td>
-
-                    </tr>
-
-                    {% else %}
-
-                    {# Empty State #}
-                    <tr>
-                        <td colspan="6" class="text-center py-5">
-
-                            {{ pj_empty_state(
-                                    "Belum ada data kloter",
-                                    "Tidak ditemukan aktivitas kloter pada tanggal yang dipilih.",
-                                    "ti ti-layers-subtract"
-                                ) }}
-
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
+    {# KLOTER PERFORMANCE TABLE #}
+    {% include "portal_joki/admin/rekap/sections/_kloter_performance_table.html" %}
 
 </div>
 

@@ -1,0 +1,37 @@
+{#
+============================================================
+REKAP PER KLOTER - DATE FILTER CARD
+
+Fungsi:
+- Membungkus komponen filter tanggal.
+- Menampilkan informasi filter Rekap Kloter.
+- Menggunakan komponen date filter bersama.
+============================================================
+#}
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <div
+            class="d-flex flex-column flex-md-row
+                   align-items-md-center justify-content-between gap-3"
+        >
+
+            <div>
+                <h3 class="card-title mb-1">
+                    Filter Laporan Kloter
+                </h3>
+
+                <p class="text-secondary small mb-0">
+                    Lihat total judul dan pendapatan setiap kloter.
+                </p>
+            </div>
+
+            {% include "portal_joki/admin/rekap/sections/_date_filter.html" %}
+
+        </div>
+
+    </div>
+
+</div>

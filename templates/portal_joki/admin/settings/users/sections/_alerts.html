@@ -1,0 +1,44 @@
+{# ============================================================
+   SETTINGS USERS - ALERTS
+
+   Menampilkan notifikasi:
+   - Success
+   - Error
+
+   Alert dapat ditutup oleh pengguna.
+   ============================================================ #}
+
+{% if success %}
+
+    <div class="alert alert-success alert-dismissible" role="alert">
+
+        {{ success }}
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></button>
+
+    </div>
+
+{% endif %}
+
+
+{% if error %}
+
+    <div class="alert alert-danger alert-dismissible" role="alert">
+
+        {{ error }}
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></button>
+
+    </div>
+
+{% endif %}

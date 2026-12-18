@@ -1,160 +1,108 @@
 {#
-============================================================
-PORTAL JOKI ADMIN - DAFTAR PENUGASAN
+============================================================================
+MODULE      : Portal Joki Admin - Penugasan
+FILE        : list/index.html
+FUNCTION    : Halaman utama daftar penugasan Joki.
 
-Template utama halaman pengelolaan penugasan Joki.
+LAYOUT      : base/portal_joki/admin/global.html
 
-Tanggung jawab:
-- Menggunakan Global Admin Layout.
-- Memuat CSS khusus halaman daftar penugasan.
-- Menampilkan header, notifikasi, dan statistik.
-- Menampilkan filter dan tabel penugasan.
-- Menyediakan navigasi pagination.
-- Memuat JavaScript khusus modul.
+STRUCTURE   :
+    assets/
+        _styles.html
+        _scripts.html
 
-Struktur komponen:
-penugasan/list/
-├── _header.html
-├── _alerts.html
-├── _stats.html
-├── _filters.html
-├── _table.html
-├── _pagination.html
-├── _styles.html
-└── _scripts.html
+    sections/
+        _page_header.html
+        _alerts.html
+        _statistics.html
+        _filters.html
+        _card_header.html
+        _table.html
+        _pagination.html
 
-Catatan:
-Font, komponen UI, notifikasi, dan aset global lainnya
-disediakan oleh Global Wrapper.
-============================================================
+NOTES       :
+    - Menggunakan Global Admin Layout.
+    - Mengikuti standar struktur Master Joki.
+    - CSS dan JavaScript khusus halaman dimuat secara modular.
+    - Mempertahankan seluruh kontrak backend dan JavaScript.
+============================================================================
 #}
 
-
-{# ============================================================
-   1. TEMPLATE INHERITANCE
-   Menggunakan Global Wrapper Admin Portal Joki.
-============================================================ #}
 
 {% extends "base/portal_joki/admin/global.html" %}
 
 
-{# ============================================================
-   2. PAGE TITLE
-   Mengatur judul halaman browser.
-============================================================ #}
+{# ==========================================================================
+   PAGE TITLE
+   ========================================================================== #}
 
 {% block title %}
     {{ title|default('Daftar Penugasan') }}
 {% endblock %}
 
 
-{# ============================================================
-   3. EXTRA STYLES
-   Hanya memuat stylesheet khusus halaman Penugasan.
-   CSS global diwarisi dari Global Wrapper.
-============================================================ #}
+{# ==========================================================================
+   MODULE STYLES
+   ========================================================================== #}
 
 {% block extra_styles %}
     {{ super() }}
 
-    {# CSS khusus halaman daftar penugasan. #}
-    {% include "portal_joki/admin/penugasan/list/_styles.html" %}
-
+    {% include "portal_joki/admin/penugasan/list/assets/_styles.html" %}
 {% endblock %}
 
 
-{# ============================================================
-   4. MAIN CONTENT
-   Menyusun seluruh komponen halaman daftar penugasan.
-============================================================ #}
+{# ==========================================================================
+   PAGE CONTENT
+   ========================================================================== #}
 
 {% block content %}
 
-    <div class="assignment-page">
+<div class="assignment-page">
+
+    {# Page Header #}
+    {% include "portal_joki/admin/penugasan/list/sections/_page_header.html" %}
 
 
-        {# ----------------------------------------------------
-           4.1 PAGE HEADER
-           Menampilkan judul halaman dan tombol navigasi utama.
-        ---------------------------------------------------- #}
-
-        {% include "portal_joki/admin/penugasan/list/_header.html" %}
+    {# Alert Notifications #}
+    {% include "portal_joki/admin/penugasan/list/sections/_alerts.html" %}
 
 
-        {# ----------------------------------------------------
-           4.2 ALERT NOTIFICATIONS
-           Menampilkan pesan keberhasilan, kesalahan,
-           atau informasi proses penugasan.
-        ---------------------------------------------------- #}
-
-        {% include "portal_joki/admin/penugasan/list/_alerts.html" %}
+    {# Assignment Statistics #}
+    {% include "portal_joki/admin/penugasan/list/sections/_statistics.html" %}
 
 
-        {# ----------------------------------------------------
-           4.3 STATISTICS
-           Menampilkan ringkasan statistik penugasan.
-        ---------------------------------------------------- #}
+    {# Assignment Card #}
+    <section class="card assignment-card">
 
-        {% include "portal_joki/admin/penugasan/list/_stats.html" %}
-
-
-        {# ----------------------------------------------------
-           4.4 ASSIGNMENT CARD
-           Wadah utama pengelolaan daftar penugasan.
-           Berisi header, filter, tabel, dan pagination.
-        ---------------------------------------------------- #}
-
-        <section class="card assignment-card">
+        {# Card Header #}
+        {% include "portal_joki/admin/penugasan/list/sections/_card_header.html" %}
 
 
-            {# ------------------------------------------------
-               4.4.1 CARD HEADER
-               Judul bagian dan tombol tambah penugasan.
-            ------------------------------------------------ #}
-
-            {% include "portal_joki/admin/penugasan/list/_card_header.html" %}
+        {# Filters #}
+        {% include "portal_joki/admin/penugasan/list/sections/_filters.html" %}
 
 
-            {# ------------------------------------------------
-               4.4.2 FILTERS
-               Menyediakan penyaringan data penugasan.
-            ------------------------------------------------ #}
-
-            {% include "portal_joki/admin/penugasan/list/_filters.html" %}
+        {# Data Table #}
+        {% include "portal_joki/admin/penugasan/list/sections/_table.html" %}
 
 
-            {# ------------------------------------------------
-               4.4.3 DATA TABLE
-               Menampilkan daftar dan informasi penugasan.
-            ------------------------------------------------ #}
+        {# Pagination #}
+        {% include "portal_joki/admin/penugasan/list/sections/_pagination.html" %}
 
-            {% include "portal_joki/admin/penugasan/list/_table.html" %}
+    </section>
 
-
-            {# ------------------------------------------------
-               4.4.4 PAGINATION
-               Navigasi antarhalaman daftar penugasan.
-            ------------------------------------------------ #}
-
-            {% include "portal_joki/admin/penugasan/list/_pagination.html" %}
-
-        </section>
-
-    </div>
+</div>
 
 {% endblock %}
 
 
-{# ============================================================
-   5. EXTRA SCRIPTS
-   Memuat JavaScript khusus halaman daftar penugasan.
-============================================================ #}
+{# ==========================================================================
+   MODULE SCRIPTS
+   ========================================================================== #}
 
 {% block extra_scripts %}
-
     {{ super() }}
 
-    {# Interaksi filter, tabel, dan fitur halaman Penugasan. #}
-    {% include "portal_joki/admin/penugasan/list/_scripts.html" %}
-
+    {% include "portal_joki/admin/penugasan/list/assets/_scripts.html" %}
 {% endblock %}

@@ -49,7 +49,7 @@ async def activity_page(
         return f"/admin/portal-joki/pengaturan/aktivitas?{urlencode(query)}"
 
     return templates.TemplateResponse(
-        "portal_joki/admin/settings/activity.html",
+        "portal_joki/admin/settings/activity/index.html",
         {
             "request": request,
             "title": "Riwayat Aktivitas",

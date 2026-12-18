@@ -1,0 +1,47 @@
+{# ============================================================
+   SETTINGS ACTIVITY - PAGINATION
+
+   Menampilkan:
+   - Informasi halaman saat ini.
+   - Tombol halaman sebelumnya.
+   - Tombol halaman berikutnya.
+
+   URL pagination disediakan oleh backend.
+   ============================================================ #}
+
+    <div class="card-footer d-flex justify-content-between align-items-center">
+
+        <span class="text-secondary small">
+            Halaman {{ page }} dari {{ total_pages }}
+        </span>
+
+        <div class="btn-list">
+
+            {% if previous_url %}
+
+                <a
+                    class="btn btn-sm btn-outline-secondary"
+                    href="{{ previous_url }}"
+                >
+                    Sebelumnya
+                </a>
+
+            {% endif %}
+
+
+            {% if next_url %}
+
+                <a
+                    class="btn btn-sm btn-outline-primary"
+                    href="{{ next_url }}"
+                >
+                    Berikutnya
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,46 @@
+{% extends "base/portal_joki/admin/global.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+
+{# ============================================================
+   EXTRA STYLES
+   ============================================================ #}
+
+{% block extra_styles %}
+    {{ super() }}
+
+    {% include "portal_joki/admin/settings/users/assets/_styles.html" %}
+{% endblock %}
+
+
+{# ============================================================
+   CONTENT
+   ============================================================ #}
+
+{% block content %}
+
+<div class="settings-page">
+
+    {# PAGE HEADER #}
+    {% include "portal_joki/admin/settings/users/sections/_page_header.html" %}
+
+
+    {# SUCCESS & ERROR ALERTS #}
+    {% include "portal_joki/admin/settings/users/sections/_alerts.html" %}
+
+
+    {# STATISTICS #}
+    {% include "portal_joki/admin/settings/users/sections/_statistics.html" %}
+
+
+    {# CREATE ADMIN #}
+    {% include "portal_joki/admin/settings/users/sections/_create_admin.html" %}
+
+
+    {# USERS TABLE #}
+    {% include "portal_joki/admin/settings/users/sections/_users_table.html" %}
+
+</div>
+
+{% endblock %}s

@@ -1,42 +1,13 @@
-{% from "components/_macros.html" import pj_empty_state %}
-
-{#
-============================================================
-PORTAL JOKI ADMIN - REKAP HARIAN
-
-Template utama halaman Rekap Harian.
-
-Tanggung jawab:
-- Menggunakan Global Admin Layout.
-- Menyusun halaman melalui komponen partial.
-- Menampilkan statistik rekap.
-- Menyediakan filter tanggal otomatis.
-- Menampilkan tabel rekap Joki.
-
-Komponen:
-rekap/
-├── _header.html
-├── _summary.html
-└── _date_filter.html
-
-Catatan:
-- Menggunakan Global CSS.
-- Tidak memuat CSS khusus halaman.
-- Filter tanggal berjalan otomatis.
-- Backend dan kontrak data tetap dipertahankan.
-============================================================
-#}
-
-
-{# ============================================================
-   1. TEMPLATE INHERITANCE
-============================================================ #}
-
 {% extends "base/portal_joki/admin/global.html" %}
 
+{# ============================================================
+   PORTAL JOKI ADMIN - REKAP HARIAN
+   Template utama halaman Rekap Harian.
+============================================================ #}
+
 
 {# ============================================================
-   2. PAGE TITLE
+   PAGE TITLE
 ============================================================ #}
 
 {% block title %}
@@ -45,174 +16,27 @@ Catatan:
 
 
 {# ============================================================
-   3. MAIN CONTENT
+   MAIN CONTENT
 ============================================================ #}
 
 {% block content %}
 
 <div class="container-fluid py-3">
 
-    {# --------------------------------------------------------
-       3.1 PAGE HEADER
-    -------------------------------------------------------- #}
-
-    {% include "portal_joki/admin/rekap/_header.html" %}
+    {# PAGE HEADER #}
+    {% include "portal_joki/admin/rekap/sections/_header.html" %}
 
 
-    {# --------------------------------------------------------
-       3.2 SUMMARY STATISTICS
-    -------------------------------------------------------- #}
-
-    {% include "portal_joki/admin/rekap/_summary.html" %}
+    {# SUMMARY STATISTICS #}
+    {% include "portal_joki/admin/rekap/sections/_summary.html" %}
 
 
-    {# --------------------------------------------------------
-       3.3 DATE FILTER
-       Filter tanggal otomatis tanpa tombol submit.
-    -------------------------------------------------------- #}
-
-    <div class="card mb-3">
-
-        <div class="card-body">
-
-            <div class="d-flex flex-column flex-md-row
-                        align-items-md-center justify-content-between gap-3">
-
-                <div>
-                    <h3 class="card-title mb-1">
-                        Filter Laporan
-                    </h3>
-
-                    <p class="text-secondary small mb-0">
-                        Pilih tanggal untuk melihat rekap aktivitas.
-                    </p>
-                </div>
-
-                {% include "portal_joki/admin/rekap/_date_filter.html" %}
-
-            </div>
-
-        </div>
-
-    </div>
+    {# DATE FILTER #}
+    {% include "portal_joki/admin/rekap/sections/_date_filter_card.html" %}
 
 
-    {# --------------------------------------------------------
-       3.4 DAILY JOKI REPORT
-    -------------------------------------------------------- #}
-
-    <div class="card">
-
-        {# Card Header #}
-        <div class="card-header">
-
-            <div>
-                <h3 class="card-title mb-1">
-                    Rekap Joki
-                </h3>
-
-                <div class="text-secondary small">
-                    Performa setiap joki pada {{ tanggal }}
-                </div>
-            </div>
-
-        </div>
-
-
-        {# Table #}
-        <div class="table-responsive">
-
-            <table class="table table-vcenter card-table pj-table--comfortable">
-
-                <thead>
-                    <tr>
-                        <th class="w-1 ps-3">#</th>
-                        <th>Joki</th>
-                        <th class="text-end">Transaksi</th>
-                        <th class="text-end">Kloter</th>
-                        <th class="text-end">Jumlah Judul</th>
-                        <th class="text-end pe-3">Pendapatan</th>
-                    </tr>
-                </thead>
-
-
-                <tbody>
-
-                    {% for row in data %}
-
-                    <tr>
-
-                        {# Nomor Urut #}
-                        <td class="ps-3 text-secondary">
-                            {{ loop.index }}
-                        </td>
-
-
-                        {# Informasi Joki #}
-                        <td>
-                            <div class="fw-semibold">
-                                {{ row.nama|default('—') }}
-                            </div>
-
-                            {% if row.kode %}
-                            <div class="text-secondary small">
-                                {{ row.kode }}
-                            </div>
-                            {% endif %}
-                        </td>
-
-
-                        {# Total Transaksi #}
-                        <td class="text-end">
-                            {{ row.total_transaksi|default(0) }}
-                        </td>
-
-
-                        {# Total Kloter #}
-                        <td class="text-end">
-                            {{ row.total_kloter|default(0) }}
-                        </td>
-
-
-                        {# Jumlah Judul #}
-                        <td class="text-end fw-semibold">
-                            {{ row.jumlah_judul|default(0) }}
-                        </td>
-
-
-                        {# Total Pendapatan #}
-                        <td class="text-end pe-3 fw-semibold text-nowrap">
-                            Rp {{ '{:,.0f}'.format(
-                                row.total_pendapatan|default(0)|float
-                            ).replace(',', '.') }}
-                        </td>
-
-                    </tr>
-
-                    {% else %}
-
-                    {# Empty State #}
-                    <tr>
-                        <td colspan="6" class="text-center py-5">
-
-                            {{ pj_empty_state(
-                                    "Belum ada data rekap",
-                                    "Tidak ditemukan transaksi pada tanggal yang dipilih.",
-                                    "ti ti-chart-bar-off"
-                                ) }}
-
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
+    {# DAILY JOKI REPORT TABLE #}
+    {% include "portal_joki/admin/rekap/sections/_daily_table.html" %}
 
 </div>
 
@@ -220,36 +44,13 @@ Catatan:
 
 
 {# ============================================================
-   4. JAVASCRIPT
-   Filter tanggal otomatis ketika nilainya berubah.
+   JAVASCRIPT
 ============================================================ #}
 
 {% block scripts %}
 
     {{ super() }}
 
-    <script>
-    document.addEventListener('change', function (event) {
-
-        const target = event.target;
-
-        if (!target.matches('input[type="date"]')) {
-            return;
-        }
-
-        const form = target.closest('form');
-
-        if (!form) {
-            return;
-        }
-
-        if (typeof form.requestSubmit === 'function') {
-            form.requestSubmit();
-        } else {
-            form.submit();
-        }
-
-    });
-    </script>
+    {% include "portal_joki/admin/rekap/assets/_scripts.html" %}
 
 {% endblock %}

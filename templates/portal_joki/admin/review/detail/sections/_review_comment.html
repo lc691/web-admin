@@ -1,0 +1,52 @@
+{# ============================================================
+   REVIEW DETAIL - REVIEW COMMENT
+
+   Menampilkan:
+   - Komentar review
+   - Nama reviewer
+   - Waktu review
+   - Empty state jika komentar tidak tersedia
+   ============================================================ #}
+
+{% from "components/_macros.html" import pj_empty_state %}
+
+<section class="detail-section">
+
+    <div class="section-title">
+        <i class="ti ti-message-circle me-2"></i>
+        Komentar Review
+    </div>
+
+    {% if review.komentar %}
+
+        <div class="review-comment-box">
+
+            <div class="comment-text">
+                {{ review.komentar }}
+            </div>
+
+            <div class="comment-meta">
+
+                {% if review.reviewed_by %}
+                    Oleh: {{ review.reviewed_by }}
+                {% endif %}
+
+                {% if review.reviewed_at %}
+                    {% if review.reviewed_by %} · {% endif %}
+                    {{ review.reviewed_at }}
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        {{ pj_empty_state(
+            "Tidak ada komentar review",
+            icon="ti ti-message-circle-off"
+        ) }}
+
+    {% endif %}
+
+</section>

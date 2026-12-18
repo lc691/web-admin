@@ -1,0 +1,15 @@
+{% from "components/_macros.html" import page_header %}
+
+{% call page_header(
+    "Laporan & Analitik",
+    "Pantau aktivitas, progres pekerjaan, dan performa Joki.",
+    icon="ti ti-chart-bar"
+) %}
+    <a
+        class="btn btn-outline-secondary"
+        href="{{ url_for('portal_joki_admin_laporan_export') }}?start_date={{ tahun }}-{{ '%02d'|format(bulan) }}-01&end_date={{ now.strftime('%Y-%m-%d') if now else '' }}&format=csv"
+    >
+        <i class="ti ti-download me-1" aria-hidden="true"></i>
+        Export CSV
+    </a>
+{% endcall %}

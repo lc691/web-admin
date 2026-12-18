@@ -1,0 +1,266 @@
+{# ============================================================
+   SETTINGS USERS - USERS TABLE
+
+   Menampilkan:
+   - Akun Admin Utama
+   - Daftar akun Admin tambahan
+   - Status akun
+   - Login terakhir
+   - Tanggal pembuatan
+   - Aksi edit data, aktif/nonaktifkan, dan reset password
+
+   Akun Admin Utama tidak dikelola melalui halaman ini.
+   ============================================================ #}
+
+<div class="card">
+
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+        <h2 class="card-title mb-0">
+            Daftar Pengguna
+        </h2>
+
+        <span class="text-secondary small">
+            Semua akun memiliki akses Admin Portal Joki.
+        </span>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table table-vcenter card-table pj-table--comfortable">
+
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Username</th>
+                    <th>Status</th>
+                    <th>Login terakhir</th>
+                    <th>Dibuat</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {# ADMIN UTAMA #}
+                <tr>
+
+                    <td>
+                        <strong>Admin Utama</strong>
+                        <div class="text-secondary small">
+                            Akun konfigurasi server
+                        </div>
+                    </td>
+
+                    <td>
+                        {{ primary_admin_username }}
+                    </td>
+
+                    <td>
+                        <span class="pj-status-pill pj-status-pill--success">
+                            Aktif
+                        </span>
+                    </td>
+
+                    <td class="text-secondary">
+                        -
+                    </td>
+
+                    <td class="text-secondary">
+                        -
+                    </td>
+
+                    <td>
+                        <span class="text-secondary small">
+                            Tidak dikelola dari halaman ini
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                {# ADMIN TAMBAHAN #}
+                {% for account in users %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ account.full_name }}</strong>
+                        </td>
+
+                        <td>
+                            {{ account.username }}
+                        </td>
+
+
+                        {# STATUS #}
+                        <td>
+
+                            {% if account.is_active %}
+
+                                <span class="pj-status-pill pj-status-pill--success">
+                                    Aktif
+                                </span>
+
+                            {% else %}
+
+                                <span class="pj-status-pill pj-status-pill--secondary">
+                                    Nonaktif
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        {# LOGIN TERAKHIR #}
+                        <td class="text-secondary small">
+                            {{ account.last_login_at.strftime('%d-%m-%Y %H:%M') if account.last_login_at else 'Belum pernah' }}
+                        </td>
+
+
+                        {# TANGGAL DIBUAT #}
+                        <td class="text-secondary small">
+                            {{ account.created_at.strftime('%d-%m-%Y') if account.created_at else '-' }}
+                        </td>
+
+
+                        {# AKSI PENGELOLAAN AKUN #}
+                        <td class="account-actions">
+
+                            <details>
+
+                                <summary>
+                                    Kelola akun
+                                </summary>
+
+
+                                {# EDIT DATA AKUN #}
+                                <form
+                                    method="post"
+                                    action="/admin/portal-joki/pengaturan/pengguna/{{ account.id }}/edit"
+                                >
+
+                                    {% include "portal_joki/admin/_csrf_field.html" %}
+
+                                    <label class="form-label small">
+                                        Nama
+                                    </label>
+
+                                    <input
+                                        class="form-control form-control-sm"
+                                        name="full_name"
+                                        value="{{ account.full_name }}"
+                                        maxlength="120"
+                                        required
+                                    >
+
+
+                                    <label class="form-label small mt-2">
+                                        Username
+                                    </label>
+
+                                    <input
+                                        class="form-control form-control-sm"
+                                        name="username"
+                                        value="{{ account.username }}"
+                                        minlength="3"
+                                        maxlength="80"
+                                        required
+                                    >
+
+
+                                    <button
+                                        class="btn btn-sm btn-outline-primary mt-2"
+                                        type="submit"
+                                    >
+                                        Simpan data
+                                    </button>
+
+                                </form>
+
+
+                                {# AKTIF / NONAKTIFKAN AKUN #}
+                                <form
+                                    method="post"
+                                    action="/admin/portal-joki/pengaturan/pengguna/{{ account.id }}/status"
+                                >
+
+                                    {% include "portal_joki/admin/_csrf_field.html" %}
+
+                                    <input
+                                        type="hidden"
+                                        name="is_active"
+                                        value="{{ 'false' if account.is_active else 'true' }}"
+                                    >
+
+                                    <button
+                                        class="btn btn-sm {{ 'btn-outline-danger' if account.is_active else 'btn-outline-success' }} mt-1"
+                                        type="submit"
+                                        {% if current_admin_id == account.id and account.is_active %}
+                                            disabled
+                                            title="Akun yang sedang dipakai tidak dapat dinonaktifkan"
+                                        {% endif %}
+                                    >
+                                        {{ 'Nonaktifkan' if account.is_active else 'Aktifkan' }}
+                                    </button>
+
+                                </form>
+
+
+                                {# RESET PASSWORD #}
+                                <form
+                                    method="post"
+                                    action="/admin/portal-joki/pengaturan/pengguna/{{ account.id }}/password"
+                                >
+
+                                    {% include "portal_joki/admin/_csrf_field.html" %}
+
+                                    <label class="form-label small">
+                                        Password baru
+                                    </label>
+
+                                    <input
+                                        class="form-control form-control-sm"
+                                        name="password"
+                                        type="password"
+                                        minlength="12"
+                                        autocomplete="new-password"
+                                        required
+                                    >
+
+                                    <button
+                                        class="btn btn-sm btn-outline-secondary mt-2"
+                                        type="submit"
+                                    >
+                                        Reset password
+                                    </button>
+
+                                </form>
+
+                            </details>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="6" class="text-center text-secondary py-4">
+                            Belum ada akun Admin tambahan.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

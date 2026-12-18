@@ -1,0 +1,126 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
+{#
+============================================================
+REKAP PER KLOTER - PERFORMANCE TABLE
+
+Fungsi:
+- Menampilkan performa setiap kloter.
+- Menampilkan jumlah Joki.
+- Menampilkan transaksi dan jumlah judul.
+- Menampilkan total pendapatan.
+- Menyediakan empty state.
+============================================================
+#}
+
+<div class="card">
+
+    {# CARD HEADER #}
+    <div class="card-header">
+
+        <div>
+            <h3 class="card-title mb-1">
+                Performa Kloter
+            </h3>
+
+            <div class="text-secondary small">
+                Ringkasan berdasarkan tanggal {{ tanggal }}.
+            </div>
+        </div>
+
+    </div>
+
+
+    {# TABLE #}
+    <div class="table-responsive">
+
+        <table class="table table-vcenter card-table pj-table--comfortable">
+
+            <thead>
+                <tr>
+                    <th class="w-1 ps-3">Urutan</th>
+                    <th>Kloter</th>
+                    <th class="text-end">Joki</th>
+                    <th class="text-end">Transaksi</th>
+                    <th class="text-end">Jumlah Judul</th>
+                    <th class="text-end pe-3">Pendapatan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in data %}
+
+                <tr>
+
+                    {# NOMOR URUTAN #}
+                    <td class="ps-3 text-secondary">
+                        {{ loop.index }}
+                    </td>
+
+
+                    {# INFORMASI KLOTER #}
+                    <td>
+                        <div class="fw-semibold">
+                            {{ row.nama|default('—') }}
+                        </div>
+
+                        {% if row.kode %}
+                        <div class="text-secondary small">
+                            {{ row.kode }}
+                        </div>
+                        {% endif %}
+                    </td>
+
+
+                    {# TOTAL JOKI #}
+                    <td class="text-end">
+                        {{ row.total_joki|default(0) }}
+                    </td>
+
+
+                    {# TOTAL TRANSAKSI #}
+                    <td class="text-end">
+                        {{ row.total_transaksi|default(0) }}
+                    </td>
+
+
+                    {# JUMLAH JUDUL #}
+                    <td class="text-end fw-semibold">
+                        {{ row.jumlah_judul|default(0) }}
+                    </td>
+
+
+                    {# TOTAL PENDAPATAN #}
+                    <td class="text-end pe-3 fw-semibold text-nowrap">
+                        Rp {{ '{:,.0f}'.format(
+                            row.total_pendapatan|default(0)|float
+                        ).replace(',', '.') }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                {# EMPTY STATE #}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+
+                        {{ pj_empty_state(
+                            "Belum ada data kloter",
+                            "Tidak ditemukan aktivitas kloter pada tanggal yang dipilih.",
+                            "ti ti-layers-subtract"
+                        ) }}
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

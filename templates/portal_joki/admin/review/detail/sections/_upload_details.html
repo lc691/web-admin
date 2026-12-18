@@ -1,0 +1,160 @@
+{# ============================================================
+   REVIEW DETAIL - UPLOAD DETAILS
+
+   Menampilkan:
+   - Nama file
+   - Tipe file
+   - Ukuran file
+   - Waktu upload
+   - Catatan upload
+   - Preview gambar jika tersedia
+   - Pemberitahuan jika file tidak ditemukan
+
+   Identitas upload berdasarkan siklus review.
+   ============================================================ #}
+
+<section class="detail-section">
+
+    <div class="section-title d-flex align-items-center justify-content-between flex-wrap gap-2">
+
+        <span>
+            <i class="ti ti-file-upload me-2"></i>
+            Detail Upload
+        </span>
+
+        <span class="badge bg-blue-lt text-blue">
+            Siklus #{{ review.nomor }}
+        </span>
+
+    </div>
+
+    {% if upload %}
+
+        <div class="related-penugasan">
+
+            {# NAMA FILE #}
+            <div class="detail-item">
+                <span class="label">Nama File</span>
+                <span class="value text-break">
+                    {{ upload.original_filename|default('-') }}
+                </span>
+            </div>
+
+            {# TIPE FILE #}
+            <div class="detail-item">
+                <span class="label">Tipe File</span>
+                <span class="value">
+                    {{ upload.mime_type|default('-') }}
+                </span>
+            </div>
+
+            {# UKURAN FILE #}
+            <div class="detail-item">
+                <span class="label">Ukuran File</span>
+                <span class="value">
+
+                    {% if upload.file_size %}
+                        {{ "%.2f"|format(upload.file_size / 1024 / 1024) }} MB
+                    {% else %}
+                        -
+                    {% endif %}
+
+                </span>
+            </div>
+
+            {# WAKTU UPLOAD #}
+            <div class="detail-item">
+                <span class="label">Waktu Upload</span>
+                <span class="value">
+                    {{ upload.uploaded_at|default('-') }}
+                </span>
+            </div>
+
+            {# CATATAN UPLOAD #}
+            <div class="detail-item">
+                <span class="label">Catatan Upload</span>
+                <span class="value text-break">
+                    {{ upload.catatan|default('-') }}
+                </span>
+            </div>
+
+        </div>
+
+        {# PREVIEW GAMBAR #}
+        {% if upload.mime_type and upload.mime_type.startswith('image/') %}
+
+            <div class="mt-3">
+
+                <div class="fw-semibold mb-2">
+                    Preview Gambar
+                </div>
+
+                <div class="review-upload-preview">
+
+                    <a
+                        href="{{ url_for(
+                            'portal_joki_admin_upload_preview',
+                            penugasan_id=review.penugasan_id,
+                            upload_id=upload.id
+                        ) }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <img
+                            src="{{ url_for(
+                                'portal_joki_admin_upload_preview',
+                                penugasan_id=review.penugasan_id,
+                                upload_id=upload.id
+                            ) }}"
+                            alt="Upload siklus {{ review.nomor }}"
+                            loading="lazy"
+                        >
+                    </a>
+
+                </div>
+
+                <div class="text-secondary small mt-2">
+                    Klik gambar untuk membuka preview ukuran penuh.
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-secondary mt-3 mb-0">
+                <i class="ti ti-file-description me-2"></i>
+                Preview tidak tersedia untuk tipe file ini.
+            </div>
+
+        {% endif %}
+
+    {% else %}
+
+        {# FILE UPLOAD TIDAK DITEMUKAN #}
+        <div class="alert alert-warning mb-0" role="alert">
+
+            <div class="d-flex align-items-start gap-2">
+
+                <i class="ti ti-alert-triangle fs-2"></i>
+
+                <div>
+
+                    <div class="fw-semibold">
+                        File Upload Tidak Ditemukan
+                    </div>
+
+                    <div class="small mt-1">
+                        Data riwayat review tetap tersimpan, tetapi
+                        file upload untuk siklus #{{ review.nomor }}
+                        tidak tersedia.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>

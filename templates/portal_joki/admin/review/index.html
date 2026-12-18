@@ -9,19 +9,17 @@ LAYOUT:
     - Global CSS / Theme System
 
 COMPONENTS:
-    - _page_header.html
-    - _pending_list.html       (Antrean upload)
-    - _review_list.html        (Riwayat review)
-    - _pagination.html
-    - _reject_modal.html
+    - sections/_page_header.html
+    - sections/_pending_list.html
+    - sections/_review_list.html
+    - sections/_pagination.html
+    - modals/_reject_modal.html
 
 SCRIPTS:
-    - _csrf_ajax.html
-    - _scripts.html
+    - Global CSRF AJAX
+    - assets/_scripts.html
 
 NOTES:
-    - Menggunakan Global Admin Layout.
-    - Menggunakan Global CSS sebagai standar visual.
     - Antrean upload dan riwayat review dipisahkan.
     - Aksi review hanya tersedia pada antrean upload.
     - Tidak mengubah endpoint maupun business logic.
@@ -33,7 +31,7 @@ NOTES:
 
 {# ==========================================================================
    PAGE TITLE
-   ========================================================================== #}
+========================================================================== #}
 
 {% block title %}
     Daftar Review
@@ -42,54 +40,40 @@ NOTES:
 
 {# ==========================================================================
    PAGE CONTENT
-   ========================================================================== #}
+========================================================================== #}
 
 {% block content %}
 
 <div class="review-page">
 
     {# PAGE HEADER #}
-    {% include "portal_joki/admin/review/_page_header.html" %}
+    {% include "portal_joki/admin/review/sections/_page_header.html" %}
 
 
     {# REVIEW CONTENT #}
     <section class="review-container">
 
-        {# ================================================================
-           DATA LIST
-
-           Antrean:
-               Data upload yang belum memiliki review pada siklusnya.
-
-           Riwayat:
-               Data review yang sudah diproses.
-           ================================================================ #}
-
+        {# DATA LIST #}
         {% if is_pending_queue %}
 
-            {% include "portal_joki/admin/review/_pending_list.html" %}
+            {% include "portal_joki/admin/review/sections/_pending_list.html" %}
 
         {% else %}
 
-            {% include "portal_joki/admin/review/_review_list.html" %}
+            {% include "portal_joki/admin/review/sections/_review_list.html" %}
 
         {% endif %}
 
 
         {# PAGINATION #}
-        {% include "portal_joki/admin/review/_pagination.html" %}
+        {% include "portal_joki/admin/review/sections/_pagination.html" %}
 
     </section>
 
 
-    {# ================================================================
-       MODALS
-
-       Digunakan untuk aksi Revisi dan Tolak pada antrean upload.
-       ================================================================ #}
-
+    {# REJECT MODAL #}
     {% if is_pending_queue %}
-        {% include "portal_joki/admin/review/_reject_modal.html" %}
+        {% include "portal_joki/admin/review/modals/_reject_modal.html" %}
     {% endif %}
 
 </div>
@@ -99,16 +83,16 @@ NOTES:
 
 {# ==========================================================================
    MODULE SCRIPTS
-   ========================================================================== #}
+========================================================================== #}
 
 {% block scripts %}
 
     {{ super() }}
 
-    {# CSRF AJAX CONFIGURATION #}
+    {# GLOBAL CSRF AJAX CONFIGURATION #}
     {% include "portal_joki/admin/_csrf_ajax.html" %}
 
     {# REVIEW MODULE JAVASCRIPT #}
-    {% include "portal_joki/admin/review/_scripts.html" %}
+    {% include "portal_joki/admin/review/assets/_scripts.html" %}
 
 {% endblock %}

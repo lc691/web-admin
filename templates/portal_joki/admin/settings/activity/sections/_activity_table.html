@@ -1,0 +1,125 @@
+{# ============================================================
+   SETTINGS ACTIVITY - ACTIVITY TABLE
+
+   Menampilkan riwayat aktivitas Admin:
+   - Waktu
+   - Pengguna
+   - Aksi
+   - Modul
+   - Objek
+   - Rincian
+   - IP Address
+
+   Menampilkan empty state jika tidak ada aktivitas.
+   ============================================================ #}
+
+<div class="card">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+
+        <h2 class="card-title mb-0">
+            Riwayat
+        </h2>
+
+        <span class="text-secondary small">
+            {{ total }} catatan
+        </span>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table table-vcenter card-table pj-table--comfortable">
+
+            <thead>
+                <tr>
+                    <th>Waktu</th>
+                    <th>Pengguna</th>
+                    <th>Aksi</th>
+                    <th>Modul</th>
+                    <th>Objek</th>
+                    <th>Rincian</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for item in activities %}
+
+                    <tr>
+
+                        {# WAKTU #}
+                        <td class="text-secondary text-nowrap small">
+                            {{ item.created_at.strftime('%d-%m-%Y %H:%M:%S') if item.created_at else '-' }}
+                        </td>
+
+
+                        {# PENGGUNA #}
+                        <td>
+                            <strong>{{ item.username }}</strong>
+                        </td>
+
+
+                        {# AKSI #}
+                        <td>
+                            <span class="badge bg-blue-lt text-blue">
+                                {{ item.action }}
+                            </span>
+                        </td>
+
+
+                        {# MODUL #}
+                        <td>
+                            <span class="badge bg-secondary-lt text-secondary">
+                                {{ item.module }}
+                            </span>
+                        </td>
+
+
+                        {# OBJEK #}
+                        <td class="small">
+
+                            {{ item.entity }}
+
+                            {% if item.entity_id %}
+
+                                <div class="text-secondary">
+                                    #{{ item.entity_id }}
+                                </div>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        {# RINCIAN #}
+                        <td class="activity-description small">
+                            {{ item.description or '-' }}
+                        </td>
+
+
+                        {# IP ADDRESS #}
+                        <td class="text-secondary small">
+                            {{ item.ip_address or '-' }}
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="7" class="text-center text-secondary py-4">
+                            Belum ada aktivitas yang cocok.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>

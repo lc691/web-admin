@@ -1,0 +1,167 @@
+{# ============================================================
+   REKAP HARIAN - DAILY TABLE
+
+   Fungsi:
+   - Menampilkan rekap pendapatan setiap joki.
+   - Menampilkan jumlah transaksi.
+   - Menampilkan jumlah kloter.
+   - Menampilkan jumlah judul.
+   - Menampilkan tarif per judul.
+   - Menampilkan total pendapatan.
+   - Menampilkan empty state jika belum ada data.
+
+   Data dependencies:
+   - data    : Daftar rekap joki.
+   - tanggal : Tanggal rekap.
+   ============================================================ #}
+
+<section class="card rekap-card rekap-daily-card">
+
+    {# CARD HEADER #}
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+        <div>
+            <h3 class="card-title mb-1">
+                <i class="ti ti-report-analytics me-1"></i>
+                Rekap Harian
+            </h3>
+
+            <div class="text-secondary small">
+                Ringkasan transaksi dan pendapatan setiap joki.
+            </div>
+        </div>
+
+        <span class="badge bg-primary-lt">
+            <i class="ti ti-calendar-event me-1"></i>
+            {{ tanggal }}
+        </span>
+
+    </div>
+
+
+    {# TABLE CONTAINER #}
+    <div class="table-responsive pj-table-scroll">
+
+        <table class="table table-vcenter table-hover pj-table--comfortable mb-0">
+
+            <thead>
+                <tr>
+                    <th class="text-center" style="width: 60px;">
+                        No
+                    </th>
+
+                    <th>
+                        Joki
+                    </th>
+
+                    <th class="text-center">
+                        Transaksi
+                    </th>
+
+                    <th class="text-center">
+                        Kloter
+                    </th>
+
+                    <th class="text-end">
+                        Jumlah Judul
+                    </th>
+
+                    <th class="text-end">
+                        Tarif / Judul
+                    </th>
+
+                    <th class="text-end">
+                        Total Pendapatan
+                    </th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for item in data %}
+
+                    <tr>
+
+                        {# NOMOR #}
+                        <td class="text-center text-secondary">
+                            {{ loop.index }}
+                        </td>
+
+
+                        {# JOKI #}
+                        <td>
+                            <div class="fw-semibold">
+                                {{ item.nama }}
+                            </div>
+
+                            {% if item.kode %}
+                                <div class="text-secondary small">
+                                    {{ item.kode }}
+                                </div>
+                            {% endif %}
+                        </td>
+
+
+                        {# TOTAL TRANSAKSI #}
+                        <td class="text-center">
+                            <span class="badge bg-blue-lt">
+                                {{ item.total_transaksi or 0 }}
+                            </span>
+                        </td>
+
+
+                        {# TOTAL KLOTER #}
+                        <td class="text-center">
+                            {{ item.total_kloter or 0 }}
+                        </td>
+
+
+                        {# JUMLAH JUDUL #}
+                        <td class="text-end fw-semibold">
+                            {{ "{:,.0f}".format(item.jumlah_judul|default(0, true)|float).replace(",", ".") }}
+                        </td>
+
+
+                        {# TARIF PER JUDUL #}
+                        <td class="text-end text-secondary">
+                            Rp {{ "{:,.0f}".format(item.harga_per_judul|default(0, true)|float).replace(",", ".") }}
+                        </td>
+
+
+                        {# TOTAL PENDAPATAN #}
+                        <td class="text-end fw-bold text-success">
+                            Rp {{ "{:,.0f}".format(item.total_pendapatan|default(0, true)|float).replace(",", ".") }}
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+
+                            <div class="text-secondary">
+                                <i class="ti ti-database-off fs-1 d-block mb-2"></i>
+
+                                <div class="fw-semibold">
+                                    Belum ada data rekap
+                                </div>
+
+                                <div class="small">
+                                    Tidak ditemukan transaksi pada tanggal {{ tanggal }}.
+                                </div>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>

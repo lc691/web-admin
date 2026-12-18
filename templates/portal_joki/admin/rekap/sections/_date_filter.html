@@ -1,0 +1,57 @@
+{#
+============================================================
+REKAP PORTAL JOKI - DATE FILTER
+
+Fungsi:
+- Memfilter rekap berdasarkan tanggal.
+- Memuat data otomatis saat tanggal berubah.
+- Menyediakan navigasi kembali ke tanggal hari ini.
+
+Standar:
+- Menggunakan Global CSS.
+- Tidak menggunakan CSS khusus Rekap.
+- Mempertahankan metode GET dan parameter tanggal.
+============================================================
+#}
+
+<form
+    id="rekapDateFilter"
+    method="get"
+    action="{{ request.url.path }}"
+    class="d-flex flex-column flex-sm-row align-items-sm-end gap-2"
+>
+
+    {# Pilih Tanggal #}
+    <div>
+        <label
+            for="rekapTanggal"
+            class="form-label small fw-semibold"
+        >
+            Pilih tanggal
+        </label>
+
+        <input
+            id="rekapTanggal"
+            type="date"
+            name="tanggal"
+            value="{{ tanggal }}"
+            class="form-control"
+            aria-label="Pilih tanggal rekap"
+            onchange="this.form.requestSubmit()"
+        >
+    </div>
+
+    {# Kembali ke Hari Ini #}
+    <a
+        class="btn btn-outline-secondary"
+        href="{{ request.url.path }}"
+        title="Kembali ke tanggal hari ini"
+    >
+        <i
+            class="ti ti-calendar-refresh me-1"
+            aria-hidden="true"
+        ></i>
+        Hari ini
+    </a>
+
+</form>

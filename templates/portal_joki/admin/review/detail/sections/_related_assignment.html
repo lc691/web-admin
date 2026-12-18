@@ -1,0 +1,100 @@
+{# ============================================================
+   REVIEW DETAIL - RELATED ASSIGNMENT
+
+   Menampilkan informasi penugasan yang terkait dengan review:
+   - ID Penugasan
+   - Tanggal
+   - Joki
+   - Kloter
+   - Target
+   - Rentang Absen
+   - Status Penugasan
+
+   Status:
+   0 = Pending
+   1 = Upload
+   2 = Revisi
+   3 = Selesai
+   ============================================================ #}
+
+<section class="detail-section">
+
+    <div class="section-title">
+        <i class="ti ti-clipboard-list me-2"></i>
+        Detail Penugasan Terkait
+    </div>
+
+    <div class="related-penugasan">
+
+        <div class="detail-item">
+            <span class="label">ID Penugasan</span>
+            <span class="value">
+                #{{ penugasan.id }}
+            </span>
+        </div>
+
+        <div class="detail-item">
+            <span class="label">Tanggal</span>
+            <span class="value">
+                {{ penugasan.tanggal|default('-') }}
+            </span>
+        </div>
+
+        <div class="detail-item">
+            <span class="label">Joki</span>
+            <span class="value">
+                {{ penugasan.joki_nama|default('-') }}
+                ({{ penugasan.joki_kode|default('-') }})
+            </span>
+        </div>
+
+        <div class="detail-item">
+            <span class="label">Kloter</span>
+            <span class="value">
+                {{ penugasan.kloter_nama|default('-') }}
+            </span>
+        </div>
+
+        <div class="detail-item">
+            <span class="label">Target</span>
+            <span class="value">
+                {{ penugasan.target_judul|default(0) }}
+            </span>
+        </div>
+
+        <div class="detail-item">
+            <span class="label">Rentang Absen</span>
+            <span class="value">
+                {{ penugasan.absen_awal|default('-') }}
+                -
+                {{ penugasan.absen_akhir|default('-') }}
+            </span>
+        </div>
+
+        <div class="detail-item">
+            <span class="label">Status Penugasan</span>
+
+            <span class="value">
+
+                <span class="pj-status-pill pj-status-pill--{{
+                    'warning' if penugasan.status == 0 else
+                    'info' if penugasan.status == 1 else
+                    'danger' if penugasan.status == 2 else
+                    'success' if penugasan.status == 3 else
+                    'secondary'
+                }}">
+                    {{
+                        'Pending' if penugasan.status == 0 else
+                        'Upload' if penugasan.status == 1 else
+                        'Revisi' if penugasan.status == 2 else
+                        'Selesai' if penugasan.status == 3 else
+                        'Unknown'
+                    }}
+                </span>
+
+            </span>
+        </div>
+
+    </div>
+
+</section>
