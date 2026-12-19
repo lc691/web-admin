@@ -1504,4 +1504,21 @@ body.portal-joki .sidebar .menu-list .menu-link.active .menu-dropdown-icon {
 body.portal-joki .sidebar .sub-menu .menu-link.active .menu-label,
 body.portal-joki .sidebar .sub-menu .menu-link.active .material-symbols-rounded {
     color: var(--app-primary) !important;
-}\n
+}
+
+
+/* ============================================================
+   PORTAL JOKI — STANDARD RESET FILTER BUTTON
+   ============================================================ */
+body.portal-joki .pj-filter-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    white-space: nowrap;
+}
+
+body.portal-joki .pj-filter-reset i {
+    font-size: 1rem;
+    line-height: 1;
+}

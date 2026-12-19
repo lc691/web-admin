@@ -70,6 +70,10 @@ async def laporan_page(
     now = datetime.now()
     today = now.date()
 
+    # Default tanggal harian ke hari ini jika belum dipilih.
+    if not tanggal:
+        tanggal = today.isoformat()
+
     try:
         admin = require_admin(request)
 

@@ -1,0 +1,77 @@
+{# Modal Tambah Admin menggunakan Global Modal Component #}
+
+{% from "components/modal/_modal.html" import modal_shell %}
+
+{% set csrf_html %}
+    {% include "portal_joki/admin/_csrf_field.html" %}
+{% endset %}
+
+{% set modal_body %}
+<div class="row g-3">
+
+    <div class="col-12">
+        <label class="form-label" for="adminFullName">Nama</label>
+        <input
+            class="form-control"
+            id="adminFullName"
+            name="full_name"
+            maxlength="120"
+            required
+        >
+    </div>
+
+    <div class="col-12">
+        <label class="form-label" for="adminUsername">Username</label>
+        <input
+            class="form-control"
+            id="adminUsername"
+            name="username"
+            minlength="3"
+            maxlength="80"
+            autocomplete="off"
+            required
+        >
+    </div>
+
+    <div class="col-12">
+        <label class="form-label" for="adminPassword">Password awal</label>
+        <input
+            class="form-control"
+            id="adminPassword"
+            name="password"
+            type="password"
+            minlength="12"
+            autocomplete="new-password"
+            required
+        >
+        <div class="form-hint">Minimal 12 karakter.</div>
+    </div>
+
+</div>
+{% endset %}
+
+{% set modal_footer %}
+<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+    Batal
+</button>
+
+<button type="submit" class="btn btn-primary">
+    <i class="ti ti-device-floppy me-1"></i>
+    Simpan Admin
+</button>
+{% endset %}
+
+{{ modal_shell(
+    id="modalCreateAdmin",
+    title="Tambah Admin Baru",
+    description="Buat akun login Admin Portal Joki.",
+    icon="ti ti-user-plus",
+    body=modal_body,
+    footer=modal_footer,
+    size="md",
+    centered=true,
+    scrollable=true,
+    form_action="/admin/portal-joki/pengaturan/pengguna/create",
+    form_method="post",
+    csrf_html=csrf_html
+) }}

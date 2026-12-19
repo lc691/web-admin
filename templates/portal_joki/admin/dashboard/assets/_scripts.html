@@ -18,5 +18,13 @@ document.addEventListener('DOMContentLoaded', function () {
         circle.style.strokeDashoffset =
             circumference * (1 - percent / 100);
     });
+
+    const dashboard = document.querySelector('.dashboard-page');
+
+    if (dashboard && dashboard.dataset.autoRefresh === 'true') {
+        window.setTimeout(function () {
+            window.location.reload();
+        }, 60000);
+    }
 });
 </script>

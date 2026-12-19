@@ -39,7 +39,7 @@ def _dashboard_context(request: Request, user: dict, result) -> dict:
 async def dashboard(request: Request, user=Depends(get_current_joki)):
     result = DashboardService.execute(joki_id=user["id"])
     return templates.TemplateResponse(
-        "portal_joki/joki/dashboard.html",
+        "portal_joki/joki/dashboard/index.html",
         _dashboard_context(request, user, result),
     )
 

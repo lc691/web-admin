@@ -1,0 +1,100 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
+<!-- RIWAYAT UPLOAD -->
+<section class="pj-card mt-3" aria-labelledby="upload-history-title">
+
+    <div class="pj-card-head">
+        <div>
+            <h3 id="upload-history-title">Hasil &amp; Riwayat Upload</h3>
+            <p>{{ uploads|length }} file tercatat pada penugasan ini.</p>
+        </div>
+    </div>
+
+    {% if uploads %}
+
+        <div class="pj-upload-grid">
+
+            {% for item in uploads %}
+
+                <article class="pj-upload-item">
+
+                    {% if item.view_url %}
+
+                        <button type="button"
+                                class="pj-upload-open"
+                                data-media-open
+                                data-media-src="{{ item.view_url|e }}"
+                                data-media-alt="Hasil upload {{ loop.index }}"
+                                aria-label="Perbesar hasil upload {{ loop.index }}">
+
+                            <img class="pj-upload-preview"
+                                 src="{{ item.view_url|e }}"
+                                 alt="Hasil upload {{ loop.index }}"
+                                 loading="lazy">
+
+                        </button>
+
+                    {% else %}
+
+                        <div class="pj-upload-preview d-flex align-items-center justify-content-center">
+                            <i class="ti ti-photo-off fs-1" aria-hidden="true"></i>
+                        </div>
+
+                    {% endif %}
+
+                    <div class="pj-upload-meta">
+
+                        <b>Upload #{{ item.nomor or loop.index }}</b>
+
+                        <small>
+                            {{ item.original_filename or 'File hasil' }}
+                        </small>
+
+                        <small>
+                            {{ ((item.file_size or 0) / 1024 / 1024)|round(2) }} MB
+                            · {{ item.uploaded_at or '-' }}
+                        </small>
+
+                        {% if item.catatan %}
+                            <small>Catatan: {{ item.catatan }}</small>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        {{ pj_empty_state(
+            "Belum ada file hasil",
+            "File hasil pekerjaan belum tercatat untuk penugasan ini.",
+            "ti ti-file-off",
+            "pj-empty-state--compact"
+        ) }}
+
+    {% endif %}
+
+    {% if penugasan.komentar %}
+
+        <div class="pj-review-note mt-3">
+
+            <b>
+                <i class="ti ti-message-circle me-1" aria-hidden="true"></i>
+                Catatan Review
+            </b>
+
+            <p>{{ penugasan.komentar }}</p>
+
+            {% if penugasan.reviewed_at %}
+                <small>{{ penugasan.reviewed_at }}</small>
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+</section>

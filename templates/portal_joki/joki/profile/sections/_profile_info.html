@@ -1,0 +1,82 @@
+<section class="pj-card" aria-labelledby="profile-info-title">
+
+    <div class="pj-card-head">
+        <div>
+            <h3 id="profile-info-title">
+                <i class="ti ti-user-circle me-1" aria-hidden="true"></i>
+                Informasi Profil
+            </h3>
+            <p>Perbarui informasi kontak akun Anda.</p>
+        </div>
+    </div>
+
+    <form method="post" action="/portal-joki/profile">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="mb-3">
+            <label class="form-label" for="profile-code">Kode Joki</label>
+
+            <input
+                id="profile-code"
+                class="form-control"
+                value="{{ profile.kode or '' }}"
+                disabled
+                aria-describedby="profile-code-hint"
+            >
+
+            <small id="profile-code-hint" class="form-hint">
+                Kode joki digunakan sebagai identitas akun.
+            </small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="profile-name">Nama</label>
+
+            <input
+                id="profile-name"
+                class="form-control"
+                type="text"
+                name="nama"
+                value="{{ profile.nama or '' }}"
+                minlength="3"
+                maxlength="100"
+                autocomplete="name"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="profile-phone">Nomor HP</label>
+
+            <input
+                id="profile-phone"
+                class="form-control"
+                type="tel"
+                name="no_hp"
+                value="{{ profile.no_hp or '' }}"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="08xxxxxxxxxx"
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="profile-note">Keterangan</label>
+
+            <textarea
+                id="profile-note"
+                class="form-control"
+                name="keterangan"
+                rows="3"
+            >{{ profile.keterangan or '' }}</textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            <i class="ti ti-device-floppy me-1" aria-hidden="true"></i>
+            Simpan Profil
+        </button>
+
+    </form>
+
+</section>

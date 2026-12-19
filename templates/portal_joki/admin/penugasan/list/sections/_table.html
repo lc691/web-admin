@@ -47,11 +47,19 @@ NOTES:
                 <tr>
                     {# Tanggal Penugasan #}
                     <td class="text-nowrap">
-                        <span class="fw-semibold">
-                            {{ item.tanggal.strftime('%d/%m/%Y')
-                                if item.tanggal and item.tanggal.strftime is defined
-                                else item.tanggal|default('-') }}
-                        </span>
+                        {% if item.tanggal and item.tanggal.weekday is defined %}
+                            {% set nama_hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'][item.tanggal.weekday()] %}
+                            <span class="fw-semibold">
+                                {{ item.tanggal.strftime('%d/%m/%Y') }}
+                            </span>
+                            <div class="text-secondary small">
+                                {{ nama_hari }}
+                            </div>
+                        {% else %}
+                            <span class="fw-semibold">
+                                {{ item.tanggal|default('-') }}
+                            </span>
+                        {% endif %}
                     </td>
 
                     {# Informasi Joki #}

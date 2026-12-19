@@ -39,6 +39,40 @@
         color: 'secondary'
     };
 
+    // Format tanggal dan nama hari dalam bahasa Indonesia.
+    const formatAssignmentDate = (value) => {
+        if (!value) {
+            return { date: '-', day: '' };
+        }
+
+        const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+        if (!match) {
+            return { date: String(value), day: '' };
+        }
+
+        const [, year, month, day] = match;
+        const date = new Date(Number(year), Number(month) - 1, Number(day));
+
+        if (
+            date.getFullYear() !== Number(year) ||
+            date.getMonth() !== Number(month) - 1 ||
+            date.getDate() !== Number(day)
+        ) {
+            return { date: String(value), day: '' };
+        }
+
+        const weekdays = [
+            'Minggu', 'Senin', 'Selasa', 'Rabu',
+            'Kamis', 'Jumat', 'Sabtu'
+        ];
+
+        return {
+            date: `${day}/${month}/${year}`,
+            day: weekdays[date.getDay()]
+        };
+    };
+
     const showError = (message) => {
         alertBox.textContent = message;
         alertBox.classList.remove('d-none');
@@ -74,14 +108,19 @@
         } else {
             body.innerHTML = filtered.map((row) => {
                 const status = getStatus(row.status);
+                const tanggal = formatAssignmentDate(row.tanggal);
 
                 return `
                     <tr>
                         <td>
-                            <strong>#${escapeHtml(row.id)}</strong>
                             <small class="d-block text-muted">
-                                ${escapeHtml(row.tanggal || '-')}
+                                ${escapeHtml(tanggal.date)}
                             </small>
+                            ${tanggal.day ? `
+                                <small class="d-block text-muted">
+                                    ${escapeHtml(tanggal.day)}
+                                </small>
+                            ` : ''}
                         </td>
                         <td>${escapeHtml(row.kloter_nama || '-')}</td>
                         <td>

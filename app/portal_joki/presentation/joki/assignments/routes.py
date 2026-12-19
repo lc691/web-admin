@@ -14,7 +14,7 @@ router = APIRouter()
 @router.get("/", name="portal_joki_penugasan")
 async def penugasan_page(request: Request, user=Depends(get_current_joki)):
     return templates.TemplateResponse(
-        "portal_joki/joki/penugasan_list.html",
+        "portal_joki/joki/penugasan/index.html",
         {"request": request, "title": "Penugasan", "active_page": "penugasan", "user": user},
     )
 
@@ -41,7 +41,7 @@ async def penugasan_detail(
         )
 
     return templates.TemplateResponse(
-        "portal_joki/joki/penugasan_detail.html",
+        "portal_joki/joki/penugasan/detail.html",
         {
             "request": request,
             "title": "Detail Penugasan",

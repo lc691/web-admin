@@ -1,0 +1,114 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
+<!-- PENUGASAN HARI INI -->
+<section class="pj-card" aria-labelledby="today-assignment-title">
+
+    <div class="pj-card-head">
+        <div>
+            <h3 id="today-assignment-title">
+                <i class="ti ti-calendar-event me-1"></i>
+                Penugasan Hari Ini
+            </h3>
+            <p>Ringkasan pekerjaan yang perlu diperhatikan.</p>
+        </div>
+
+        <a href="/portal-joki/penugasan" class="pj-card-action">
+            Lihat semua
+            <i class="ti ti-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    {% if today %}
+
+        {% set status_config = {
+            0: ('warning', 'Pending'),
+            1: ('info', 'Upload'),
+            2: ('danger', 'Revisi'),
+            3: ('success', 'Selesai')
+        } %}
+
+        <div class="table-responsive">
+            <table class="table pj-table pj-table--comfortable">
+
+                <thead>
+                    <tr>
+                        <th scope="col">Kloter</th>
+                        <th scope="col">Absen</th>
+                        <th scope="col">Target</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="text-end">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in today %}
+
+                        {% set status = status_config.get(item.status) %}
+
+                        <tr>
+                            <td>
+                                <strong>{{ item.kloter_nama or '-' }}</strong>
+                                {% if item.tanggal and item.tanggal.weekday is defined %}
+                                    {% set nama_hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'][item.tanggal.weekday()] %}
+                                    <small class="d-block text-muted">
+                                        {{ item.tanggal.strftime('%d/%m/%Y') }}
+                                    </small>
+                                    <small class="d-block text-muted">
+                                        {{ nama_hari }}
+                                    </small>
+                                {% else %}
+                                    <small class="d-block text-muted">
+                                        {{ item.tanggal or '-' }}
+                                    </small>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="text-nowrap">
+                                    {{ item.absen_awal or '-' }}–{{ item.absen_akhir or '-' }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>{{ item.target_judul or 0 }}</strong>
+                                <small class="text-muted">judul</small>
+                            </td>
+
+                            <td>
+                                {% if status %}
+                                    <span class="pj-status-pill pj-status-pill--{{ status[0] }}">
+                                        {{ status[1] }}
+                                    </span>
+                                {% else %}
+                                    <span class="pj-status-pill pj-status-pill--secondary">
+                                        Lainnya
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end">
+                                <a href="/portal-joki/penugasan/{{ item.id }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="ti ti-eye me-1"></i>
+                                    Detail
+                                </a>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    {% else %}
+
+        {{ pj_empty_state(
+            "Belum ada penugasan hari ini",
+            "Penugasan baru akan muncul di halaman ini.",
+            "ti ti-calendar-off"
+        ) }}
+
+    {% endif %}
+
+</section>

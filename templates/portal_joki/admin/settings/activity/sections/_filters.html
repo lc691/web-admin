@@ -1,14 +1,4 @@
-{# ============================================================
-   SETTINGS ACTIVITY - FILTER
-
-   Fitur:
-   - Pencarian berdasarkan pengguna, aksi, atau keterangan.
-   - Filter berdasarkan modul.
-   - Reset filter.
-
-   Menggunakan GET agar parameter filter tetap
-   dapat dibagikan melalui URL.
-   ============================================================ #}
+{# SETTINGS ACTIVITY - FILTER #}
 
 <div class="card mb-3">
 
@@ -37,7 +27,6 @@
 
             </div>
 
-
             {# MODULE FILTER #}
             <div class="col-12 col-md-4">
 
@@ -49,6 +38,7 @@
                     class="form-select"
                     id="activityModule"
                     name="module"
+                    onchange="this.form.requestSubmit()"
                 >
 
                     <option value="">
@@ -56,35 +46,26 @@
                     </option>
 
                     {% for item in modules %}
-
                         <option
                             value="{{ item }}"
                             {% if selected_module == item %}selected{% endif %}
                         >
                             {{ item }}
                         </option>
-
                     {% endfor %}
 
                 </select>
 
             </div>
 
-
-            {# ACTION BUTTONS #}
-            <div class="col-12 col-md-2 d-flex gap-2">
-
-                <button
-                    class="btn btn-primary flex-fill"
-                    type="submit"
-                >
-                    Filter
-                </button>
+            {# RESET #}
+            <div class="col-12 col-md-2">
 
                 <a
-                    class="btn btn-outline-secondary"
+                    class="btn btn-outline-secondary pj-filter-reset w-100"
                     href="/admin/portal-joki/pengaturan/aktivitas"
                 >
+                    <i class="ti ti-refresh" aria-hidden="true"></i>
                     Reset
                 </a>
 

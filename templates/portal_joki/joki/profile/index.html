@@ -1,0 +1,28 @@
+{% extends "base/portal_joki/joki/base.html" %}
+
+{% block title %}Profil Saya{% endblock %}
+
+{% block extra_styles %}
+    {{ super() }}
+    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/profile.css">
+{% endblock %}
+
+{% block content %}
+<div class="pj-profile">
+
+    {% include "portal_joki/joki/profile/sections/_alerts.html" %}
+
+    <div class="pj-grid pj-grid-main">
+
+        {% include "portal_joki/joki/profile/sections/_profile_info.html" %}
+
+        {% include "portal_joki/joki/profile/sections/_security.html" %}
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+    {{ super() }}
+    <script src="/assets/js/modules/portal_joki/joki/profile.js" defer></script>
+{% endblock %}

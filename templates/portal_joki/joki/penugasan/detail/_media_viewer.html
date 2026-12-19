@@ -1,0 +1,63 @@
+<div id="pjMediaViewer"
+     class="pj-media-viewer"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Pratinjau hasil upload"
+     aria-hidden="true"
+     hidden>
+
+    <div class="pj-media-viewer__panel">
+
+        <div class="pj-media-viewer__toolbar"
+             role="toolbar"
+             aria-label="Kontrol gambar">
+
+            <button type="button"
+                    class="btn btn-light btn-icon"
+                    data-media-action="zoom-out"
+                    aria-label="Perkecil gambar"
+                    title="Perkecil">
+                <i class="ti ti-zoom-out" aria-hidden="true"></i>
+            </button>
+
+            <button type="button"
+                    class="btn btn-light btn-icon"
+                    data-media-action="zoom-in"
+                    aria-label="Perbesar gambar"
+                    title="Perbesar">
+                <i class="ti ti-zoom-in" aria-hidden="true"></i>
+            </button>
+
+            <button type="button"
+                    class="btn btn-light btn-icon"
+                    data-media-action="copy"
+                    aria-label="Salin tautan gambar"
+                    title="Salin tautan">
+                <i class="ti ti-copy" aria-hidden="true"></i>
+            </button>
+
+            <button type="button"
+                    class="btn btn-light btn-icon"
+                    data-media-action="share"
+                    aria-label="Bagikan gambar"
+                    title="Bagikan">
+                <i class="ti ti-share" aria-hidden="true"></i>
+            </button>
+
+            <button type="button"
+                    class="btn btn-light btn-icon"
+                    data-media-action="close"
+                    aria-label="Tutup pratinjau"
+                    title="Tutup">
+                <i class="ti ti-x" aria-hidden="true"></i>
+            </button>
+
+        </div>
+
+        <div class="pj-media-viewer__stage">
+            <img id="pjMediaViewerImage" alt="" src="">
+        </div>
+
+    </div>
+
+</div>

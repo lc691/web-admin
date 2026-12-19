@@ -1,0 +1,58 @@
+<aside class="pj-sidebar">
+
+    <a href="/portal-joki/dashboard" class="pj-brand">
+        <span class="pj-brand-logo">PJ</span>
+        <span class="pj-brand-text">
+            <b>Portal Joki</b>
+            <small>Workspace</small>
+        </span>
+    </a>
+
+    <div class="pj-user">
+        <div class="pj-avatar">
+            {{ (user.nama or 'J')[:1]|upper }}
+        </div>
+
+        <div>
+            <b>{{ user.nama or 'Joki' }}</b>
+            <small>{{ user.kode or '-' }}</small>
+        </div>
+    </div>
+
+    <nav class="pj-nav" aria-label="Navigasi utama">
+
+        <a href="/portal-joki/dashboard"
+           class="{% if active_page == 'dashboard' %}active{% endif %}"
+           {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
+            Dashboard
+        </a>
+
+        <a href="/portal-joki/penugasan"
+           class="{% if active_page == 'penugasan' %}active{% endif %}"
+           {% if active_page == 'penugasan' %}aria-current="page"{% endif %}>
+            Penugasan
+        </a>
+
+        <a href="/portal-joki/profile"
+           class="{% if active_page == 'profile' %}active{% endif %}"
+           {% if active_page == 'profile' %}aria-current="page"{% endif %}>
+            Profil Saya
+        </a>
+
+    </nav>
+
+    <form method="post"
+          action="/portal-joki/logout"
+          class="pj-logout">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token|e }}">
+
+        <button type="submit">
+            Keluar
+        </button>
+
+    </form>
+
+</aside>

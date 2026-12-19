@@ -1,0 +1,56 @@
+{% extends "base/portal_joki/admin/global.html" %}
+
+{# ============================================================
+   PORTAL JOKI ADMIN - REKAP HARIAN
+   Template utama halaman Rekap Harian.
+============================================================ #}
+
+
+{# ============================================================
+   PAGE TITLE
+============================================================ #}
+
+{% block title %}
+    Rekap Harian
+{% endblock %}
+
+
+{# ============================================================
+   MAIN CONTENT
+============================================================ #}
+
+{% block content %}
+
+<div class="container-fluid py-3">
+
+    {# PAGE HEADER #}
+    {% include "portal_joki/admin/rekap/sections/_header.html" %}
+
+
+    {# SUMMARY STATISTICS #}
+    {% include "portal_joki/admin/rekap/sections/_summary.html" %}
+
+
+    {# DATE FILTER #}
+    {% include "portal_joki/admin/rekap/sections/_date_filter_card.html" %}
+
+
+    {# DAILY JOKI REPORT TABLE #}
+    {% include "portal_joki/admin/rekap/sections/_daily_table.html" %}
+
+</div>
+
+{% endblock %}
+
+
+{# ============================================================
+   JAVASCRIPT
+============================================================ #}
+
+{% block scripts %}
+
+    {{ super() }}
+
+    {% include "portal_joki/admin/rekap/assets/_scripts.html" %}
+
+{% endblock %}

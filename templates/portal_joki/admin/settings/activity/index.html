@@ -10,6 +10,7 @@
 {% block extra_styles %}
     {{ super() }}
 
+    {% include "portal_joki/admin/settings/assets/_shared_styles.html" %}
     {% include "portal_joki/admin/settings/activity/assets/_styles.html" %}
 {% endblock %}
 
@@ -27,7 +28,7 @@
 
 
     {# FILTER #}
-    {% include "portal_joki/admin/settings/activity/sections/_filter.html" %}
+    {% include "portal_joki/admin/settings/activity/sections/_filters.html" %}
 
 
     {# ACTIVITY TABLE #}

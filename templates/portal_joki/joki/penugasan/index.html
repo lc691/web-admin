@@ -1,0 +1,29 @@
+{% extends "base/portal_joki/joki/base.html" %}
+
+{% block title %}Penugasan{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/assignments.css">
+{% endblock %}
+
+{% block content %}
+
+<section class="pj-card" aria-labelledby="assignment-list-title">
+
+    {% include "portal_joki/joki/penugasan/sections/_page_header.html" %}
+
+    {% include "portal_joki/joki/penugasan/sections/_filters.html" %}
+
+    {% include "portal_joki/joki/penugasan/sections/_alert.html" %}
+
+    {% include "portal_joki/joki/penugasan/sections/_table.html" %}
+
+    {% include "portal_joki/joki/penugasan/sections/_table_footer.html" %}
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="/assets/js/modules/portal_joki/joki/assignments.js" defer></script>
+{% endblock %}

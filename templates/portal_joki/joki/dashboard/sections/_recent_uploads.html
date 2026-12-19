@@ -1,0 +1,76 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
+<!-- UPLOAD TERBARU -->
+<section class="pj-card mt-3" aria-labelledby="recent-upload-title">
+
+    <div class="pj-card-head">
+        <div>
+            <h3 id="recent-upload-title">
+                <i class="ti ti-cloud-upload me-1"></i>
+                Upload Terbaru
+            </h3>
+            <p>Riwayat pengiriman hasil pekerjaan.</p>
+        </div>
+    </div>
+
+    {% if recent_uploads %}
+
+        <div class="table-responsive">
+            <table class="table pj-table pj-table--comfortable">
+
+                <thead>
+                    <tr>
+                        <th scope="col">Penugasan</th>
+                        <th scope="col">File</th>
+                        <th scope="col">Waktu Upload</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in recent_uploads %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    #{{ item.penugasan_id or item.id or '-' }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                <span class="d-inline-flex align-items-center gap-2">
+                                    <i class="ti ti-file-description text-muted"
+                                       aria-hidden="true"></i>
+
+                                    {{ item.file_name or item.filename or item.file_path or '-' }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="text-muted">
+                                    {{ item.uploaded_at or '-' }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    {% else %}
+
+        {{ pj_empty_state(
+            "Belum ada riwayat upload",
+            "Hasil pekerjaan yang sudah dikirim akan muncul di sini.",
+            "ti ti-cloud-upload",
+            "pj-empty-state--compact"
+        ) }}
+
+    {% endif %}
+
+</section>

@@ -77,9 +77,16 @@ Ketergantungan:
                     Tanggal Penugasan
                 </div>
 
-                <div class="fw-semibold">
-                    {{ p.tanggal.strftime('%d %B %Y') if p.tanggal and p.tanggal.strftime is defined else p.tanggal|default('-') }}
-                </div>
+                {% if p.tanggal and p.tanggal.weekday is defined %}
+                    {% set nama_hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'][p.tanggal.weekday()] %}
+                    <div class="fw-semibold">
+                        {{ nama_hari }}, {{ p.tanggal.strftime('%d %B %Y') }}
+                    </div>
+                {% else %}
+                    <div class="fw-semibold">
+                        {{ p.tanggal|default('-') }}
+                    </div>
+                {% endif %}
             </div>
 
 

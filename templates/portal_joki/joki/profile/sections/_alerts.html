@@ -1,0 +1,25 @@
+{% if message %}
+    <div class="alert alert-success alert-dismissible" role="alert">
+        <i class="ti ti-circle-check me-1" aria-hidden="true"></i>
+        {{ message }}
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></button>
+    </div>
+{% endif %}
+
+{% if error %}
+    <div class="alert alert-danger alert-dismissible" role="alert">
+        <i class="ti ti-alert-circle me-1" aria-hidden="true"></i>
+        {{ error }}
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Tutup"
+        ></button>
+    </div>
+{% endif %}

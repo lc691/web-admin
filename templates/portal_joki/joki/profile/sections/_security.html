@@ -1,0 +1,105 @@
+<section class="pj-card" aria-labelledby="security-title">
+
+    <div class="pj-card-head">
+        <div>
+            <h3 id="security-title">
+                <i class="ti ti-shield-lock me-1" aria-hidden="true"></i>
+                Keamanan Akun
+            </h3>
+            <p>Gunakan password yang kuat dan jangan membagikannya kepada siapa pun.</p>
+        </div>
+    </div>
+
+    <form method="post" action="/portal-joki/profile/password">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="mb-3">
+            <label class="form-label" for="old-password">Password Lama</label>
+
+            <div class="input-group">
+                <input
+                    id="old-password"
+                    class="form-control"
+                    type="password"
+                    name="old_password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    data-toggle-password="old-password"
+                    aria-label="Tampilkan password lama"
+                    aria-pressed="false"
+                >
+                    <i class="ti ti-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="new-password">Password Baru</label>
+
+            <div class="input-group">
+                <input
+                    id="new-password"
+                    class="form-control"
+                    type="password"
+                    name="new_password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    data-toggle-password="new-password"
+                    aria-label="Tampilkan password baru"
+                    aria-pressed="false"
+                >
+                    <i class="ti ti-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <small class="form-hint">Minimal 8 karakter.</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="confirm-password">
+                Konfirmasi Password Baru
+            </label>
+
+            <div class="input-group">
+                <input
+                    id="confirm-password"
+                    class="form-control"
+                    type="password"
+                    name="confirm_password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    data-toggle-password="confirm-password"
+                    aria-label="Tampilkan konfirmasi password"
+                    aria-pressed="false"
+                >
+                    <i class="ti ti-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <button class="btn btn-outline-primary" type="submit">
+            <i class="ti ti-lock me-1" aria-hidden="true"></i>
+            Ganti Password
+        </button>
+
+    </form>
+
+</section>

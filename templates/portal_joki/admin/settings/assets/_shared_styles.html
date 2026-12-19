@@ -1,0 +1,37 @@
+{# ============================================================
+   SETTINGS - SHARED STYLES
+
+   CSS bersama untuk seluruh halaman Settings Admin.
+   ============================================================ #}
+
+<style>
+    :is(.settings-page, .activity-page) {
+        color: var(--app-text);
+    }
+
+    :is(.settings-page, .activity-page) .page-heading {
+        margin-bottom: 1rem;
+    }
+
+    :is(.settings-page, .activity-page) .page-heading h1 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    :is(.settings-page, .activity-page) .page-heading p {
+        color: var(--app-text-muted);
+        margin: .35rem 0 0;
+        font-size: .85rem;
+    }
+
+    :is(.settings-page, .activity-page) .card {
+        border: 1px solid var(--app-border);
+        border-radius: var(--app-card-radius, 12px);
+    }
+
+    :is(.settings-page, .activity-page) .card-header {
+        background: var(--app-surface-soft);
+        border-bottom: 1px solid var(--app-border);
+    }
+</style>

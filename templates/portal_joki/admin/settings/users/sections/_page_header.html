@@ -1,27 +1,32 @@
-{# ============================================================
-   SETTINGS USERS - PAGE HEADER
+{# SETTINGS USERS - PAGE HEADER #}
 
-   Menampilkan:
-   - Breadcrumb konteks halaman
-   - Judul halaman
-   - Deskripsi pengelolaan akun Admin
-   ============================================================ #}
+<div class="master-joki-heading pj-page-header">
 
-<header class="page-heading d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div class="master-joki-header-content">
 
-    <div>
-
-        <div class="text-uppercase small text-primary fw-bold">
-            Portal Joki / Pengaturan
+        <div class="master-joki-header-title">
+            {% with
+                title=title,
+                description="Kelola akun login Admin Portal Joki. Akun utama tetap mengikuti konfigurasi server.",
+                eyebrow="Portal Joki / Pengaturan",
+                icon="ti-settings"
+            %}
+                {% include "components/layout/_page_heading.html" %}
+            {% endwith %}
         </div>
 
-        <h1>{{ title }}</h1>
-
-        <p>
-            Kelola akun login Admin Portal Joki.
-            Akun utama tetap mengikuti konfigurasi server.
-        </p>
+        <div class="master-joki-header-actions">
+            <button
+                type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#modalCreateAdmin"
+            >
+                <i class="ti ti-plus me-1"></i>
+                Tambah Admin
+            </button>
+        </div>
 
     </div>
 
-</header>
+</div>

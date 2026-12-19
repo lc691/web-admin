@@ -12,7 +12,7 @@ router = APIRouter(tags=["Portal Joki Profile"])
 
 def _profile_page(request, user, profile, message=None, error=None, status_code=200):
     return templates.TemplateResponse(
-        "portal_joki/joki/profile.html",
+        "portal_joki/joki/profile/index.html",
         {
             "request": request,
             "title": "Profil Saya",

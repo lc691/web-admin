@@ -1,0 +1,96 @@
+{# ============================================================
+   PENUGASAN DETAIL — RELATED INFORMATION CARD
+
+   Fungsi:
+   - Menampilkan informasi upload, review, dan progres penugasan.
+   - Menyusun konten upload dan review dalam dua kolom.
+   - Menampilkan statistik progres dengan lebar penuh.
+   - Menyediakan modal preview upload terbaru.
+
+   Komponen:
+   - components/cards/_section_heading.html
+   - related/_upload_section.html
+   - related/_review_section.html
+   - related/_progress_section.html
+   - related/_upload_preview_modal.html
+
+   Styling:
+   - Global: global-theme.css
+   - Module: penugasan/detail/_styles.html
+   ============================================================ #}
+
+{% if related %}
+
+    {# ========================================================
+       RELATED DATA
+       Menyiapkan data untuk seluruh bagian kartu.
+       ======================================================== #}
+    {% set uploads = related.get('uploads', []) %}
+    {% set latest_upload = related.get('latest_upload') %}
+    {% set reviews = related.get('reviews', []) %}
+    {% set latest_review = related.get('latest_review') %}
+    {% set progress = related.get('progress_stats') %}
+
+
+    {# ========================================================
+       RELATED INFORMATION CARD
+       ======================================================== #}
+    <section
+        class="card pj-detail-card pj-related-card"
+        aria-label="Informasi Terkait"
+    >
+
+        {# ====================================================
+           CARD INTRO
+           Menggunakan Shared Card Section Heading.
+           ==================================================== #}
+        <div class="pj-sec pj-sec--intro">
+
+            {% with
+                title='Informasi Terkait',
+                description='Ringkasan upload, review, dan progres pekerjaan',
+                icon='ti-info-circle',
+                wrapper_class='pj-sec__head',
+                icon_class='pj-sec__icon--info',
+                content_class='pj-sec__copy'
+            %}
+                {% include 'components/cards/_section_heading.html' %}
+            {% endwith %}
+
+        </div>
+
+
+        {# ====================================================
+           RELATED CONTENT
+           Upload dan Review menggunakan layout dua kolom.
+           ==================================================== #}
+        <div class="pj-related-grid row g-3">
+
+            <div class="col-12 col-lg-7">
+                {% include 'portal_joki/admin/penugasan/detail/related/_upload_section.html' %}
+            </div>
+
+            <div class="col-12 col-lg-5">
+                {% include 'portal_joki/admin/penugasan/detail/related/_review_section.html' %}
+            </div>
+
+        </div>
+
+
+        {# ====================================================
+           ASSIGNMENT PROGRESS
+           Statistik menggunakan lebar penuh.
+           ==================================================== #}
+        <div class="pj-related-progress">
+            {% include 'portal_joki/admin/penugasan/detail/related/_progress_section.html' %}
+        </div>
+
+    </section>
+
+
+    {# ========================================================
+       UPLOAD PREVIEW MODAL
+       ======================================================== #}
+    {% include 'portal_joki/admin/penugasan/detail/related/_upload_preview_modal.html' %}
+
+{% endif %}

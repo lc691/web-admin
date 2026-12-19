@@ -1,89 +1,36 @@
 {# ============================================================
    SETTINGS USERS - STATISTICS
 
-   Menampilkan statistik akun Admin:
-   - Total akun Admin termasuk Admin Utama
-   - Total akun aktif termasuk Admin Utama
-   - Total akun nonaktif
+   Menggunakan komponen statistik global Admin/Joki.
    ============================================================ #}
 
-<div class="row g-3 mb-4">
+{% from "components/_macros.html" import pj_stat_card %}
 
-    {# TOTAL ADMIN #}
-    <div class="col-6 col-lg-3">
+<div class="pj-stat-grid pj-stat-grid--three-col mb-4"
+     aria-label="Statistik akun Admin">
 
-        <div class="pj-stat-card pj-stat-card--blue">
+    {{ pj_stat_card(
+        "Akun Admin",
+        users|length + 1,
+        description="Total akun Admin termasuk Admin Utama",
+        icon="users",
+        tone="blue"
+    ) }}
 
-            <div class="pj-stat-card__content">
+    {{ pj_stat_card(
+        "Aktif",
+        active_count + 1,
+        description="Akun Admin yang aktif",
+        icon="user-check",
+        tone="green"
+    ) }}
 
-                <div class="pj-stat-card__label">
-                    Akun Admin
-                </div>
-
-                <div class="pj-stat-card__value">
-                    {{ users|length + 1 }}
-                </div>
-
-            </div>
-
-            <span class="pj-stat-card__icon">
-                <i class="ti ti-users"></i>
-            </span>
-
-        </div>
-
-    </div>
-
-
-    {# ACTIVE ADMIN #}
-    <div class="col-6 col-lg-3">
-
-        <div class="pj-stat-card pj-stat-card--green">
-
-            <div class="pj-stat-card__content">
-
-                <div class="pj-stat-card__label">
-                    Aktif
-                </div>
-
-                <div class="pj-stat-card__value">
-                    {{ active_count + 1 }}
-                </div>
-
-            </div>
-
-            <span class="pj-stat-card__icon">
-                <i class="ti ti-user-check"></i>
-            </span>
-
-        </div>
-
-    </div>
-
-
-    {# INACTIVE ADMIN #}
-    <div class="col-6 col-lg-3">
-
-        <div class="pj-stat-card pj-stat-card--amber">
-
-            <div class="pj-stat-card__content">
-
-                <div class="pj-stat-card__label">
-                    Nonaktif
-                </div>
-
-                <div class="pj-stat-card__value">
-                    {{ inactive_count }}
-                </div>
-
-            </div>
-
-            <span class="pj-stat-card__icon">
-                <i class="ti ti-user-off"></i>
-            </span>
-
-        </div>
-
-    </div>
+    {{ pj_stat_card(
+        "Nonaktif",
+        inactive_count,
+        description="Akun Admin yang dinonaktifkan",
+        icon="user-off",
+        tone="amber"
+    ) }}
 
 </div>

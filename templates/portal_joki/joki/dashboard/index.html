@@ -1,0 +1,27 @@
+{% extends "base/portal_joki/joki/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/dashboard.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="pj-dashboard">
+
+    {% include "portal_joki/joki/dashboard/sections/_header.html" %}
+
+    {% include "portal_joki/joki/dashboard/sections/_statistics.html" %}
+
+    {% include "portal_joki/joki/dashboard/sections/_main_grid.html" %}
+
+    {% include "portal_joki/joki/dashboard/sections/_recent_uploads.html" %}
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script src="/assets/js/modules/portal_joki/joki/dashboard.js" defer></script>
+{% endblock %}
