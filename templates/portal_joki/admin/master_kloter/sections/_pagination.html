@@ -26,15 +26,15 @@ NOTES       :
 ============================================================================
 #}
 
-<div class="pj-pagination kloter-pagination">
+<div class="pj-pagination d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
 
     {# ================================================================
        PAGINATION INFORMATION
        ================================================================ #}
 
-    <div class="kloter-pagination-info text-secondary small">
+    <div class="text-secondary small">
         Halaman {{ page or 1 }} dari {{ total_pages or 1 }}
-        <span class="kloter-pagination-separator">·</span>
+        ·
         Total {{ total or 0 }} data
     </div>
 
@@ -116,7 +116,7 @@ NOTES       :
     <form
         method="get"
         action="/admin/portal-joki/kloter/"
-        class="kloter-per-page-form d-flex align-items-center gap-2"
+        class="d-flex align-items-center gap-2 ms-auto"
     >
 
         <input

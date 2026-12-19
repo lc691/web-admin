@@ -1,36 +1,23 @@
-{#
-============================================================================
-MODULE      : Master Kloter
-FILE        : partials/_header.html
-FUNCTION    : Menampilkan Page Header dan tombol aksi tambah Kloter.
-COMPONENT   : components/layout/_page_heading.html
-============================================================================
-#}
+<div class="pj-page-header">
 
-<div class="kloter-heading pj-page-header">
-    <div class="kloter-header-content">
+    {% with
+        title="Master Kloter",
+        description="Kelola kelompok kloter untuk pengaturan dan pembagian penugasan.",
+        icon="ti-layers-subtract"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
-        {# Global Page Heading #}
-        <div class="kloter-header-title">
-            {% with
-                title="Master Kloter",
-                description="Kelola kelompok kloter untuk pengaturan dan pembagian penugasan.",
-                icon="ti-layers-subtract"
-            %}
-                {% include "components/layout/_page_heading.html" %}
-            {% endwith %}
-        </div>
-
-        {# Primary Action #}
-        <div class="kloter-header-actions">
-            <a
-                href="/admin/portal-joki/kloter/add"
-                class="btn btn-primary kloter-primary-btn"
-            >
-                <i class="ti ti-plus me-1"></i>
-                Tambah Kloter
-            </a>
-        </div>
-
+    <div class="pj-page-header__actions">
+        <button
+            type="button"
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCreateKloter"
+        >
+            <i class="ti ti-plus me-1"></i>
+            Tambah Kloter
+        </button>
     </div>
+
 </div>

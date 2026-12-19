@@ -1,0 +1,69 @@
+<script>
+/*
+============================================================================
+MODULE      : Master Kloter
+FILE        : form/_scripts.html
+FUNCTION    : Mengelola validasi dan proses submit form Kloter.
+
+FEATURES    :
+    1. Validasi Kode Kloter.
+    2. Validasi Nama Kloter.
+    3. Mencegah submit jika field wajib kosong.
+    4. Menonaktifkan tombol setelah submit.
+    5. Menampilkan indikator proses penyimpanan.
+
+ELEMENTS    :
+    - kloterForm
+    - submitKloter
+    - kode
+    - nama
+
+NOTES       :
+    - Berlaku untuk form tambah dan edit Kloter.
+    - Tidak mengubah endpoint maupun metode pengiriman form.
+============================================================================
+*/
+
+(function () {
+    "use strict";
+
+    /* ================================================================
+       ELEMENT REFERENCES
+       ================================================================ */
+
+    const form = document.getElementById("kloterForm");
+    const button = document.getElementById("submitKloter");
+
+    // Hentikan inisialisasi jika elemen utama tidak tersedia.
+    if (!form || !button) {
+        return;
+    }
+
+    const kodeInput = document.getElementById("kode");
+    const namaInput = document.getElementById("nama");
+
+    if (!kodeInput || !namaInput) {
+        return;
+    }
+
+
+    /* ================================================================
+       FORM SUBMIT
+       ================================================================ */
+
+    form.addEventListener("submit", function (event) {
+        const kode = kodeInput.value.trim();
+        const nama = namaInput.value.trim();
+
+        // Validasi field wajib.
+        if (!kode || !nama) {
+            event.preventDefault();
+            alert("Kode dan nama kloter wajib diisi.");
+            return;
+        }
+
+        window.PortalJokiLoading.startButtonLoading(button, "Menyimpan...");
+    });
+
+})();
+</script>

@@ -37,6 +37,7 @@ class MasterJokiService:
             limit=limit,
             offset=(page - 1) * limit,
             active_only=status == "active",
+            inactive_only=status == "inactive",
             order_by="id",
             order_dir="DESC",
         )

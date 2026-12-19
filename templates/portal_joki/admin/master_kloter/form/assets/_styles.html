@@ -2,19 +2,22 @@
 /* ==========================================================================
    MODULE      : Master Kloter
    FILE        : form/_styles.html
-   FUNCTION    : Styling khusus halaman tambah dan edit Kloter.
+   FUNCTION    : Styling khusus form tambah dan edit Kloter.
 
-   COMPONENTS  :
-       1. Form Card
-       2. Form Header
-       3. Form Body
-       4. Form Fields
-       5. Form Footer
-       6. Form Heading Icon
+   LOCAL STYLES :
+       - Form Card
+       - Form Title
+       - Responsive Form Actions
 
-   NOTES       :
+   GLOBAL COMPONENTS :
+       - Form Card (.pj-form-card)
+       - Form Header, Body, Footer
+       - Form Fields
+       - Form Labels & Hints
+
+   NOTES :
        - Selector dibatasi pada .master-kloter-page.
-       - Menggunakan CSS variables dari Tabler Theme.
+       - Mengutamakan global components dan Tabler utilities.
        - Mendukung Light Mode dan Dark Mode.
    ========================================================================== */
 
@@ -25,15 +28,8 @@
 
 .master-kloter-page .kloter-form-card {
     overflow: hidden;
-    border: 1px solid var(--tblr-border-color);
-    border-radius: 1rem;
     box-shadow: 0 2px 12px rgba(24, 36, 51, 0.045);
 }
-
-
-/* ==========================================================================
-   2. FORM HEADER & FOOTER
-   ========================================================================== */
 
 .master-kloter-page .kloter-form-card .card-title {
     font-weight: 700;
@@ -41,42 +37,12 @@
 
 
 /* ==========================================================================
-   3. FORM BODY
-   ========================================================================== */
-
-/* ==========================================================================
-   4. FORM FIELDS
-   ========================================================================== */
-
-.master-kloter-page .kloter-form-card .required {
-    color: var(--tblr-danger);
-}
-
-/* ==========================================================================
-   5. FORM HEADING ICON
-   ========================================================================== */
-
-.master-kloter-page .kloter-form-heading-icon {
-    display: grid;
-    place-items: center;
-    width: 2.7rem;
-    height: 2.7rem;
-    border-radius: 0.85rem;
-    background: var(--tblr-primary-lt);
-    color: var(--tblr-primary);
-    font-size: 1.3rem;
-}
-
-
-/* ==========================================================================
-   6. RESPONSIVE - MOBILE
+   2. RESPONSIVE FORM ACTIONS
    ========================================================================== */
 
 @media (max-width: 575.98px) {
-
-.master-kloter-page .kloter-form-card .card-footer .btn {
+    .master-kloter-page .kloter-form-card .card-footer .btn {
         flex: 1;
     }
-
 }
 </style>

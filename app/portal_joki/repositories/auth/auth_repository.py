@@ -144,6 +144,7 @@ class AuthRepository:
         limit: int = 100,
         offset: int = 0,
         active_only: bool = False,
+        inactive_only: bool = False,
         order_by: str = "id",
         order_dir: str = "DESC",
     ) -> List[Dict[str, Any]]:
@@ -187,6 +188,8 @@ class AuthRepository:
 
             if active_only:
                 query += " WHERE aktif = TRUE"
+            elif inactive_only:
+                query += " WHERE aktif = FALSE"
 
             query += f" ORDER BY {order_by} {order_dir} LIMIT %s OFFSET %s"
             params.extend([limit, offset])

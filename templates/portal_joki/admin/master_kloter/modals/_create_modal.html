@@ -1,0 +1,81 @@
+{#
+============================================================================
+MODULE      : Master Kloter
+FILE        : sections/_create_modal.html
+FUNCTION    : Modal tambah dan edit data Kloter.
+
+CONTRACTS:
+- kloterForm
+- submitKloter
+- kode
+- nama
+- keterangan
+- urutan
+- aktif
+============================================================================
+#}
+
+<div
+    class="modal modal-blur fade"
+    id="modalCreateKloter"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <div class="text-secondary small">
+                        MASTER KLOTER
+                    </div>
+
+                    <h5 class="modal-title mt-1" id="kloterModalTitle">
+                        <i class="ti ti-layers-subtract me-2"></i>
+                        Tambah Kloter
+                    </h5>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup"
+                ></button>
+            </div>
+
+            <form
+                method="post"
+                action="/admin/portal-joki/kloter/add"
+                id="kloterForm"
+            >
+                {% include "portal_joki/admin/_csrf_field.html" %}
+
+                <div class="modal-body">
+                    {% set item = none %}
+                    {% include "portal_joki/admin/master_kloter/form/sections/_fields.html" %}
+                </div>
+
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        Batal
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="submitKloter"
+                    >
+                        <i class="ti ti-device-floppy me-1"></i>
+                        <span id="kloterSubmitText">Simpan Kloter</span>
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

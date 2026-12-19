@@ -67,3 +67,73 @@ NOTES       :
 
 })();
 </script>
+
+<script>
+(function () {
+    "use strict";
+
+    const modal = document.getElementById("modalCreateKloter");
+
+    if (!modal) return;
+
+    const form = document.getElementById("kloterForm");
+    const kode = document.getElementById("kode");
+    const nama = document.getElementById("nama");
+    const keterangan = document.getElementById("keterangan");
+    const urutan = document.getElementById("urutan");
+    const aktif = document.getElementById("aktif");
+
+    const title = document.getElementById("kloterModalTitle");
+    const submitText = document.getElementById("kloterSubmitText");
+    const submitButton = document.getElementById("submitKloter");
+
+    if (
+        !form || !kode || !nama || !keterangan ||
+        !urutan || !aktif || !title || !submitText
+    ) {
+        return;
+    }
+
+    modal.addEventListener("show.bs.modal", function (event) {
+        const trigger = event.relatedTarget;
+        const kloterId = trigger?.dataset.kloterId;
+
+        form.reset();
+
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.innerHTML =
+                '<i class="ti ti-device-floppy me-1"></i>' +
+                '<span id="kloterSubmitText">Simpan Kloter</span>';
+        }
+
+        if (kloterId) {
+            kode.value = trigger.dataset.kode || "";
+            nama.value = trigger.dataset.nama || "";
+            keterangan.value = trigger.dataset.keterangan || "";
+            urutan.value = trigger.dataset.urutan || "0";
+            aktif.value = trigger.dataset.aktif || "true";
+
+            form.action = "/admin/portal-joki/kloter/edit/" + encodeURIComponent(kloterId);
+
+            title.innerHTML =
+                '<i class="ti ti-edit me-2"></i>Edit Kloter';
+
+            submitText.textContent = "Simpan Perubahan";
+        } else {
+            form.action = "/admin/portal-joki/kloter/add";
+
+            kode.value = "";
+            nama.value = "";
+            keterangan.value = "";
+            urutan.value = "0";
+            aktif.value = "true";
+
+            title.innerHTML =
+                '<i class="ti ti-layers-subtract me-2"></i>Tambah Kloter';
+
+            submitText.textContent = "Simpan Kloter";
+        }
+    });
+})();
+</script>

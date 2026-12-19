@@ -1,0 +1,50 @@
+<div
+    class="modal modal-blur fade"
+    id="modalDeleteKloter"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-status bg-danger"></div>
+
+            <div class="modal-body text-center py-4">
+                <i class="ti ti-alert-triangle text-danger mb-3 fs-1"></i>
+
+                <h3>Konfirmasi Penghapusan</h3>
+
+                <div class="text-secondary">
+                    <p id="deleteKloterMessage" class="mb-0">
+                        Apakah Anda yakin ingin menghapus data ini?
+                    </p>
+                    <p class="text-danger small mt-2 mb-0">
+                        Tindakan ini tidak dapat dibatalkan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="w-100 d-flex justify-content-center gap-2">
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal"
+                    >
+                        Batal
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        id="confirmDeleteKloter"
+                    >
+                        <i class="ti ti-trash me-1"></i>
+                        Ya, Hapus
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

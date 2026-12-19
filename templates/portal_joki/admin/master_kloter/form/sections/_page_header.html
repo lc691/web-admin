@@ -18,7 +18,7 @@ NOTES       :
 ============================================================================
 #}
 
-<div class="kloter-form-heading pj-page-header">
+<div class="pj-page-header">
 
     {% with
         title=("Edit Kloter" if mode == "edit" else "Tambah Kloter"),
@@ -27,7 +27,7 @@ NOTES       :
             if mode == "edit"
             else "Tambahkan kelompok kloter baru untuk pengelolaan penugasan."
         ),
-        icon="layers-subtract"
+        icon="ti-layers-subtract"
     %}
         {% include "components/layout/_page_heading.html" %}
     {% endwith %}

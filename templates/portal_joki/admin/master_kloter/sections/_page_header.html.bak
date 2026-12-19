@@ -1,0 +1,21 @@
+<div class="pj-page-header">
+
+    {% with
+        title="Master Kloter",
+        description="Kelola kelompok kloter untuk pengaturan dan pembagian penugasan.",
+        icon="ti-layers-subtract"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
+
+    <div class="pj-page-header__actions">
+        <a
+            href="/admin/portal-joki/kloter/add"
+            class="btn btn-primary"
+        >
+            <i class="ti ti-plus me-1"></i>
+            Tambah Kloter
+        </a>
+    </div>
+
+</div>

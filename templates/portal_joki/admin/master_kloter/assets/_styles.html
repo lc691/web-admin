@@ -1,24 +1,28 @@
 <style>
 /* ==========================================================================
    MODULE      : Master Kloter
-   FILE        : partials/_styles.html
-   FUNCTION    : Styling halaman Master Kloter dan Form Kloter.
+   FILE        : assets/_styles.html
+   FUNCTION    : Styling khusus halaman Master Kloter.
 
-   COMPONENTS  :
-       1. Page Layout
-       2. Page Header
-       3. Statistics Cards
-       4. Toolbar & Filters
-       5. Data Table
-       6. Status Badge
-       7. Row Actions
-       8. Empty State
-       9. Pagination
-      10. Form Components
+   LOCAL COMPONENTS :
+       - Page Layout
+       - Panel
+       - Toolbar & Filters
+       - Responsive Toolbar
 
-   NOTES       :
-       - Seluruh selector dibatasi pada .master-kloter-page.
-       - Menggunakan CSS variables dari Tabler Theme.
+   GLOBAL COMPONENTS :
+       - Page Header
+       - Statistics Cards
+       - Form Card
+       - Status Badge
+       - Empty State
+       - Pagination
+       - Filter Row
+       - Table
+
+   NOTES :
+       - Selector dibatasi pada .master-kloter-page.
+       - Menggunakan global components dan Tabler utilities.
        - Mendukung Light Mode dan Dark Mode.
        - Tidak mengubah HTML ID maupun JavaScript contract.
    ========================================================================== */
@@ -35,118 +39,18 @@
     min-width: 0;
 }
 
-
-/* ==========================================================================
-   2. PAGE HEADER
-   ========================================================================== */
-
-.master-kloter-page .kloter-heading {
-    width: 100%;
-    min-width: 0;
-    margin-bottom: 0.15rem;
-}
-
-.master-kloter-page .kloter-header-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    width: 100%;
-}
-
-.master-kloter-page .kloter-header-title {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.master-kloter-page .kloter-header-actions {
-    flex: 0 0 auto;
-}
-
-.master-kloter-page .kloter-heading .page-title {
-    font-weight: 700;
-    letter-spacing: -0.025em;
-}
-
-.master-kloter-page .kloter-heading-icon {
-    display: grid;
-    flex: 0 0 auto;
-    place-items: center;
-    width: 3.15rem;
-    height: 3.15rem;
-    border-radius: 1rem;
-    background: var(--tblr-primary-lt);
-    color: var(--tblr-primary);
-    font-size: 1.55rem;
-}
-
-.master-kloter-page .kloter-primary-btn {
-    white-space: nowrap;
-}
-
-
 /* ==========================================================================
    3. CARD COMPONENTS
    ========================================================================== */
 
-.master-kloter-page .kloter-panel,
-.master-kloter-page .kloter-stat-card,
-.master-kloter-page .kloter-form-card {
+.master-kloter-page .kloter-panel {
     overflow: hidden;
-    border: 1px solid var(--tblr-border-color);
-    border-radius: 1rem;
-    background: var(--tblr-bg-surface);
     box-shadow: 0 2px 10px rgba(24, 36, 51, 0.035);
 }
 
-
-/* ==========================================================================
-   4. STATISTICS CARDS
-   ========================================================================== */
-
-.master-kloter-page .kloter-stat-card {
-    height: 100%;
-}
-
-.master-kloter-page .kloter-stat-card .card-body {
-    padding: 1.15rem 1.25rem;
-}
-
-.master-kloter-page .kloter-stat-card .h1 {
-    margin-top: 0.25rem;
-    font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-}
-
-.master-kloter-page .kloter-stat-icon {
-    display: grid;
-    place-items: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 0.85rem;
-    font-size: 1.35rem;
-}
-
-.master-kloter-page .kloter-stat-icon.primary {
-    background: var(--tblr-primary-lt);
-    color: var(--tblr-primary);
-}
-
-.master-kloter-page .kloter-stat-icon.success {
-    background: var(--tblr-success-lt);
-    color: var(--tblr-success);
-}
-
-.master-kloter-page .kloter-stat-icon.danger {
-    background: var(--tblr-danger-lt);
-    color: var(--tblr-danger);
-}
-
-
-/* ==========================================================================
-   5. TOOLBAR & FILTERS
-   ========================================================================== */
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
 
 .master-kloter-page .kloter-toolbar {
     display: flex;
@@ -170,97 +74,11 @@
     margin-top: 0.8rem;
 }
 
-
-/* ==========================================================================
-   6. DATA TABLE
-   ========================================================================== */
-
-.master-kloter-page .kloter-table-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--tblr-border-color);
-}
-
-.master-kloter-page .kloter-code {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.32rem 0.55rem;
-    border-radius: 0.5rem;
-    background: var(--tblr-primary-lt);
-    color: var(--tblr-primary);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-}
-
-
-/* ==========================================================================
-   7. STATUS BADGES
-   ========================================================================== */
-
-
-/* ==========================================================================
-   8. ROW ACTIONS
-   ========================================================================== */
-
-.master-kloter-page .kloter-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.35rem;
-    white-space: nowrap;
-}
-
-
-/* ==========================================================================
-   9. EMPTY STATE
-   ========================================================================== */
-
-/* ==========================================================================
-  10. PAGINATION
-   ========================================================================== */
-
-
-/* ==========================================================================
-  11. FORM COMPONENTS
-   ========================================================================== */
-
-.master-kloter-page .kloter-form-card .required {
-    color: var(--tblr-danger);
-}
-
-/* ==========================================================================
-  12. RESPONSIVE - TABLET & MOBILE
-   ========================================================================== */
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 767.98px) {
-
-    /* Page Header */
-
-    .master-kloter-page .kloter-header-content {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .master-kloter-page .kloter-header-actions,
-    .master-kloter-page .kloter-primary-btn {
-        width: 100%;
-    }
-
-
-    /* Toolbar */
-
-    .master-kloter-page .kloter-toolbar,
-    .master-kloter-page .kloter-filter,
-    .master-kloter-page .kloter-bulk-status {
-        width: 100%;
-    }
-
     .master-kloter-page .kloter-search {
         width: 100%;
         min-width: 100%;
@@ -269,31 +87,7 @@
     .master-kloter-page .kloter-bulk-status .form-select {
         flex: 1;
     }
-
-
-    /* Table */
-
-    .master-kloter-page .kloter-table-header {
-        padding: 0.9rem;
-    }
-
-
-    /* Statistics */
-
-    .master-kloter-page .kloter-stat-card .card-body {
-        padding: 1rem;
-    }
-
-
-    /* Pagination */
-
-    .master-kloter-page .kloter-pagination {
-        align-items: flex-start;
-    }
-
-    .master-kloter-page .kloter-per-page-form {
-        margin-left: auto;
-    }
 }
+
 
 </style>

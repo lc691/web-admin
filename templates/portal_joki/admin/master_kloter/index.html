@@ -82,6 +82,11 @@ NOTES       :
     {# Navigasi pagination #}
     {% include "portal_joki/admin/master_kloter/sections/_pagination.html" %}
 
+    {# Modal tambah Kloter #}
+    {% include "portal_joki/admin/master_kloter/modals/_create_modal.html" %}
+
+    {% include "portal_joki/admin/master_kloter/modals/_delete_modal.html" %}
+
 </div>
 
 {% endblock %}
@@ -95,4 +100,5 @@ NOTES       :
     {{ super() }}
 
     {% include "portal_joki/admin/master_kloter/assets/_scripts.html" %}
+    {% include "portal_joki/admin/master_kloter/form/assets/_scripts.html" %}
 {% endblock %}

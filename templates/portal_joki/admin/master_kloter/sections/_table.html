@@ -34,15 +34,15 @@ NOTES       :
 ============================================================================
 #}
 
-<div class="card kloter-panel kloter-table-card">
+<div class="card kloter-panel">
 
     {# ================================================================
        TABLE HEADER AND BULK DELETE
        ================================================================ #}
 
-    <div class="card-header kloter-table-header">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
 
-        <div class="kloter-table-heading">
+        <div>
             <h3 class="card-title mb-1">
                 Daftar Kloter
             </h3>
@@ -58,8 +58,8 @@ NOTES       :
             method="post"
             action="/admin/portal-joki/kloter/bulk-delete"
             id="bulkDeleteForm"
-            class="kloter-bulk-delete m-0"
-            onsubmit="return confirm('Hapus seluruh kloter yang dipilih?')"
+            class="kloter-bulk-delete m-0 kloter-delete-form"
+            data-delete-type="bulk"
         >
             {% include "portal_joki/admin/_csrf_field.html" %}
 
@@ -140,7 +140,7 @@ NOTES       :
 
                     {# Kloter Code #}
                     <td>
-                        <span class="kloter-code">
+                        <span class="badge bg-primary-lt text-primary">
                             {{ item.kode }}
                         </span>
                     </td>
@@ -169,12 +169,12 @@ NOTES       :
                     {# Account Status #}
                     <td>
                         {% if item.aktif %}
-                            <span class="kloter-status active pj-status-pill pj-status-pill--success">
+                            <span class="pj-status-pill pj-status-pill--success">
                                 <i class="ti ti-check"></i>
                                 Aktif
                             </span>
                         {% else %}
-                            <span class="kloter-status inactive pj-status-pill pj-status-pill--danger">
+                            <span class="pj-status-pill pj-status-pill--danger">
                                 <i class="ti ti-x"></i>
                                 Nonaktif
                             </span>
@@ -184,17 +184,25 @@ NOTES       :
 
                     {# Row Actions #}
                     <td>
-                        <div class="kloter-actions">
+                        <div class="d-flex align-items-center justify-content-end gap-1 flex-nowrap">
 
                             {# Edit #}
-                            <a
-                                href="/admin/portal-joki/kloter/edit/{{ item.id }}"
+                            <button
+                                type="button"
                                 class="btn btn-icon btn-sm btn-outline-primary"
                                 title="Edit"
                                 aria-label="Edit {{ item.nama }}"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalCreateKloter"
+                                data-kloter-id="{{ item.id }}"
+                                data-kode="{{ item.kode }}"
+                                data-nama="{{ item.nama }}"
+                                data-keterangan="{{ item.keterangan or '' }}"
+                                data-urutan="{{ item.urutan if item.urutan is not none else 0 }}"
+                                data-aktif="{{ 'true' if item.aktif else 'false' }}"
                             >
                                 <i class="ti ti-edit"></i>
-                            </a>
+                            </button>
 
 
                             {# Toggle Status #}
@@ -220,16 +228,18 @@ NOTES       :
                             <form
                                 method="post"
                                 action="/admin/portal-joki/kloter/delete/{{ item.id }}"
-                                class="d-inline"
-                                onsubmit="return confirm('Yakin ingin menghapus kloter {{ item.nama|e }}?')"
+                                class="d-inline kloter-delete-form"
+                                data-delete-type="single"
+                                data-kloter-name="{{ item.nama }}"
                             >
                                 {% include "portal_joki/admin/_csrf_field.html" %}
 
                                 <button
-                                    type="submit"
+                                    type="button"
                                     class="btn btn-icon btn-sm btn-outline-danger"
                                     title="Hapus"
                                     aria-label="Hapus {{ item.nama }}"
+                                    data-kloter-delete
                                 >
                                     <i class="ti ti-trash"></i>
                                 </button>

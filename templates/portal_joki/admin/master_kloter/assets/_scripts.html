@@ -193,3 +193,94 @@ NOTES       :
 
 })();
 </script>
+
+<script>
+(function () {
+    "use strict";
+
+    const modalElement = document.getElementById("modalDeleteKloter");
+    const messageElement = document.getElementById("deleteKloterMessage");
+    const confirmButton = document.getElementById("confirmDeleteKloter");
+
+    if (!modalElement || !messageElement || !confirmButton) return;
+
+    const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+    let pendingForm = null;
+
+    // Konfirmasi penghapusan satu atau banyak Kloter.
+    document.addEventListener("submit", function (event) {
+        const form = event.target;
+
+        if (!(form instanceof HTMLFormElement)) return;
+        if (!form.matches(".kloter-delete-form")) return;
+
+        // Validasi bulk delete.
+        if (form.dataset.deleteType === "bulk") {
+            const ids = form.querySelector("#bulkDeleteIds");
+
+            if (!ids || !ids.value.trim()) {
+                event.preventDefault();
+                alert("Pilih minimal satu kloter.");
+                return;
+            }
+        }
+
+        event.preventDefault();
+
+        pendingForm = form;
+
+        if (form.dataset.deleteType === "bulk") {
+            const ids = form.querySelector("#bulkDeleteIds")
+                .value.split(",").filter(Boolean);
+
+            messageElement.textContent =
+                `Yakin ingin menghapus ${ids.length} kloter yang dipilih?`;
+        } else {
+            messageElement.textContent =
+                `Yakin ingin menghapus kloter "${form.dataset.kloterName}"?`;
+        }
+
+        modal.show();
+    });
+
+    // Tombol hapus pada setiap baris membuka modal.
+    document.addEventListener("click", function (event) {
+        const target = event.target;
+
+        if (!(target instanceof Element)) return;
+
+        const button = target.closest("[data-kloter-delete]");
+
+        if (!button) return;
+
+        event.preventDefault();
+
+        const form = button.closest("form");
+
+        if (!form) return;
+
+        form.requestSubmit();
+    });
+
+    // Eksekusi penghapusan setelah konfirmasi.
+    confirmButton.addEventListener("click", function () {
+        if (!pendingForm) return;
+
+        const form = pendingForm;
+
+        pendingForm = null;
+
+        confirmButton.disabled = true;
+
+        form.submit();
+    });
+
+    // Pulihkan tombol ketika modal ditutup tanpa konfirmasi.
+    modalElement.addEventListener("hidden.bs.modal", function () {
+        pendingForm = null;
+        confirmButton.disabled = false;
+    });
+
+})();
+</script>

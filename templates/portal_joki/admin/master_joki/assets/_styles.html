@@ -41,27 +41,16 @@ NOTES :
     margin-bottom: 0;
 }
 
-.master-joki-page .joki-heading-icon,
 .master-joki-page .joki-section-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    border-radius: 14px;
-    background: var(--tblr-primary-lt);
-    color: var(--tblr-primary);
-}
-
-.master-joki-page .joki-heading-icon {
-    width: 48px;
-    height: 48px;
-    font-size: 1.5rem;
-}
-
-.master-joki-page .joki-section-icon {
     width: 36px;
     height: 36px;
     border-radius: 11px;
+    background: var(--tblr-primary-lt);
+    color: var(--tblr-primary);
     font-size: 1.1rem;
 }
 
@@ -90,19 +79,6 @@ NOTES :
     white-space: nowrap;
     box-shadow: 0 3px 10px rgba(var(--tblr-primary-rgb), 0.16);
 }
-
-@media (max-width: 767.98px) {
-    .master-joki-page .master-joki-header-content {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .master-joki-page .master-joki-header-actions,
-    .master-joki-page .joki-primary-btn {
-        width: 100%;
-    }
-}
-
 
 /* ============================================================
    2. CARD
@@ -201,11 +177,6 @@ NOTES :
 
 
 /* ============================================================
-   6. ACCOUNT STATUS
-   ============================================================ */
-
-
-/* ============================================================
    7. ACTION BUTTONS
    ============================================================ */
 
@@ -222,10 +193,6 @@ NOTES :
     margin: 0;
 }
 
-
-/* ============================================================
-   8. EMPTY STATE
-   ============================================================ */
 
 /* ============================================================
    9. TABLE FOOTER
@@ -258,10 +225,12 @@ NOTES :
 
 @media (max-width: 767.98px) {
 
-    .master-joki-page .master-joki-heading > .d-flex {
-        align-items: flex-start !important;
+    .master-joki-page .master-joki-header-content {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
+    .master-joki-page .master-joki-header-actions,
     .master-joki-page .joki-primary-btn {
         width: 100%;
     }
@@ -293,7 +262,7 @@ NOTES :
         align-items: flex-start;
     }
 
-.master-joki-page .joki-actions {
+    .master-joki-page .joki-actions {
         min-width: 112px;
     }
 }

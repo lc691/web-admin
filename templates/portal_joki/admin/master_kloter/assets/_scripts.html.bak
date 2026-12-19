@@ -1,0 +1,195 @@
+<script>
+/*
+============================================================================
+MODULE      : Master Kloter
+FILE        : partials/_scripts.html
+FUNCTION    : Mengelola seleksi data dan aksi massal Kloter.
+
+FEATURES    :
+    1. Select All Checkbox.
+    2. Sinkronisasi pilihan checkbox.
+    3. Pengisian ID untuk bulk delete.
+    4. Pengisian ID untuk bulk status.
+    5. Validasi sebelum pengiriman form.
+
+ELEMENTS    :
+    - selectAllKloter
+    - .kloter-check
+    - bulkDeleteForm
+    - bulkDeleteIds
+    - bulkDeleteButton
+    - bulkStatusForm
+    - bulkStatusIds
+    - bulkStatusButton
+
+NOTES       :
+    - Tidak menggunakan AJAX.
+    - Pengiriman form tetap menggunakan mekanisme POST.
+    - Tidak mengubah endpoint maupun format data.
+============================================================================
+*/
+
+(function () {
+    "use strict";
+
+    /* ================================================================
+       ELEMENT REFERENCES
+       ================================================================ */
+
+    const selectAll = document.getElementById("selectAllKloter");
+
+    const deleteButton = document.getElementById("bulkDeleteButton");
+    const statusButton = document.getElementById("bulkStatusButton");
+
+    const deleteIds = document.getElementById("bulkDeleteIds");
+    const statusIds = document.getElementById("bulkStatusIds");
+
+    const bulkDeleteForm = document.getElementById("bulkDeleteForm");
+    const bulkStatusForm = document.getElementById("bulkStatusForm");
+
+
+    /* ================================================================
+       CHECKBOX HELPERS
+       ================================================================ */
+
+    function getCheckboxes() {
+        return Array.from(
+            document.querySelectorAll(".kloter-check")
+        );
+    }
+
+    function getSelectedIds() {
+        return getCheckboxes()
+            .filter((checkbox) => checkbox.checked)
+            .map((checkbox) => checkbox.value);
+    }
+
+
+    /* ================================================================
+       SELECTION SYNCHRONIZATION
+       ================================================================ */
+
+    function syncSelection() {
+        const checkboxes = getCheckboxes();
+        const selectedIds = getSelectedIds();
+
+        const selectedCount = selectedIds.length;
+        const totalCount = checkboxes.length;
+
+        const hasSelection = selectedCount > 0;
+
+        // Aktifkan atau nonaktifkan tombol aksi massal.
+        if (deleteButton) {
+            deleteButton.disabled = !hasSelection;
+        }
+
+        if (statusButton) {
+            statusButton.disabled = !hasSelection;
+        }
+
+        // Sinkronisasi ID terpilih ke hidden input.
+        if (deleteIds) {
+            deleteIds.value = selectedIds.join(",");
+        }
+
+        if (statusIds) {
+            statusIds.value = selectedIds.join(",");
+        }
+
+        // Sinkronisasi status Select All.
+        if (selectAll) {
+            selectAll.checked =
+                totalCount > 0 && selectedCount === totalCount;
+
+            selectAll.indeterminate =
+                selectedCount > 0 && selectedCount < totalCount;
+        }
+    }
+
+
+    /* ================================================================
+       SELECT ALL EVENT
+       ================================================================ */
+
+    if (selectAll) {
+        selectAll.addEventListener("change", function () {
+            getCheckboxes().forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+
+            syncSelection();
+        });
+    }
+
+
+    /* ================================================================
+       INDIVIDUAL CHECKBOX EVENT
+       ================================================================ */
+
+    document.addEventListener("change", function (event) {
+        if (
+            event.target instanceof Element &&
+            event.target.matches(".kloter-check")
+        ) {
+            syncSelection();
+        }
+    });
+
+
+    /* ================================================================
+       BULK DELETE VALIDATION
+       ================================================================ */
+
+    if (bulkDeleteForm) {
+        bulkDeleteForm.addEventListener("submit", function (event) {
+            if (!deleteIds || !deleteIds.value) {
+                event.preventDefault();
+                alert("Pilih minimal satu kloter.");
+            }
+        });
+    }
+
+
+    /* ================================================================
+       BULK STATUS VALIDATION
+       ================================================================ */
+
+    if (bulkStatusForm) {
+        bulkStatusForm.addEventListener("submit", function (event) {
+            if (!statusIds || !statusIds.value) {
+                event.preventDefault();
+                alert("Pilih minimal satu kloter.");
+            }
+        });
+    }
+
+    /* ================================================================
+    AUTOMATIC SEARCH
+    ================================================================ */
+
+    const searchForm = document.querySelector(".kloter-filter");
+    const searchInput = searchForm
+        ? searchForm.querySelector('input[name="keyword"]')
+        : null;
+
+    let searchTimer = null;
+
+    if (searchForm && searchInput) {
+        searchInput.addEventListener("input", function () {
+            clearTimeout(searchTimer);
+
+            searchTimer = setTimeout(function () {
+                searchForm.requestSubmit();
+            }, 500);
+        });
+    }
+
+
+    /* ================================================================
+       INITIALIZATION
+       ================================================================ */
+
+    syncSelection();
+
+})();
+</script>
