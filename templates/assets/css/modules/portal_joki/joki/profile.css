@@ -1,15 +1,27 @@
-/* Profil Joki: dua panel tetap sejajar dan hint form terbaca */
+/* ============================================================
+   PORTAL JOKI - PROFILE
+   Pengaturan layout dan form profil.
+   ============================================================ */
+
+.pj-profile {
+    min-width: 0;
+}
+
 .pj-profile .pj-grid-main {
-  align-items: start;
+    align-items: start;
 }
 
 .pj-profile .form-hint {
-  display: block;
-  margin-top: .35rem;
+    display: block;
+    margin-top: .35rem;
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: .75rem;
+    line-height: 1.5;
 }
 
 @media (max-width: 650px) {
-  .pj-profile .pj-grid-main {
-    gap: 12px;
-  }
+    .pj-profile .pj-grid-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .75rem;
+    }
 }

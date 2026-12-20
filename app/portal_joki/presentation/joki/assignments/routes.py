@@ -26,14 +26,24 @@ async def penugasan_detail(
     joki_id: int = Depends(get_current_joki_id),
     user=Depends(get_current_joki),
 ):
-    result = AssignmentService.detail(penugasan_id=penugasan_id, joki_id=joki_id)
+    result = AssignmentService.detail(
+        penugasan_id=penugasan_id,
+        joki_id=joki_id,
+        include_related=True,
+    )
+
     if not result.success:
-        return JSONResponse(status_code=404, content={"success": False, "message": result.message})
+        return JSONResponse(
+            status_code=404,
+            content={"success": False, "message": result.message},
+        )
 
     uploads = UploadFeatureService.list_by_assignment(penugasan_id)
-
-    # Konversi RealDictRow psycopg2 menjadi dictionary Python biasa
     uploads = [dict(item) for item in uploads]
+
+    # Ambil riwayat review dari result.related
+    reviews = result.related.get("reviews", []) or []
+    reviews = [dict(item) for item in reviews]
 
     for item in uploads:
         item["view_url"] = (
@@ -48,6 +58,7 @@ async def penugasan_detail(
             "active_page": "penugasan",
             "user": user,
             "penugasan": result.data,
+            "reviews": reviews,
             "uploads": uploads,
             "csrf_token": user.get("_csrf_token", ""),
             "upload_success": request.query_params.get("upload") == "success",

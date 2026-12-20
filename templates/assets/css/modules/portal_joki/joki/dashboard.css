@@ -1,25 +1,55 @@
-/* Dashboard Joki: page-specific progress presentation. Shared cards and statistics live in core/portal-joki-components.css. */
+/* ============================================================
+   PORTAL JOKI - DASHBOARD
+   Styling khusus indikator progres.
+   Statistik dan shared cards menggunakan komponen global.
+   ============================================================ */
+
+/* Progress number */
+
 .pj-progress-number {
-  font-size: 2.5rem;
-  font-weight: 800;
+    color: var(--app-heading, var(--app-text, var(--tblr-body-color)));
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
 }
 
 .pj-progress-number small {
-  font-size: 1rem;
-  color: var(--tblr-muted);
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: 1rem;
+    font-weight: 500;
 }
+
+/* Progress bar */
 
 .pj-progress {
-  height: 9px;
-  border-radius: 20px;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
 }
 
+/* Progress information */
+
 .pj-progress-meta {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 10px;
-  color: var(--tblr-muted);
-  font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: .65rem;
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+    .pj-progress-number {
+        font-size: 2rem;
+    }
+
+    .pj-progress-meta {
+        font-size: .72rem;
+    }
 }

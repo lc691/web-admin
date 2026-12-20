@@ -1,5 +1,7 @@
 {% from "components/_macros.html" import pj_empty_state %}
 
+{% set review_list = reviews|default([]) %}
+
 <!-- RIWAYAT UPLOAD -->
 <section class="pj-card mt-3" aria-labelledby="upload-history-title">
 
@@ -61,6 +63,50 @@
 
                     </div>
 
+                    <!-- RIWAYAT REVIEW PER SIKLUS UPLOAD -->
+                    {% set upload_nomor = item.nomor|default(loop.index)|int %}
+
+                    {% for review in review_list %}
+
+                        {% if review.nomor|int == upload_nomor %}
+
+                            <div class="pj-review-note mt-2">
+
+                                <b>
+                                    <i class="ti ti-message-circle me-1"
+                                       aria-hidden="true"></i>
+
+                                    {% if review.status|int == 1 %}
+                                        <span class="text-success">Disetujui</span>
+
+                                    {% elif review.status|int == 2 %}
+                                        <span class="text-warning">Perlu Revisi</span>
+
+                                    {% elif review.status|int == 3 %}
+                                        <span class="text-danger">Ditolak</span>
+
+                                    {% else %}
+                                        <span>Review</span>
+                                    {% endif %}
+                                </b>
+
+                                {% if review.komentar %}
+                                    <p>{{ review.komentar }}</p>
+                                {% else %}
+                                    <p class="text-muted">Tidak ada catatan dari Admin.</p>
+                                {% endif %}
+
+                                <small>
+                                    {{ review.reviewed_by or 'Admin' }}
+                                    · {{ review.reviewed_at or '-' }}
+                                </small>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
                 </article>
 
             {% endfor %}
@@ -75,25 +121,6 @@
             "ti ti-file-off",
             "pj-empty-state--compact"
         ) }}
-
-    {% endif %}
-
-    {% if penugasan.komentar %}
-
-        <div class="pj-review-note mt-3">
-
-            <b>
-                <i class="ti ti-message-circle me-1" aria-hidden="true"></i>
-                Catatan Review
-            </b>
-
-            <p>{{ penugasan.komentar }}</p>
-
-            {% if penugasan.reviewed_at %}
-                <small>{{ penugasan.reviewed_at }}</small>
-            {% endif %}
-
-        </div>
 
     {% endif %}
 

@@ -206,107 +206,29 @@ body.portal-joki table.pj-table--comfortable tbody td {
 }
 
 body.portal-joki .pj-empty-state {
-    max-width: 440px;
-    margin-inline: auto;
-    padding: 3rem 1.25rem;
-    text-align: center;
-    white-space: normal;
+    color: var(--app-text);
 }
 
 body.portal-joki .pj-empty-state__icon {
-    display: grid;
-    place-items: center;
-    width: 58px;
-    height: 58px;
-    margin: 0 auto .9rem;
-    border-radius: 16px;
     background: var(--app-surface-soft);
     color: var(--app-text-muted);
-    font-size: 1.8rem;
 }
 
-body.portal-joki .pj-empty-state h3 {
-    margin: 0 0 .4rem;
+body.portal-joki .pj-empty-state__title {
     color: var(--app-text);
-    font-size: .95rem;
-    font-weight: 700;
 }
 
-body.portal-joki .pj-empty-state p {
-    max-width: 390px;
-    margin: 0 auto;
+body.portal-joki .pj-empty-state__description {
     color: var(--app-text-muted);
-    font-size: .8rem;
-    line-height: 1.6;
-}
-
-body.portal-joki .pj-empty-state--table {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    max-width: none;
-    min-height: 250px;
-    margin: 0;
-    padding: 2.5rem 1.25rem;
-}
-
-body.portal-joki .pj-empty-state__actions {
-    margin-top: 1rem;
 }
 
 body.portal-joki .pj-empty-state--inline {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    min-height: 110px;
-    gap: .75rem;
-    margin: 0;
-    padding: 1rem;
     background: var(--app-surface-soft);
-    border: 1px solid var(--app-border);
-    border-radius: var(--app-card-radius, 10px);
-}
-
-body.portal-joki .pj-empty-state--inline .pj-empty-state__icon {
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
-    margin: 0;
-    font-size: 1.15rem;
 }
 
 body.portal-joki .pj-empty-state--inline .pj-empty-state__title,
 body.portal-joki .pj-empty-state--inline .pj-empty-state__description {
-    margin: 0;
     color: var(--app-text-muted);
-    font-size: .8125rem;
-    font-weight: 500;
-    line-height: 1.5;
-}
-
-body.portal-joki .pj-empty-state--compact {
-    padding: 1.2rem 1rem;
-}
-
-body.portal-joki .pj-empty-state--compact .pj-empty-state__icon {
-    width: 40px;
-    height: 40px;
-    margin-bottom: .55rem;
-    border-radius: 12px;
-    font-size: 1.25rem;
-}
-
-body.portal-joki .pj-empty-state--compact .pj-empty-state__title {
-    font-size: .85rem;
-}
-
-body.portal-joki .pj-empty-state--compact .pj-empty-state__description {
-    font-size: .76rem;
 }
 
 /* ============================================================
@@ -417,11 +339,6 @@ body.portal-joki .pj-field-hint {
     color: var(--app-text-muted);
     font-size: .75rem;
     line-height: 1.5;
-}
-
-body.portal-joki .form-label {
-    color: var(--app-text);
-    font-weight: var(--app-font-weight-medium);
 }
 
 body.portal-joki .input-group-text {
@@ -574,16 +491,6 @@ body.portal-joki table.dataTable tbody td {
     padding: .8rem;
 }
 
-body.portal-joki table.pj-table--compact thead th {
-    padding: .65rem .7rem;
-    font-size: .68rem;
-}
-
-body.portal-joki table.pj-table--compact tbody td {
-    padding: .65rem .7rem;
-    font-size: .75rem;
-}
-
 body.portal-joki .table-hover > tbody > tr:hover > *,
 body.portal-joki .pj-table tbody tr:hover > *,
 body.portal-joki table.dataTable tbody tr:hover > * {
@@ -600,6 +507,58 @@ body.portal-joki .dataTables_length,
 body.portal-joki .dataTables_filter,
 body.portal-joki .dataTables_paginate {
     color: var(--app-text-muted);
+}
+
+/* ============================================================
+   10A. DATATABLES CONTROLS
+   ============================================================ */
+
+body.portal-joki .dataTables_wrapper .dataTables_length,
+body.portal-joki .dataTables_wrapper .dataTables_filter {
+    color: var(--app-text-muted);
+    font-size: .8rem;
+}
+
+body.portal-joki .dataTables_wrapper .dataTables_filter input,
+body.portal-joki .dataTables_wrapper .dataTables_length select {
+    min-height: 36px;
+    padding: .4rem .65rem;
+    color: var(--app-text);
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-md);
+    outline: none;
+}
+
+body.portal-joki .dataTables_wrapper .dataTables_filter input:focus,
+body.portal-joki .dataTables_wrapper .dataTables_length select:focus {
+    border-color: var(--app-primary);
+    box-shadow: 0 0 0 .2rem var(--app-primary-soft);
+}
+
+body.portal-joki .dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--app-text) !important;
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-sm);
+}
+
+body.portal-joki .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    color: var(--app-primary) !important;
+    background: var(--app-surface-hover);
+    border-color: var(--app-border);
+}
+
+body.portal-joki .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    color: #fff !important;
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+}
+
+body.portal-joki .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+    color: var(--app-text-muted) !important;
+    opacity: .5;
+    cursor: not-allowed;
 }
 
 
@@ -818,21 +777,6 @@ body.portal-joki .badge {
     font-weight: var(--app-font-weight-semibold);
     line-height: 1.2;
     border-radius: var(--app-radius-sm);
-}
-
-body.portal-joki .pj-status-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .35rem;
-    min-height: 24px;
-    padding: .28rem .62rem;
-    border: 1px solid transparent;
-    border-radius: var(--app-radius-full, 999px);
-    font-size: .72rem;
-    font-weight: var(--app-font-weight-semibold);
-    line-height: 1;
-    white-space: nowrap;
 }
 
 body.portal-joki .pj-status-pill--success {
@@ -1485,4 +1429,50 @@ body.portal-joki .pj-filter-reset {
 body.portal-joki .pj-filter-reset i {
     font-size: 1rem;
     line-height: 1;
+}
+
+
+/* =========================================================
+   GLOBAL NAV TABS
+   ========================================================= */
+
+body.portal-joki .nav-tabs {
+    gap: .35rem;
+    border-bottom: 1px solid var(--app-border);
+}
+
+body.portal-joki .nav-tabs .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .65rem .9rem;
+    margin-bottom: -1px;
+    color: var(--app-text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--app-radius-md, .5rem)
+        var(--app-radius-md, .5rem) 0 0;
+    font-size: .82rem;
+    font-weight: var(--app-font-weight-medium, 500);
+    transition: color .2s ease, background-color .2s ease,
+                border-color .2s ease;
+}
+
+body.portal-joki .nav-tabs .nav-link:hover {
+    color: var(--app-primary);
+    background: var(--app-surface-soft);
+    border-color: transparent;
+}
+
+body.portal-joki .nav-tabs .nav-link.active {
+    color: var(--app-primary);
+    background: var(--app-surface);
+    border-color: var(--app-border) var(--app-border)
+        var(--app-surface);
+    font-weight: var(--app-font-weight-semibold, 600);
+}
+
+body.portal-joki .nav-tabs .nav-link:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
 }

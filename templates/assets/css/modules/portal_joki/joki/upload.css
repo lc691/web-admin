@@ -1,84 +1,180 @@
-/* Upload hasil penugasan dan pratinjau riwayat file */
+/* ============================================================
+   PORTAL JOKI - UPLOAD
+   Form upload, dropzone, riwayat, dan preview file.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   01. UPLOAD RECORD
+   ------------------------------------------------------------ */
+
 .pj-upload-record {
-  display: flex;
-  gap: 12px;
-  padding: 14px;
-  background: var(--tblr-bg-surface-secondary);
-  border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+    min-width: 0;
+    padding: .9rem;
+    background: var(--app-surface-secondary, var(--tblr-bg-surface-secondary));
+    border: 1px solid var(--app-border, var(--tblr-border-color));
+    border-radius: 10px;
 }
 
 .pj-upload-record > i {
-  font-size: 25px;
-  color: var(--tblr-success);
+    flex-shrink: 0;
+    color: var(--app-success, var(--tblr-success));
+    font-size: 1.55rem;
 }
 
 .pj-upload-record small,
 .pj-upload-record b {
-  display: block;
+    display: block;
 }
 
 .pj-upload-record small {
-  color: var(--tblr-muted);
-  overflow-wrap: anywhere;
+    margin-top: .2rem;
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: .75rem;
+    overflow-wrap: anywhere;
 }
+
+.pj-upload-record b {
+    color: var(--app-text, var(--tblr-body-color));
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   02. UPLOAD FORM
+   ------------------------------------------------------------ */
 
 .pj-upload-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    min-width: 0;
 }
 
+/* ------------------------------------------------------------
+   03. DROPZONE
+   ------------------------------------------------------------ */
+
 .pj-upload-drop {
-  border: 1.5px dashed var(--tblr-border-color, #dce1e7);
-  border-radius: 12px;
-  padding: 22px;
-  text-align: center;
-  background: var(--tblr-bg-surface-secondary, #f8fafc);
+    padding: 1.4rem;
+    border: 1.5px dashed var(--app-border, var(--tblr-border-color));
+    border-radius: 12px;
+    background: var(--app-surface-secondary, var(--tblr-bg-surface-secondary));
+    text-align: center;
+    transition: border-color .15s ease, background .15s ease;
+}
+
+.pj-upload-drop:focus-within {
+    border-color: var(--app-primary, var(--tblr-primary));
 }
 
 .pj-upload-drop input {
-  max-width: 100%;
-  margin: 12px auto 0;
+    display: block;
+    max-width: 100%;
+    margin: .75rem auto 0;
 }
 
 .pj-upload-icon {
-  font-size: 30px;
+    color: var(--app-primary, var(--tblr-primary));
+    font-size: 1.9rem;
 }
 
+/* ------------------------------------------------------------
+   04. UPLOAD HISTORY GRID
+   ------------------------------------------------------------ */
+
 .pj-upload-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: .9rem;
+    min-width: 0;
 }
 
 .pj-upload-item {
-  overflow: hidden;
-  border: 1px solid var(--tblr-border-color, #e6e8eb);
-  border-radius: 12px;
-  background: var(--tblr-bg-surface, #fff);
+    min-width: 0;
+    overflow: hidden;
+    background: var(--app-surface, var(--tblr-bg-surface));
+    border: 1px solid var(--app-border, var(--tblr-border-color));
+    border-radius: 12px;
+    transition: box-shadow .15s ease, border-color .15s ease;
 }
+
+.pj-upload-item:hover {
+    border-color: var(--app-primary, var(--tblr-primary));
+    box-shadow: 0 4px 14px rgba(24, 36, 51, .07);
+}
+
+/* ------------------------------------------------------------
+   05. FILE PREVIEW
+   ------------------------------------------------------------ */
 
 .pj-upload-preview {
-  display: block;
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  background: #f1f3f5;
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: var(--app-surface-secondary, var(--tblr-bg-surface-secondary));
 }
 
+/* ------------------------------------------------------------
+   06. FILE METADATA
+   ------------------------------------------------------------ */
+
 .pj-upload-meta {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    min-width: 0;
+    padding: .8rem;
 }
 
 .pj-upload-meta small {
-  overflow-wrap: anywhere;
-  color: var(--tblr-secondary, #667085);
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: .75rem;
+    overflow-wrap: anywhere;
 }
 
+.pj-upload-meta b {
+    color: var(--app-text, var(--tblr-body-color));
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   07. ALERT
+   ------------------------------------------------------------ */
+
 .pj-upload-alert {
-  margin-bottom: 14px;
+    margin-bottom: .9rem;
+}
+
+/* ------------------------------------------------------------
+   08. RESPONSIVE
+   ------------------------------------------------------------ */
+
+@media (max-width: 575.98px) {
+    .pj-upload-grid {
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        gap: .65rem;
+    }
+
+    .pj-upload-drop {
+        padding: 1rem;
+    }
+
+    .pj-upload-preview {
+        height: 135px;
+    }
+
+    .pj-upload-meta {
+        padding: .65rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .pj-upload-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

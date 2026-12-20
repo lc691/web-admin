@@ -14,29 +14,28 @@
 
 
 {# ============================================================
-   01. MODULE STYLES
+   01. PAGE STYLES
+   Dimuat setelah global-theme.css dari base.html.
 ============================================================ #}
 
 {% block module_styles %}
     {{ super() }}
 
-    <link
-        rel="stylesheet"
-        href="/assets/css/modules/portal_joki/joki/base.css"
-    >
+    <link rel="stylesheet"
+          href="/assets/css/core/portal-joki-components.css?v=20261218-feedback-theme-2">
 
-    {# Komponen UI reusable bersama Admin dan Joki #}
-    <link
-        rel="stylesheet"
-        href="/assets/css/core/portal-joki-components.css?v=20261218-feedback-theme-2"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/assets/css/modules/portal_joki/common/notifications.css"
-    >
+    <link rel="stylesheet"
+          href="/assets/css/modules/portal_joki/common/notifications.css">
 {% endblock %}
 
+{% block page_styles %}
+    {{ super() }}
+
+    <link rel="stylesheet"
+          href="/assets/css/modules/portal_joki/joki/base.css?v=20261220-1">
+
+    {% block joki_page_styles %}{% endblock %}
+{% endblock %}
 
 {# ============================================================
    02. NAVIGATION

@@ -44,10 +44,7 @@ footer {
 .dashboard-quick-actions,
 .admin-stat-card,
 .dropdown-menu,
-.modal-content,
-.offcanvas,
 .popover,
-.list-group-item,
 .accordion-item,
 .pj-upload-item,
 .pj-upload-record,
@@ -60,8 +57,6 @@ footer {
 
 .card-header,
 .card-footer,
-.modal-header,
-.modal-footer,
 .pj-card-head,
 .pj-card__header,
 .pj-card__footer,
@@ -75,8 +70,6 @@ footer {
 
 .card-header,
 .card-footer,
-.modal-header,
-.modal-footer,
 .pj-card__header,
 .pj-card__footer,
 .pj-panel__header,
@@ -85,64 +78,12 @@ footer {
   background-color: var(--app-surface-soft)
 }
 
-.table,
-table.dataTable,
-.pj-table,
-.dataTables_wrapper,
-.dataTables_info,
-.dataTables_length,
-.dataTables_filter,
-.dataTables_paginate {
-  color: var(--app-text);
-  --tblr-table-color: var(--app-text);
-  --tblr-table-bg: var(--app-surface);
-  --tblr-table-border-color: var(--app-border)
-}
-
-.table,
-table.dataTable,
-.pj-table {
-  background-color: var(--app-surface)
-}
-
-.table>:not(caption)>*>*,
-table.dataTable tbody td,
-table.dataTable thead th,
-.pj-table tbody td,
-.pj-table thead th {
-  color: var(--app-text);
-  background-color: var(--app-surface);
-  border-color: var(--app-border);
-  box-shadow: none
-}
-
-.table thead th,
-table.dataTable thead th,
-.pj-table thead th {
-  color: var(--app-text-muted);
-  background-color: var(--app-surface-soft)
-}
-
-.table-hover>tbody>tr:hover>*,
-table.dataTable tbody tr:hover>*,
-.pj-table tbody tr:hover>* {
-  color: var(--app-text);
-  background-color: var(--app-surface-soft)
-}
-
 .form-control,
 .form-select,
-.input-group-text,
-.select2-container--default .select2-selection--single,
-.select2-container--default .select2-selection--multiple,
-.select2-dropdown,
-.select2-results__option,
-.flatpickr-calendar,
-.flatpickr-months .flatpickr-month,
-.flatpickr-weekdays {
+.input-group-text {
   color: var(--app-text);
   background-color: var(--app-input-bg);
-  border-color: var(--app-border-strong)
+  border-color: var(--app-border-strong);
 }
 
 .form-control::placeholder {
@@ -210,10 +151,6 @@ table.dataTable tbody tr:hover>*,
   color: #218838
 }
 
-.pj-progress {
-  background-color: var(--app-surface-muted)
-}
-
 .pj-upload-drop {
   background-color: var(--app-surface-soft);
   border-color: var(--app-border-strong)
@@ -250,11 +187,6 @@ html[data-theme="dark"] .btn-outline-secondary {
 
 .dropdown-menu {
   box-shadow: var(--app-shadow)
-}
-
-.modal-backdrop.show {
-  opacity: 1;
-  background-color: var(--app-overlay)
 }
 
 @media(prefers-reduced-motion:reduce) {

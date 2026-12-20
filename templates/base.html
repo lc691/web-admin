@@ -133,47 +133,31 @@
 
 
     <!-- =========================================================
-         07. MODULE CSS
-         Fungsi:
-         - Memuat CSS khusus modul secara selektif.
-         - Setiap halaman hanya memuat aset yang dibutuhkan.
-         - Menghindari ketergantungan base.html terhadap modul.
+         07. GLOBAL THEME
+    ========================================================== -->
 
-         Contoh:
-         Portal Joki : notifications.css
-         SoundON     : songs.css
-         Keuangan    : finance.css
+    <link rel="stylesheet" href="/assets/css/themes/shared/global-theme.css?v=20261218-feedback-theme-2">
 
-         Pemanggilan dilakukan melalui block template.
+
+    <!-- =========================================================
+         08. MODULE CSS
     ========================================================== -->
 
     {% block module_styles %}{% endblock %}
 
 
     <!-- =========================================================
-         08. PAGE CSS
-         Fungsi:
-         - Memuat CSS khusus halaman tertentu.
-         - Digunakan ketika styling tidak perlu berlaku
-           untuk seluruh modul.
+         09. EXTRA CSS
     ========================================================== -->
 
     {% block extra_styles %}{% endblock %}
 
 
-    <link rel="stylesheet" href="/assets/css/themes/shared/global-theme.css?v=20261218-feedback-theme-2">
-
-    {% block page_styles %}{% endblock %}
-
     <!-- =========================================================
-         09. CUSTOM HEAD
-         Fungsi:
-         - Menyediakan ruang tambahan di dalam <head>.
-         - Untuk kebutuhan khusus halaman.
-         - Contoh: meta tambahan, preload, konfigurasi library.
+         10. PAGE CSS
     ========================================================== -->
 
-    {% block head %}{% endblock %}
+    {% block page_styles %}{% endblock %}
 
 </head>
 

@@ -487,3 +487,262 @@ RuntimeError: StaticFiles directory '/opt/web-admin/static/uploads/posters' does
 [2026-12-20 17:16:14] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/joki/ status=200 duration=21.07ms
 [2026-12-20 17:16:14] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=7.0ms
 [2026-12-20 17:24:17] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/pengaturan/pengguna/
+[2026-12-20 17:40:13] [WARNING] [soundon] [AUTH] Missing session cookie: path=/portal-joki/dashboard
+[2026-12-20 17:42:40] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=21.98ms
+[2026-12-20 17:43:11] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=17.04ms
+[2026-12-20 17:43:13] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=7.91ms
+[2026-12-20 17:43:13] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 17:43:13] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=15.79ms
+[2026-12-20 17:43:15] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=24.23ms
+[2026-12-20 17:45:34] [INFO] [soundon] Get detail penugasan: ID=42, include_related=True
+[2026-12-20 17:45:34] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/42/upload/17/file status=200 duration=45.85ms
+[2026-12-20 17:45:39] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan status=307 duration=6.46ms
+[2026-12-20 17:45:39] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=11.08ms
+[2026-12-20 17:45:41] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan status=307 duration=6.09ms
+[2026-12-20 17:45:42] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 17:45:42] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=31.25ms
+[2026-12-20 17:45:42] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=32.8ms
+[2026-12-20 17:45:49] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=12.12ms
+[2026-12-20 17:46:34] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=19.1ms
+[2026-12-20 17:46:36] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=9.76ms
+[2026-12-20 17:46:36] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 17:46:36] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=15.21ms
+[2026-12-20 17:58:15] [WARNING] [soundon] [AUTH] Missing session cookie: path=/robots.txt
+[2026-12-20 18:05:07] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/kloter/
+[2026-12-20 18:05:07] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/review/
+[2026-12-20 18:05:07] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/review/
+[2026-12-20 18:05:07] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/catatan/
+[2026-12-20 18:08:14] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 18:08:14] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=22.26ms
+[2026-12-20 18:08:14] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=20.33ms
+[2026-12-20 18:08:18] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=17.15ms
+[2026-12-20 18:08:21] [INFO] [soundon] Execute dashboard for joki: 2
+[2026-12-20 18:08:21] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/dashboard status=200 duration=58.5ms
+[2026-12-20 18:08:21] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=9.57ms
+[2026-12-20 18:08:24] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan status=307 duration=3.95ms
+[2026-12-20 18:08:24] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 18:08:24] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=65.2ms
+[2026-12-20 18:08:24] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=71.24ms
+[2026-12-20 18:15:42] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=53.53ms
+[2026-12-20 18:15:43] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=11.92ms
+[2026-12-20 18:15:44] [INFO] [soundon] Execute dashboard for joki: 2
+[2026-12-20 18:15:44] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/dashboard status=200 duration=38.1ms
+[2026-12-20 18:15:45] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=11.94ms
+[2026-12-20 18:26:52] [INFO] [soundon] Execute dashboard for joki: 2
+[2026-12-20 18:26:52] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/dashboard status=200 duration=87.53ms
+[2026-12-20 18:26:54] [INFO] [soundon] Execute dashboard for joki: 2
+[2026-12-20 18:26:54] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/dashboard status=200 duration=32.0ms
+[2026-12-20 18:26:54] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=13.21ms
+[2026-12-20 18:26:57] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=31.78ms
+[2026-12-20 18:26:57] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=11.65ms
+[2026-12-20 18:26:57] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 18:26:57] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=27.95ms
+[2026-12-20 18:26:58] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=8.5ms
+[2026-12-20 18:29:22] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=18.14ms
+[2026-12-20 18:29:23] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 18:29:23] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=19.91ms
+[2026-12-20 18:29:30] [INFO] [soundon] 🛑 Mematikan SoundON Admin
+[2026-12-20 18:29:36] [INFO] [soundon] Authentication middleware registered
+[2026-12-20 18:29:36] [INFO] [soundon] 📦 Assets directory: /opt/web-admin/templates/assets
+[2026-12-20 18:29:36] [INFO] [soundon] 🌐 Assets URL: /assets/
+[2026-12-20 18:29:36] [INFO] [soundon] Authentication middleware registered
+[2026-12-20 18:29:36] [INFO] [soundon] 📦 Assets directory: /opt/web-admin/templates/assets
+[2026-12-20 18:29:36] [INFO] [soundon] 🌐 Assets URL: /assets/
+[2026-12-20 18:29:44] [INFO] [soundon] ✅ Registered 33 routers
+[2026-12-20 18:29:44] [INFO] [soundon] ✅ All routers registered successfully
+[2026-12-20 18:29:44] [INFO] [soundon] ✅ Registered 33 routers
+[2026-12-20 18:29:44] [INFO] [soundon] ✅ All routers registered successfully
+[2026-12-20 18:29:44] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-12-20 18:29:44] [INFO] [soundon] Mode debug: False
+[2026-12-20 18:29:44] [INFO] [soundon] Environment: production
+[2026-12-20 18:29:44] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-12-20 18:29:44] [INFO] [soundon] 🚀 Menjalankan SoundON Admin v0.1.0
+[2026-12-20 18:29:44] [INFO] [soundon] Mode debug: False
+[2026-12-20 18:29:44] [INFO] [soundon] Environment: production
+[2026-12-20 18:29:44] [INFO] [soundon] Cookie autentikasi: auth_session
+[2026-12-20 18:29:44] [INFO] [soundon] ✅ Database connected successfully
+[2026-12-20 18:29:44] [INFO] [soundon] ✅ Database connected successfully
+[2026-12-20 18:29:46] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-12-20 18:29:46] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=182.08ms
+[2026-12-20 18:29:46] [INFO] [soundon] ✅ Security policy loaded successfully
+[2026-12-20 18:29:47] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 18:29:47] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=24.88ms
+[2026-12-20 18:29:47] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=18.84ms
+[2026-12-20 18:29:53] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=12.71ms
+[2026-12-20 18:29:55] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/joki/ status=200 duration=216.22ms
+[2026-12-20 18:29:56] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=5.29ms
+[2026-12-20 18:30:10] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/calendar/
+[2026-12-20 18:30:10] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/kloter/edit/1
+[2026-12-20 18:30:10] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/calendar/
+[2026-12-20 18:30:10] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/calendar/
+[2026-12-20 18:30:10] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/calendar/
+[2026-12-20 18:30:10] [WARNING] [soundon] [AUTH] Missing session cookie: path=/admin/portal-joki/penugasan/create
+[2026-12-20 18:30:22] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan status=307 duration=6.4ms
+[2026-12-20 18:30:22] [INFO] [soundon] Admin penugasan list: page=1, limit=20, status=None
+[2026-12-20 18:30:22] [INFO] [soundon] List all penugasan: limit=20, offset=0, status=None, joki_id=None
+[2026-12-20 18:30:23] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan/ status=200 duration=242.51ms
+[2026-12-20 18:30:23] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=5.6ms
+[2026-12-20 18:30:23] [INFO] [soundon] Admin penugasan list: page=1, limit=20, status=None
+[2026-12-20 18:30:23] [INFO] [soundon] List all penugasan: limit=20, offset=0, status=None, joki_id=None
+[2026-12-20 18:30:23] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan/ status=200 duration=250.67ms
+[2026-12-20 18:30:23] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=9.81ms
+[2026-12-20 18:30:25] [INFO] [soundon] Admin penugasan list: page=1, limit=20, status=None
+[2026-12-20 18:30:25] [INFO] [soundon] List all penugasan: limit=20, offset=0, status=None, joki_id=None
+[2026-12-20 18:30:25] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan/ status=200 duration=41.78ms
+[2026-12-20 18:30:25] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=8.25ms
+[2026-12-20 18:30:27] [INFO] [soundon] Admin penugasan list: page=1, limit=20, status=None
+[2026-12-20 18:30:27] [INFO] [soundon] List all penugasan: limit=20, offset=0, status=None, joki_id=None
+[2026-12-20 18:30:27] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan/ status=200 duration=100.09ms
+[2026-12-20 18:30:27] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=9.27ms
+[2026-12-20 18:30:32] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=14.55ms
+[2026-12-20 18:33:25] [INFO] [soundon] Admin penugasan list: page=1, limit=20, status=None
+[2026-12-20 18:33:25] [INFO] [soundon] List all penugasan: limit=20, offset=0, status=None, joki_id=None
+[2026-12-20 18:33:25] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan/ status=200 duration=92.29ms
+[2026-12-20 18:33:26] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=18.99ms
+[2026-12-20 18:33:32] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=11.34ms
+[2026-12-20 18:33:33] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=77.44ms
+[2026-12-20 18:33:33] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=7.83ms
+[2026-12-20 18:33:33] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 18:33:33] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=18.16ms
+[2026-12-20 18:38:03] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=82.77ms
+[2026-12-20 18:38:03] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 18:38:03] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=25.96ms
+[2026-12-20 18:38:03] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=21.23ms
+[2026-12-20 18:38:04] [INFO] [soundon] Execute dashboard for joki: 2
+[2026-12-20 18:38:05] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/dashboard status=200 duration=127.06ms
+[2026-12-20 18:38:05] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=16.35ms
+[2026-12-20 18:38:06] [INFO] [soundon] Execute dashboard for joki: 2
+[2026-12-20 18:38:06] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/dashboard status=200 duration=97.83ms
+[2026-12-20 18:38:07] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=10.73ms
+[2026-12-20 18:38:12] [INFO] [soundon] Get profile: joki_id=2, include_sensitive=False
+[2026-12-20 18:38:12] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/profile status=200 duration=19.14ms
+[2026-12-20 18:38:12] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=8.2ms
+[2026-12-20 18:44:56] [INFO] [soundon] Get profile: joki_id=2, include_sensitive=False
+[2026-12-20 18:44:56] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/profile status=200 duration=86.69ms
+[2026-12-20 18:44:56] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=43.31ms
+[2026-12-20 18:44:58] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan status=307 duration=7.74ms
+[2026-12-20 18:44:58] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/ status=200 duration=15.83ms
+[2026-12-20 18:44:58] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=23.63ms
+[2026-12-20 18:44:58] [INFO] [soundon] List by joki: joki_id=2, limit=50, offset=0
+[2026-12-20 18:44:58] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/penugasan/data status=200 duration=23.71ms
+[2026-12-20 18:45:21] [INFO] [soundon] Admin penugasan list: page=1, limit=20, status=None
+[2026-12-20 18:45:21] [INFO] [soundon] List all penugasan: limit=20, offset=0, status=None, joki_id=None
+[2026-12-20 18:45:21] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan/ status=200 duration=148.25ms
+[2026-12-20 18:45:21] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=8.99ms
+[2026-12-20 18:45:26] [INFO] [soundon] [REQ DONE] method=GET path=/admin status=307 duration=4.97ms
+[2026-12-20 18:45:26] [INFO] [soundon] [Dashboard] Loaded Users=11646 Shows=4694
+[2026-12-20 18:45:27] [INFO] [soundon] [REQ DONE] method=GET path=/admin/ status=200 duration=440.14ms
+[2026-12-20 18:45:44] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar status=307 duration=14.49ms
+[2026-12-20 18:45:44] [INFO] [soundon] Admin calendar page: year=None, month=None, today=False
+[2026-12-20 18:45:44] [INFO] [soundon] Get admin calendar month: tahun=2026, bulan=12
+[2026-12-20 18:45:44] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar/ status=200 duration=214.95ms
+[2026-12-20 18:45:45] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=23.16ms
+[2026-12-20 18:45:46] [INFO] [soundon] Admin calendar day detail: date=2026-12-03
+[2026-12-20 18:45:46] [INFO] [soundon] Get admin calendar day: tanggal=2026-12-03
+[2026-12-20 18:45:46] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar/day status=200 duration=56.82ms
+[2026-12-20 18:46:17] [WARNING] [soundon] [AUTH] Missing session cookie: path=/.env
+[2026-12-20 18:46:18] [WARNING] [soundon] [AUTH] Missing session cookie: path=/config.json
+[2026-12-20 18:46:20] [WARNING] [soundon] [AUTH] Missing session cookie: path=/config.js
+[2026-12-20 18:46:21] [WARNING] [soundon] [AUTH] Missing session cookie: path=/env.js
+[2026-12-20 18:46:22] [WARNING] [soundon] [AUTH] Missing session cookie: path=/appsettings.json
+[2026-12-20 18:46:23] [WARNING] [soundon] [AUTH] Missing session cookie: path=/docker-compose.yml
+[2026-12-20 18:46:23] [WARNING] [soundon] [AUTH] Missing session cookie: path=/.git/config
+[2026-12-20 18:48:22] [INFO] [soundon] Admin calendar page: year=None, month=None, today=False
+[2026-12-20 18:48:22] [INFO] [soundon] Get admin calendar month: tahun=2026, bulan=12
+[2026-12-20 18:48:22] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar/ status=200 duration=56.18ms
+[2026-12-20 18:48:22] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=8.68ms
+[2026-12-20 18:48:25] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar status=307 duration=3.08ms
+[2026-12-20 18:48:25] [INFO] [soundon] Admin calendar page: year=2027, month=1, today=False
+[2026-12-20 18:48:25] [INFO] [soundon] Get admin calendar month: tahun=2027, bulan=1
+[2026-12-20 18:48:25] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar/ status=200 duration=47.11ms
+[2026-12-20 18:48:25] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=11.72ms
+[2026-12-20 18:48:26] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar status=307 duration=3.6ms
+[2026-12-20 18:48:26] [INFO] [soundon] Admin calendar page: year=2026, month=12, today=False
+[2026-12-20 18:48:26] [INFO] [soundon] Get admin calendar month: tahun=2026, bulan=12
+[2026-12-20 18:48:26] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar/ status=200 duration=151.5ms
+[2026-12-20 18:48:27] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=10.24ms
+[2026-12-20 18:48:28] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/dashboard status=307 duration=7.82ms
+[2026-12-20 18:48:28] [INFO] [soundon] Admin dashboard page: refresh=False
+[2026-12-20 18:48:28] [INFO] [soundon] Execute admin dashboard
+[2026-12-20 18:48:28] [INFO] [soundon] Format calendar: year=2026, month=12, start_weekday=2
+[2026-12-20 18:48:28] [INFO] [soundon] Calendar raw: [[datetime.date(2026, 12, 3), 16, 8, 16, 2770, 12, 0, 0, 4], [datetime.date(2026, 12, 4), 13, 7, 13, 2230, 9, 0, 0, 4], [datetime.date(2026, 12, 5), 16, 8, 15, 2740, 13, 0, 2, 1], [datetime.date(2026, 12, 6), 2, 1, 2, 330, 2, 0, 0, 0]]
+[2026-12-20 18:48:28] [INFO] [soundon] Calendar dict: {3: {'day': 3, 'tanggal': datetime.date(2026, 12, 3), 'total': 16, 'pending': 8, 'upload': 16, 'revisi': 2770, 'selesai': 12, 'is_holiday': False}, 4: {'day': 4, 'tanggal': datetime.date(2026, 12, 4), 'total': 13, 'pending': 7, 'upload': 13, 'revisi': 2230, 'selesai': 9, 'is_holiday': False}, 5: {'day': 5, 'tanggal': datetime.date(2026, 12, 5), 'total': 16, 'pending': 8, 'upload': 15, 'revisi': 2740, 'selesai': 13, 'is_holiday': False}, 6: {'day': 6, 'tanggal': datetime.date(2026, 12, 6), 'total': 2, 'pending': 1, 'upload': 2, 'revisi': 330, 'selesai': 2, 'is_holiday': False}}
+[2026-12-20 18:48:28] [INFO] [soundon] Calendar grid length: 35
+[2026-12-20 18:48:28] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/dashboard/ status=200 duration=180.68ms
+[2026-12-20 18:48:28] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=6.85ms
+[2026-12-20 18:48:29] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/catatan status=307 duration=3.52ms
+[2026-12-20 18:48:30] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/catatan/ status=200 duration=92.88ms
+[2026-12-20 18:48:30] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=6.36ms
+[2026-12-20 18:48:39] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/joki status=307 duration=4.34ms
+[2026-12-20 18:48:39] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/joki/ status=200 duration=14.35ms
+[2026-12-20 18:48:40] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=8.29ms
+[2026-12-20 18:48:43] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/kloter status=307 duration=4.24ms
+[2026-12-20 18:48:43] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/kloter/ status=200 duration=208.39ms
+[2026-12-20 18:48:43] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=6.07ms
+[2026-12-20 18:48:47] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/kloter/ status=200 duration=158.06ms
+[2026-12-20 18:48:47] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=10.2ms
+[2026-12-20 18:51:43] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=36.35ms
+[2026-12-20 18:54:50] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=22.2ms
+[2026-12-20 18:59:58] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=28.23ms
+[2026-12-20 19:00:00] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/kloter/ status=200 duration=28.75ms
+[2026-12-20 19:00:00] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=11.02ms
+[2026-12-20 19:01:57] [WARNING] [soundon] [AUTH] Missing session cookie: path=/.env
+[2026-12-20 19:01:57] [WARNING] [soundon] [AUTH] Missing session cookie: path=/robots.txt
+[2026-12-20 19:01:57] [WARNING] [soundon] [AUTH] Missing session cookie: path=/sitemap.xml
+[2026-12-20 19:01:57] [WARNING] [soundon] [AUTH] Missing session cookie: path=/config.json
+[2026-12-20 19:01:58] [WARNING] [soundon] [AUTH] Missing session cookie: path=/.git/config
+[2026-12-20 19:01:59] [WARNING] [soundon] [AUTH] Missing session cookie: path=/config.js
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4896/23867
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4895/23864
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4898/23871
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4893/23860
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4895/23865
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4894/23862
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4891/23855
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4892/23858
+[2026-12-20 19:02:00] [WARNING] [soundon] [AUTH] Missing session cookie: path=/watch/4890/23852
+[2026-12-20 19:06:01] [INFO] [soundon] [REQ DONE] method=GET path=/portal-joki/notifications status=200 duration=37.36ms
+[2026-12-20 19:11:36] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/kloter/ status=200 duration=65.57ms
+[2026-12-20 19:11:36] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=13.54ms
+[2026-12-20 19:11:38] [INFO] [soundon] [REQ DONE] method=GET path=/admin status=307 duration=5.2ms
+[2026-12-20 19:11:38] [INFO] [soundon] [Dashboard] Loaded Users=11647 Shows=4694
+[2026-12-20 19:11:38] [INFO] [soundon] [REQ DONE] method=GET path=/admin/ status=200 duration=169.32ms
+[2026-12-20 19:11:40] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/dashboard status=307 duration=7.0ms
+[2026-12-20 19:11:40] [INFO] [soundon] Admin dashboard page: refresh=False
+[2026-12-20 19:11:40] [INFO] [soundon] Execute admin dashboard
+[2026-12-20 19:11:40] [INFO] [soundon] Format calendar: year=2026, month=12, start_weekday=2
+[2026-12-20 19:11:40] [INFO] [soundon] Calendar raw: [[datetime.date(2026, 12, 3), 16, 8, 16, 2770, 12, 0, 0, 4], [datetime.date(2026, 12, 4), 13, 7, 13, 2230, 9, 0, 0, 4], [datetime.date(2026, 12, 5), 16, 8, 15, 2740, 13, 0, 2, 1], [datetime.date(2026, 12, 6), 2, 1, 2, 330, 2, 0, 0, 0]]
+[2026-12-20 19:11:40] [INFO] [soundon] Calendar dict: {3: {'day': 3, 'tanggal': datetime.date(2026, 12, 3), 'total': 16, 'pending': 8, 'upload': 16, 'revisi': 2770, 'selesai': 12, 'is_holiday': False}, 4: {'day': 4, 'tanggal': datetime.date(2026, 12, 4), 'total': 13, 'pending': 7, 'upload': 13, 'revisi': 2230, 'selesai': 9, 'is_holiday': False}, 5: {'day': 5, 'tanggal': datetime.date(2026, 12, 5), 'total': 16, 'pending': 8, 'upload': 15, 'revisi': 2740, 'selesai': 13, 'is_holiday': False}, 6: {'day': 6, 'tanggal': datetime.date(2026, 12, 6), 'total': 2, 'pending': 1, 'upload': 2, 'revisi': 330, 'selesai': 2, 'is_holiday': False}}
+[2026-12-20 19:11:40] [INFO] [soundon] Calendar grid length: 35
+[2026-12-20 19:11:40] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/dashboard/ status=200 duration=52.12ms
+[2026-12-20 19:11:40] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=6.07ms
+[2026-12-20 19:11:42] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar status=307 duration=4.28ms
+[2026-12-20 19:11:42] [INFO] [soundon] Admin calendar page: year=None, month=None, today=False
+[2026-12-20 19:11:42] [INFO] [soundon] Get admin calendar month: tahun=2026, bulan=12
+[2026-12-20 19:11:42] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/calendar/ status=200 duration=39.62ms
+[2026-12-20 19:11:42] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=10.35ms
+[2026-12-20 19:11:44] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/holiday status=307 duration=4.47ms
+[2026-12-20 19:11:44] [INFO] [soundon] Admin holiday list: year=None, month=None
+[2026-12-20 19:11:44] [INFO] [soundon] Get holidays month: tahun=2026, bulan=12
+[2026-12-20 19:11:44] [INFO] [soundon] Get all holidays: limit=None, offset=0, year=2026
+[2026-12-20 19:11:44] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/holiday/ status=200 duration=97.6ms
+[2026-12-20 19:11:44] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=7.34ms
+[2026-12-20 19:11:46] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan status=307 duration=4.3ms
+[2026-12-20 19:11:46] [INFO] [soundon] Admin penugasan list: page=1, limit=20, status=None
+[2026-12-20 19:11:46] [INFO] [soundon] List all penugasan: limit=20, offset=0, status=None, joki_id=None
+[2026-12-20 19:11:46] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan/ status=200 duration=92.94ms
+[2026-12-20 19:11:46] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=7.61ms
+[2026-12-20 19:11:46] [INFO] [soundon] Admin penugasan list: page=1, limit=20, status=None
+[2026-12-20 19:11:46] [INFO] [soundon] List all penugasan: limit=20, offset=0, status=None, joki_id=None
+[2026-12-20 19:11:46] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/penugasan/ status=200 duration=63.87ms
+[2026-12-20 19:11:46] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=7.1ms
+[2026-12-20 19:11:47] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/review status=307 duration=3.47ms
+[2026-12-20 19:11:47] [INFO] [soundon] Admin review list: page=1, status=None, penugasan_id=None
+[2026-12-20 19:11:47] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/review/ status=200 duration=152.74ms
+[2026-12-20 19:11:47] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=7.1ms
+[2026-12-20 19:11:52] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/pengaturan/pengguna status=307 duration=9.25ms
+[2026-12-20 19:11:52] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/pengaturan/pengguna/ status=200 duration=63.0ms
+[2026-12-20 19:11:53] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=12.8ms
+[2026-12-20 19:11:53] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/pengaturan/aktivitas status=307 duration=5.65ms
+[2026-12-20 19:11:53] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/pengaturan/aktivitas/ status=200 duration=69.04ms
+[2026-12-20 19:11:53] [INFO] [soundon] [REQ DONE] method=GET path=/admin/portal-joki/notifications status=200 duration=7.52ms

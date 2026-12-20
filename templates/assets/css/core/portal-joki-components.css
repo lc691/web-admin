@@ -193,38 +193,105 @@
 .pj-stat-card--purple { --pj-stat-accent: #8b5cf6; --pj-stat-accent-soft: rgba(139, 92, 246, .11); }
 
 .pj-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 420px;
   margin: auto;
   padding: 3rem 1rem 3.2rem;
-  color: var(--app-text);
   text-align: center;
   white-space: normal;
 }
 
 .pj-empty-state__icon {
   display: grid;
+  flex: 0 0 auto;
   width: 58px;
   height: 58px;
   margin: 0 auto .8rem;
   place-items: center;
   border-radius: 16px;
-  color: var(--app-text-muted);
-  background: var(--app-surface-muted);
   font-size: 2rem;
 }
 
 .pj-empty-state__title {
   margin: 0 0 .35rem;
-  color: var(--app-heading);
   font-size: .9rem;
   font-weight: 700;
 }
 
 .pj-empty-state__description {
+  max-width: 390px;
   margin: 0;
-  color: var(--app-text-muted);
   font-size: .76rem;
   line-height: 1.6;
+}
+
+.pj-empty-state--table {
+  max-width: none;
+  min-height: 250px;
+  margin: 0;
+  padding: 2.5rem 1.25rem;
+}
+
+.pj-empty-state__actions {
+  margin-top: 1rem;
+}
+
+.pj-empty-state--inline {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 110px;
+  gap: .75rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-card-radius, 10px);
+}
+
+.pj-empty-state--inline .pj-empty-state__icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.pj-empty-state--inline .pj-empty-state__title,
+.pj-empty-state--inline .pj-empty-state__description {
+  margin: 0;
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.pj-empty-state--compact {
+  padding: 1.2rem 1rem;
+}
+
+.pj-empty-state--compact .pj-empty-state__icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: .55rem;
+  border-radius: 12px;
+  font-size: 1.25rem;
+}
+
+.pj-empty-state--compact .pj-empty-state__title {
+  font-size: .85rem;
+}
+
+.pj-empty-state--compact .pj-empty-state__description {
+  font-size: .76rem;
 }
 
 .pj-table--compact { font-size: .77rem; white-space: nowrap; }
@@ -305,4 +372,26 @@
 @media (min-width: 992px) {
   .pj-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .pj-stat-grid--three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+
+/* ============================================================
+   SHARED STATUS PILL
+   Struktur bersama Admin dan Joki.
+   Warna semantic dikelola global-theme.css.
+   ============================================================ */
+
+.pj-status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 24px;
+    padding: .28rem .62rem;
+    border: 1px solid transparent;
+    border-radius: var(--app-radius-full, 999px);
+    font-size: .72rem;
+    font-weight: var(--app-font-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
 }
