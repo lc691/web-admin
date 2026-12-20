@@ -231,7 +231,7 @@ Support: Nested Dropdown, Mobile, Desktop, Theme
 
                             <li class="menu-item">
                                 <a href="/admin/portal-joki/rekap"
-                                class="menu-link sub-menu-link {% if path == '/admin/portal-joki/rekap' %}active{% endif %}">
+                                class="menu-link sub-menu-link {% if path == '/admin/portal-joki/rekap' or path == '/admin/portal-joki/rekap/' %}active{% endif %}">
 
                                     <span class="material-symbols-rounded">summarize</span>
                                     <span class="menu-label">Rekap Harian</span>
@@ -307,29 +307,11 @@ Support: Nested Dropdown, Mobile, Desktop, Theme
                             id="menuPortalJokiPengaturan">
 
                             <li class="menu-item">
-                                <a href="/admin/portal-joki/pengaturan"
-                                class="menu-link sub-menu-link {% if path == '/admin/portal-joki/pengaturan' %}active{% endif %}">
-
-                                    <span class="material-symbols-rounded">tune</span>
-                                    <span class="menu-label">Pengaturan Portal</span>
-                                </a>
-                            </li>
-
-                            <li class="menu-item">
                                 <a href="/admin/portal-joki/pengaturan/pengguna"
                                 class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/pengaturan/pengguna') %}active{% endif %}">
 
                                     <span class="material-symbols-rounded">manage_accounts</span>
                                     <span class="menu-label">Manajemen Pengguna</span>
-                                </a>
-                            </li>
-
-                            <li class="menu-item">
-                                <a href="/admin/portal-joki/pengaturan/hak-akses"
-                                class="menu-link sub-menu-link {% if path.startswith('/admin/portal-joki/pengaturan/hak-akses') %}active{% endif %}">
-
-                                    <span class="material-symbols-rounded">admin_panel_settings</span>
-                                    <span class="menu-label">Hak Akses</span>
                                 </a>
                             </li>
 

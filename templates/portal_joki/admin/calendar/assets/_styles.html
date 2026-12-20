@@ -37,36 +37,6 @@
     background: transparent;
     transition: background-color 0.2s ease;
 }
-
-/* ============================================================
-   2. PAGE HEADER & TOOLBAR
-   ============================================================ */
-
-.calendar-page .calendar-heading__layout {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    min-width: 0;
-}
-
-.calendar-page .calendar-heading__title {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.calendar-page .calendar-heading__actions {
-    display: flex;
-    flex: 0 0 auto;
-    justify-content: flex-end;
-    margin-left: auto;
-}
-
-.calendar-page .calendar-heading__actions .btn-list {
-    justify-content: flex-end;
-}
-
 /* ============================================================
    3. CALENDAR HEADER & MONTH NAVIGATION
    ============================================================ */
@@ -765,22 +735,6 @@
    ============================================================ */
 
 @media (max-width: 767.98px) {
-    .calendar-page .calendar-heading__layout {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .calendar-page .calendar-heading__actions {
-        width: 100%;
-        justify-content: flex-start;
-        margin-left: 0;
-    }
-
-    .calendar-page .calendar-heading__actions .btn-list {
-        justify-content: flex-start;
-        flex-wrap: wrap;
-    }
-
     .calendar-page .calendar-header {
         align-items: stretch;
         flex-direction: column;

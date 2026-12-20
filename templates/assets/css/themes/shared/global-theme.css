@@ -97,6 +97,8 @@ body.portal-joki .page-body {
 body.portal-joki .container-xl {
     width: 100%;
     max-width: var(--app-container-max);
+    padding-right: var(--app-content-padding-x);
+    padding-left: var(--app-content-padding-x);
 }
 
 
@@ -138,26 +140,6 @@ body.portal-joki .sidebar-container .nav-link svg {
 body.portal-joki .sidebar-container .sidebar-heading,
 body.portal-joki .sidebar-container .menu-label {
     color: var(--app-text-subtle);
-}
-
-
-/* ============================================================
-   05. PAGE HEADING
-   ============================================================ */
-
-body.portal-joki .pj-page-heading {
-    color: var(--app-text);
-}
-
-body.portal-joki .pj-page-heading h1 {
-    color: var(--app-heading);
-    font-size: var(--app-font-size-2xl);
-    font-weight: var(--app-font-weight-bold);
-    line-height: var(--app-line-height-tight);
-}
-
-body.portal-joki .pj-page-heading p {
-    color: var(--app-text-muted);
 }
 
 
@@ -1154,10 +1136,6 @@ body.portal-joki::-webkit-scrollbar-thumb:hover {
     body.portal-joki .container-xl {
         max-width: 100%;
     }
-
-    body.portal-joki .pj-page-heading h1 {
-        font-size: var(--app-font-size-2xl);
-    }
 }
 
 /* ============================================================
@@ -1172,16 +1150,6 @@ body.portal-joki::-webkit-scrollbar-thumb:hover {
 
     body.portal-joki .container-xl {
         max-width: 100%;
-        padding-right: var(--app-content-padding-x);
-        padding-left: var(--app-content-padding-x);
-    }
-
-    body.portal-joki .pj-page-heading {
-        gap: var(--app-page-header-gap);
-    }
-
-    body.portal-joki .pj-page-heading h1 {
-        font-size: var(--app-font-size-xl);
     }
 
     body.portal-joki .card,
@@ -1215,10 +1183,6 @@ body.portal-joki::-webkit-scrollbar-thumb:hover {
 
     body.portal-joki .card-body {
         padding: var(--app-card-padding);
-    }
-
-    body.portal-joki .pj-page-heading h1 {
-        font-size: var(--app-font-size-lg);
     }
 }
 

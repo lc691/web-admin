@@ -1,24 +1,30 @@
-{% from "components/_macros.html" import page_header %}
+<div class="pj-page-header d-print-none">
+    {% with
+        title="Daftar Review",
+        description="Kelola antrean upload dan pantau riwayat pemeriksaan penugasan.",
+        icon="ti-message-check"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
-{% call page_header(
-    "Daftar Review",
-    "Kelola antrean upload dan pantau riwayat pemeriksaan penugasan.",
-    icon="ti ti-message-check",
-    class_name="d-print-none"
-) %}
-    <div class="btn-list justify-content-md-end">
-        <a href="{{ url_for('portal_joki_admin_review') }}{% if penugasan_id %}?penugasan_id={{ penugasan_id }}{% endif %}" class="btn btn-sm {% if is_pending_queue %}btn-primary{% else %}btn-outline-primary{% endif %}" {% if is_pending_queue %}aria-current="page"{% endif %}>
-            <i class="ti ti-clock me-1" aria-hidden="true"></i> Antrean Upload
-            {% if is_pending_queue %}<span class="badge bg-white text-primary ms-1">Aktif</span>{% endif %}
-        </a>
-        <a href="{{ url_for('portal_joki_admin_review') }}?status=2" class="btn btn-sm {% if not is_pending_queue and status == 2 %}btn-warning{% else %}btn-outline-warning{% endif %}" {% if not is_pending_queue and status == 2 %}aria-current="page"{% endif %}>
-            <i class="ti ti-rotate me-1" aria-hidden="true"></i> Revisi
-        </a>
-        <a href="{{ url_for('portal_joki_admin_review') }}?status=1" class="btn btn-sm {% if not is_pending_queue and status == 1 %}btn-success{% else %}btn-outline-success{% endif %}" {% if not is_pending_queue and status == 1 %}aria-current="page"{% endif %}>
-            <i class="ti ti-check me-1" aria-hidden="true"></i> Approved
-        </a>
-        <a href="{{ url_for('portal_joki_admin_review') }}?status=3" class="btn btn-sm {% if not is_pending_queue and status == 3 %}btn-danger{% else %}btn-outline-danger{% endif %}" {% if not is_pending_queue and status == 3 %}aria-current="page"{% endif %}>
-            <i class="ti ti-x me-1" aria-hidden="true"></i> Ditolak
-        </a>
+    <div class="pj-page-header__actions">
+        <div class="btn-list justify-content-md-end">
+            <a href="{{ url_for('portal_joki_admin_review') }}{% if penugasan_id %}?penugasan_id={{ penugasan_id }}{% endif %}" class="btn btn-sm {% if is_pending_queue %}btn-primary{% else %}btn-outline-primary{% endif %}" {% if is_pending_queue %}aria-current="page"{% endif %}>
+                <i class="ti ti-clock me-1" aria-hidden="true"></i> Antrean Upload
+                {% if is_pending_queue %}<span class="badge bg-white text-primary ms-1">Aktif</span>{% endif %}
+            </a>
+
+            <a href="{{ url_for('portal_joki_admin_review') }}?status=2" class="btn btn-sm {% if not is_pending_queue and status == 2 %}btn-warning{% else %}btn-outline-warning{% endif %}" {% if not is_pending_queue and status == 2 %}aria-current="page"{% endif %}>
+                <i class="ti ti-rotate me-1" aria-hidden="true"></i> Revisi
+            </a>
+
+            <a href="{{ url_for('portal_joki_admin_review') }}?status=1" class="btn btn-sm {% if not is_pending_queue and status == 1 %}btn-success{% else %}btn-outline-success{% endif %}" {% if not is_pending_queue and status == 1 %}aria-current="page"{% endif %}>
+                <i class="ti ti-check me-1" aria-hidden="true"></i> Approved
+            </a>
+
+            <a href="{{ url_for('portal_joki_admin_review') }}?status=3" class="btn btn-sm {% if not is_pending_queue and status == 3 %}btn-danger{% else %}btn-outline-danger{% endif %}" {% if not is_pending_queue and status == 3 %}aria-current="page"{% endif %}>
+                <i class="ti ti-x me-1" aria-hidden="true"></i> Ditolak
+            </a>
+        </div>
     </div>
-{% endcall %}
+</div>

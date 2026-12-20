@@ -6,40 +6,35 @@ FUNCTION    : Menampilkan Page Header dan tombol navigasi Kalender.
 
 COMPONENTS:
 - components/layout/_page_heading.html
-- Tombol Lihat Kalender
+- pj-page-header__actions
 
 NOTES:
 - Menggunakan komponen Page Heading global.
 - Mempertahankan route navigasi Kalender.
+- Tidak mengubah backend maupun JavaScript.
 ============================================================================
 #}
 
-<div class="holiday-page-heading pj-page-header">
+<div class="pj-page-header">
 
-    <div class="holiday-header-content">
+    {# Global Page Heading #}
+    {% with
+        title="Kelola Hari Libur",
+        description="Atur tanggal libur agar jadwal dan kalender operasional tetap akurat.",
+        icon="ti-calendar-event"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
-        {# Global Page Heading #}
-        <div class="holiday-header-title">
-            {% with
-                title="Kelola Hari Libur",
-                description="Atur tanggal libur agar jadwal dan kalender operasional tetap akurat.",
-                icon="ti-calendar-event"
-            %}
-                {% include "components/layout/_page_heading.html" %}
-            {% endwith %}
-        </div>
-
-        {# Header Actions #}
-        <div class="holiday-header-actions">
-            <a
-                href="{{ url_for('portal_joki_admin_calendar') }}"
-                class="btn btn-outline-secondary"
-            >
-                <i class="ti ti-calendar me-1"></i>
-                Lihat Kalender
-            </a>
-        </div>
-
+    {# Header Actions #}
+    <div class="pj-page-header__actions">
+        <a
+            href="{{ url_for('portal_joki_admin_calendar') }}"
+            class="btn btn-outline-secondary"
+        >
+            <i class="ti ti-calendar me-1"></i>
+            Lihat Kalender
+        </a>
     </div>
 
 </div>

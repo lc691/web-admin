@@ -1,46 +1,13 @@
 /* Shared Portal Joki UI components. Theme colors inherit from Tabler/global tokens. */
-.app-page-heading {
-  display: flex;
-  align-items: center;
-  gap: .85rem;
-  min-width: 0
-}
 
-.app-page-heading__icon {
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: rgba(32, 107, 196, .10);
-  color: var(--tblr-primary, #206bc4);
-  font-size: 1.35rem
-}
-
-.app-page-heading__content h1 {
-  margin: 0 0 .2rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -.025em;
-  color: var(--tblr-body-color, inherit)
-}
-
-.app-page-heading__content p {
-  margin: 0;
-  color: var(--tblr-secondary, #667085);
-  font-size: .82rem
-}
-
-
-/* Shared page heading, used by Admin and Joki. */
+/* Shared page header, used by Admin and Joki. */
 .pj-page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--app-page-header-gap, var(--app-element-gap, 1rem));
   width: 100%;
-  margin-bottom: 1.125rem;
+  margin-bottom: var(--app-section-gap, 1.5rem);
   color: var(--app-text);
 }
 
@@ -104,30 +71,25 @@
 }
 
 @media (max-width: 767.98px) {
-  .pj-page-header__title { font-size: var(--app-font-size-xl, 1.25rem); }
+  .pj-page-header__title {
+    font-size: var(--app-font-size-xl, 1.25rem);
+  }
 }
 
 @media (max-width: 575.98px) {
   .pj-page-header {
     align-items: flex-start;
     flex-direction: column;
-    gap: .75rem;
+    gap: var(--app-page-header-gap, .75rem);
   }
 
   .pj-page-header__main { align-items: flex-start; }
-  .pj-page-header__actions { width: 100%; justify-content: flex-start; }
-  .pj-page-header__title { font-size: var(--app-font-size-lg, 1.125rem); }
-}
-
-@media(max-width:767.98px) {
-  .app-page-heading {
-    align-items: flex-start
+  .pj-page-header__actions {
+    width: 100%;
+    justify-content: flex-start;
   }
-
-  .app-page-heading__icon {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px
+  .pj-page-header__title {
+    font-size: var(--app-font-size-lg, 1.125rem);
   }
 }
 

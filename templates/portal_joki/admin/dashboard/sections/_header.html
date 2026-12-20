@@ -1,18 +1,24 @@
-{% from "components/_macros.html" import page_header %}
+<div class="pj-page-header">
+    {% with
+        title="Dashboard",
+        description="Ringkasan aktivitas, progres pekerjaan, dan performa joki.",
+        eyebrow="PORTAL JOKI",
+        icon="ti-layout-dashboard"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
-{% call page_header(
-    "Dashboard",
-    "Ringkasan aktivitas, progres pekerjaan, dan performa joki.",
-    eyebrow="PORTAL JOKI",
-    icon="ti ti-layout-dashboard"
-) %}
-    {% if generated_at %}
-    <span class="pj-page-header__updated">
-        <i class="ti ti-clock me-1" aria-hidden="true"></i>
-        diperbarui {{ generated_at.strftime('%d/%m/%Y %H:%M') }}
-    </span>
-    {% endif %}
-    <a href="{{ url_for('portal_joki_admin_dashboard') }}?refresh=true" class="btn btn-primary btn-sm">
-        <i class="ti ti-refresh me-1" aria-hidden="true"></i> Refresh
-    </a>
-{% endcall %}
+    <div class="pj-page-header__actions">
+        {% if generated_at %}
+        <span class="pj-page-header__updated">
+            <i class="ti ti-clock me-1" aria-hidden="true"></i>
+            diperbarui {{ generated_at.strftime('%d/%m/%Y %H:%M') }}
+        </span>
+        {% endif %}
+
+        <a href="{{ url_for('portal_joki_admin_dashboard') }}?refresh=true" class="btn btn-primary btn-sm">
+            <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+            Refresh
+        </a>
+    </div>
+</div>

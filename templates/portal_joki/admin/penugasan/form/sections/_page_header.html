@@ -1,12 +1,16 @@
-{% from "components/_macros.html" import page_header %}
+<div class="pj-page-header">
+    {% with
+        title=("Edit Penugasan" if is_edit else "Tambah Penugasan"),
+        description=("Perbarui informasi dan target pekerjaan Joki." if is_edit else "Buat pembagian pekerjaan baru untuk Joki."),
+        icon="ti-clipboard-list"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
-{% call page_header(
-    "Edit Penugasan" if is_edit else "Tambah Penugasan",
-    "Perbarui informasi dan target pekerjaan Joki." if is_edit else "Buat pembagian pekerjaan baru untuk Joki.",
-    icon="ti ti-clipboard-list"
-) %}
-    <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary assignment-back-btn">
-        <i class="ti ti-arrow-left me-1" aria-hidden="true"></i>
-        Kembali ke Daftar
-    </a>
-{% endcall %}
+    <div class="pj-page-header__actions">
+        <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary assignment-back-btn">
+            <i class="ti ti-arrow-left me-1" aria-hidden="true"></i>
+            Kembali ke Daftar
+        </a>
+    </div>
+</div>

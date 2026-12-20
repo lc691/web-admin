@@ -1,18 +1,25 @@
-{% from "components/_macros.html" import page_header %}
+<div class="pj-page-header">
+    {% with
+        title="Detail Penugasan",
+        description="Informasi pekerjaan, penanggung jawab, dan progres.",
+        icon="ti-clipboard-list"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
-{% call page_header(
-    "Detail Penugasan",
-    "Informasi pekerjaan, penanggung jawab, dan progres.",
-    icon="ti ti-clipboard-list"
-) %}
-    <div class="btn-list">
-        <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary">
-            <i class="ti ti-arrow-left me-1" aria-hidden="true"></i> Kembali
-        </a>
-        {% if p %}
-        <a href="{{ url_for('portal_joki_admin_penugasan_edit', penugasan_id=p.id|default(p.penugasan_id)) }}" class="btn btn-primary">
-            <i class="ti ti-edit me-1" aria-hidden="true"></i> Edit
-        </a>
-        {% endif %}
+    <div class="pj-page-header__actions">
+        <div class="btn-list">
+            <a href="{{ url_for('portal_joki_admin_penugasan') }}" class="btn btn-outline-secondary">
+                <i class="ti ti-arrow-left me-1" aria-hidden="true"></i>
+                Kembali
+            </a>
+
+            {% if p %}
+            <a href="{{ url_for('portal_joki_admin_penugasan_edit', penugasan_id=p.id|default(p.penugasan_id)) }}" class="btn btn-primary">
+                <i class="ti ti-edit me-1" aria-hidden="true"></i>
+                Edit
+            </a>
+            {% endif %}
+        </div>
     </div>
-{% endcall %}
+</div>

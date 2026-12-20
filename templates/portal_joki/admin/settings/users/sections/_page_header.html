@@ -1,32 +1,22 @@
-{# SETTINGS USERS - PAGE HEADER #}
+<div class="pj-page-header">
+    {% with
+        title=title,
+        description="Kelola akun login Admin Portal Joki. Akun utama tetap mengikuti konfigurasi server.",
+        eyebrow="Portal Joki / Pengaturan",
+        icon="ti-settings"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
-<div class="master-joki-heading pj-page-header">
-
-    <div class="master-joki-header-content">
-
-        <div class="master-joki-header-title">
-            {% with
-                title=title,
-                description="Kelola akun login Admin Portal Joki. Akun utama tetap mengikuti konfigurasi server.",
-                eyebrow="Portal Joki / Pengaturan",
-                icon="ti-settings"
-            %}
-                {% include "components/layout/_page_heading.html" %}
-            {% endwith %}
-        </div>
-
-        <div class="master-joki-header-actions">
-            <button
-                type="button"
-                class="btn btn-primary"
-                data-bs-toggle="modal"
-                data-bs-target="#modalCreateAdmin"
-            >
-                <i class="ti ti-plus me-1"></i>
-                Tambah Admin
-            </button>
-        </div>
-
+    <div class="pj-page-header__actions">
+        <button
+            type="button"
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCreateAdmin"
+        >
+            <i class="ti ti-plus me-1"></i>
+            Tambah Admin
+        </button>
     </div>
-
 </div>

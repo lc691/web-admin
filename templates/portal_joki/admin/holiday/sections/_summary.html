@@ -1,0 +1,40 @@
+{#
+============================================================================
+MODULE      : Hari Libur
+FILE        : _summary.html
+FUNCTION    : Menampilkan ringkasan informasi hari libur.
+
+GLOBAL COMPONENT:
+    - pj_stat_card()
+============================================================================
+#}
+
+{% from "components/_macros.html" import pj_stat_card %}
+
+<div class="pj-stat-grid pj-stat-grid--three-col mb-4" aria-label="Ringkasan hari libur">
+
+    {{ pj_stat_card(
+        "Total Hari Libur",
+        holidays|length,
+        month_name ~ " " ~ year,
+        "calendar-event",
+        "blue"
+    ) }}
+
+    {{ pj_stat_card(
+        "Bulan Aktif",
+        month_name,
+        "Tahun " ~ year,
+        "calendar-month",
+        "green"
+    ) }}
+
+    {{ pj_stat_card(
+        "Pengelolaan",
+        "Hari Libur",
+        "Atur tanggal operasional",
+        "calendar-check",
+        "amber"
+    ) }}
+
+</div>

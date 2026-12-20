@@ -1,18 +1,12 @@
-{# SETTINGS ACTIVITY - PAGE HEADER #}
+<div class="pj-page-header">
 
-<div class="settings-activity-heading pj-page-header">
-
-    <div class="settings-activity-header-content">
-
-        {% with
-            title=title,
-            description="Aktivitas perubahan Admin yang tercatat di sistem.",
-            eyebrow="Portal Joki / Pengaturan",
-            icon="ti-history"
-        %}
-            {% include "components/layout/_page_heading.html" %}
-        {% endwith %}
-
-    </div>
+    {% with
+        title=title,
+        description="Aktivitas perubahan Admin yang tercatat di sistem.",
+        eyebrow="Portal Joki / Pengaturan",
+        icon="ti-history"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
 </div>
