@@ -1,0 +1,97 @@
+{% from "components/_macros.html" import pj_empty_state %}
+
+<section class="card pj-detail-card mb-3" aria-labelledby="upload-form-title">
+
+    <div class="card-header">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+            <span class="avatar avatar-sm bg-primary-lt text-primary">
+                <i class="ti ti-cloud-upload"></i>
+            </span>
+
+            <div class="min-w-0">
+                <h3 class="card-title mb-0" id="upload-form-title">
+                    Upload Hasil Pekerjaan
+                </h3>
+                <div class="text-secondary small">
+                    Kirim screenshot hasil pekerjaan. Maksimal 10 MB per file.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        {% if upload_success %}
+            <div class="alert alert-success pj-upload-alert" role="status">
+                <i class="ti ti-circle-check me-1"></i>
+                Upload berhasil disimpan.
+            </div>
+        {% endif %}
+
+        {% if status_value == 3 %}
+
+            {{ pj_empty_state(
+                "Penugasan sudah selesai",
+                "Upload baru tidak dapat ditambahkan.",
+                "ti ti-lock",
+                "pj-empty-state--compact"
+            ) }}
+
+        {% else %}
+
+            <form class="pj-upload-form"
+                  action="/portal-joki/penugasan/{{ penugasan.id }}/upload"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token|e }}">
+
+                <label class="pj-upload-drop" for="result-file">
+
+                    <i class="ti ti-cloud-upload pj-upload-icon"
+                       aria-hidden="true"></i>
+
+                    <div>
+                        <b>Pilih gambar hasil pekerjaan</b>
+                    </div>
+
+                    <small class="text-muted">
+                        JPEG, PNG, GIF, WEBP, BMP, TIFF · Maksimal 10 MB
+                    </small>
+
+                    <input id="result-file"
+                           type="file"
+                           name="file"
+                           accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.tif,.tiff,image/jpeg,image/png,image/gif,image/webp,image/bmp,image/tiff"
+                           required>
+
+                </label>
+
+                <div>
+                    <label class="form-label" for="upload-note">
+                        Catatan (opsional)
+                    </label>
+
+                    <textarea class="form-control"
+                              id="upload-note"
+                              name="catatan"
+                              rows="2"
+                              maxlength="500"
+                              placeholder="Tambahkan keterangan hasil pekerjaan..."></textarea>
+                </div>
+
+                <div>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="ti ti-upload me-1"></i>
+                        Upload Hasil
+                    </button>
+                </div>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+</section>

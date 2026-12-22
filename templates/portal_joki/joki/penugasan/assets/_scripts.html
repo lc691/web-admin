@@ -265,7 +265,17 @@
             render();
         });
     });
-    refreshButton.addEventListener('click', load);
+    refreshButton.addEventListener('click', () => {
+        clearTimeout(searchTimer);
+
+        search.value = '';
+        statusFilter.value = '';
+
+        setActiveStat('');
+        hideError();
+
+        load();
+    });
 
     load();
 })();

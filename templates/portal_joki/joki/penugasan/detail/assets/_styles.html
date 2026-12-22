@@ -1,86 +1,87 @@
 <style>
-    /* ============================================================
+/* ============================================================
    PORTAL JOKI - ASSIGNMENT DETAIL
-   Informasi, instruksi, review, aksi, dan media viewer.
+   Struktur mengikuti Detail Penugasan Admin.
+   Khusus halaman Detail Penugasan Joki.
    ============================================================ */
 
 /* ------------------------------------------------------------
    01. DETAIL INFORMATION
    ------------------------------------------------------------ */
 
+.pj-assignment-detail {
+    min-width: 0;
+}
+
 .pj-detail-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  padding: 1rem 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1.5rem;
+    min-width: 0;
+    padding: 0;
 }
 
-.pj-detail-grid>div {
-  min-width: 0;
-  padding: .9rem;
-  background: var(--app-surface-secondary, var(--tblr-bg-surface-secondary));
-  border: 1px solid var(--app-border, var(--tblr-border-color));
-  border-radius: 10px;
+.pj-detail-grid > div {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
-.pj-detail-grid small {
-  display: block;
-  color: var(--app-text-muted, var(--tblr-muted));
-  font-size: .75rem;
-  line-height: 1.5;
+.pj-detail-grid small,
+.pj-detail-grid .text-secondary {
+    display: block;
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: .8rem;
+    line-height: 1.5;
 }
 
-.pj-detail-grid b {
-  display: block;
-  margin-top: .35rem;
-  color: var(--app-text, var(--tblr-body-color));
-  font-size: .9rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;
+.pj-detail-grid b,
+.pj-detail-grid .fw-semibold {
+    display: block;
+    margin-top: .3rem;
+    color: var(--app-text, var(--tblr-body-color));
+    font-size: .9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------------
    02. INSTRUCTION
    ------------------------------------------------------------ */
 
-.pj-instruction {
-  padding-top: 1rem;
-  border-top: 1px solid var(--app-border, var(--tblr-border-color));
+.pj-assignment-detail .pj-instruction {
+    min-width: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--app-border, var(--tblr-border-color));
 }
 
 .pj-instruction small {
-  color: var(--app-text-muted, var(--tblr-muted));
-  font-size: .78rem;
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: .78rem;
 }
 
 .pj-instruction p {
-  margin: .5rem 0 0;
-  color: var(--app-text, var(--tblr-body-color));
-  font-size: .875rem;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+    margin: .5rem 0 0;
+    color: var(--app-text, var(--tblr-body-color));
+    font-size: .875rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------------
    03. REVIEW NOTE
    ------------------------------------------------------------ */
 
-.pj-review-note {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: var(--app-surface-secondary, var(--tblr-bg-surface-secondary));
-  border: 1px solid var(--app-border, var(--tblr-border-color));
-  border-radius: 10px;
-}
-
 .pj-review-note p {
-  margin: .5rem 0 .25rem;
-  color: var(--app-text, var(--tblr-body-color));
-  font-size: .875rem;
-  line-height: 1.65;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
+    margin: .5rem 0 .25rem;
+    color: var(--app-text, var(--tblr-body-color));
+    font-size: .875rem;
+    line-height: 1.65;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------------
@@ -88,21 +89,21 @@
    ------------------------------------------------------------ */
 
 .pj-back {
-  margin-bottom: .85rem;
+    margin-bottom: .85rem;
 }
 
 .pj-back a {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  color: var(--app-text-muted, var(--tblr-muted));
-  font-size: .85rem;
-  text-decoration: none;
-  transition: color .15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: .85rem;
+    text-decoration: none;
+    transition: color .15s ease;
 }
 
 .pj-back a:hover {
-  color: var(--app-primary, var(--tblr-primary));
+    color: var(--app-primary, var(--tblr-primary));
 }
 
 /* ------------------------------------------------------------
@@ -110,180 +111,169 @@
    ------------------------------------------------------------ */
 
 .pj-task-actions {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .4rem;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
 }
 
 .pj-action-feedback {
-  min-height: 1.25rem;
-  color: var(--app-primary, var(--tblr-primary));
-  font-size: .8rem;
-  text-align: right;
-}
-
-/* ------------------------------------------------------------
-   06. UPLOAD PREVIEW
-   ------------------------------------------------------------ */
-
-.pj-upload-open {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-}
-
-.pj-upload-open:focus-visible {
-  outline: 3px solid var(--app-primary, var(--tblr-primary));
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-
-/* ------------------------------------------------------------
-   07. MEDIA VIEWER
-   Struktur dan perilaku viewer tetap dipertahankan.
-   ------------------------------------------------------------ */
-
-.pj-media-viewer[hidden] {
-  display: none !important;
-}
-
-.pj-media-viewer {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgb(0 0 0 / 88%);
-}
-
-.pj-media-viewer-open {
-  overflow: hidden;
-}
-
-.pj-media-viewer__panel {
-  display: flex;
-  width: min(100%, 1200px);
-  height: min(100%, 900px);
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pj-media-viewer__toolbar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.pj-media-viewer__stage {
-  display: grid;
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
-  place-items: center;
-  overflow: auto;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 10px;
-  background: rgb(0 0 0 / 35%);
-}
-
-.pj-media-viewer__stage img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  transform-origin: center center;
-  transition: transform 120ms ease-out;
-}
-
-/* ------------------------------------------------------------
-   08. RESPONSIVE
-   ------------------------------------------------------------ */
-
-@media (max-width: 991.98px) {
-  .pj-detail-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 650px) {
-  .pj-detail-grid {
-    gap: .65rem;
-    padding: .85rem 0;
-  }
-
-  .pj-detail-grid>div {
-    padding: .75rem;
-  }
-
-  .pj-detail-grid b {
-    font-size: .82rem;
-  }
-
-  .pj-review-note {
-    padding: .85rem;
-  }
-
-  .pj-action-feedback {
-    text-align: left;
-  }
-
-  .pj-media-viewer {
-    padding: 10px;
-  }
-
-  .pj-media-viewer__panel {
-    height: 100%;
-  }
-}
-
-@media (max-width: 380px) {
-  .pj-detail-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ==========================================================
-   DETAIL PAGE ENHANCEMENT
-   ========================================================== */
-
-.pj-assignment-detail {
-    min-width: 0;
-}
-
-.pj-assignment-detail > .pj-card {
-    min-width: 0;
-}
-
-.pj-assignment-detail .pj-detail-grid > div {
-    transition: border-color .15s ease;
-}
-
-.pj-assignment-detail .pj-detail-grid > div:hover {
-    border-color: var(--app-primary, var(--tblr-primary));
+    min-height: 1.25rem;
+    color: var(--app-primary, var(--tblr-primary));
+    font-size: .8rem;
+    text-align: right;
 }
 
 .pj-assignment-detail .pj-action-feedback:empty {
     display: none;
 }
 
-.pj-assignment-detail .pj-instruction {
+/* ------------------------------------------------------------
+   06. UPLOAD PREVIEW TRIGGER
+   ------------------------------------------------------------ */
+
+.pj-upload-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.pj-upload-open:focus-visible {
+    outline: 3px solid var(--app-primary, var(--tblr-primary));
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* ------------------------------------------------------------
+   07. DETAIL CARD
+   Mengikuti standar card Detail Admin.
+   ------------------------------------------------------------ */
+
+.pj-detail-card > .card-header {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .8rem 1rem;
+}
+
+.pj-detail-card > .card-body {
+    padding: 1rem;
+}
+
+/* ------------------------------------------------------------
+   08. MEDIA VIEWER
+   Satu definisi utama untuk seluruh komponen viewer.
+   ------------------------------------------------------------ */
+
+.pj-media-viewer[hidden] {
+    display: none !important;
+}
+
+.pj-media-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgb(0 0 0 / 88%);
+}
+
+.pj-media-viewer-open {
+    overflow: hidden;
+}
+
+.pj-media-viewer__panel {
+    display: flex;
+    width: min(100%, 1200px);
+    max-height: calc(100dvh - 2rem);
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: .75rem;
+    background: #111;
+}
+
+.pj-media-viewer__toolbar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .75rem;
+}
+
+.pj-media-viewer__stage {
+    display: grid;
+    flex: 1;
     min-width: 0;
+    min-height: 0;
+    place-items: center;
+    padding: .5rem;
+    overflow: auto;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: .5rem;
+    background: rgb(0 0 0 / 35%);
 }
 
 .pj-media-viewer__stage img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 8rem);
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 120ms ease-out;
     user-select: none;
     -webkit-user-drag: none;
 }
 
+/* ------------------------------------------------------------
+   09. RESPONSIVE
+   ------------------------------------------------------------ */
+
+@media (max-width: 767.98px) {
+    .pj-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .9rem;
+    }
+
+    .pj-action-feedback {
+        text-align: left;
+    }
+
+    .pj-media-viewer {
+        padding: .5rem;
+    }
+
+    .pj-media-viewer__panel {
+        max-height: calc(100dvh - 1rem);
+    }
+
+    .pj-media-viewer__toolbar {
+        gap: .35rem;
+        padding: .5rem;
+    }
+
+    .pj-media-viewer__stage img {
+        max-height: calc(100dvh - 6rem);
+    }
+}
+
+/* ------------------------------------------------------------
+   10. ACCESSIBILITY
+   ------------------------------------------------------------ */
+
 @media (prefers-reduced-motion: reduce) {
-    .pj-assignment-detail .pj-detail-grid > div,
+    .pj-back a,
     .pj-media-viewer__stage img {
         transition: none;
     }

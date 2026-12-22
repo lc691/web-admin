@@ -147,7 +147,7 @@
 
 .pj-stat-card__value,
 .pj-stat-value {
-  color: var(--app-text);
+  color: var(--pj-stat-accent, var(--app-text));
   font-size: 1.3rem;
   font-weight: 750;
   letter-spacing: -.035em;

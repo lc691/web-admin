@@ -3,12 +3,23 @@
 {% set review_list = reviews|default([]) %}
 
 <!-- RIWAYAT UPLOAD -->
-<section class="pj-card mt-3" aria-labelledby="upload-history-title">
+<section class="card pj-detail-card mb-3" aria-labelledby="upload-history-title">
 
-    <div class="pj-card-head">
-        <div>
-            <h3 id="upload-history-title">Hasil &amp; Riwayat Upload</h3>
-            <p>{{ uploads|length }} file tercatat pada penugasan ini.</p>
+    <div class="card-header">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+            <span class="avatar avatar-sm bg-primary-lt text-primary">
+                <i class="ti ti-cloud-upload"></i>
+            </span>
+
+            <div class="min-w-0">
+                <h3 class="card-title mb-0" id="upload-history-title">
+                    Hasil &amp; Riwayat Upload
+                </h3>
+
+                <div class="text-secondary small">
+                    {{ uploads|length }} file tercatat pada penugasan ini.
+                </div>
+            </div>
         </div>
     </div>
 

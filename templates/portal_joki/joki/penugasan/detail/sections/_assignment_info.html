@@ -1,0 +1,89 @@
+<div class="card pj-detail-card mb-3"
+     id="assignmentDetailCard"
+     data-assignment-id="{{ penugasan.id }}">
+
+    <div class="card-header">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+            <span class="avatar avatar-sm bg-primary-lt text-primary">
+                <i class="ti ti-clipboard-text"></i>
+            </span>
+
+            <div class="min-w-0">
+                <h3 class="card-title mb-0" id="assignment-detail-title">
+                    Informasi Pekerjaan
+                </h3>
+                <div class="text-secondary small">
+                    Ringkasan penugasan yang diberikan.
+                </div>
+            </div>
+        </div>
+
+        <span class="pj-status-pill pj-status-pill--{{ get_status_color(status_value) }}">
+            {{ get_status_label(status_value) }}
+        </span>
+    </div>
+
+    <div class="card-body">
+
+        <div id="taskActionFeedback"
+             class="pj-action-feedback"
+             aria-live="polite"></div>
+
+        <div class="pj-detail-grid">
+
+            <div>
+                <div class="text-secondary small">Kloter</div>
+                <div class="fw-semibold">
+                    {{ penugasan.kloter_nama or '-' }}
+                </div>
+            </div>
+
+            <div>
+                <div class="text-secondary small">Tanggal Penugasan</div>
+                <div class="fw-semibold">
+                    {% if penugasan.tanggal and penugasan.tanggal.weekday is defined %}
+                        {% set nama_hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'][penugasan.tanggal.weekday()] %}
+                        {{ nama_hari }}, {{ penugasan.tanggal.strftime('%d %B %Y') }}
+                    {% else %}
+                        {{ penugasan.tanggal or '-' }}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div>
+                <div class="text-secondary small">Rentang Absen</div>
+                <div class="fw-semibold">
+                    {{ penugasan.absen_awal or '-' }} – {{ penugasan.absen_akhir or '-' }}
+                </div>
+            </div>
+
+            <div>
+                <div class="text-secondary small">Target Judul</div>
+                <div class="fw-semibold">
+                    {{ penugasan.target_judul or 0 }} judul
+                </div>
+            </div>
+
+            <div>
+                <div class="text-secondary small">Deadline</div>
+                <div class="fw-semibold">
+                    {{ penugasan.deadline or '-' }}
+                </div>
+            </div>
+
+            <div>
+                <div class="text-secondary small">Dibuat</div>
+                <div class="fw-semibold">
+                    {{ penugasan.created_at or '-' }}
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        {% set instruction_text = penugasan.instruksi|default('Tidak ada instruksi tambahan.', true) %}
+        {% include "portal_joki/components/_instruction_panel.html" %}
+
+    </div>
+</div>

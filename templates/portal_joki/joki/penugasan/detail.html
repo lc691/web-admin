@@ -2,6 +2,11 @@
 
 {% block title %}Detail Penugasan{% endblock %}
 
+
+{# ============================================================
+   PAGE STYLES
+   ============================================================ #}
+
 {% block joki_page_styles %}
     {{ super() }}
 
@@ -10,33 +15,55 @@
     {% include "portal_joki/joki/penugasan/detail/assets/_upload.html" %}
 {% endblock %}
 
+
+{# ============================================================
+   PAGE CONTENT
+   ============================================================ #}
+
 {% block content %}
 
-{% set status_value = penugasan.status|default(0)|int %}
+    {% set status_value = penugasan.status|default(0)|int %}
 
-<div class="pj-assignment-detail">
+    <div class="pj-assignment-detail">
 
-    {% include "portal_joki/joki/penugasan/detail/_back_link.html" %}
+        {# Page Header #}
+        {% include "portal_joki/joki/penugasan/detail/sections/_page_header.html" %}
 
-    {% include "portal_joki/joki/penugasan/detail/_assignment_info.html" %}
+        <div class="row row-cards">
 
-    {% include "portal_joki/joki/penugasan/detail/_upload_form.html" %}
+            {# Left Column: Assignment Information #}
+            <div class="col-lg-8">
 
-    {% include "portal_joki/joki/penugasan/detail/_upload_history.html" %}
+                {% include "portal_joki/joki/penugasan/detail/sections/_assignment_info.html" %}
 
-    {% include "portal_joki/joki/penugasan/detail/_media_viewer.html" %}
+            </div>
 
-</div>
+            {# Right Column: Upload and History #}
+            <div class="col-lg-4">
+
+                {% include "portal_joki/joki/penugasan/detail/sections/_upload_form.html" %}
+
+                {% include "portal_joki/joki/penugasan/detail/sections/_upload_history.html" %}
+
+            </div>
+
+        </div>
+
+        {# Media Viewer #}
+        {% include "portal_joki/joki/penugasan/detail/sections/_media_viewer.html" %}
+
+    </div>
 
 {% endblock %}
 
-{# ========================================================================
+
+{# ============================================================
    MODULE SCRIPTS
-   ======================================================================== #}
+   ============================================================ #}
 
 {% block scripts %}
     {{ super() }}
+
     {% include "portal_joki/joki/penugasan/detail/assets/_panel_scripts.html" %}
     {% include "portal_joki/joki/penugasan/detail/assets/_scripts.html" %}
-
 {% endblock %}

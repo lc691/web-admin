@@ -1,12 +1,21 @@
 <style>
-/* ==========================================================
+/* ============================================================
    PORTAL JOKI - INSTRUCTION PANEL
-   ========================================================== */
+   Panel instruksi, toolbar, dan kontrol tampilan.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   01. PANEL
+   ------------------------------------------------------------ */
 
 .pj-instruction-panel {
-    margin-top: .25rem;
     min-width: 0;
+    margin-top: .25rem;
 }
+
+/* ------------------------------------------------------------
+   02. TOOLBAR
+   ------------------------------------------------------------ */
 
 .pj-instruction-panel__toolbar {
     display: flex;
@@ -18,72 +27,134 @@
 }
 
 .pj-instruction-panel__heading {
+    flex: 1 1 180px;
     min-width: 0;
 }
 
 .pj-instruction-panel__actions {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     flex-wrap: wrap;
     gap: .4rem;
 }
+
+/* ------------------------------------------------------------
+   03. INSTRUCTION CONTENT
+   ------------------------------------------------------------ */
 
 .pj-instruction-panel__content {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
     padding: 1rem;
+
+    color: var(--app-text, var(--tblr-body-color));
+    background: var(--app-surface-secondary, var(--tblr-bg-surface-secondary));
+
     border: 1px solid var(--app-border, var(--tblr-border-color));
     border-radius: var(--app-radius-md, 10px);
-    background: var(--app-surface-secondary, var(--tblr-bg-surface-secondary));
-    color: var(--app-text, var(--tblr-body-color));
+
+    font-size: .875rem;
+    line-height: 1.7;
+
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     word-break: normal;
-    line-height: 1.7;
 }
+
+/* ------------------------------------------------------------
+   04. COLLAPSED STATE - SCROLL
+   ------------------------------------------------------------ */
 
 .pj-instruction-panel__content.is-collapsed {
     position: relative;
     max-height: 180px;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-border, var(--tblr-border-color)) transparent;
 }
 
-.pj-instruction-panel__content.is-collapsed::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 2.5rem;
-    background: linear-gradient(
-        transparent,
-        var(--app-surface-secondary, var(--tblr-bg-surface-secondary))
-    );
-    pointer-events: none;
+/* Scrollbar Chrome, Edge, dan Safari */
+.pj-instruction-panel__content::-webkit-scrollbar {
+    width: 7px;
 }
+
+.pj-instruction-panel__content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.pj-instruction-panel__content::-webkit-scrollbar-thumb {
+    background: var(--app-border, var(--tblr-border-color));
+    border-radius: 10px;
+}
+
+.pj-instruction-panel__content::-webkit-scrollbar-thumb:hover {
+    background: var(--app-text-muted, var(--tblr-muted));
+}
+
+/* ------------------------------------------------------------
+   05. EXPANDED STATE
+   ------------------------------------------------------------ */
 
 .pj-instruction-panel__content.is-expanded {
-    max-height: none;
-    overflow: visible;
+    max-height: 450px;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
+/* ------------------------------------------------------------
+   06. FEEDBACK
+   ------------------------------------------------------------ */
 
 .pj-instruction-panel__feedback {
     min-height: 1.25rem;
     margin-top: .35rem;
     color: var(--app-primary, var(--tblr-primary));
     font-size: .8rem;
+    line-height: 1.5;
 }
+
+.pj-instruction-panel__feedback:empty {
+    display: none;
+}
+
+/* ------------------------------------------------------------
+   07. RESPONSIVE
+   ------------------------------------------------------------ */
 
 @media (max-width: 575.98px) {
     .pj-instruction-panel__toolbar {
         align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pj-instruction-panel__heading {
+        width: 100%;
+        flex-basis: auto;
     }
 
     .pj-instruction-panel__actions {
         width: 100%;
+        justify-content: flex-start;
     }
 
     .pj-instruction-panel__actions .btn {
         flex: 1 1 auto;
     }
+
+    .pj-instruction-panel__content {
+        padding: .85rem;
+        font-size: .85rem;
+    }
+}
+
+/* ------------------------------------------------------------
+   08. ACCESSIBILITY
+   ------------------------------------------------------------ */
+
+.pj-instruction-panel__actions .btn:focus-visible {
+    outline: 2px solid var(--app-primary, var(--tblr-primary));
+    outline-offset: 2px;
 }
 </style>
