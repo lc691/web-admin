@@ -1,0 +1,486 @@
+Binary files pjbase/app/portal_joki/modules/assignments/__pycache__/service.cpython-313.pyc and pjzip/app/portal_joki/modules/assignments/__pycache__/service.cpython-313.pyc differ
+diff -ruN pjbase/app/portal_joki/modules/assignments/service.py pjzip/app/portal_joki/modules/assignments/service.py
+--- pjbase/app/portal_joki/modules/assignments/service.py	2026-12-17 21:27:52.000000000 +0000
++++ pjzip/app/portal_joki/modules/assignments/service.py	2026-12-20 14:01:09.177561633 +0000
+@@ -28,6 +28,10 @@
+         return ListService.by_joki(joki_id)
+ 
+     @staticmethod
++    def count_by_status(joki_id: int):
++        return PenugasanRepository.count_by_status(joki_id)
++
++    @staticmethod
+     def detail(**options):
+         return DetailService.execute(**options)
+ 
+Binary files pjbase/app/portal_joki/presentation/joki/assignments/__pycache__/queries.cpython-313.pyc and pjzip/app/portal_joki/presentation/joki/assignments/__pycache__/queries.cpython-313.pyc differ
+diff -ruN pjbase/app/portal_joki/presentation/joki/assignments/queries.py pjzip/app/portal_joki/presentation/joki/assignments/queries.py
+--- pjbase/app/portal_joki/presentation/joki/assignments/queries.py	2026-12-17 20:44:28.000000000 +0000
++++ pjzip/app/portal_joki/presentation/joki/assignments/queries.py	2026-12-20 14:01:09.177863846 +0000
+@@ -21,6 +21,7 @@
+         "success": bool(result.success),
+         "message": result.message,
+         "data": result.data or [],
++        "stats": AssignmentService.count_by_status(user["id"]) if result.success else {},
+     }
+ 
+     return JSONResponse(
+Binary files pjbase/app/portal_joki/repositories/assignments/__pycache__/assignment_repository.cpython-313.pyc and pjzip/app/portal_joki/repositories/assignments/__pycache__/assignment_repository.cpython-313.pyc differ
+diff -ruN pjbase/app/portal_joki/repositories/assignments/assignment_repository.py pjzip/app/portal_joki/repositories/assignments/assignment_repository.py
+--- pjbase/app/portal_joki/repositories/assignments/assignment_repository.py	2026-12-04 18:05:06.000000000 +0000
++++ pjzip/app/portal_joki/repositories/assignments/assignment_repository.py	2026-12-20 14:01:09.177117464 +0000
+@@ -1058,6 +1058,32 @@
+             log.debug(f"Count penugasan: {total}")
+             return total
+ 
++    @staticmethod
++    def count_by_status(joki_id: int) -> Dict[str, int]:
++        """Hitung total dan distribusi status untuk satu Joki."""
++        with get_clean_dict_cursor() as cur:
++            cur.execute(
++                """
++                SELECT status, COUNT(*) AS total
++                FROM portal_joki_penugasan
++                WHERE joki_id = %s
++                GROUP BY status
++                """,
++                (joki_id,),
++            )
++            rows = cur.fetchall() or []
++
++        counts = {"total": 0, "pending": 0, "upload": 0, "revisi": 0, "selesai": 0}
++        status_keys = {0: "pending", 1: "upload", 2: "revisi", 3: "selesai"}
++        for row in rows:
++            status = row["status"]
++            total = int(row["total"] or 0)
++            counts["total"] += total
++            key = status_keys.get(status)
++            if key:
++                counts[key] = total
++        return counts
++
+     # ==========================================================
+     # HELPER METHODS
+     # ==========================================================
+diff -ruN pjbase/check.js pjzip/check.js
+--- pjbase/check.js	1970-01-01 00:00:00.000000000 +0000
++++ pjzip/check.js	2026-12-20 14:01:15.229647274 +0000
+@@ -0,0 +1,272 @@
++
++    (() => {
++    'use strict';
++
++    const body = document.getElementById('assignmentRows');
++    const search = document.getElementById('assignmentSearch');
++    const statusFilter = document.getElementById('assignmentStatus');
++    const alertBox = document.getElementById('assignmentAlert');
++    const count = document.getElementById('assignmentCount');
++    const refreshButton = document.getElementById('refreshAssignments');
++    const statCards = document.querySelectorAll('[data-assignment-status]');
++
++    if (!body || !search || !statusFilter || !alertBox || !count || !refreshButton) {
++        return;
++    }
++
++    const API_URL = '/portal-joki/penugasan/data';
++    const DETAIL_URL = '/portal-joki/penugasan/';
++
++    const STATUS = {
++        0: { label: 'Pending', color: 'warning' },
++        1: { label: 'Upload', color: 'info' },
++        2: { label: 'Revisi', color: 'danger' },
++        3: { label: 'Selesai', color: 'success' }
++    };
++
++    let rows = [];
++    let searchTimer = null;
++    let requestController = null;
++
++    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
++        '&': '&amp;',
++        '<': '&lt;',
++        '>': '&gt;',
++        '"': '&quot;',
++        "'": '&#39;'
++    })[char]);
++
++    const getStatus = (value) => STATUS[Number(value)] || {
++        label: 'Lainnya',
++        color: 'secondary'
++    };
++
++    // Format tanggal dan nama hari dalam bahasa Indonesia.
++    const formatAssignmentDate = (value) => {
++        if (!value) {
++            return { date: '-', day: '' };
++        }
++
++        const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
++
++        if (!match) {
++            return { date: String(value), day: '' };
++        }
++
++        const [, year, month, day] = match;
++        const date = new Date(Number(year), Number(month) - 1, Number(day));
++
++        if (
++            date.getFullYear() !== Number(year) ||
++            date.getMonth() !== Number(month) - 1 ||
++            date.getDate() !== Number(day)
++        ) {
++            return { date: String(value), day: '' };
++        }
++
++        const weekdays = [
++            'Minggu', 'Senin', 'Selasa', 'Rabu',
++            'Kamis', 'Jumat', 'Sabtu'
++        ];
++
++        return {
++            date: `${day}/${month}/${year}`,
++            day: weekdays[date.getDay()]
++        };
++    };
++
++    const showError = (message) => {
++        alertBox.textContent = message;
++        alertBox.classList.remove('d-none');
++    };
++
++    const hideError = () => {
++        alertBox.classList.add('d-none');
++        alertBox.textContent = '';
++    };
++
++    function updateStats(stats) {
++        const values = {
++            Total: stats.total,
++            Pending: stats.pending,
++            Upload: stats.upload,
++            Revisi: stats.revisi,
++            Selesai: stats.selesai
++        };
++        Object.entries(values).forEach(([key, value]) => {
++            const element = document.getElementById(`assignmentStat${key}`);
++            if (element) element.textContent = Number(value || 0).toLocaleString('id-ID');
++        });
++    }
++
++    function setActiveStat(status) {
++        statCards.forEach((card) => {
++            const active = card.dataset.assignmentStatus === status;
++            card.classList.toggle('is-active', active);
++            card.setAttribute('aria-pressed', String(active));
++        });
++    }
++
++    function render() {
++        const query = search.value.trim().toLocaleLowerCase();
++        const selectedStatus = statusFilter.value;
++
++        const filtered = rows.filter((row) => {
++            const matchesStatus =
++                !selectedStatus || String(row.status) === selectedStatus;
++
++            const matchesQuery =
++                !query || JSON.stringify(row).toLocaleLowerCase().includes(query);
++
++            return matchesStatus && matchesQuery;
++        });
++
++        if (!filtered.length) {
++            body.innerHTML = `
++                <tr>
++                    <td colspan="7" class="text-center text-muted py-4">
++                        Tidak ada penugasan yang cocok.
++                    </td>
++                </tr>
++            `;
++        } else {
++            body.innerHTML = filtered.map((row) => {
++                const status = getStatus(row.status);
++                const tanggal = formatAssignmentDate(row.tanggal);
++
++                return `
++                    <tr>
++                        <td>
++                            <small class="d-block text-muted">
++                                ${escapeHtml(tanggal.date)}
++                            </small>
++                            ${tanggal.day ? `
++                                <small class="d-block text-muted">
++                                    ${escapeHtml(tanggal.day)}
++                                </small>
++                            ` : ''}
++                        </td>
++                        <td>${escapeHtml(row.kloter_nama || '-')}</td>
++                        <td>
++                            <span class="text-nowrap">
++                                ${escapeHtml(row.absen_awal || '-')}–${escapeHtml(row.absen_akhir || '-')}
++                            </span>
++                        </td>
++                        <td>${escapeHtml(row.target_judul ?? 0)}</td>
++                        <td>${escapeHtml(row.deadline || '-')}</td>
++                        <td>
++                            <span class="badge bg-${status.color}">
++                                ${status.label}
++                            </span>
++                        </td>
++                        <td class="text-end">
++                            <a class="btn btn-sm btn-outline-primary"
++                               href="${DETAIL_URL}${encodeURIComponent(row.id)}">
++                                <i class="ti ti-eye me-1"></i>Detail
++                            </a>
++                        </td>
++                    </tr>
++                `;
++            }).join('');
++        }
++
++        count.textContent = `${filtered.length} penugasan`;
++    }
++
++    function setLoading(loading) {
++        if (loading) {
++            window.PortalJokiLoading.startButtonLoading(refreshButton, 'Memuat...');
++        } else {
++            window.PortalJokiLoading.stopButtonLoading(refreshButton);
++        }
++    }
++
++    async function load() {
++        if (requestController) {
++            requestController.abort();
++        }
++
++        const controller = new AbortController();
++        requestController = controller;
++
++        setLoading(true);
++        hideError();
++
++        body.innerHTML = `
++            <tr>
++                <td colspan="7" class="text-center py-4">
++                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
++                    Memuat data...
++                </td>
++            </tr>
++        `;
++
++        try {
++            const response = await fetch(API_URL, {
++                method: 'GET',
++                headers: { Accept: 'application/json' },
++                credentials: 'same-origin',
++                signal: controller.signal
++            });
++
++            let payload;
++            try {
++                payload = await response.json();
++            } catch {
++                throw new Error('Respons server tidak valid.');
++            }
++
++            if (!response.ok || !payload.success) {
++                throw new Error(
++                    payload.message || `Gagal memuat penugasan (${response.status})`
++                );
++            }
++
++            rows = Array.isArray(payload.data) ? payload.data : [];
++            updateStats(payload.stats || {});
++            render();
++
++        } catch (error) {
++            if (error.name === 'AbortError') {
++                return;
++            }
++
++            body.innerHTML = `
++                <tr>
++                    <td colspan="7" class="text-center text-danger py-4">
++                        Data penugasan gagal dimuat.
++                    </td>
++                </tr>
++            `;
++
++            showError(error.message || 'Terjadi kesalahan saat memuat data.');
++
++        } finally {
++            if (requestController === controller) {
++                requestController = null;
++                setLoading(false);
++            }
++        }
++    }
++
++    search.addEventListener('input', () => {
++        clearTimeout(searchTimer);
++        searchTimer = setTimeout(render, 200);
++    });
++
++    statusFilter.addEventListener('change', () => {
++        setActiveStat(statusFilter.value);
++        render();
++    });
++    statCards.forEach((card) => {
++        card.addEventListener('click', () => {
++            statusFilter.value = card.dataset.assignmentStatus;
++            setActiveStat(statusFilter.value);
++            render();
++        });
++    });
++    refreshButton.addEventListener('click', load);
++
++    load();
++})();
++
+diff -ruN pjbase/templates/portal_joki/joki/penugasan/assets/_scripts.html pjzip/templates/portal_joki/joki/penugasan/assets/_scripts.html
+--- pjbase/templates/portal_joki/joki/penugasan/assets/_scripts.html	2026-12-20 19:40:54.000000000 +0000
++++ pjzip/templates/portal_joki/joki/penugasan/assets/_scripts.html	2026-12-20 14:01:09.178828113 +0000
+@@ -8,6 +8,7 @@
+     const alertBox = document.getElementById('assignmentAlert');
+     const count = document.getElementById('assignmentCount');
+     const refreshButton = document.getElementById('refreshAssignments');
++    const statCards = document.querySelectorAll('[data-assignment-status]');
+ 
+     if (!body || !search || !statusFilter || !alertBox || !count || !refreshButton) {
+         return;
+@@ -84,6 +85,28 @@
+         alertBox.textContent = '';
+     };
+ 
++    function updateStats(stats) {
++        const values = {
++            Total: stats.total,
++            Pending: stats.pending,
++            Upload: stats.upload,
++            Revisi: stats.revisi,
++            Selesai: stats.selesai
++        };
++        Object.entries(values).forEach(([key, value]) => {
++            const element = document.getElementById(`assignmentStat${key}`);
++            if (element) element.textContent = Number(value || 0).toLocaleString('id-ID');
++        });
++    }
++
++    function setActiveStat(status) {
++        statCards.forEach((card) => {
++            const active = card.dataset.assignmentStatus === status;
++            card.classList.toggle('is-active', active);
++            card.setAttribute('aria-pressed', String(active));
++        });
++    }
++
+     function render() {
+         const query = search.value.trim().toLocaleLowerCase();
+         const selectedStatus = statusFilter.value;
+@@ -200,6 +223,7 @@
+             }
+ 
+             rows = Array.isArray(payload.data) ? payload.data : [];
++            updateStats(payload.stats || {});
+             render();
+ 
+         } catch (error) {
+@@ -230,7 +254,17 @@
+         searchTimer = setTimeout(render, 200);
+     });
+ 
+-    statusFilter.addEventListener('change', render);
++    statusFilter.addEventListener('change', () => {
++        setActiveStat(statusFilter.value);
++        render();
++    });
++    statCards.forEach((card) => {
++        card.addEventListener('click', () => {
++            statusFilter.value = card.dataset.assignmentStatus;
++            setActiveStat(statusFilter.value);
++            render();
++        });
++    });
+     refreshButton.addEventListener('click', load);
+ 
+     load();
+diff -ruN pjbase/templates/portal_joki/joki/penugasan/assets/_styles.html pjzip/templates/portal_joki/joki/penugasan/assets/_styles.html
+--- pjbase/templates/portal_joki/joki/penugasan/assets/_styles.html	2026-12-20 20:07:02.000000000 +0000
++++ pjzip/templates/portal_joki/joki/penugasan/assets/_styles.html	2026-12-20 14:01:09.178562886 +0000
+@@ -8,6 +8,37 @@
+     min-width: 0;
+ }
+ 
++
++.pj-joki-assignment-stats {
++    grid-template-columns: repeat(5, minmax(0, 1fr));
++    gap: .75rem;
++    margin: 1rem;
++}
++.pj-joki-assignment-stats .pj-stat-card {
++    width: 100%;
++    min-width: 0;
++    text-align: left;
++    cursor: pointer;
++    font: inherit;
++    border: 1px solid var(--app-border);
++    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
++}
++.pj-joki-assignment-stats .pj-stat-card:hover,
++.pj-joki-assignment-stats .pj-stat-card.is-active {
++    border-color: var(--tblr-primary);
++    box-shadow: 0 0 0 2px color-mix(in srgb, var(--tblr-primary) 14%, transparent);
++}
++.pj-joki-assignment-stats .pj-stat-card:focus-visible {
++    outline: 2px solid var(--tblr-primary);
++    outline-offset: 2px;
++}
++@media (max-width: 767.98px) {
++    .pj-joki-assignment-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: .8rem; }
++}
++@media (max-width: 420px) {
++    .pj-joki-assignment-stats { grid-template-columns: 1fr 1fr; }
++}
++
+ /* FILTER BAR */
+ 
+ .pj-joki-filter-bar {
+diff -ruN pjbase/templates/portal_joki/joki/penugasan/index.html pjzip/templates/portal_joki/joki/penugasan/index.html
+--- pjbase/templates/portal_joki/joki/penugasan/index.html	2026-12-20 19:47:10.000000000 +0000
++++ pjzip/templates/portal_joki/joki/penugasan/index.html	2026-12-20 14:01:09.178160021 +0000
+@@ -13,6 +13,8 @@
+ 
+     {% include "portal_joki/joki/penugasan/sections/_page_header.html" %}
+ 
++    {% include "portal_joki/joki/penugasan/sections/_statistics.html" %}
++
+     {% include "portal_joki/joki/penugasan/sections/_filters.html" %}
+ 
+     {% include "portal_joki/joki/penugasan/sections/_alert.html" %}
+diff -ruN pjbase/templates/portal_joki/joki/penugasan/sections/_statistics.html pjzip/templates/portal_joki/joki/penugasan/sections/_statistics.html
+--- pjbase/templates/portal_joki/joki/penugasan/sections/_statistics.html	1970-01-01 00:00:00.000000000 +0000
++++ pjzip/templates/portal_joki/joki/penugasan/sections/_statistics.html	2026-12-20 14:01:09.178487559 +0000
+@@ -0,0 +1,22 @@
++<div class="pj-stat-grid pj-joki-assignment-stats" aria-label="Ringkasan status penugasan">
++    <button type="button" class="pj-stat-card pj-stat-card--blue is-active" data-assignment-status="" aria-pressed="true">
++        <span class="pj-stat-card__content"><span class="pj-stat-card__label">Total Penugasan</span><strong class="pj-stat-card__value" id="assignmentStatTotal">0</strong></span>
++        <span class="pj-stat-card__icon" aria-hidden="true"><i class="ti ti-clipboard-list"></i></span>
++    </button>
++    <button type="button" class="pj-stat-card pj-stat-card--amber" data-assignment-status="0" aria-pressed="false">
++        <span class="pj-stat-card__content"><span class="pj-stat-card__label">Pending</span><strong class="pj-stat-card__value" id="assignmentStatPending">0</strong></span>
++        <span class="pj-stat-card__icon" aria-hidden="true"><i class="ti ti-clock"></i></span>
++    </button>
++    <button type="button" class="pj-stat-card pj-stat-card--cyan" data-assignment-status="1" aria-pressed="false">
++        <span class="pj-stat-card__content"><span class="pj-stat-card__label">Upload</span><strong class="pj-stat-card__value" id="assignmentStatUpload">0</strong></span>
++        <span class="pj-stat-card__icon" aria-hidden="true"><i class="ti ti-cloud-upload"></i></span>
++    </button>
++    <button type="button" class="pj-stat-card pj-stat-card--red" data-assignment-status="2" aria-pressed="false">
++        <span class="pj-stat-card__content"><span class="pj-stat-card__label">Revisi</span><strong class="pj-stat-card__value" id="assignmentStatRevisi">0</strong></span>
++        <span class="pj-stat-card__icon" aria-hidden="true"><i class="ti ti-edit"></i></span>
++    </button>
++    <button type="button" class="pj-stat-card pj-stat-card--green" data-assignment-status="3" aria-pressed="false">
++        <span class="pj-stat-card__content"><span class="pj-stat-card__label">Selesai</span><strong class="pj-stat-card__value" id="assignmentStatSelesai">0</strong></span>
++        <span class="pj-stat-card__icon" aria-hidden="true"><i class="ti ti-check"></i></span>
++    </button>
++</div>

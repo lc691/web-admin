@@ -1,4 +1,5 @@
-(() => {
+<script>
+    (() => {
     'use strict';
 
     const body = document.getElementById('assignmentRows');
@@ -7,6 +8,7 @@
     const alertBox = document.getElementById('assignmentAlert');
     const count = document.getElementById('assignmentCount');
     const refreshButton = document.getElementById('refreshAssignments');
+    const statCards = document.querySelectorAll('[data-assignment-status]');
 
     if (!body || !search || !statusFilter || !alertBox || !count || !refreshButton) {
         return;
@@ -82,6 +84,28 @@
         alertBox.classList.add('d-none');
         alertBox.textContent = '';
     };
+
+    function updateStats(stats) {
+        const values = {
+            Total: stats.total,
+            Pending: stats.pending,
+            Upload: stats.upload,
+            Revisi: stats.revisi,
+            Selesai: stats.selesai
+        };
+        Object.entries(values).forEach(([key, value]) => {
+            const element = document.getElementById(`assignmentStat${key}`);
+            if (element) element.textContent = Number(value || 0).toLocaleString('id-ID');
+        });
+    }
+
+    function setActiveStat(status) {
+        statCards.forEach((card) => {
+            const active = card.dataset.assignmentStatus === status;
+            card.classList.toggle('is-active', active);
+            card.setAttribute('aria-pressed', String(active));
+        });
+    }
 
     function render() {
         const query = search.value.trim().toLocaleLowerCase();
@@ -199,6 +223,7 @@
             }
 
             rows = Array.isArray(payload.data) ? payload.data : [];
+            updateStats(payload.stats || {});
             render();
 
         } catch (error) {
@@ -229,8 +254,20 @@
         searchTimer = setTimeout(render, 200);
     });
 
-    statusFilter.addEventListener('change', render);
+    statusFilter.addEventListener('change', () => {
+        setActiveStat(statusFilter.value);
+        render();
+    });
+    statCards.forEach((card) => {
+        card.addEventListener('click', () => {
+            statusFilter.value = card.dataset.assignmentStatus;
+            setActiveStat(statusFilter.value);
+            render();
+        });
+    });
     refreshButton.addEventListener('click', load);
 
     load();
 })();
+
+</script>

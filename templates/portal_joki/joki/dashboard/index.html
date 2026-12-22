@@ -4,25 +4,47 @@
 
 {% block joki_page_styles %}
     {{ super() }}
-    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/dashboard.css">
+
+    {% include "portal_joki/joki/dashboard/assets/_styles.html" %}
 {% endblock %}
 
 {% block content %}
 
 <div class="pj-dashboard">
 
+    {# PAGE HEADER #}
     {% include "portal_joki/joki/dashboard/sections/_header.html" %}
 
+    {# STATISTICS #}
     {% include "portal_joki/joki/dashboard/sections/_statistics.html" %}
 
-    {% include "portal_joki/joki/dashboard/sections/_main_grid.html" %}
+    {# MAIN CONTENT #}
+    <div class="row g-3 g-xl-4 mb-4">
 
+        <div class="col-12 col-xl-7">
+            {% include "portal_joki/joki/dashboard/sections/_today_assignments.html" %}
+        </div>
+
+        <div class="col-12 col-xl-5">
+            {% include "portal_joki/joki/dashboard/sections/_progress.html" %}
+        </div>
+
+    </div>
+
+    {# RECENT UPLOADS #}
     {% include "portal_joki/joki/dashboard/sections/_recent_uploads.html" %}
 
 </div>
 
 {% endblock %}
 
+{# ========================================================================
+   MODULE SCRIPTS
+   ======================================================================== #}
+
 {% block scripts %}
-    <script src="/assets/js/modules/portal_joki/joki/dashboard.js" defer></script>
+    {{ super() }}
+
+    {% include "portal_joki/joki/dashboard/assets/_scripts.html" %}
+
 {% endblock %}

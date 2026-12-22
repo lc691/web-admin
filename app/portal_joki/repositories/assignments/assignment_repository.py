@@ -1058,6 +1058,32 @@ class PenugasanRepository:
             log.debug(f"Count penugasan: {total}")
             return total
 
+    @staticmethod
+    def count_by_status(joki_id: int) -> Dict[str, int]:
+        """Hitung total dan distribusi status untuk satu Joki."""
+        with get_clean_dict_cursor() as cur:
+            cur.execute(
+                """
+                SELECT status, COUNT(*) AS total
+                FROM portal_joki_penugasan
+                WHERE joki_id = %s
+                GROUP BY status
+                """,
+                (joki_id,),
+            )
+            rows = cur.fetchall() or []
+
+        counts = {"total": 0, "pending": 0, "upload": 0, "revisi": 0, "selesai": 0}
+        status_keys = {0: "pending", 1: "upload", 2: "revisi", 3: "selesai"}
+        for row in rows:
+            status = row["status"]
+            total = int(row["total"] or 0)
+            counts["total"] += total
+            key = status_keys.get(status)
+            if key:
+                counts[key] = total
+        return counts
+
     # ==========================================================
     # HELPER METHODS
     # ==========================================================

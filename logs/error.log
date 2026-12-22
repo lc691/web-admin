@@ -1,4 +1,4 @@
-[2026-12-20 12:41:53] [ERROR] [soundon] Unhandled exception | path=/static/uploads/posters/50ba8603b348dbcfb516428ab3a40a0cfb71512b1525b24d7f599418ee4cc0e3.jpg | error=StaticFiles directory '/opt/web-admin/static/uploads/posters' does not exist.
+[2026-12-21 18:10:13] [ERROR] [soundon] Unhandled exception | path=/static/uploads/posters/50ba8603b348dbcfb516428ab3a40a0cfb71512b1525b24d7f599418ee4cc0e3.jpg | error=StaticFiles directory '/opt/web-admin/static/uploads/posters' does not exist.
 Traceback (most recent call last):
   File "/opt/web-admin/.venv/lib/python3.10/site-packages/starlette/staticfiles.py", line 193, in check_config
     stat_result = await anyio.to_thread.run_sync(os.stat, self.directory)

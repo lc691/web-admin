@@ -1,28 +1,43 @@
 {% extends "base/portal_joki/joki/base.html" %}
 
-{% block title %}Profil Saya{% endblock %}
+{% block title %}profile{% endblock %}
 
 {% block joki_page_styles %}
     {{ super() }}
-    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/profile.css">
+    {% include "portal_joki/joki/penugasan/assets/_styles.html" %}
 {% endblock %}
 
 {% block content %}
-<div class="pj-profile">
 
-    {% include "portal_joki/joki/profile/sections/_alerts.html" %}
+<div class="pj-assignment-page">
 
-    <div class="pj-grid pj-grid-main">
+    <section class="pj-card" aria-labelledby="assignment-list-title">
 
-        {% include "portal_joki/joki/profile/sections/_profile_info.html" %}
+        {% include "portal_joki/joki/penugasan/sections/_page_header.html" %}
 
-        {% include "portal_joki/joki/profile/sections/_security.html" %}
+        <div class="pj-assignment-toolbar">
+            {% include "portal_joki/joki/penugasan/sections/_filters.html" %}
+        </div>
 
-    </div>
+        {% include "portal_joki/joki/penugasan/sections/_alert.html" %}
+
+        {% include "portal_joki/joki/penugasan/sections/_table.html" %}
+
+        {% include "portal_joki/joki/penugasan/sections/_table_footer.html" %}
+
+    </section>
+
 </div>
+
 {% endblock %}
 
-{% block extra_scripts %}
+{# ========================================================================
+   MODULE SCRIPTS
+   ======================================================================== #}
+
+{% block scripts %}
     {{ super() }}
-    <script src="/assets/js/modules/portal_joki/joki/profile.js" defer></script>
+
+    {% include "portal_joki/joki/profile/assets/_scripts.html" %}
+
 {% endblock %}

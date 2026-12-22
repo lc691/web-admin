@@ -1,0 +1,168 @@
+<style>
+/* ==========================================================
+   PORTAL JOKI - ASSIGNMENTS
+   Mengikuti standar visual Penugasan Admin.
+   ========================================================== */
+
+.pj-assignment-page {
+    min-width: 0;
+}
+
+
+.pj-joki-assignment-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 1rem;
+}
+.pj-joki-assignment-stats .pj-stat-card {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    border: 1px solid var(--app-border);
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+/* WARNA STATISTIK */
+.pj-joki-assignment-stats .pj-stat-card--blue {
+    --stat-color: #206bc4;
+    --stat-bg: rgba(32, 107, 196, .10);
+}
+
+.pj-joki-assignment-stats .pj-stat-card--amber {
+    --stat-color: #f59f00;
+    --stat-bg: rgba(245, 159, 0, .12);
+}
+
+.pj-joki-assignment-stats .pj-stat-card--cyan {
+    --stat-color: #17a2b8;
+    --stat-bg: rgba(23, 162, 184, .12);
+}
+
+.pj-joki-assignment-stats .pj-stat-card--red {
+    --stat-color: #d63939;
+    --stat-bg: rgba(214, 57, 57, .10);
+}
+
+.pj-joki-assignment-stats .pj-stat-card--green {
+    --stat-color: #2fb344;
+    --stat-bg: rgba(47, 179, 68, .10);
+}
+
+.pj-joki-assignment-stats .pj-stat-card {
+    border-left: 4px solid var(--stat-color);
+}
+
+.pj-joki-assignment-stats .pj-stat-card__value,
+.pj-joki-assignment-stats .pj-stat-card__icon {
+    color: var(--stat-color);
+}
+
+.pj-joki-assignment-stats .pj-stat-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--stat-bg);
+    font-size: 1.35rem;
+}
+.pj-joki-assignment-stats .pj-stat-card:hover,
+.pj-joki-assignment-stats .pj-stat-card.is-active {
+    border-color: var(--tblr-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--tblr-primary) 14%, transparent);
+}
+.pj-joki-assignment-stats .pj-stat-card:focus-visible {
+    outline: 2px solid var(--tblr-primary);
+    outline-offset: 2px;
+}
+@media (max-width: 767.98px) {
+    .pj-joki-assignment-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: .8rem; }
+}
+@media (max-width: 420px) {
+    .pj-joki-assignment-stats { grid-template-columns: 1fr 1fr; }
+}
+
+/* FILTER BAR */
+
+.pj-joki-filter-bar {
+    display: grid;
+    grid-template-columns: minmax(210px, 2fr) minmax(160px, 1fr);
+    gap: .65rem;
+    align-items: end;
+    padding: .9rem 1rem;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--app-border, var(--tblr-border-color));
+}
+
+.pj-joki-filter-bar > div {
+    min-width: 0;
+}
+
+.pj-joki-filter-bar .form-label {
+    margin-bottom: .4rem;
+}
+
+.pj-joki-filter-bar .form-control,
+.pj-joki-filter-bar .form-select {
+    min-width: 0;
+    min-height: 38px;
+    height: 38px;
+}
+
+.pj-joki-filter-bar .input-icon {
+    width: 100%;
+}
+
+/* TABLE */
+
+.pj-assignment-page .table-responsive {
+    min-width: 0;
+}
+
+.pj-assignment-page table {
+    margin-bottom: 0;
+}
+
+/* TABLE FOOTER */
+
+.pj-table-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .85rem 1rem;
+    color: var(--app-text-muted, var(--tblr-muted));
+    font-size: .8rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767.98px) {
+    .pj-joki-filter-bar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding: .8rem;
+    }
+
+    .pj-joki-filter-bar .pj-filter-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .pj-joki-filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .pj-joki-filter-bar .pj-filter-search {
+        grid-column: auto;
+    }
+
+    .pj-table-foot {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>

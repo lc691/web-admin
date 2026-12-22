@@ -4,9 +4,10 @@
 
 {% block joki_page_styles %}
     {{ super() }}
-    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/assignments-detail.css">
-    <link rel="stylesheet" href="/assets/css/modules/portal_joki/common/instruction-panel.css">
-    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/upload.css">
+
+    {% include "portal_joki/joki/penugasan/detail/assets/_styles.html" %}
+    {% include "portal_joki/joki/penugasan/detail/assets/_instruction_panel.html" %}
+    {% include "portal_joki/joki/penugasan/detail/assets/_upload.html" %}
 {% endblock %}
 
 {% block content %}
@@ -29,7 +30,13 @@
 
 {% endblock %}
 
+{# ========================================================================
+   MODULE SCRIPTS
+   ======================================================================== #}
+
 {% block scripts %}
-    <script src="/assets/js/modules/portal_joki/common/instruction-panel.js" defer></script>
-    <script src="/assets/js/modules/portal_joki/joki/assignments-detail.js" defer></script>
+    {{ super() }}
+    {% include "portal_joki/joki/penugasan/detail/assets/_panel_scripts.html" %}
+    {% include "portal_joki/joki/penugasan/detail/assets/_scripts.html" %}
+
 {% endblock %}

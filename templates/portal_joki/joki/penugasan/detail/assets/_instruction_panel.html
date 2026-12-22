@@ -1,0 +1,89 @@
+<style>
+/* ==========================================================
+   PORTAL JOKI - INSTRUCTION PANEL
+   ========================================================== */
+
+.pj-instruction-panel {
+    margin-top: .25rem;
+    min-width: 0;
+}
+
+.pj-instruction-panel__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.pj-instruction-panel__heading {
+    min-width: 0;
+}
+
+.pj-instruction-panel__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.pj-instruction-panel__content {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--app-border, var(--tblr-border-color));
+    border-radius: var(--app-radius-md, 10px);
+    background: var(--app-surface-secondary, var(--tblr-bg-surface-secondary));
+    color: var(--app-text, var(--tblr-body-color));
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.7;
+}
+
+.pj-instruction-panel__content.is-collapsed {
+    position: relative;
+    max-height: 180px;
+    overflow: hidden;
+}
+
+.pj-instruction-panel__content.is-collapsed::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2.5rem;
+    background: linear-gradient(
+        transparent,
+        var(--app-surface-secondary, var(--tblr-bg-surface-secondary))
+    );
+    pointer-events: none;
+}
+
+.pj-instruction-panel__content.is-expanded {
+    max-height: none;
+    overflow: visible;
+}
+
+.pj-instruction-panel__feedback {
+    min-height: 1.25rem;
+    margin-top: .35rem;
+    color: var(--app-primary, var(--tblr-primary));
+    font-size: .8rem;
+}
+
+@media (max-width: 575.98px) {
+    .pj-instruction-panel__toolbar {
+        align-items: flex-start;
+    }
+
+    .pj-instruction-panel__actions {
+        width: 100%;
+    }
+
+    .pj-instruction-panel__actions .btn {
+        flex: 1 1 auto;
+    }
+}
+</style>

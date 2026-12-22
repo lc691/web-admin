@@ -28,6 +28,10 @@ class AssignmentService:
         return ListService.by_joki(joki_id)
 
     @staticmethod
+    def count_by_status(joki_id: int):
+        return PenugasanRepository.count_by_status(joki_id)
+
+    @staticmethod
     def detail(**options):
         return DetailService.execute(**options)
 

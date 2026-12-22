@@ -4,7 +4,7 @@
 
 {% block joki_page_styles %}
     {{ super() }}
-    <link rel="stylesheet" href="/assets/css/modules/portal_joki/joki/assignments.css">
+    {% include "portal_joki/joki/penugasan/assets/_styles.html" %}
 {% endblock %}
 
 {% block content %}
@@ -12,6 +12,8 @@
 <section class="pj-card" aria-labelledby="assignment-list-title">
 
     {% include "portal_joki/joki/penugasan/sections/_page_header.html" %}
+
+    {% include "portal_joki/joki/penugasan/sections/_statistics.html" %}
 
     {% include "portal_joki/joki/penugasan/sections/_filters.html" %}
 
@@ -25,6 +27,13 @@
 
 {% endblock %}
 
+{# ========================================================================
+   MODULE SCRIPTS
+   ======================================================================== #}
+
 {% block scripts %}
-    <script src="/assets/js/modules/portal_joki/joki/assignments.js" defer></script>
+    {{ super() }}
+
+    {% include "portal_joki/joki/penugasan/assets/_scripts.html" %}
+
 {% endblock %}

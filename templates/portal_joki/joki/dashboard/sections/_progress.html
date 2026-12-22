@@ -1,5 +1,6 @@
-<!-- PROGRESS PEKERJAAN -->
-<section class="pj-card" aria-labelledby="progress-title">
+{# PROGRESS PEKERJAAN #}
+
+<section class="pj-card pj-dashboard-progress" aria-labelledby="progress-title">
 
     <div class="pj-card-head">
         <div>
@@ -14,8 +15,17 @@
     {% set progress_percent = progress.persen | default(0, true) | float %}
     {% set progress_percent = [[progress_percent, 0] | max, 100] | min %}
 
-    <div class="pj-progress-number">
-        {{ progress_percent | round(1) }}<small>%</small>
+    <div class="pj-dashboard-progress__summary">
+
+        <div class="pj-progress-number">
+            {{ progress_percent | round(1) }}<small>%</small>
+        </div>
+
+        <span class="pj-status-pill pj-status-pill--success">
+            <i class="ti ti-check" aria-hidden="true"></i>
+            Progres selesai
+        </span>
+
     </div>
 
     <div class="progress pj-progress"
@@ -25,7 +35,9 @@
          aria-valuemin="0"
          aria-valuemax="100">
 
-        <div class="progress-bar" aria-hidden="true"></div>
+        <div class="progress-bar"
+             style="width: {{ progress_percent }}%"
+             aria-hidden="true"></div>
 
     </div>
 

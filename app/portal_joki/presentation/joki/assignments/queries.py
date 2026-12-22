@@ -21,6 +21,7 @@ async def penugasan_data(user=Depends(get_current_joki)):
         "success": bool(result.success),
         "message": result.message,
         "data": result.data or [],
+        "stats": AssignmentService.count_by_status(user["id"]) if result.success else {},
     }
 
     return JSONResponse(

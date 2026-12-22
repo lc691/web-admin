@@ -1,12 +1,18 @@
-<div class="pj-card-head">
-    <div>
-        <h3 id="assignment-list-title">Daftar Penugasan</h3>
-        <p>Pantau target, rentang absen, deadline, dan status setiap pekerjaan.</p>
-    </div>
+<div class="pj-page-header">
+    {% with
+        title="Daftar Penugasan",
+        description="Pantau target, rentang absen, deadline, dan status setiap pekerjaan.",
+        icon="ti-clipboard-list"
+    %}
+        {% include "components/layout/_page_heading.html" %}
+    {% endwith %}
 
-    <button type="button"
-            class="btn btn-outline-secondary btn-sm"
-            id="refreshAssignments">
-        <i class="ti ti-refresh me-1"></i>Muat ulang
-    </button>
+    <div class="pj-page-header__actions">
+        <button type="button"
+                class="btn btn-outline-secondary btn-sm"
+                id="refreshAssignments">
+            <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+            Muat ulang
+        </button>
+    </div>
 </div>
