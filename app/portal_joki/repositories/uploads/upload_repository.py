@@ -366,12 +366,13 @@ class UploadRepository:
         """
         with get_clean_dict_cursor() as cur:
             query = """
-                SELECT
-                    u.*,
-                    p.tanggal,
-                    p.kloter_id,
-                    j.nama AS joki_nama,
-                    j.kode AS joki_kode
+            SELECT
+                u.*,
+                p.tanggal,
+                p.kloter_id,
+                p.target_judul,
+                j.nama AS joki_nama,
+                j.kode AS joki_kode
                 FROM portal_joki_upload u
                 JOIN portal_joki_penugasan p ON p.id = u.penugasan_id
                 JOIN joki j ON j.id = p.joki_id
@@ -753,6 +754,30 @@ class UploadRepository:
             return total
 
     @staticmethod
+    def get_history_stats_by_joki(joki_id: int) -> Dict[str, Any]:
+        with get_clean_dict_cursor() as cur:
+            cur.execute(
+                """
+                SELECT
+                    COUNT(*) AS total,
+                    COUNT(*) FILTER (
+                        WHERE uploaded_at::date = CURRENT_DATE
+                    ) AS today,
+                    MAX(uploaded_at) AS latest_upload
+                FROM portal_joki_upload u
+                JOIN portal_joki_penugasan p
+                    ON p.id = u.penugasan_id
+                WHERE p.joki_id = %s
+                """,
+                (joki_id,),
+            )
+            return cur.fetchone() or {
+                "total": 0,
+                "today": 0,
+                "latest_upload": None,
+            }
+
+    @staticmethod
     def get_stats(
         start_date: Optional[date] = None,
         end_date: Optional[date] = None,
@@ -931,7 +956,6 @@ class UploadRepository:
             next_nomor = result["next_nomor"] if result else 1
             log.debug(f"Get next nomor: penugasan_id={penugasan_id}, next_nomor={next_nomor}")
             return next_nomor
-
 
 # ==========================================================
 # SINGLETON INSTANCE

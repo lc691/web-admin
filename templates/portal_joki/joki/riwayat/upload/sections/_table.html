@@ -1,0 +1,144 @@
+{# ========================================================================
+   TABLE TOOLBAR
+   ======================================================================== #}
+
+<div class="pj-history-upload__toolbar">
+    <div>
+        <h3 class="pj-history-upload__heading">
+            Daftar File
+        </h3>
+
+        <p class="text-secondary mb-0 small">
+            Menampilkan {{ items|length }} dari {{ total }} upload.
+        </p>
+    </div>
+</div>
+
+
+{# ========================================================================
+   UPLOAD TABLE
+   ======================================================================== #}
+
+{% if items %}
+
+    <div class="table-responsive">
+        <table class="table pj-table--compact pj-history-upload__table">
+
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Penugasan</th>
+                    <th>Upload</th>
+                    <th>File</th>
+                    <th>Waktu Upload</th>
+                    <th class="text-end">Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                    <tr>
+
+                        {# ASSIGNMENT DATE #}
+                        <td class="text-nowrap">
+                            {{ item.tanggal or '-' }}
+                        </td>
+
+
+                        {# ASSIGNMENT INFORMATION #}
+                        <td>
+                            <div class="pj-history-upload__assignment">
+                                {{ item.target_judul or ('Penugasan #' ~ item.penugasan_id) }}
+                            </div>
+
+                            {% if item.kloter_id %}
+                                <small class="text-secondary">
+                                    Kloter #{{ item.kloter_id }}
+                                </small>
+                            {% endif %}
+                        </td>
+
+
+                        {# UPLOAD NUMBER #}
+                        <td>
+                            <span class="pj-history-upload__number">
+                                #{{ item.nomor or '-' }}
+                            </span>
+                        </td>
+
+
+                        {# FILE INFORMATION #}
+                        <td>
+                            <div class="pj-history-upload__file">
+                                <i class="ti ti-file-description"></i>
+
+                                <div class="min-w-0">
+                                    <div
+                                        class="pj-history-upload__filename"
+                                        title="{{ item.original_filename or '' }}"
+                                    >
+                                        {{ item.original_filename or 'File upload' }}
+                                    </div>
+
+                                    <small class="text-secondary">
+                                        {% if item.file_size is not none %}
+                                            {% if item.file_size >= 1048576 %}
+                                                {{ (item.file_size / 1048576)|round(2) }} MB
+                                            {% else %}
+                                                {{ (item.file_size / 1024)|round(1) }} KB
+                                            {% endif %}
+                                        {% else %}
+                                            Ukuran tidak tersedia
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+
+
+                        {# UPLOAD TIME #}
+                        <td class="text-nowrap">
+                            {{ item.uploaded_at or '-' }}
+                        </td>
+
+
+                        {# ACTIONS #}
+                        <td class="text-end">
+                            <a
+                                href="{{ item.file_url }}"
+                                class="btn btn-sm btn-outline-primary"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="Lihat file"
+                            >
+                                <i class="ti ti-eye"></i>
+                                <span class="d-none d-md-inline">Preview</span>
+                            </a>
+                        </td>
+
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+{% else %}
+
+    {# EMPTY STATE #}
+    <div class="pj-empty-state pj-empty-state--table">
+        <div class="pj-empty-state__icon">
+            <i class="ti ti-cloud-off"></i>
+        </div>
+
+        <h5 class="pj-empty-state__title">
+            Belum Ada Riwayat Upload
+        </h5>
+
+        <p class="pj-empty-state__description">
+            File hasil pekerjaan yang berhasil diunggah
+            akan ditampilkan di halaman ini.
+        </p>
+    </div>
+
+{% endif %}

@@ -1,0 +1,72 @@
+{# ========================================================================
+   REVISION HISTORY TABLE
+   ======================================================================== #}
+
+{% if items %}
+
+    <div class="table-responsive">
+        <table class="table pj-table--compact">
+
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Penugasan</th>
+                    <th>Siklus</th>
+                    <th>Komentar Admin</th>
+                    <th>Waktu Review</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                    <tr>
+
+                        {# ASSIGNMENT DATE #}
+                        <td class="text-nowrap">
+                            {{ item.tanggal or '-' }}
+                        </td>
+
+
+                        {# ASSIGNMENT INFORMATION #}
+                        <td>
+                            {{ item.target_judul or ('Penugasan #' ~ item.penugasan_id) }}
+                        </td>
+
+
+                        {# REVISION CYCLE #}
+                        <td>
+                            {{ item.nomor or '-' }}
+                        </td>
+
+
+                        {# ADMIN COMMENT #}
+                        <td>
+                            {{ item.komentar or '-' }}
+                        </td>
+
+
+                        {# REVIEW TIME #}
+                        <td class="text-nowrap">
+                            {{ item.reviewed_at or '-' }}
+                        </td>
+
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+{% else %}
+
+    {# EMPTY STATE #}
+    <div class="pj-empty-state">
+        <h5>Belum Ada Riwayat Revisi</h5>
+
+        <p>
+            Permintaan revisi dari Admin
+            akan muncul di sini.
+        </p>
+    </div>
+
+{% endif %}

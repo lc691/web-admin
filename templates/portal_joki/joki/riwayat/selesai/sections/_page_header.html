@@ -1,0 +1,14 @@
+    <div class="pj-page-header">
+
+        {% with
+            title="Riwayat Penyelesaian",
+            description="Daftar penugasan yang telah selesai.",
+            icon="ti-clipboard-list"
+        %}
+            {% include "components/layout/_page_heading.html" %}
+        {% endwith %}
+
+        <span class="pj-status-pill">
+           {{ total }} Selesai
+        </span>
+    </div>

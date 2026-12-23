@@ -1,0 +1,31 @@
+{% extends "base/portal_joki/joki/base.html" %}
+
+{% block title %}Riwayat Revisi{% endblock %}
+
+{# ========================================================================
+   PAGE STYLES
+   ======================================================================== #}
+
+{% block joki_page_styles %}
+    {{ super() }}
+    {% include "portal_joki/joki/riwayat/revisi/assets/_styles.html" %}
+{% endblock %}
+
+{# ========================================================================
+   PAGE CONTENT
+   ======================================================================== #}
+
+{% block content %}
+<section class="pj-card">
+
+    {# PAGE HEADER #}
+    {% include "portal_joki/joki/riwayat/revisi/sections/_page_header.html" %}
+
+    {# UPLOAD TABLE #}
+    {% include "portal_joki/joki/riwayat/revisi/sections/_table.html" %}
+
+    {# PAGINATION #}
+    {% include "portal_joki/joki/riwayat/_pagination.html" %}
+
+</section>
+{% endblock %}

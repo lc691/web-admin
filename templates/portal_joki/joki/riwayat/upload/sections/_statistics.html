@@ -1,0 +1,53 @@
+    {# STATISTICS #}
+    <div class="pj-stat-grid pj-stat-grid--three-col mb-4">
+
+        <div class="pj-stat-card pj-stat-card--primary">
+            <div class="pj-stat-card__content">
+                <span class="pj-stat-card__label">Total Upload</span>
+                <div class="pj-stat-card__value">
+                    {{ stats.total|default(total) }}
+                </div>
+                <span class="pj-stat-card__caption">
+                    Seluruh file yang diunggah
+                </span>
+            </div>
+            <div class="pj-stat-card__icon">
+                <i class="ti ti-cloud-upload"></i>
+            </div>
+        </div>
+
+        <div class="pj-stat-card pj-stat-card--success">
+            <div class="pj-stat-card__content">
+                <span class="pj-stat-card__label">Upload Hari Ini</span>
+                <div class="pj-stat-card__value">
+                    {{ stats.today|default(0) }}
+                </div>
+                <span class="pj-stat-card__caption">
+                    File diunggah hari ini
+                </span>
+            </div>
+            <div class="pj-stat-card__icon">
+                <i class="ti ti-calendar-check"></i>
+            </div>
+        </div>
+
+        <div class="pj-stat-card pj-stat-card--info">
+            <div class="pj-stat-card__content">
+                <span class="pj-stat-card__label">Upload Terakhir</span>
+                <div class="pj-history-upload__latest">
+                    {% if stats.latest_upload %}
+                        {{ stats.latest_upload }}
+                    {% else %}
+                        Belum ada
+                    {% endif %}
+                </div>
+                <span class="pj-stat-card__caption">
+                    Waktu upload terakhir
+                </span>
+            </div>
+            <div class="pj-stat-card__icon">
+                <i class="ti ti-clock"></i>
+            </div>
+        </div>
+
+    </div>

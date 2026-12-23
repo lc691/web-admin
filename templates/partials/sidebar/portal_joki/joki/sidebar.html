@@ -114,38 +114,41 @@
             <li class="menu-item menu-item-has-children"
                 data-menu-search="aktivitas riwayat upload unggah revisi penyelesaian">
                 <a href="#"
-                   class="menu-link menu-dropdown-toggle {% if aktivitas_active %}active{% endif %}"
-                   data-target="#menuJokiAktivitas"
-                   aria-expanded="{{ 'true' if aktivitas_active else 'false' }}">
+                class="menu-link menu-dropdown-toggle {% if aktivitas_active %}active{% endif %}"
+                data-target="#menuJokiAktivitas"
+                aria-expanded="{{ 'true' if aktivitas_active else 'false' }}">
                     <span class="material-symbols-rounded">history</span>
                     <span class="menu-label">Riwayat Aktivitas</span>
                     <span class="menu-dropdown-icon material-symbols-rounded">expand_more</span>
                 </a>
 
-                <ul class="sub-menu {% if aktivitas_active %}open{% endif %}" id="menuJokiAktivitas">
+                <ul class="sub-menu {% if aktivitas_active %}open{% endif %}"
+                    id="menuJokiAktivitas">
+
                     <li class="menu-item">
-                        <a href="/portal-joki/dashboard#recent-uploads"
-                           class="menu-link sub-menu-link">
+                        <a href="/portal-joki/riwayat/upload"
+                        class="menu-link sub-menu-link {% if path.startswith('/portal-joki/riwayat/upload') %}active{% endif %}">
                             <span class="material-symbols-rounded">cloud_upload</span>
                             <span class="menu-label">Riwayat Upload</span>
                         </a>
                     </li>
+
                     <li class="menu-item">
                         <a href="/portal-joki/riwayat/revisi"
-                           class="menu-link sub-menu-link {% if path.startswith('/portal-joki/riwayat/revisi') %}active{% endif %}">
+                        class="menu-link sub-menu-link {% if path.startswith('/portal-joki/riwayat/revisi') %}active{% endif %}">
                             <span class="material-symbols-rounded">history_edu</span>
                             <span class="menu-label">Riwayat Revisi</span>
-                            <span class="menu-badge menu-badge-muted">Segera</span>
                         </a>
                     </li>
+
                     <li class="menu-item">
                         <a href="/portal-joki/riwayat/selesai"
-                           class="menu-link sub-menu-link {% if path.startswith('/portal-joki/riwayat/selesai') %}active{% endif %}">
+                        class="menu-link sub-menu-link {% if path.startswith('/portal-joki/riwayat/selesai') %}active{% endif %}">
                             <span class="material-symbols-rounded">task_alt</span>
                             <span class="menu-label">Riwayat Penyelesaian</span>
-                            <span class="menu-badge menu-badge-muted">Segera</span>
                         </a>
                     </li>
+
                 </ul>
             </li>
 

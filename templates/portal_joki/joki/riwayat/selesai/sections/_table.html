@@ -1,0 +1,78 @@
+{# ========================================================================
+   COMPLETED ASSIGNMENTS TABLE
+   ======================================================================== #}
+
+{% if items %}
+
+    <div class="table-responsive">
+        <table class="table pj-table--compact">
+
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Penugasan</th>
+                    <th>Kloter</th>
+                    <th>Review Terakhir</th>
+                    <th>Waktu Selesai</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                    <tr>
+
+                        {# ASSIGNMENT DATE #}
+                        <td class="text-nowrap">
+                            {{ item.tanggal or '-' }}
+                        </td>
+
+
+                        {# ASSIGNMENT INFORMATION #}
+                        <td>
+                            {{ item.target_judul or ('Penugasan #' ~ item.id) }}
+                        </td>
+
+
+                        {# BATCH INFORMATION #}
+                        <td>
+                            {{ item.kloter_id or '-' }}
+                        </td>
+
+
+                        {# LATEST REVIEW STATUS #}
+                        <td>
+                            {% if item.review_status == 1 %}
+                                <span class="pj-status-pill">
+                                    Disetujui
+                                </span>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+
+                        {# COMPLETION TIME #}
+                        <td class="text-nowrap">
+                            {{ item.updated_at or '-' }}
+                        </td>
+
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+{% else %}
+
+    {# EMPTY STATE #}
+    <div class="pj-empty-state">
+        <h5>Belum Ada Penugasan Selesai</h5>
+
+        <p>
+            Penugasan yang telah diselesaikan
+            akan muncul di sini.
+        </p>
+    </div>
+
+{% endif %}
