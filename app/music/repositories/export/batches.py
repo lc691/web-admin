@@ -203,56 +203,6 @@ def get_export_batch_by_day(
 # REPLACE BATCH ITEMS
 # ==========================================================
 
-
-# def replace_export_batch_items(
-#     *,
-#     batch_id: int,
-#     replacements: list[tuple[int, SongRow]],
-#     mode: ExportMode,
-#     day: int,
-# ) -> None:
-#     """
-#     Replace non-live songs in an existing batch and save
-#     replacement songs into song_usage atomically.
-
-#     replacements:
-#         [(order_index, replacement_song), ...]
-#     """
-
-#     if not replacements:
-#         return
-
-#     with get_dict_cursor() as (cursor, conn):
-#         try:
-#             for order_index, song in replacements:
-#                 cursor.execute(
-#                     """
-#                     UPDATE song_export_batch_items
-#                     SET song_id = %s
-#                     WHERE batch_id = %s
-#                       AND order_index = %s
-#                     """,
-#                     (
-#                         song["id"],
-#                         batch_id,
-#                         order_index,
-#                     ),
-#                 )
-
-#             save_song_usage_with_connection(
-#                 cursor,
-#                 [song for _, song in replacements],
-#                 mode,
-#                 day,
-#             )
-
-#             conn.commit()
-
-#         except Exception:
-#             conn.rollback()
-#             raise
-
-
 def replace_export_batch_items(
     *,
     batch_id: int,

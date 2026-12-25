@@ -129,7 +129,6 @@
                     .hide();
 
                 $('#btn-export-testing').prop('disabled', true);
-                $('#btn-export-whatsapp').prop('disabled', true);
             } else {
                 $('#channel-export-box').addClass('d-none');
                 $('#playlist-export-box').removeClass('d-none');
@@ -557,7 +556,7 @@
                     channel_limit: channelLimit,
                     testing: false
                 });
-                showToast('Export TXT berhasil. Hasilnya siap dikirim melalui WhatsApp.', 'success');
+                showToast('Export TXT berhasil.', 'success');
             } catch (error) {
                 console.error('Export Playlist gagal:', error);
                 showToast(error.message || 'Gagal export playlist.', 'danger');
@@ -568,99 +567,6 @@
                         '<i class="ti ti-file-export me-1"></i>' +
                         ' Export Playlist'
                     );
-            }
-        });
-
-        // =====================================================
-        // SHARE HASIL EXPORT KE WHATSAPP (2 LABEL PER PESAN)
-        // =====================================================
-
-        let whatsappMessages = [];
-        let whatsappMessageIndex = 0;
-
-        function splitExportIntoWhatsappMessages(text) {
-            // Formatter menutup setiap grup dengan "NAMA ABSEN : <label>".
-            // Satu blok berisi daftar lagu + satu label absen.
-            const groupRegex = /[\s\S]*?NAMA ABSEN\s*:\s*[^\r\n]+(?:\r?\n=+)?/g;
-            const groups = (text.match(groupRegex) || [])
-                .map(group => group.trim())
-                .filter(Boolean);
-
-            if (!groups.length) {
-                throw new Error('Label NAMA ABSEN tidak ditemukan pada hasil TXT.');
-            }
-
-            const messages = [];
-            for (let i = 0; i < groups.length; i += 2) {
-                messages.push(groups.slice(i, i + 2).join('\n\n'));
-            }
-            return messages;
-        }
-
-        function updateWhatsappButton() {
-            const $button = $('#btn-export-whatsapp');
-            if (!whatsappMessages.length || whatsappMessageIndex >= whatsappMessages.length) {
-                $button
-                    .prop('disabled', !window.lastPlaylistExport)
-                    .html('<i class="ti ti-brand-whatsapp me-1"></i> Kirim WhatsApp')
-                    .attr('title', window.lastPlaylistExport ? 'Siap mengirim hasil export' : 'Export Playlist terlebih dahulu');
-                return;
-            }
-
-            $button
-                .prop('disabled', false)
-                .html(`<i class="ti ti-brand-whatsapp me-1"></i> Kirim WhatsApp (${whatsappMessageIndex + 1}/${whatsappMessages.length})`)
-                .attr('title', 'Klik untuk membuka pesan berikutnya di WhatsApp');
-        }
-
-        $(document).on('playlist:exported', function (_event, result) {
-            try {
-                whatsappMessages = splitExportIntoWhatsappMessages(result.text);
-                whatsappMessageIndex = 0;
-                updateWhatsappButton();
-                showToast(`Hasil export siap: ${whatsappMessages.length} pesan WhatsApp (maksimal 2 label per pesan).`, 'success');
-            } catch (error) {
-                whatsappMessages = [];
-                whatsappMessageIndex = 0;
-                updateWhatsappButton();
-                console.error('Gagal menyiapkan pesan WhatsApp:', error);
-                showToast(error.message || 'Gagal membaca label export.', 'warning');
-            }
-        });
-
-        $('#btn-export-whatsapp').on('click', function () {
-            if (!whatsappMessages.length && window.lastPlaylistExport?.text) {
-                try {
-                    whatsappMessages = splitExportIntoWhatsappMessages(window.lastPlaylistExport.text);
-                    whatsappMessageIndex = 0;
-                } catch (error) {
-                    showToast(error.message || 'Hasil export tidak dapat dibaca.', 'danger');
-                    return;
-                }
-            }
-
-            if (whatsappMessageIndex >= whatsappMessages.length) {
-                showToast('Semua pesan WhatsApp sudah dibuka.', 'info');
-                updateWhatsappButton();
-                return;
-            }
-
-            const message = whatsappMessages[whatsappMessageIndex];
-            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-            const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-
-            if (!opened) {
-                showToast('Pop-up diblokir browser. Izinkan pop-up untuk membuka WhatsApp.', 'warning');
-                return;
-            }
-
-            whatsappMessageIndex += 1;
-            updateWhatsappButton();
-
-            if (whatsappMessageIndex < whatsappMessages.length) {
-                showToast('Pesan dibuka di WhatsApp. Kirim pesan tersebut, lalu klik tombol untuk membuka pesan berikutnya.', 'info');
-            } else {
-                showToast('Semua pesan sudah dibuka. Pastikan pesan terakhir sudah dikirim di WhatsApp.', 'success');
             }
         });
 

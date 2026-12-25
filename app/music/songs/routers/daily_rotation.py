@@ -35,6 +35,7 @@ from app.music.repositories.daily_rotation.songs import (
 
 from app.music.repositories.daily_rotation.usage import (
     get_active_title_cooldowns,
+    get_used_song_ids,
 )
 
 from app.music.services.daily_rotation.rotation import (
@@ -119,12 +120,14 @@ def daily_rotation_stock():
 
             # Ambil judul yang masih cooldown 72 jam
             cooldown_titles = get_active_title_cooldowns(cursor)
+            used_song_ids = get_used_song_ids(cursor)
 
             # Gunakan selector yang sama dengan proses export
             available_songs = build_rotation(
                 songs,
                 cooldown_titles,
                 None,
+                used_song_ids,
             )
 
             return {

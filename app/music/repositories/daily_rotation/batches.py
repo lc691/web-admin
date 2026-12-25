@@ -159,13 +159,13 @@ def delete_batch(cursor, batch_id: int) -> bool:
         return False
 
     # Hapus riwayat penggunaan lagu
-    cursor.execute(
-        """
-        DELETE FROM daily_rotation_usage
-        WHERE batch_id = %s
-        """,
-        (batch_id,)
-    )
+    # cursor.execute(
+    #     """
+    #     DELETE FROM daily_rotation_usage
+    #     WHERE batch_id = %s
+    #     """,
+    #     (batch_id,)
+    # )
 
     # Hapus snapshot lagu
     cursor.execute(

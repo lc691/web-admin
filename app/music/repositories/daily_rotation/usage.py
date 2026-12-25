@@ -28,3 +28,15 @@ def insert_usage(cursor, rows: list[tuple]) -> None:
         """,
         rows,
     )
+
+
+def get_used_song_ids(cursor) -> set[int]:
+    """Ambil seluruh ID lagu yang pernah digunakan, tanpa batas waktu."""
+    cursor.execute(
+        """
+        SELECT DISTINCT song_id
+        FROM daily_rotation_usage
+        WHERE song_id IS NOT NULL
+        """
+    )
+    return {int(row[0]) for row in cursor.fetchall()}

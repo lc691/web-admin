@@ -2,7 +2,12 @@
 from __future__ import annotations
 from app.core.database import get_dict_cursor
 from app.music.repositories.daily_rotation.songs import get_rotation_songs
-from app.music.repositories.daily_rotation.usage import get_active_title_cooldowns, insert_usage
+from app.music.repositories.daily_rotation.usage import (
+    get_active_title_cooldowns,
+    get_used_song_ids,
+    insert_usage,
+)
+
 from app.music.repositories.daily_rotation.batches import (
     create_batch,
     insert_batch_items,
@@ -30,7 +35,15 @@ def export_daily_rotation(target: int | None = None) -> dict:
 
         stock = get_rotation_songs(cursor)
         cooldown_titles = get_active_title_cooldowns(cursor)
-        selected = build_rotation(stock, cooldown_titles, target)
+        used_song_ids = get_used_song_ids(cursor)
+
+        selected = build_rotation(
+            stock,
+            cooldown_titles,
+            target,
+            used_song_ids,
+        )
+
         if not selected:
             raise NoEligibleSongsError(
                 "Tidak ada lagu yang memenuhi cooldown global 72 jam. "

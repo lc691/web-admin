@@ -256,8 +256,6 @@ def load_existing_batch(
     if invalid_songs:
         replacement_count = len(invalid_songs)
 
-        # Semua lagu yang sudah ada dalam batch aktif tidak boleh
-        # dipilih kembali sebagai kandidat replacement.
         existing_song_ids = [
             song["id"]
             for song in songs
@@ -272,19 +270,29 @@ def load_existing_batch(
             exclude_song_ids=existing_song_ids,
         )
 
-        if len(stock_songs) < replacement_count:
+        # Gunakan konfigurasi channel limit batch awal.
+        channel_limit = int(batch["channel_limit"])
+
+        # Gunakan selector yang sama dengan export normal.
+        selected_replacements = select_songs(
+            stock_songs,
+            target=replacement_count,
+            preferred_channel_limit=channel_limit,
+        )
+
+        if len(selected_replacements) < replacement_count:
             raise ValueError(
                 f"Stock {expected_status.upper()} tidak cukup "
                 f"untuk replacement. "
                 f"Dibutuhkan {replacement_count}, "
-                f"tersedia {len(stock_songs)}."
+                f"tersedia {len(selected_replacements)}."
             )
 
         replacements = [
             (old_song["order_index"], new_song)
             for old_song, new_song in zip(
                 invalid_songs,
-                stock_songs[:replacement_count],
+                selected_replacements,
             )
         ]
 
